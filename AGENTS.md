@@ -12,14 +12,22 @@ yarn prepare        # installs husky hooks and builds all packages
 
 Node 22, Yarn 4 (Berry). The `packageManager` field in `package.json` pins the exact Yarn version; `corepack enable` is required to activate it.
 
-## ⚠️ Long-running commands — never run in agent workflows
+## ⚠️ Long-running commands
 
-Any `dev`, `test` (without `:coverage`), or `watch` command starts a persistent process that **never exits**. Always use these non-blocking alternatives:
+`dev`, `storybook`, `watch` and `test` (without `:coverage`) start a process that
+keeps running until it is stopped. Use them when someone wants a live preview, and:
 
-| Instead of                    | Use                                                          |
-| ----------------------------- | ------------------------------------------------------------ |
-| `yarn dev` / `yarn storybook` | `yarn build` (one-shot build)                                |
-| `yarn workspace ... run test` | `yarn workspace ... run test:coverage` (runs once and exits) |
+- Run them in a separate or background terminal, so you can keep working.
+- Wait for the ready message (Storybook prints the local URL), not for the command
+  to finish.
+- Stop them when you're done, and before you end your session.
+- For one-off checks, use the commands that exit.
+
+| For                            | Use                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| A live component preview       | `yarn workspace @iress-oss/ids-components storybook` (http://localhost:6006) |
+| A one-off check that it builds | `yarn build`                                                                 |
+| Running tests once             | `yarn workspace ... run test:coverage`                                       |
 
 ## Build
 
