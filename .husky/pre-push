@@ -7,14 +7,24 @@
 echo "📦 Pre-push: Checking yarn lockfile..."
 yarn install --immutable
 
-# Find the base branch (try common names in order)
-BASE_BRANCH=""
-for branch in origin/main origin/5.x main 5.x; do
-  if git rev-parse --verify "$branch" >/dev/null 2>&1; then
-    BASE_BRANCH="$branch"
-    break
-  fi
-done
+# Find the base branch: the nearest of these, meaning the one this branch has the
+# fewest commits on top of. A branch off feat/guidelines is checked against
+# feat/guidelines (not main, which would re-check every feat/guidelines change),
+# and a push to feat/guidelines itself only checks its new commits. Set
+# PRE_PUSH_BASE to choose one yourself.
+BASE_BRANCH="${PRE_PUSH_BASE:-}"
+if [ -z "$BASE_BRANCH" ]; then
+  BEST_COUNT=""
+  for branch in origin/main origin/5.x origin/feat/guidelines main 5.x; do
+    git rev-parse --verify --quiet "$branch" >/dev/null 2>&1 || continue
+    BASE=$(git merge-base HEAD "$branch" 2>/dev/null) || continue
+    COUNT=$(git rev-list --count "$BASE..HEAD")
+    if [ -z "$BEST_COUNT" ] || [ "$COUNT" -lt "$BEST_COUNT" ]; then
+      BEST_COUNT="$COUNT"
+      BASE_BRANCH="$branch"
+    fi
+  done
+fi
 
 if [ -z "$BASE_BRANCH" ]; then
   echo "⚠️  Warning: Could not determine base branch, defaulting to origin/main"
