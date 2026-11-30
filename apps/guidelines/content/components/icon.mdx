@@ -7,7 +7,7 @@ Icons enhance experiences by visually communicating meaning, actions, status, an
 
 <Metadata meta={iconMeta} />
 
-<StoryEmbed id="components-icon--screen-reader-text"/>
+<StoryEmbed id="components-icon--screen-reader-text" />
 
 ## Design
 
@@ -26,12 +26,12 @@ Icons enhance experiences by visually communicating meaning, actions, status, an
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                               | ❌ Don't                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------------ |
 | Add `screenreaderText` when an icon conveys meaning | Use icons purely for decoration without hiding from assistive tech |
-| Use Material Symbols (the default icon set) | Continue using Font Awesome for new work (deprecated) |
-| Let icons inherit size from parent | Manually set icon sizes (the `size` prop has been removed) |
-| Use `filled` to indicate active/selected states | Use colour alone to distinguish icon states |
+| Use Material Symbols (the default icon set)         | Continue using Font Awesome for new work (deprecated)              |
+| Let icons inherit size from parent                  | Manually set icon sizes (the `size` prop has been removed)         |
+| Use `filled` to indicate active/selected states     | Use colour alone to distinguish icon states                        |
 
 ### Content guidelines
 
@@ -43,7 +43,7 @@ Icons enhance experiences by visually communicating meaning, actions, status, an
 
 A list of all the icons available in the Iress Design System. If you can't find the icon you are looking for, please refer to the [Material Symbols documentation](https://fonts.google.com/icons?icon.style=Rounded&icon.set=Material+Symbols).
 
-<StoryEmbed id="components-icon--icons"/>
+<StoryEmbed id="components-icon--icons" />
 
 ### Related patterns
 
@@ -58,10 +58,15 @@ A list of all the icons available in the Iress Design System. If you can't find 
 ```tsx
 import { IressIcon } from '@iress-oss/ids-components';
 
-<IressIcon name="home" />
+<IressIcon name="home" />;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Installation
 
@@ -76,9 +81,7 @@ If you are already using the `IressProvider` component in your application, no f
 ```tsx
 import { IressProvider } from '@iress-oss/ids-components';
 
-<IressProvider>
-  {/* Your application */}
-</IressProvider>
+<IressProvider>{/* Your application */}</IressProvider>;
 ```
 
 <Details>
@@ -92,6 +95,29 @@ Or even easier, use `IressShadow` as your root component which includes `IressPr
 
 </Details>
 
+**Embedded in Xplan**
+
+When Xplan loads the full Material Symbols Rounded font, an IDS icon subset
+under the same font family can cause Xplan icons to appear as text in Safari.
+Load the full font instead to retain the IDS loading behaviour:
+
+```tsx
+import { IressShadow } from '@iress-oss/ids-components';
+
+<IressShadow noSubsetting>
+  <App />
+</IressShadow>;
+```
+
+Use `noSubsetting` on `IressProvider` instead if you are not using
+`IressShadow`. This may load another full font alongside Xplan's font.
+
+Alternatively, if the host guarantees that the full font is available, use
+`noIconProvider` to avoid loading it again. In that case, provide the full font
+in standalone development as shown under manual font loading below. Without an
+icon provider, IDS does not hide icons while the font loads or if loading
+fails.
+
 **Option 2: Using the `IressIconProvider`**
 
 For more simpler applications, or if you need to customise the icon provider independently, you can use the `IressIconProvider` directly.
@@ -100,9 +126,7 @@ For more simpler applications, or if you need to customise the icon provider ind
 
 ```tsx
 import { IressIconProvider } from '@iress-oss/ids-components';
-<IressIconProvider>
-  {/* Your application */}
-</IressIconProvider>
+<IressIconProvider>{/* Your application */}</IressIconProvider>;
 ```
 
 **Option 3: Manual font loading**
@@ -144,7 +168,7 @@ The easiest way to do this is to use the `IressIconProvider` component with the 
 import { IressIconProvider } from '@iress-oss/ids-components';
 <IressIconProvider container={document.head}>
   {/* Your application */}
-</IressIconProvider>
+</IressIconProvider>;
 ```
 
 </Details>
@@ -157,44 +181,44 @@ From version 6, the default icon type is Material Symbols. If you want to make F
 import { IressIconProvider } from '@iress-oss/ids-components';
 <IressIconProvider type="fontawesome">
   {/* Your application */}
-</IressIconProvider>
+</IressIconProvider>;
 ```
 
 ### Screen Reader Text
 
 By default icons are hidden from screen readers. The `screenreaderText` prop makes icons visible to screen readers users, providing a description of the icon.
 
-<StoryEmbed id="components-icon--screen-reader-text"/>
+<StoryEmbed id="components-icon--screen-reader-text" />
 
 ### Filled
 
 The `filled` prop allows you to use a filled version of the icon, usually to indicate an active state.
 
-<StoryEmbed id="components-icon--filled"/>
+<StoryEmbed id="components-icon--filled" />
 
 ### Flip
 
 The `flip` prop can be set to horizontal, vertical or both.
 
-<StoryEmbed id="components-icon--flip"/>
+<StoryEmbed id="components-icon--flip" />
 
 ### Rotate
 
 The `rotate` prop can be set to 90, 180 or 270 degrees.
 
-<StoryEmbed id="components-icon--rotate"/>
+<StoryEmbed id="components-icon--rotate" />
 
 ### Spin
 
 The `spin` prop can be set to half (fastest), 1, 2 or 3 (slowest) to control the speed of the icon spin animation, useful for loading spinners.
 
-<StoryEmbed id="components-icon--spin"/>
+<StoryEmbed id="components-icon--spin" />
 
 ### External link
 
 Icons now inherit the size of the parent component. This means you can use them inside buttons, links and other components without needing to set a size.
 
-<StoryEmbed id="components-icon--external-link"/>
+<StoryEmbed id="components-icon--external-link" />
 
 ### Reference
 
@@ -202,7 +226,7 @@ A list of all the icons available in the Iress Design System (Material Symbols o
 
 If you can't find the icon you are looking for, please refer to the [Material Symbols documentation](https://fonts.google.com/icons?icon.style=Rounded&icon.set=Material+Symbols).
 
-<StoryEmbed id="components-icon--icons"/>
+<StoryEmbed id="components-icon--icons" />
 
 ### Migrating from Font Awesome
 
@@ -210,7 +234,7 @@ To help with migrating, we have mapped some common Font Awesome icons to their M
 
 As of version 6, these names will automatically be mapped when using the `IressIcon` component with the default `type` of `material`. However, we strongly recommend you change them to the material equivalent as soon as possible as the automatic mapping will be removed in a future release.
 
-<StoryEmbed id="components-icon--font-awesome-to-material-migration"/>
+<StoryEmbed id="components-icon--font-awesome-to-material-migration" />
 
 ### Testing
 
@@ -228,17 +252,22 @@ Decorative icons (without `screenreaderText`) are hidden from the accessibility 
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders the named icon inline at the inherited font size |
-| Filled | Displays the filled variant of the icon |
-| Spin | Animates the icon with configurable speed |
+| State      | Behaviour                                                   |
+| ---------- | ----------------------------------------------------------- |
+| Default    | Renders the named icon inline at the inherited font size    |
+| Filled     | Displays the filled variant of the icon                     |
+| Spin       | Animates the icon with configurable speed                   |
 | Decorative | Hidden from assistive technologies via `aria-hidden="true"` |
 
 ### Accessibility
@@ -265,4 +294,9 @@ Icons are not interactive on their own. When used inside buttons or links, the p
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
+>
+  View in Storybook
+</IressButton>

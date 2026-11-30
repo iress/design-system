@@ -12,14 +12,22 @@ yarn prepare        # installs husky hooks and builds all packages
 
 Node 22, Yarn 4 (Berry). The `packageManager` field in `package.json` pins the exact Yarn version; `corepack enable` is required to activate it.
 
-## ⚠️ Long-running commands — never run in agent workflows
+## ⚠️ Long-running commands
 
-Any `dev`, `test` (without `:coverage`), or `watch` command starts a persistent process that **never exits**. Always use these non-blocking alternatives:
+`dev`, `storybook`, `watch` and `test` (without `:coverage`) start a process that
+keeps running until it is stopped. Use them when someone wants a live preview, and:
 
-| Instead of                    | Use                                                          |
-| ----------------------------- | ------------------------------------------------------------ |
-| `yarn dev` / `yarn storybook` | `yarn build` (one-shot build)                                |
-| `yarn workspace ... run test` | `yarn workspace ... run test:coverage` (runs once and exits) |
+- Run them in a separate or background terminal, so you can keep working.
+- Wait for the ready message (Storybook prints the local URL), not for the command
+  to finish.
+- Stop them when you're done, and before you end your session.
+- For one-off checks, use the commands that exit.
+
+| For                            | Use                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| A live component preview       | `yarn workspace @iress-oss/ids-components storybook` (http://localhost:6006) |
+| A one-off check that it builds | `yarn build`                                                                 |
+| Running tests once             | `yarn workspace ... run test:coverage`                                       |
 
 ## Build
 
@@ -28,6 +36,7 @@ yarn build           # builds all packages (topological order) then runs transla
 ```
 
 The `yarn translate` command runs the unified `scripts/translate.ts` pipeline which generates all `.ai/` documentation:
+
 - `--tokens` — generates token reference from schema
 - `--components` — translates all `apps/guidelines/content/` MDX to `.ai/` markdown (components, patterns, foundations, tokens, styling-props, etc.)
 - `--skills` — copies skills to package `.ai/skills/` directories
@@ -52,6 +61,23 @@ yarn workspace @iress-oss/ids-components run test:coverage Button.test.tsx
 Tests use Vitest. Test startup can take 30+ seconds — this is normal, not a failure. Wait for explicit PASS/FAIL output.
 
 Test files must live inside each package's `src/` directory. Do not create tests for pure interface/type files with no runtime behavior.
+
+## Cross-browser checks
+
+`e2e/cross-browser/` holds Playwright specs that run against the built Storybook in Chromium, Firefox, WebKit and (on Windows) Edge. It is a standalone npm project, not a Yarn workspace.
+
+Add a spec there only for bugs jsdom cannot see: clipping, scrolling, focus, overflow, or anything that differs by browser or OS. Keep logic tests in Vitest under each package's `src/`. When fixing such a bug, add a spec that fails before the fix.
+
+```bash
+yarn workspace @iress-oss/ids-components run build-storybook   # builds packages/components/storybook-static
+
+cd e2e/cross-browser
+npm ci                       # use npm here, not Yarn
+npx playwright install       # first run only
+npx playwright test          # runs once and exits
+```
+
+`.github/workflows/cross-browser.yml` runs it on Windows, macOS and Ubuntu. It runs on pull requests that touch `packages/components/src`, `theme-preset/src`, `tokens/src` or `e2e/cross-browser`, nightly on the default branch, and via workflow_dispatch. It is informational (not a required check). Do not add test retries: a failure that passes on retry would hide the intermittent bugs this exists to catch.
 
 ## Type checking
 
@@ -139,6 +165,7 @@ All narrative documentation lives in `apps/guidelines/content/`:
 - Follow existing patterns and conventions in the codebase
 - Prefer minimal, targeted changes over over-engineering
 - **Never bump package versions manually** — always use `yarn workspace <package-name> version <new-version>` (e.g. `yarn workspace @iress-oss/ids-components version 6.0.0-beta.9`). This updates the package version and all dependent packages in the monorepo atomically.
+- **Bug fixes bump the patch version** of each package whose published output changed (`yarn workspace <package-name> version patch`). Releases to npm are triggered by a version change on `main`/`5.x`, so an unbumped fix is not released. Skip the bump for tests, stories, docs or CI-only changes.
 
 ## CI/CD
 
@@ -146,6 +173,8 @@ GitHub Actions workflow in `.github/workflows/ci-cd.yml`. Runs on all pushes and
 
 The guidelines freshness check compares the built site and search index with
 `docs/`, excluding Pagefind's platform-specific vendor WASM binaries.
+
+Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above).
 
 ## Security
 

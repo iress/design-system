@@ -24,21 +24,21 @@ import { IressAlert } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| actions | `[IressAlertButtonProps](../../dist/components/Alert/Alert.d.ts)[]` | — | Actions to display in the alert. These will be rendered as buttons with opinionated styling. If you want to use custom buttons, use the `footer` prop instead. |
-| children | `ReactNode` | — | Contents of the alert. Is automatically wrapped in `<IressText />` and will inherit its styling. |
-| defaultClosed | `boolean` | — | If true, the alert will be dismissed and unrendered from the DOM. Use for uncontrolled dismissal of the alert, where the component manages its own dismissed state internally. |
-| closed | `boolean` | — | If true, the alert will be dismissed and unrendered from the DOM. Use for controlled dismissal of the alert, where the parent component manages the dismissed state and passes it down via this prop. |
-| closeLabel | `string` | — | Optional override for the default close button label "Close". |
-| footer | `ReactNode` | — | Buttons and controls for the alert. @deprecated Use `actions` instead for buttons with opinionated styling. If you need other footer content, use the `children` prop instead. |
-| heading | `ReactNode` | — | Text for alert heading. If a string, it will use a heading with level 2. |
-| icon | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | — | Icon to display in the alert. If set to `false`, no icon will be displayed. If not provided, the icon will be determined by the `status` prop. |
-| multiLine | `boolean` | `false` | If true, the alert will have a layout that supports longer content, with increased spacing and the icon aligned to the top of the alert instead of centered. Should be used when the content of the alert is more than a couple of sentences. |
-| onClose | `((e?: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Emitted when the alert is dismissed by the user via the close button. |
-| status | `danger` , `info` , `neutral`, `success` , `warning`  | `info` | Alert type - danger, info, success or warning. |
-| variant | `full-width`, `sidebar`  | — | Variants of the alert, allowing it to be styled differently based on where its used in the application. - Sidebar: The icon will be aligned to the heading, and the text will appear below the icon. - Full-width: The border will be removed, except for the bottom border. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop          | Type                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------- | -------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| actions       | `[IressAlertButtonProps](../../dist/components/Alert/Alert.d.ts)[]`        | —       | Actions to display in the alert. These will be rendered as buttons with opinionated styling. If you want to use custom buttons, use the `footer` prop instead.                                                                                                                                                                                                                                     |
+| children      | `ReactNode`                                                                | —       | Contents of the alert. Is automatically wrapped in `<IressText />` and will inherit its styling.                                                                                                                                                                                                                                                                                                   |
+| defaultClosed | `boolean`                                                                  | —       | If true, the alert will be dismissed and unrendered from the DOM. Use for uncontrolled dismissal of the alert, where the component manages its own dismissed state internally.                                                                                                                                                                                                                     |
+| closed        | `boolean`                                                                  | —       | If true, the alert will be dismissed and unrendered from the DOM. Use for controlled dismissal of the alert, where the parent component manages the dismissed state and passes it down via this prop.                                                                                                                                                                                              |
+| closeLabel    | `string`                                                                   | —       | Optional override for the default close button label "Close".                                                                                                                                                                                                                                                                                                                                      |
+| footer        | `ReactNode`                                                                | —       | Buttons and controls for the alert. @deprecated Use `actions` instead for buttons with opinionated styling. If you need other footer content, use the `children` prop instead.                                                                                                                                                                                                                     |
+| heading       | `ReactNode`                                                                | —       | Text for alert heading. If a string, it will use a heading with level 2.                                                                                                                                                                                                                                                                                                                           |
+| icon          | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | —       | Icon to display in the alert. If set to `false`, no icon will be displayed. If not provided, the icon will be determined by the `status` prop.                                                                                                                                                                                                                                                     |
+| multiLine     | `boolean`                                                                  | `false` | If true, the alert will have a layout that supports longer content, with increased spacing and the icon aligned to the top of the alert instead of centered. Should be used when the content of the alert is more than a couple of sentences.                                                                                                                                                      |
+| onClose       | `((e?: MouseEvent<HTMLButtonElement, MouseEvent>) => void)`                | —       | Emitted when the alert is dismissed by the user via the close button.                                                                                                                                                                                                                                                                                                                              |
+| status        | `danger` , `info` , `neutral`, `success` , `warning`                       | `info`  | Alert type - danger, info, success or warning.                                                                                                                                                                                                                                                                                                                                                     |
+| variant       | `full-width`, `sidebar`                                                    | —       | Variants of the alert, allowing it to be styled differently based on where its used in the application. - Sidebar: The icon will be aligned to the heading, and the text will appear below the icon. - Full-width: The border will be removed, except for the bottom border.                                                                                                                       |
+| data-testid   | `string`                                                                   | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Alert/Alert.d.ts)
 
@@ -49,7 +49,7 @@ An alert displays a short, important message in a way that attracts the user's a
 ```tsx
 <IressAlert status="info" heading="Alert heading">
   This is a simple info alert
-</IressAlert>;
+</IressAlert>
 ```
 
 ## Design
@@ -70,12 +70,12 @@ For a full comparison of feedback components, see the [Feedback pattern](../patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep alert messages concise and actionable | Use alerts for success messages that don't need to persist |
-| Use the appropriate status for the severity | Stack multiple alerts for the same issue |
-| Provide a clear next step when possible | Use alerts as a primary navigation element |
-| Use `multiLine` for messages longer than one sentence | Hide critical information inside a dismissable alert |
+| ✅ Do                                                 | ❌ Don't                                                   |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| Keep alert messages concise and actionable            | Use alerts for success messages that don't need to persist |
+| Use the appropriate status for the severity           | Stack multiple alerts for the same issue                   |
+| Provide a clear next step when possible               | Use alerts as a primary navigation element                 |
+| Use `multiLine` for messages longer than one sentence | Hide critical information inside a dismissable alert       |
 
 ### Content guidelines
 
@@ -161,7 +161,7 @@ An alert can display a heading via the `heading` prop. Accepts a string (renders
 ```tsx
 <IressAlert status="info" heading="Alert heading">
   This is a simple info alert
-</IressAlert>;
+</IressAlert>
 ```
 
 ### Actions
@@ -204,7 +204,7 @@ The `icon` prop customises the icon. Set to `false` to remove it entirely.
 ```tsx
 <IressAlert heading="Some information" multiLine icon={false}>
   This is an alert without an icon
-</IressAlert>;
+</IressAlert>
 ```
 
 ### Multi-line
@@ -312,21 +312,20 @@ Override with the `role` prop if the default doesn't fit your use case:
 ```tsx
 <IressAlert status="info" role="alert">
   Urgent info that needs immediate attention
-</IressAlert>;
+</IressAlert>
 ```
 
 For test roles, IDs and sub-parts, see the Testing tab in Storybook:
 
 [View test roles/IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-alert--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the alert | `getByRole('status')` if the alert has a status of "info" or "neutral", otherwise `getByRole('alert')` | `alert` |
-| heading | The alert heading container | `getByRole('heading')` | `alert__heading` |
-| footer | The alert footer/actions container | `getByText('...')` | `alert__footer` |
+| Part    | Description                        | Recommended Query                                                                                      | Test ID          |
+| ------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------------- |
+| main    | The root element of the alert      | `getByRole('status')` if the alert has a status of "info" or "neutral", otherwise `getByRole('alert')` | `alert`          |
+| heading | The alert heading container        | `getByRole('heading')`                                                                                 | `alert__heading` |
+| footer  | The alert footer/actions container | `getByText('...')`                                                                                     | `alert__footer`  |
 
 ---
 
@@ -340,13 +339,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Alert is visible inline with content. Does not auto-dismiss. |
-| Dismissed | Alert is removed from the DOM after `onClose` is called. |
-| Multi-line | Content wraps, icon aligns to top of first line. |
+| State              | Behaviour                                                     |
+| ------------------ | ------------------------------------------------------------- |
+| Default            | Alert is visible inline with content. Does not auto-dismiss.  |
+| Dismissed          | Alert is removed from the DOM after `onClose` is called.      |
+| Multi-line         | Content wraps, icon aligns to top of first line.              |
 | Full-width variant | Spans the full width of its container, typically at page top. |
-| Sidebar variant | Narrower width, typically placed alongside form content. |
+| Sidebar variant    | Narrower width, typically placed alongside form content.      |
 
 ### Accessibility
 
@@ -358,20 +357,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Status | Role | Live region behaviour |
-|--------|------|----------------------|
-| `danger` | `alert` | Assertive — interrupts screen reader immediately |
-| `warning` | `alert` | Assertive — interrupts screen reader immediately |
-| `success` | `alert` | Assertive — interrupts screen reader immediately |
-| `info` | `status` | Polite — announced at next pause |
-| `neutral` | `status` | Polite — announced at next pause |
+| Status    | Role     | Live region behaviour                            |
+| --------- | -------- | ------------------------------------------------ |
+| `danger`  | `alert`  | Assertive — interrupts screen reader immediately |
+| `warning` | `alert`  | Assertive — interrupts screen reader immediately |
+| `success` | `alert`  | Assertive — interrupts screen reader immediately |
+| `info`    | `status` | Polite — announced at next pause                 |
+| `neutral` | `status` | Polite — announced at next pause                 |
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the next focusable element (dismiss button or action buttons) |
-| `Enter` / `Space` | Activates the focused button (dismiss or action) |
+| Key               | Action                                                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `Tab`             | Moves focus to the next focusable element (dismiss button or action buttons) |
+| `Enter` / `Space` | Activates the focused button (dismiss or action)                             |
 
 ### Edge cases
 
@@ -410,37 +409,37 @@ import { IressAutocomplete } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| alwaysShowOnFocus | `boolean` | — | Always shown on focus, even if the user has not interacted with the input. |
-| append | `ReactNode` | `<IressIcon name="search" />` | Append content. |
-| autoSelect | `boolean` | `true` | If true, the selected option becomes the value of the input when the autocomplete loses focus. |
-| clearable | `boolean` | `true` | If `true`, then user can clear the value of the input. |
-| errorText | `ReactNode` | `( <IressAlert status="danger" mb="none" variant="full-width"> An unknown error occurred. Please contact support if the error persists. </IressAlert> )` | Text to be displayed when the options function errors out. It is not used when the options are provided as an array. |
-| noResultsText | `ReactNode` | — | Text to be displayed when no results are found. |
-| onChange | `((e?: SyntheticEvent<HTMLInputElement, Event>, value?: string, option?: [LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)> , undefined) => void) | undefined` | — | Emitted when the user changes the input. The second and third arguments are only available when the options were selected from the `options` prop. |
-| popoverProps | `[IressAutocompletePopoverProps](../../dist/components/Autocomplete/Autocomplete.d.ts)` | `{}` | Customise the IressInputPopover props for your needs. |
-| actions | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | — | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead. |
-| width | `any` | — | The width of the input. |
-| defaultValue | `string` | — | The value of the input. Can be a string or a number. Use for uncontrolled inputs. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| variant | `search` | — | The variant of the input, which will apply different styles to the input. The `search` variant is designed for search inputs and will have a different style for the clear button and loading spinner. |
-| inline | `boolean` | — | Make prepend/append element closer to the input content. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions. |
-| value | `string` | — | The value of the input. Can be a string or a number. Use for controlled inputs. |
-| rows | `undefined` | — | Number of rows in the `textarea` (when set the component renders a textarea element) |
-| loading | `boolean, string ` | — | The loading states of the input field. If provided a string, will use that text as the loading message. |
-| prepend | `ReactNode` | — | Content to prepended to the input field, usually an icon. |
-| alignRight | `boolean` | `false` | Set input content align to right, useful for numeric inputs. |
-| formatter | `((value?: string) => string | number)` | — | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
-| onClear | `((e: ChangeEvent<HTMLInputElement, Element>) => void)` | — | Emitted when the input is manually cleared. |
-| debounceThreshold | `number` | `300` | Time in milliseconds to wait for before performing result search. Only applies to searchable options (function). |
-| initialOptions | `[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[]` | — | Initial options data set, shown when the input is empty. |
-| loadingDelay | `number` | `250` | Time in milliseconds to wait before showing the loading spinner for async options. |
-| minSearchLength | `number` | `1` | Minimum number of characters required before triggering async search. Only applies to searchable options (function). Below this threshold, no search will be triggered and no loading state will be shown. |
-| **options** | `[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[] , ((query: string) => Promise<[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[]>)` | — | Options data set, shown when the input is not empty. |
-| limitMobile | `number` | `6` | Maximum number of results displayed on mobile screen sizes (< 768). |
-| limitDesktop | `number` | `12` | Maximum number of results displayed on larger screen sizes (>= 768). |
+| Prop              | Type                                                                                                                                                                                                                  | Default                                                                                                                                                  | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| alwaysShowOnFocus | `boolean`                                                                                                                                                                                                             | —                                                                                                                                                        | Always shown on focus, even if the user has not interacted with the input.                                                                                                                                                                                                                                                                                                                         |
+| append            | `ReactNode`                                                                                                                                                                                                           | `<IressIcon name="search" />`                                                                                                                            | Append content.                                                                                                                                                                                                                                                                                                                                                                                    |
+| autoSelect        | `boolean`                                                                                                                                                                                                             | `true`                                                                                                                                                   | If true, the selected option becomes the value of the input when the autocomplete loses focus.                                                                                                                                                                                                                                                                                                     |
+| clearable         | `boolean`                                                                                                                                                                                                             | `true`                                                                                                                                                   | If `true`, then user can clear the value of the input.                                                                                                                                                                                                                                                                                                                                             |
+| errorText         | `ReactNode`                                                                                                                                                                                                           | `( <IressAlert status="danger" mb="none" variant="full-width"> An unknown error occurred. Please contact support if the error persists. </IressAlert> )` | Text to be displayed when the options function errors out. It is not used when the options are provided as an array.                                                                                                                                                                                                                                                                               |
+| noResultsText     | `ReactNode`                                                                                                                                                                                                           | —                                                                                                                                                        | Text to be displayed when no results are found.                                                                                                                                                                                                                                                                                                                                                    |
+| onChange          | `((e?: SyntheticEvent<HTMLInputElement, Event>, value?: string, option?: [LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)> , undefined) => void)                                | undefined`                                                                                                                                               | —                                                                                                                                                                                                                                                                                                                                                                                                  | Emitted when the user changes the input. The second and third arguments are only available when the options were selected from the `options` prop.                                                                                          |
+| popoverProps      | `[IressAutocompletePopoverProps](../../dist/components/Autocomplete/Autocomplete.d.ts)`                                                                                                                               | `{}`                                                                                                                                                     | Customise the IressInputPopover props for your needs.                                                                                                                                                                                                                                                                                                                                              |
+| actions           | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status"                                                                                                                                          | "mode">[]`                                                                                                                                               | —                                                                                                                                                                                                                                                                                                                                                                                                  | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead.                               |
+| width             | `any`                                                                                                                                                                                                                 | —                                                                                                                                                        | The width of the input.                                                                                                                                                                                                                                                                                                                                                                            |
+| defaultValue      | `string`                                                                                                                                                                                                              | —                                                                                                                                                        | The value of the input. Can be a string or a number. Use for uncontrolled inputs.                                                                                                                                                                                                                                                                                                                  |
+| data-testid       | `string`                                                                                                                                                                                                              | —                                                                                                                                                        | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| variant           | `search`                                                                                                                                                                                                              | —                                                                                                                                                        | The variant of the input, which will apply different styles to the input. The `search` variant is designed for search inputs and will have a different style for the clear button and loading spinner.                                                                                                                                                                                             |
+| inline            | `boolean`                                                                                                                                                                                                             | —                                                                                                                                                        | Make prepend/append element closer to the input content.                                                                                                                                                                                                                                                                                                                                           |
+| readOnly          | `[FormControlReadOnly](../../dist/types.d.ts)`                                                                                                                                                                        | —                                                                                                                                                        | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions.                                                                                                                                                                                                                                                                                                 |
+| value             | `string`                                                                                                                                                                                                              | —                                                                                                                                                        | The value of the input. Can be a string or a number. Use for controlled inputs.                                                                                                                                                                                                                                                                                                                    |
+| rows              | `undefined`                                                                                                                                                                                                           | —                                                                                                                                                        | Number of rows in the `textarea` (when set the component renders a textarea element)                                                                                                                                                                                                                                                                                                               |
+| loading           | `boolean, string `                                                                                                                                                                                                    | —                                                                                                                                                        | The loading states of the input field. If provided a string, will use that text as the loading message.                                                                                                                                                                                                                                                                                            |
+| prepend           | `ReactNode`                                                                                                                                                                                                           | —                                                                                                                                                        | Content to prepended to the input field, usually an icon.                                                                                                                                                                                                                                                                                                                                          |
+| alignRight        | `boolean`                                                                                                                                                                                                             | `false`                                                                                                                                                  | Set input content align to right, useful for numeric inputs.                                                                                                                                                                                                                                                                                                                                       |
+| formatter         | `((value?: string) => string                                                                                                                                                                                          | number)`                                                                                                                                                 | —                                                                                                                                                                                                                                                                                                                                                                                                  | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
+| onClear           | `((e: ChangeEvent<HTMLInputElement, Element>) => void)`                                                                                                                                                               | —                                                                                                                                                        | Emitted when the input is manually cleared.                                                                                                                                                                                                                                                                                                                                                        |
+| debounceThreshold | `number`                                                                                                                                                                                                              | `300`                                                                                                                                                    | Time in milliseconds to wait for before performing result search. Only applies to searchable options (function).                                                                                                                                                                                                                                                                                   |
+| initialOptions    | `[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[]`                                                                                                                           | —                                                                                                                                                        | Initial options data set, shown when the input is empty.                                                                                                                                                                                                                                                                                                                                           |
+| loadingDelay      | `number`                                                                                                                                                                                                              | `250`                                                                                                                                                    | Time in milliseconds to wait before showing the loading spinner for async options.                                                                                                                                                                                                                                                                                                                 |
+| minSearchLength   | `number`                                                                                                                                                                                                              | `1`                                                                                                                                                      | Minimum number of characters required before triggering async search. Only applies to searchable options (function). Below this threshold, no search will be triggered and no loading state will be shown.                                                                                                                                                                                         |
+| **options**       | `[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[] , ((query: string) => Promise<[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[]>)` | —                                                                                                                                                        | Options data set, shown when the input is not empty.                                                                                                                                                                                                                                                                                                                                               |
+| limitMobile       | `number`                                                                                                                                                                                                              | `6`                                                                                                                                                      | Maximum number of results displayed on mobile screen sizes (< 768).                                                                                                                                                                                                                                                                                                                                |
+| limitDesktop      | `number`                                                                                                                                                                                                              | `12`                                                                                                                                                     | Maximum number of results displayed on larger screen sizes (>= 768).                                                                                                                                                                                                                                                                                                                               |
 
 📄 [Full type definition](../../dist/components/Autocomplete/Autocomplete.d.ts)
 
@@ -458,7 +457,7 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
     { label: 'Option 5' },
   ]}
   defaultValue="Option 1"
-/>;
+/>
 ```
 
 ## Design
@@ -477,12 +476,12 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Provide clear `noResultsText` when no matches found | Leave the dropdown empty with no feedback |
-| Use debounce for async options to reduce API calls | Fire API requests on every keystroke |
+| ✅ Do                                               | ❌ Don't                                                  |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| Provide clear `noResultsText` when no matches found | Leave the dropdown empty with no feedback                 |
+| Use debounce for async options to reduce API calls  | Fire API requests on every keystroke                      |
 | Set appropriate `minSearchLength` for async options | Trigger searches on a single character for expensive APIs |
-| Use `initialOptions` for recommended/recent items | Overload the dropdown with hundreds of unfiltered results |
+| Use `initialOptions` for recommended/recent items   | Overload the dropdown with hundreds of unfiltered results |
 
 ### Content guidelines
 
@@ -527,7 +526,7 @@ The `defaultValue` prop can be used to set the initial value of the input. The v
     { label: 'Option 5' },
   ]}
   defaultValue="Option 1"
-/>;
+/>
 ```
 
 #### Controlled
@@ -575,7 +574,7 @@ To use the suggestion functionality, you can provide an array of `LabelValueMeta
     { label: 'Option 4' },
     { label: 'Option 5' },
   ]}
-/>;
+/>
 ```
 
 ##### Asynchronous `options`
@@ -678,7 +677,7 @@ If you want to provide initial options to the user, you can use the `initialOpti
     { label: 'Favourite option 2' },
     { label: 'Favourite option 3' },
   ]}
-/>;
+/>
 ```
 
 #### `autoSelect`
@@ -696,7 +695,7 @@ The `autoSelect` prop will automatically select the highlighted option when the 
   ]}
   autoSelect={false}
   placeholder="Should no longer auto-select when an item is highlighted"
-/>;
+/>
 ```
 
 #### Input props
@@ -788,7 +787,7 @@ There are two additional props that autocomplete accepts to customise the popove
     ),
     container: document.body,
   }}
-/>;
+/>
 ```
 
 #### Debounce threshold
@@ -806,7 +805,7 @@ The `debounceThreshold` prop can be used to set the time in milliseconds to wait
   ]}
   debounceThreshold={0}
   placeholder="Instant search!"
-/>;
+/>
 ```
 
 #### Result limits
@@ -836,7 +835,7 @@ On smaller screens (< 768px), the number of options is further reduced by using 
   ]}
   limitDesktop={6}
   limitMobile={3}
-/>;
+/>
 ```
 
 #### Read only
@@ -854,7 +853,7 @@ The `readOnly` prop can be set to `true` to prevent the user from changing the v
   ]}
   defaultValue="Option 1"
   readOnly
-/>;
+/>
 ```
 
 ### Testing
@@ -917,14 +916,13 @@ server.listen();
 
 [View test roles/IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root wrapper element (no semantic role) | No role-based query — use `getByTestId('autocomplete')` | `autocomplete` |
-| input | The text input element | `getByRole('combobox')` for the input, or `getByLabelText('...')` when inside a Field | `autocomplete__input` |
-| menu | The suggestions menu | `getByRole('listbox')` | `autocomplete__menu` |
+| Part  | Description                                 | Recommended Query                                                                     | Test ID               |
+| ----- | ------------------------------------------- | ------------------------------------------------------------------------------------- | --------------------- |
+| main  | The root wrapper element (no semantic role) | No role-based query — use `getByTestId('autocomplete')`                               | `autocomplete`        |
+| input | The text input element                      | `getByRole('combobox')` for the input, or `getByLabelText('...')` when inside a Field | `autocomplete__input` |
+| menu  | The suggestions menu                        | `getByRole('listbox')`                                                                | `autocomplete__menu`  |
 
 ---
 
@@ -938,14 +936,14 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Idle | Input is empty, no popover shown |
-| Typing | Suggestions popover appears after first character (or `minSearchLength`) |
-| Highlighted | Arrow keys highlight suggestions; focus stays on input (virtual focus) |
-| Selected | Clicking or pressing Enter on a suggestion sets the input value and closes popover |
-| Blurred with highlight | If `autoSelect` is true, highlighted option is selected on blur |
-| No results | Shows `noResultsText` content if provided |
+| State                  | Behaviour                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| Idle                   | Input is empty, no popover shown                                                   |
+| Typing                 | Suggestions popover appears after first character (or `minSearchLength`)           |
+| Highlighted            | Arrow keys highlight suggestions; focus stays on input (virtual focus)             |
+| Selected               | Clicking or pressing Enter on a suggestion sets the input value and closes popover |
+| Blurred with highlight | If `autoSelect` is true, highlighted option is selected on blur                    |
+| No results             | Shows `noResultsText` content if provided                                          |
 
 ### Accessibility
 
@@ -959,13 +957,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `↓` | Opens popover or moves highlight to next option |
-| `↑` | Moves highlight to previous option; closes popover from first option |
-| `Enter` | Selects highlighted option and closes popover |
-| `Escape` | Closes the popover without selecting |
-| `Tab` | Selects highlighted option (if any) and moves focus away |
+| Key      | Action                                                               |
+| -------- | -------------------------------------------------------------------- |
+| `↓`      | Opens popover or moves highlight to next option                      |
+| `↑`      | Moves highlight to previous option; closes popover from first option |
+| `Enter`  | Selects highlighted option and closes popover                        |
+| `Escape` | Closes the popover without selecting                                 |
+| `Tab`    | Selects highlighted option (if any) and moves focus away             |
 
 ### Edge cases
 
@@ -1044,7 +1042,6 @@ export const AutocompleteSearchTable = () => {
 };
 ```
 
-
 ---
 
 # ButtonGroup
@@ -1066,17 +1063,17 @@ import { IressButtonGroup } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content of the button group, usually multiple `IressButton`. |
-| compact | `boolean` | — | Renders the smallest variant of the button group, reducing the container padding and gap and rendering its child buttons in their compact size. Useful for segmented controls that toggle between mutually exclusive views. |
-| defaultSelected | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>` | — | Initially selected value, use for uncontrolled components. |
-| hiddenLabel | `boolean` | — | Hides the label if set; label will still be read out by screen readers. |
-| **label** | `ReactNode` | — | Sets the label text for the button group. If passed an element, it will render the element with an id, to ensure its connection to the button group. |
-| multiple | `boolean` | — | Allows multiple buttons to be selected. |
-| onChange | `((newValue?: [ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>) => void)` | — | Called when a user activates one of its children buttons. |
-| selected | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>` | — | Selected value, use for controlled components. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop            | Type                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children        | `ReactNode`                                                                                        | —       | Content of the button group, usually multiple `IressButton`.                                                                                                                                                                                                                                                                                                                                       |
+| compact         | `boolean`                                                                                          | —       | Renders the smallest variant of the button group, reducing the container padding and gap and rendering its child buttons in their compact size. Useful for segmented controls that toggle between mutually exclusive views.                                                                                                                                                                        |
+| defaultSelected | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>`                        | —       | Initially selected value, use for uncontrolled components.                                                                                                                                                                                                                                                                                                                                         |
+| hiddenLabel     | `boolean`                                                                                          | —       | Hides the label if set; label will still be read out by screen readers.                                                                                                                                                                                                                                                                                                                            |
+| **label**       | `ReactNode`                                                                                        | —       | Sets the label text for the button group. If passed an element, it will render the element with an id, to ensure its connection to the button group.                                                                                                                                                                                                                                               |
+| multiple        | `boolean`                                                                                          | —       | Allows multiple buttons to be selected.                                                                                                                                                                                                                                                                                                                                                            |
+| onChange        | `((newValue?: [ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>) => void)` | —       | Called when a user activates one of its children buttons.                                                                                                                                                                                                                                                                                                                                          |
+| selected        | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>`                        | —       | Selected value, use for controlled components.                                                                                                                                                                                                                                                                                                                                                     |
+| data-testid     | `string`                                                                                           | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/ButtonGroup/ButtonGroup.d.ts)
 
@@ -1090,7 +1087,7 @@ ButtonGroup allows users to switch between two or more possible states. ButtonGr
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 ## Design
@@ -1152,7 +1149,7 @@ You can use the `onChange` prop to watch when a button is clicked.
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 #### Rich buttons
@@ -1184,7 +1181,7 @@ By passing the buttons as children you have more control over the display of the
       <IressIcon name="align-justify" screenreaderText="Justify" />
     </IressButton>
   </IressTooltip>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 #### Multi-select
@@ -1197,7 +1194,7 @@ By default, only one button in the group can be selected at a time. By setting t
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 #### Pre-selecting buttons
@@ -1217,8 +1214,9 @@ In multi-select mode, these props expects an array of matching strings.
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
+
 ```tsx
 <IressButtonGroup
   multiple
@@ -1229,7 +1227,7 @@ In multi-select mode, these props expects an array of matching strings.
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 #### `onChange` event
@@ -1283,7 +1281,7 @@ If you would like to visually hide the label, you can use the `hiddenLabel` prop
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 #### Compact (segmented control)
@@ -1298,7 +1296,7 @@ The selected option is shown as a pill on a subtle track, and the child `IressBu
 <IressButtonGroup compact defaultSelected="list" label="View" hiddenLabel>
   <IressButton value="list">List</IressButton>
   <IressButton value="board">Board</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 #### Headings as labels
@@ -1311,7 +1309,7 @@ For semantic reasons, you may need the label to be rendered as a heading. In thi
   <IressButton>Option 2</IressButton>
   <IressButton>Option 3</IressButton>
   <IressButton>Option 4</IressButton>
-</IressButtonGroup>;
+</IressButtonGroup>
 ```
 
 ### Testing
@@ -1324,13 +1322,12 @@ const group = screen.getByRole('group', { name: 'Alignment' });
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the button group | `getByRole('group', { name: '...' })` | `buttongroup` |
-| label | The group label element | `getByText('...')` | `buttongroup__label` |
+| Part  | Description                          | Recommended Query                     | Test ID              |
+| ----- | ------------------------------------ | ------------------------------------- | -------------------- |
+| main  | The root element of the button group | `getByRole('group', { name: '...' })` | `buttongroup`        |
+| label | The group label element              | `getByText('...')`                    | `buttongroup__label` |
 
 ---
 
@@ -1342,11 +1339,11 @@ const group = screen.getByRole('group', { name: 'Alignment' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Single-select mode — one button active at a time |
-| Multi-select | Multiple buttons can be active simultaneously |
-| onChange | Emits selected value(s) when selection changes |
+| State        | Behaviour                                        |
+| ------------ | ------------------------------------------------ |
+| Default      | Single-select mode — one button active at a time |
+| Multi-select | Multiple buttons can be active simultaneously    |
+| onChange     | Emits selected value(s) when selection changes   |
 
 ### Accessibility
 
@@ -1356,10 +1353,10 @@ const group = screen.getByRole('group', { name: 'Alignment' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus into/out of the group |
-| `Enter` / `Space` | Activates the focused button |
+| Key               | Action                            |
+| ----------------- | --------------------------------- |
+| `Tab`             | Moves focus into/out of the group |
+| `Enter` / `Space` | Activates the focused button      |
 
 ---
 
@@ -1383,25 +1380,25 @@ import { IressButton } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| active | `boolean` | — | Sets the active state of the button, usually used to indicate the button has activated a modal, popover or slideout. |
-| append | `ReactNode` | — | Content for the append slot. |
-| children | `ReactNode` | — | Content is placed between prepend and append if provided. Used to describe the expected action of this button. |
-| compact | `boolean` | — | Makes the button more compact by reducing padding and font size. Used for buttons with icon only or when space is limited. |
-| disabled | `boolean` | — | **Discouraged: prefer an enabled button with clear feedback.** Disabled buttons do not explain why an action is unavailable or how to proceed.  Before using this prop, read the [IDS best practices and alternatives to disabled buttons](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-button--docs#avoid-using-disabled). - Incomplete forms, including long or complex forms: keep submit enabled and use `IressForm` validation on submit. - Actions in progress: use `loading` to communicate progress and prevent duplicate clicks. - Missing permissions or prerequisites: hide unavailable actions or explain what is needed.  When true, uses `aria-disabled` rather than native `disabled`. The default button remains keyboard-focusable and available to screen readers, but activation and `onClick` are blocked. If unavoidable, provide visible text adjacent to the button explaining why and what to do next, associated using `aria-describedby`. Do not rely on a tooltip or an `onClick` toast to explain a disabled button. |
-| element | `ElementType` | — | Change the component that will be rendered as the button, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop. |
-| fluid | `any` | — | If `true`, the button will stretch to fill it's container. The prop is responsive, so you can set the breakpoint(s) at which the button will be fluid.  All breakpoints: `fluid={true}` Up to a specific breakpoint: `fluid="md"` |
-| href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered. |
-| icon | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | — | The icon to be displayed in the button. If provided, the icon will be displayed and the `children` will be used as screen reader text (although you can explicitly override this with `aria-label`) |
-| loading | `boolean, string ` | `false` | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers. |
-| mode | `muted` , `primary` , `quaternary`, `secondary` , `tertiary`  | `secondary` | Style of the button. - Primary: Used for the main action on a page. Usually only used once per screen. - Secondary: Used for secondary actions on a page, often an action on multiple `IressPanel`s. Can used multiple times per screen. - Tertiary: Used for tertiary actions on a page, often the secondary action on multiple `IressPanel`s. Can used multiple times per screen. - Quaternary: Used for less prominent actions, often used for preference toggles (eg. Collapse all). - Muted: Used for less prominent actions, often used inline with headings. They are mainly used with icons only.  **Migrating to version 6** - `link` mode has been removed. If it is an action, use the `tertiary` mode. If it is a link inside a paragraph, use the new `IressLink` component instead. - `danger` has been removed. Please use the `status` prop instead. - `positive` and `success` have been removed. Please use the `status` prop instead. |
-| onClick | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | — | Emitted when the menu item is clicked. |
-| prepend | `ReactNode` | — | Content for the prepend slot. |
-| noWrap | `boolean` | `false` | Prevents text wrapping if set to true. |
-| status | `danger` , `success` | — | An optional status to assign to the button. - `success`: Indicates a successful or positive action. - `danger`: Indicates a dangerous or potentially negative action. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| value | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the button, when used in `IressButtonGroup`. |
+| Prop        | Type                                                                                       | Default     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| active      | `boolean`                                                                                  | —           | Sets the active state of the button, usually used to indicate the button has activated a modal, popover or slideout.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| append      | `ReactNode`                                                                                | —           | Content for the append slot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| children    | `ReactNode`                                                                                | —           | Content is placed between prepend and append if provided. Used to describe the expected action of this button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| compact     | `boolean`                                                                                  | —           | Makes the button more compact by reducing padding and font size. Used for buttons with icon only or when space is limited.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| disabled    | `boolean`                                                                                  | —           | **Discouraged: prefer an enabled button with clear feedback.** Disabled buttons do not explain why an action is unavailable or how to proceed. Before using this prop, read the [IDS best practices and alternatives to disabled buttons](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-button--docs#avoid-using-disabled). - Incomplete forms, including long or complex forms: keep submit enabled and use `IressForm` validation on submit. - Actions in progress: use `loading` to communicate progress and prevent duplicate clicks. - Missing permissions or prerequisites: hide unavailable actions or explain what is needed. When true, uses `aria-disabled` rather than native `disabled`. The default button remains keyboard-focusable and available to screen readers, but activation and `onClick` are blocked. If unavoidable, provide visible text adjacent to the button explaining why and what to do next, associated using `aria-describedby`. Do not rely on a tooltip or an `onClick` toast to explain a disabled button. |
+| element     | `ElementType`                                                                              | —           | Change the component that will be rendered as the button, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| fluid       | `any`                                                                                      | —           | If `true`, the button will stretch to fill it's container. The prop is responsive, so you can set the breakpoint(s) at which the button will be fluid. All breakpoints: `fluid={true}` Up to a specific breakpoint: `fluid="md"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| href        | `string`                                                                                   | —           | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| icon        | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)                 | —           | The icon to be displayed in the button. If provided, the icon will be displayed and the `children` will be used as screen reader text (although you can explicitly override this with `aria-label`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| loading     | `boolean, string `                                                                         | `false`     | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| mode        | `muted` , `primary` , `quaternary`, `secondary` , `tertiary`                               | `secondary` | Style of the button. - Primary: Used for the main action on a page. Usually only used once per screen. - Secondary: Used for secondary actions on a page, often an action on multiple `IressPanel`s. Can used multiple times per screen. - Tertiary: Used for tertiary actions on a page, often the secondary action on multiple `IressPanel`s. Can used multiple times per screen. - Quaternary: Used for less prominent actions, often used for preference toggles (eg. Collapse all). - Muted: Used for less prominent actions, often used inline with headings. They are mainly used with icons only. **Migrating to version 6** - `link` mode has been removed. If it is an action, use the `tertiary` mode. If it is a link inside a paragraph, use the new `IressLink` component instead. - `danger` has been removed. Please use the `status` prop instead. - `positive` and `success` have been removed. Please use the `status` prop instead.                                                                                                                                  |
+| onClick     | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | —           | Emitted when the menu item is clicked.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| prepend     | `ReactNode`                                                                                | —           | Content for the prepend slot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| noWrap      | `boolean`                                                                                  | `false`     | Prevents text wrapping if set to true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| status      | `danger` , `success`                                                                       | —           | An optional status to assign to the button. - `success`: Indicates a successful or positive action. - `danger`: Indicates a dangerous or potentially negative action.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| data-testid | `string`                                                                                   | —           | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| value       | `[FormControlValue](../../dist/types.d.ts)`                                                | —           | The value of the button, when used in `IressButtonGroup`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 📄 [Full type definition](../../dist/components/Button/Button.d.ts)
 
@@ -1444,12 +1441,12 @@ export function ButtonMode() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use one primary button per view | Use multiple primary buttons that compete for attention |
-| Keep button labels short and action-oriented | Use vague labels like "OK" or "Click here" |
-| Use `loading` state for async actions | Use `disabled` to prevent submission — validate on click instead |
-| Add confirmation for destructive actions | Allow irreversible actions without a confirmation step |
+| ✅ Do                                        | ❌ Don't                                                         |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| Use one primary button per view              | Use multiple primary buttons that compete for attention          |
+| Keep button labels short and action-oriented | Use vague labels like "OK" or "Click here"                       |
+| Use `loading` state for async actions        | Use `disabled` to prevent submission — validate on click instead |
+| Add confirmation for destructive actions     | Allow irreversible actions without a confirmation step           |
 
 #### Avoid using `disabled`
 
@@ -1465,13 +1462,13 @@ Disabling a button is still an anti-pattern that should be avoided because:
 
 See below for recommended alternatives to common disabled button scenarios.
 
-| Scenario | Alternative |
-|----------|-------------|
-| Form is incomplete | Keep submit enabled. Use `IressForm` with `rules` — shows inline errors on submit and prevents submission until the form is valid. Do not disable the primary submit button merely because the form is incomplete or invalid. |
-| Action is in progress | Use the `loading` prop. Shows spinner, announces to screen readers, prevents duplicate clicks. |
-| User lacks permission | Hide the button entirely, or provide visible adjacent text explaining the restriction and the next step. If clicking should provide further feedback, keep the button enabled. |
-| Prerequisite step not completed | Provide visible guidance beside the action instead of silently disabling. Keep the button enabled if clicking should provide further feedback. |
-| Destructive action needs confirmation | Use `IressModal` with `status="danger"` for a confirmation step. |
+| Scenario                              | Alternative                                                                                                                                                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form is incomplete                    | Keep submit enabled. Use `IressForm` with `rules` — shows inline errors on submit and prevents submission until the form is valid. Do not disable the primary submit button merely because the form is incomplete or invalid. |
+| Action is in progress                 | Use the `loading` prop. Shows spinner, announces to screen readers, prevents duplicate clicks.                                                                                                                                |
+| User lacks permission                 | Hide the button entirely, or provide visible adjacent text explaining the restriction and the next step. If clicking should provide further feedback, keep the button enabled.                                                |
+| Prerequisite step not completed       | Provide visible guidance beside the action instead of silently disabling. Keep the button enabled if clicking should provide further feedback.                                                                                |
+| Destructive action needs confirmation | Use `IressModal` with `status="danger"` for a confirmation step.                                                                                                                                                              |
 
 #### If disabling is unavoidable
 
@@ -1606,7 +1603,7 @@ The `type` property controls the behaviour of the button. It defaults to `button
   <IressButton type="button">button</IressButton>
   <IressButton type="submit">submit</IressButton>
   <IressButton type="reset">reset</IressButton>
-</IressInline>;
+</IressInline>
 ```
 
 #### Disabled
@@ -1684,7 +1681,7 @@ You can also use the link specific props `target` and `rel`.
   target="_blank"
 >
   This is a link (anchor tag)
-</IressButton>;
+</IressButton>
 ```
 
 #### Delete confirmation
@@ -1692,7 +1689,7 @@ You can also use the link specific props `target` and `rel`.
 > **Make sure that the user understands the consequences of clicking the button**
 >
 > You may want to add a confirmation step to prevent accidental data loss if the
->   action is irreversible.
+> action is irreversible.
 
 The confirmation step should be a modal with a simple message, as with the example below. Use a delete button for the modal's primary call to action, and use a secondary button for the cancel action.
 
@@ -1739,7 +1736,7 @@ The `fluid` prop can also be set to a breakpoint size, which means the button wi
 <IressInline gap="md">
   <IressButton fluid>Always fluid</IressButton>
   <IressButton fluid="md">Fluid on xs and sm</IressButton>
-</IressInline>;
+</IressInline>
 ```
 
 #### Wrapping text
@@ -1763,7 +1760,7 @@ Button text will wrap on to a new line if there's not enough space for the text 
       Button with lots of text content with the noWrap prop set to true
     </IressButton>
   </p>
-</IressText>;
+</IressText>
 ```
 
 #### Prepend & Append
@@ -1820,7 +1817,7 @@ When a `href` is provided, the `download` prop can be used to indicate that the 
   href="assets/iress-logo.png"
   download
   prepend={<IressIcon name="download" />}
-/>;
+/>
 ```
 
 #### Element
@@ -1859,7 +1856,7 @@ export const RoutingButton = () => (
 It has one additional prop, `screenReaderText`, which is used to provide a screen reader only label for the close button.
 
 ```tsx
-<IressCloseButton />;
+<IressCloseButton />
 ```
 
 ### Testing
@@ -1878,11 +1875,10 @@ const link = screen.getByRole('link', { name: 'Go to dashboard' });
 
 [View test roles/IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-button--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                    | Recommended Query                      | Test ID  |
+| ---- | ------------------------------ | -------------------------------------- | -------- |
 | main | The root element of the button | `getByRole('button', { name: '...' })` | `button` |
 
 ---
@@ -1897,13 +1893,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Button is interactive and responds to click/keyboard activation |
-| Loading | Spinner shown, click events disabled, screen reader announces loading state |
-| Disabled | Activation blocked and `aria-disabled="true"` set; stays keyboard-focusable (anti-pattern) |
-| As link (`href`) | Renders as `<a>` element, supports `target` and `rel` attributes |
-| Fluid | Expands to 100% container width, or up to a breakpoint |
+| State            | Behaviour                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| Default          | Button is interactive and responds to click/keyboard activation                            |
+| Loading          | Spinner shown, click events disabled, screen reader announces loading state                |
+| Disabled         | Activation blocked and `aria-disabled="true"` set; stays keyboard-focusable (anti-pattern) |
+| As link (`href`) | Renders as `<a>` element, supports `target` and `rel` attributes                           |
+| Fluid            | Expands to 100% container width, or up to a breakpoint                                     |
 
 ### Accessibility
 
@@ -1915,11 +1911,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` | Activates the button |
-| `Space` | Activates the button |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Enter` | Activates the button                      |
+| `Space` | Activates the button                      |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 
@@ -1957,18 +1953,18 @@ import { IressCard } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Main body of the card |
-| element | `ElementType` | — | Element type to render the Card as. |
-| footer | `ReactNode` | — | Section that sticks to the bottom of the card |
-| heading | `ReactNode` | — | Heading slot. Often used for a title or description. |
-| media | `ReactNode` | — | Section (often for an image, table or chart) that appears before the heading |
-| noBorder | `boolean` | — | When set to true, the card will not have a border. This is useful to de-prioritise a card within another bordered container, such as a card within a sidebar. |
-| prepend | `ReactNode` | — | Slot to the left of card content. |
-| selected | `boolean` | — | When set to true, card appears selected. |
-| topRight | `ReactNode` | — | Slot positioned to the top right of the card, often used for an icon or action menu |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type          | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children    | `ReactNode`   | —       | Main body of the card                                                                                                                                                                                                                                                                                                                                                                              |
+| element     | `ElementType` | —       | Element type to render the Card as.                                                                                                                                                                                                                                                                                                                                                                |
+| footer      | `ReactNode`   | —       | Section that sticks to the bottom of the card                                                                                                                                                                                                                                                                                                                                                      |
+| heading     | `ReactNode`   | —       | Heading slot. Often used for a title or description.                                                                                                                                                                                                                                                                                                                                               |
+| media       | `ReactNode`   | —       | Section (often for an image, table or chart) that appears before the heading                                                                                                                                                                                                                                                                                                                       |
+| noBorder    | `boolean`     | —       | When set to true, the card will not have a border. This is useful to de-prioritise a card within another bordered container, such as a card within a sidebar.                                                                                                                                                                                                                                      |
+| prepend     | `ReactNode`   | —       | Slot to the left of card content.                                                                                                                                                                                                                                                                                                                                                                  |
+| selected    | `boolean`     | —       | When set to true, card appears selected.                                                                                                                                                                                                                                                                                                                                                           |
+| topRight    | `ReactNode`   | —       | Slot positioned to the top right of the card, often used for an icon or action menu                                                                                                                                                                                                                                                                                                                |
+| data-testid | `string`      | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Card/Card.d.ts)
 
@@ -2087,12 +2083,12 @@ export function CardAllSlots() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep card content focused on a single topic | Overload cards with too much information |
-| Use consistent card sizes in a grid | Mix different card heights in the same row |
-| Use `stretch` prop to fill available height | Manually set fixed heights |
-| Use slots (heading, footer, prepend) for structure | Use arbitrary nested markup for layout |
+| ✅ Do                                              | ❌ Don't                                   |
+| -------------------------------------------------- | ------------------------------------------ |
+| Keep card content focused on a single topic        | Overload cards with too much information   |
+| Use consistent card sizes in a grid                | Mix different card heights in the same row |
+| Use `stretch` prop to fill available height        | Manually set fixed heights                 |
+| Use slots (heading, footer, prepend) for structure | Use arbitrary nested markup for layout     |
 
 ### Content guidelines
 
@@ -2129,19 +2125,19 @@ import { IressCard } from '@iress-oss/ids-components';
   tabIndex={0}
 >
   I am a card with an onClick handler. Click me to see what happens.
-</IressCard>;
+</IressCard>
 ```
 
 #### Selected state
 
 ```tsx
-<IressCard selected>I'm a selected card</IressCard>;
+<IressCard selected>I'm a selected card</IressCard>
 ```
 
 #### No border
 
 ```tsx
-<IressCard noBorder>I'm a card</IressCard>;
+<IressCard noBorder>I'm a card</IressCard>
 ```
 
 #### Wide content
@@ -2181,29 +2177,28 @@ const card = screen.getByTestId('my-card');
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-card--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the card | `getByText('...')` | `card` |
-| prepend | The prepend slot container | — | `card__prepend` |
-| topRight | The top-right slot container | — | `card__topRight` |
-| media | The media slot container | — | `card__media` |
-| heading | The card heading container | `getByRole('heading')` | `card__heading` |
-| body | The card body container | — | `card__body` |
+| Part     | Description                  | Recommended Query      | Test ID          |
+| -------- | ---------------------------- | ---------------------- | ---------------- |
+| main     | The root element of the card | `getByText('...')`     | `card`           |
+| prepend  | The prepend slot container   | —                      | `card__prepend`  |
+| topRight | The top-right slot container | —                      | `card__topRight` |
+| media    | The media slot container     | —                      | `card__media`    |
+| heading  | The card heading container   | `getByRole('heading')` | `card__heading`  |
+| body     | The card body container      | —                      | `card__body`     |
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Static container with optional heading/footer slots |
-| Clickable heading | Heading renders as a link or button |
-| Clickable card | Entire card is interactive |
-| Selected | Visual highlight applied via `selected` prop |
-| Stretch | Card fills available height in a flex/grid container |
+| State             | Behaviour                                            |
+| ----------------- | ---------------------------------------------------- |
+| Default           | Static container with optional heading/footer slots  |
+| Clickable heading | Heading renders as a link or button                  |
+| Clickable card    | Entire card is interactive                           |
+| Selected          | Visual highlight applied via `selected` prop         |
+| Stretch           | Card fills available height in a flex/grid container |
 
 ### Accessibility
 
@@ -2213,10 +2208,10 @@ const card = screen.getByTestId('my-card');
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key               | Action                                   |
+| ----------------- | ---------------------------------------- |
 | `Enter` / `Space` | Activates clickable card or heading link |
-| `Tab` | Moves focus to next interactive element |
+| `Tab`             | Moves focus to next interactive element  |
 
 ---
 
@@ -2244,16 +2239,16 @@ import { IressCheckboxGroup } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content to be displayed inside the group, usually multiple `IressCheckbox`. |
-| defaultValue | `T , T[]` | — | Value of checkbox group when in uncontrolled mode. |
-| layout | `'block' , 'inline', 'stack' ` | `'stack'` | Sets which of the block / inline layout options apply. |
-| name | `string` | — | Name to be applied to all checkboxes in the group. |
-| onChange | `(value?: T[]) => void` | — | Called with collated new value when a user toggles one of its children checkboxes. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the group in a read-only state. |
-| value | `T , T[]` | — | Value of checkbox group when in controlled mode. |
-| variant | `CheckboxVariants` | — | The visual variant of the checkboxes in the group. This is passed down to child checkboxes, but can be overridden at the individual checkbox level. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default checkbox style. |
+| Prop         | Type                                           | Default   | Description                                                                                                                                                                                                                                                                                                                                 |
+| ------------ | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children     | `ReactNode`                                    | —         | Content to be displayed inside the group, usually multiple `IressCheckbox`.                                                                                                                                                                                                                                                                 |
+| defaultValue | `T , T[]`                                      | —         | Value of checkbox group when in uncontrolled mode.                                                                                                                                                                                                                                                                                          |
+| layout       | `'block' , 'inline', 'stack' `                 | `'stack'` | Sets which of the block / inline layout options apply.                                                                                                                                                                                                                                                                                      |
+| name         | `string`                                       | —         | Name to be applied to all checkboxes in the group.                                                                                                                                                                                                                                                                                          |
+| onChange     | `(value?: T[]) => void`                        | —         | Called with collated new value when a user toggles one of its children checkboxes.                                                                                                                                                                                                                                                          |
+| readOnly     | `[FormControlReadOnly](../../dist/types.d.ts)` | —         | Renders the group in a read-only state.                                                                                                                                                                                                                                                                                                     |
+| value        | `T , T[]`                                      | —         | Value of checkbox group when in controlled mode.                                                                                                                                                                                                                                                                                            |
+| variant      | `CheckboxVariants`                             | —         | The visual variant of the checkboxes in the group. This is passed down to child checkboxes, but can be overridden at the individual checkbox level. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default checkbox style. |
 
 📄 [Full type definition](../../dist/components/CheckboxGroup/CheckboxGroup.d.ts)
 
@@ -2272,7 +2267,7 @@ Checkbox groups allow users to make more than one choice in a set of related opt
   <IressCheckbox key={3} value="carrot-cake">
     Carrot Cake
   </IressCheckbox>
-</IressCheckboxGroup>;
+</IressCheckboxGroup>
 ```
 
 ## Design
@@ -2292,12 +2287,12 @@ Checkbox groups allow users to make more than one choice in a set of related opt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                                  | ❌ Don't                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------- |
 | Use `defaultValue` or `value` to control checked state | Set `checked` directly on child checkboxes within a group |
-| Provide a clear group label via the form field | Leave the group unnamed and rely on visual context alone |
-| Use `hiddenCheckbox` for custom card-style selections | Create custom checkbox UI without proper ARIA roles |
-| Use the `layout` prop for standard arrangements | Overcomplicate layout with unnecessary custom CSS |
+| Provide a clear group label via the form field         | Leave the group unnamed and rely on visual context alone  |
+| Use `hiddenCheckbox` for custom card-style selections  | Create custom checkbox UI without proper ARIA roles       |
+| Use the `layout` prop for standard arrangements        | Overcomplicate layout with unnecessary custom CSS         |
 
 ### Content guidelines
 
@@ -2342,7 +2337,7 @@ Individual checkboxes can be passed directly into `IressCheckboxGroup`.
   <IressCheckbox key={3} value="carrot-cake">
     Carrot Cake
   </IressCheckbox>
-</IressCheckboxGroup>;
+</IressCheckboxGroup>
 ```
 
 #### Default checked
@@ -2363,7 +2358,7 @@ The default checked state of the checkbox children should always be set using th
   <IressCheckbox key={3} value="carrot-cake">
     Carrot Cake
   </IressCheckbox>
-</IressCheckboxGroup>;
+</IressCheckboxGroup>
 ```
 
 #### Changing the checked state
@@ -2483,7 +2478,7 @@ You can use the `hiddenCheckbox` prop to create custom checkboxes. When enabled,
   >
     {children}
   </IressCheckboxGroup>
-</IressField>;
+</IressField>
 ```
 
 #### Custom checkbox group layout
@@ -2517,7 +2512,7 @@ The checkbox group's `layout` prop gives you some default options to help contro
       {children}
     </div>
   </IressCheckboxGroup>
-</IressField>;
+</IressField>
 ```
 
 #### Read only
@@ -2539,7 +2534,7 @@ The `readOnly` prop changes how the checkbox group is rendered. It will only ren
   <IressCheckbox key={3} value="carrot-cake">
     Carrot Cake
   </IressCheckbox>
-</IressCheckboxGroup>;
+</IressCheckboxGroup>
 ```
 
 #### Touch
@@ -2561,7 +2556,7 @@ The `touch` prop adds the button-like border and padding to checkbox.
   <IressCheckbox key={3} value="carrot-cake">
     Carrot Cake
   </IressCheckbox>
-</IressCheckboxGroup>;
+</IressCheckboxGroup>
 ```
 
 #### Checkboxes inside an `IressTable`
@@ -2693,11 +2688,10 @@ const option = within(group).getByRole('checkbox', { name: 'Music' });
 
 [View test roles/IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkboxgroup--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                            | Recommended Query    | Test ID          |
+| ---- | -------------------------------------- | -------------------- | ---------------- |
 | main | The root element of the checkbox group | `getByRole('group')` | `checkbox-group` |
 
 ---
@@ -2712,11 +2706,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | All checkboxes unchecked unless `defaultValue` is set |
-| Controlled | `value` prop determines checked state; `onChange` fires on interaction |
-| Read only | Only checked items render as text with hidden inputs |
+| State           | Behaviour                                                              |
+| --------------- | ---------------------------------------------------------------------- |
+| Default         | All checkboxes unchecked unless `defaultValue` is set                  |
+| Controlled      | `value` prop determines checked state; `onChange` fires on interaction |
+| Read only       | Only checked items render as text with hidden inputs                   |
 | Hidden checkbox | Visual checkbox hidden; checked state shown via label border thickness |
 
 ### Accessibility
@@ -2729,10 +2723,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggles the focused checkbox |
-| `Tab` | Moves focus between checkboxes in the group |
+| Key     | Action                                      |
+| ------- | ------------------------------------------- |
+| `Space` | Toggles the focused checkbox                |
+| `Tab`   | Moves focus between checkboxes in the group |
 
 ### Edge cases
 
@@ -2771,23 +2765,23 @@ import { IressCheckbox } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| checked | `boolean` | — | If true, the checkbox is selected. Please use this when rendering the checkbox in controlled mode. |
-| children | `ReactNode` | — | The checkbox content |
-| defaultChecked | `boolean` | — | If true, the checkbox will be initially rendered as selected. Please use this when rendering the checkbox in uncontrolled mode. |
-| heading | `ReactNode` | — | Sets the heading for the checkbox when using the `card` variant |
-| hiddenLabel | `boolean` | — | Visually hides the label (if set), label will still be read out by screenreaders. |
-| indeterminate | `boolean` | — | If true, the checkbox will visually appear as indeterminate. |
-| name | `string` | — | The name of the control, which is submitted with the form data. |
-| onBlur | `((e: FocusEvent<HTMLInputElement, Element>) => void)` | — | Emitted when the checkbox loses focus. |
-| onChange | `((e: ChangeEvent<HTMLInputElement, Element>, checked?: boolean, value?: T) => void) | undefined` | — | Emitted when the checkbox value changes. |
-| onFocus | `((e: FocusEvent<HTMLInputElement, Element>) => void)` | — | Emitted when the checkbox gains focus. |
-| required | `boolean` | — | If `true`, the checkbox is a required field and will be validated as such. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the checkbox as read-only. Use `'locked'` when the value is read-only because of permissions. |
-| value | `T` | — | Value of the checkbox when used in a checkbox group. The checked state of the checkbox will be overridden based on this value if used inside a checkbox group. **Note:** - The value of the checkbox does not mean if its checked or not, use the checked property for that. - If the value of the checkbox is true/false, and checked is undefined and not inside a CheckboxGroup, it will use this as the checked value. This ensures out-of-the-box compatibility with React Hook Form. |
-| variant | `[IressCheckboxVariants](../../dist/components/Checkbox/Checkbox.d.ts)` | — | The visual variant of the checkbox. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default checkbox style. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop           | Type                                                                                 | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+| checked        | `boolean`                                                                            | —          | If true, the checkbox is selected. Please use this when rendering the checkbox in controlled mode.                                                                                                                                                                                                                                                                                                                                                                                         |
+| children       | `ReactNode`                                                                          | —          | The checkbox content                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| defaultChecked | `boolean`                                                                            | —          | If true, the checkbox will be initially rendered as selected. Please use this when rendering the checkbox in uncontrolled mode.                                                                                                                                                                                                                                                                                                                                                            |
+| heading        | `ReactNode`                                                                          | —          | Sets the heading for the checkbox when using the `card` variant                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| hiddenLabel    | `boolean`                                                                            | —          | Visually hides the label (if set), label will still be read out by screenreaders.                                                                                                                                                                                                                                                                                                                                                                                                          |
+| indeterminate  | `boolean`                                                                            | —          | If true, the checkbox will visually appear as indeterminate.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| name           | `string`                                                                             | —          | The name of the control, which is submitted with the form data.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| onBlur         | `((e: FocusEvent<HTMLInputElement, Element>) => void)`                               | —          | Emitted when the checkbox loses focus.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| onChange       | `((e: ChangeEvent<HTMLInputElement, Element>, checked?: boolean, value?: T) => void) | undefined` | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Emitted when the checkbox value changes. |
+| onFocus        | `((e: FocusEvent<HTMLInputElement, Element>) => void)`                               | —          | Emitted when the checkbox gains focus.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| required       | `boolean`                                                                            | —          | If `true`, the checkbox is a required field and will be validated as such.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| readOnly       | `[FormControlReadOnly](../../dist/types.d.ts)`                                       | —          | Renders the checkbox as read-only. Use `'locked'` when the value is read-only because of permissions.                                                                                                                                                                                                                                                                                                                                                                                      |
+| value          | `T`                                                                                  | —          | Value of the checkbox when used in a checkbox group. The checked state of the checkbox will be overridden based on this value if used inside a checkbox group. **Note:** - The value of the checkbox does not mean if its checked or not, use the checked property for that. - If the value of the checkbox is true/false, and checked is undefined and not inside a CheckboxGroup, it will use this as the checked value. This ensures out-of-the-box compatibility with React Hook Form. |
+| variant        | `[IressCheckboxVariants](../../dist/components/Checkbox/Checkbox.d.ts)`              | —          | The visual variant of the checkbox. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default checkbox style.                                                                                                                                                                                                                                                                |
+| data-testid    | `string`                                                                             | —          | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid                                                                                         |
 
 📄 [Full type definition](../../dist/components/Checkbox/Checkbox.d.ts)
 
@@ -2796,7 +2790,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Checkboxes are used to let a user select one or more options for a limited number of choices. Also, works as a child of IressCheckboxGroup
 
 ```tsx
-<IressCheckbox>A checkbox</IressCheckbox>;
+<IressCheckbox>A checkbox</IressCheckbox>
 ```
 
 ## Design
@@ -2816,12 +2810,12 @@ Checkboxes are used to let a user select one or more options for a limited numbe
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use a visible label for every checkbox | Hide labels without providing `hiddenLabel` for accessibility |
-| Group related checkboxes in a CheckboxGroup | Use standalone checkboxes for related multi-select options |
-| Use `indeterminate` only as a visual indicator of partial selection | Rely on `indeterminate` as a third state in form logic |
-| Use `readOnly` for confirmed/locked selections | Use `disabled` to prevent interaction without explanation |
+| ✅ Do                                                               | ❌ Don't                                                      |
+| ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Use a visible label for every checkbox                              | Hide labels without providing `hiddenLabel` for accessibility |
+| Group related checkboxes in a CheckboxGroup                         | Use standalone checkboxes for related multi-select options    |
+| Use `indeterminate` only as a visual indicator of partial selection | Rely on `indeterminate` as a third state in form logic        |
+| Use `readOnly` for confirmed/locked selections                      | Use `disabled` to prevent interaction without explanation     |
 
 ### Content guidelines
 
@@ -2880,7 +2874,7 @@ For single checkboxes in uncontrolled mode the `defaultChecked` prop sets the de
 ```tsx
 <IressCheckbox defaultChecked>
   A checkbox which is initially checked
-</IressCheckbox>;
+</IressCheckbox>
 ```
 
 #### Indeterminate
@@ -2890,7 +2884,7 @@ The `indeterminate` prop sets the checkbox appearance to an indeterminate dash u
 ```tsx
 <IressCheckbox indeterminate>
   A checkbox which is initially in an indeterminate state
-</IressCheckbox>;
+</IressCheckbox>
 ```
 
 #### Hidden Label
@@ -2999,14 +2993,13 @@ const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
 
 [View test roles/IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root wrapper element | — | `checkbox` |
-| input | The checkbox input element | `getByRole('checkbox', { name: '...' })` | `checkbox__input` |
-| checkboxMark | The visual checkbox indicator | — | `checkbox__checkboxMark` |
+| Part         | Description                   | Recommended Query                        | Test ID                  |
+| ------------ | ----------------------------- | ---------------------------------------- | ------------------------ |
+| main         | The root wrapper element      | —                                        | `checkbox`               |
+| input        | The checkbox input element    | `getByRole('checkbox', { name: '...' })` | `checkbox__input`        |
+| checkboxMark | The visual checkbox indicator | —                                        | `checkbox__checkboxMark` |
 
 ---
 
@@ -3020,13 +3013,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Unchecked | Checkbox is empty, clicking toggles to checked |
-| Checked | Checkbox shows a tick mark, clicking toggles to unchecked |
-| Indeterminate | Checkbox shows a dash (visual only), clicking transitions to checked |
-| Read only (checked) | Renders label text and hidden input only |
-| Read only (unchecked) | Renders nothing |
+| State                 | Behaviour                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| Unchecked             | Checkbox is empty, clicking toggles to checked                       |
+| Checked               | Checkbox shows a tick mark, clicking toggles to unchecked            |
+| Indeterminate         | Checkbox shows a dash (visual only), clicking transitions to checked |
+| Read only (checked)   | Renders label text and hidden input only                             |
+| Read only (unchecked) | Renders nothing                                                      |
 
 ### Accessibility
 
@@ -3038,10 +3031,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggles the checkbox checked state |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Space` | Toggles the checkbox checked state        |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 
@@ -3103,7 +3096,6 @@ export function CheckboxWithTable() {
 }
 ```
 
-
 ---
 
 # Col
@@ -3125,13 +3117,13 @@ import { IressCol } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| alignSelf | `center`, `end` , `start` , `stretch`  | — | Individual alignment of column |
-| children | `ReactNode` | — | Any content you would like to be contained in a column. |
-| offset | `[ResponsiveProp](../../dist/types.d.ts)<0 | 4 | "1" | 6 | 1 | 10 | "10" | "0" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "11" | 2 | 3 | 5 | 7 | 8 | 9 | 11>` | — | Number of columns to offset. |
-| span | `[ResponsiveProp](../../dist/types.d.ts)<4 | "1" | "auto" | 12 | 6 | 1 | 10 | "10" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "11" | 2 | 3 | 5 | 7 | 8 | 9 | 11 | "12">` | `auto` | Number of columns to span. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | --- | --- | ---- | ---- | --- | --- | --- | --- | --- | --- | --- | --- | ---- | --- | --- | --- | --- | --- | --- | ---- | ------ | ---------------------------- | -------------------------- |
+| alignSelf   | `center`, `end` , `start` , `stretch`      | —       | Individual alignment of column                                                                                                                                                                                                                                                                                                                                                                     |
+| children    | `ReactNode`                                | —       | Any content you would like to be contained in a column.                                                                                                                                                                                                                                                                                                                                            |
+| offset      | `[ResponsiveProp](../../dist/types.d.ts)<0 | 4       | "1"                                                                                                                                                                                                                                                                                                                                                                                                | 6   | 1   | 10  | "10" | "0"  | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "11" | 2   | 3   | 5   | 7   | 8   | 9   | 11>` | —      | Number of columns to offset. |
+| span        | `[ResponsiveProp](../../dist/types.d.ts)<4 | "1"     | "auto"                                                                                                                                                                                                                                                                                                                                                                                             | 12  | 6   | 1   | 10   | "10" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "11" | 2   | 3   | 5   | 7   | 8   | 9   | 11   | "12">` | `auto`                       | Number of columns to span. |
+| data-testid | `string`                                   | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Col/Col.d.ts)
 
@@ -3160,7 +3152,7 @@ Used in conjunction with the IressRow component to layout page content.
       <IressPlaceholder>3 of 3</IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressStack>;
+</IressStack>
 ```
 
 ## Design
@@ -3223,7 +3215,7 @@ When no column widths are specified the `IressCol` component will render equal w
       <IressPlaceholder>3 of 3</IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressStack>;
+</IressStack>
 ```
 
 #### Span
@@ -3287,7 +3279,7 @@ If no `span` is provided it will default to `auto` which will make the column ei
       <IressPlaceholder>6</IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressStack>;
+</IressStack>
 ```
 
 #### Responsive span
@@ -3383,7 +3375,7 @@ The `offset` prop controls the amount of grid columns to offset.
       <IressPlaceholder>11</IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressStack>;
+</IressStack>
 ```
 
 #### Responsive offset
@@ -3403,7 +3395,7 @@ For example, if you specify an offset for `md`, it will apply to `lg`, `xl` and 
       </IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressStack>;
+</IressStack>
 ```
 
 #### Align self
@@ -3428,7 +3420,7 @@ The `alignSelf` prop controls the vertical alignment of the column (use if colum
       <IressPlaceholder stretch>Stretch</IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressContainer>;
+</IressContainer>
 ```
 
 ### Testing
@@ -3440,12 +3432,11 @@ directly or use a `data-testid`:
 const col = screen.getByTestId('my-col');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the col | — | `col` |
+| Part | Description                 | Recommended Query | Test ID |
+| ---- | --------------------------- | ----------------- | ------- |
+| main | The root element of the col | —                 | `col`   |
 
 ---
 
@@ -3459,14 +3450,14 @@ const col = screen.getByTestId('my-col');
 
 A CSS grid column wrapper. Supports `span`, `offset`, and `alignSelf` props with responsive object values.
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen Widths    |
+| ---------- | ---------------- |
+| `xs`       | 0 - 575px        |
+| `sm`       | 576px - 767px    |
+| `md`       | 768px - 1023px   |
+| `lg`       | 1024px - 1279px  |
+| `xl`       | 1280px - 1599px  |
+| `xxl`      | 1600px and above |
 
 ---
 
@@ -3489,11 +3480,11 @@ import { IressContainer } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content to be contained, usually used with `IressRow` and `IressCol`. |
-| fluid | `boolean` | — | Container stretches to fill the width of the browser window if true. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type        | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children    | `ReactNode` | —       | Content to be contained, usually used with `IressRow` and `IressCol`.                                                                                                                                                                                                                                                                                                                              |
+| fluid       | `boolean`   | —       | Container stretches to fill the width of the browser window if true.                                                                                                                                                                                                                                                                                                                               |
+| data-testid | `string`    | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Container/Container.d.ts)
 
@@ -3509,7 +3500,7 @@ IressContainer provides a means to center and horizontally pad your site's conte
     breakpoints.
   </p>
   <p>Try resizing the screen to see the difference.</p>
-</IressContainer>;
+</IressContainer>
 ```
 
 ## Design
@@ -3555,7 +3546,7 @@ The `IressContainer` snaps to fixed max widths at different breakpoints:
     screenWidths: BREAKPOINT_DETAILS[breakpoint].screenWidthRange,
     maxWidth: BREAKPOINT_DETAILS[breakpoint].containerMaxWidth,
   }))}
-/>;
+/>
 ```
 
 #### Fluid
@@ -3563,7 +3554,7 @@ The `IressContainer` snaps to fixed max widths at different breakpoints:
 If you want the `IressContainer` to fill its containing element, you can set the `fluid` prop. Resize the example below to see how the IressContainer is 100% for all screen sizes.
 
 ```tsx
-<IressContainer fluid />;
+<IressContainer fluid />
 ```
 
 ### Testing
@@ -3575,12 +3566,11 @@ children directly or use a `data-testid`:
 const container = screen.getByTestId('my-container');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the container | — | `container` |
+| Part | Description                       | Recommended Query | Test ID     |
+| ---- | --------------------------------- | ----------------- | ----------- |
+| main | The root element of the container | —                 | `container` |
 
 ---
 
@@ -3594,14 +3584,14 @@ const container = screen.getByTestId('my-container');
 
 Centres content with horizontal padding. Snaps to fixed max-widths at each breakpoint unless `fluid` is set.
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen Widths    |
+| ---------- | ---------------- |
+| `xs`       | 0 - 575px        |
+| `sm`       | 576px - 767px    |
+| `md`       | 768px - 1023px   |
+| `lg`       | 1024px - 1279px  |
+| `xl`       | 1280px - 1599px  |
+| `xxl`      | 1600px and above |
 
 ---
 
@@ -3624,10 +3614,10 @@ import { IressDivider } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| vertical | `boolean` | — | Change to a vertical divider. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type      | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| vertical    | `boolean` | —       | Change to a vertical divider.                                                                                                                                                                                                                                                                                                                                                                      |
+| data-testid | `string`  | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Divider/Divider.d.ts)
 
@@ -3636,7 +3626,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 A divider is a UI element that separates content in lists and layouts.
 
 ```tsx
-<IressDivider />;
+<IressDivider />
 ```
 
 ## Design
@@ -3654,11 +3644,11 @@ A divider is a UI element that separates content in lists and layouts.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use within `IressStack` or `IressInline` layouts | Add dividers between every single element in a list |
-| Use vertical dividers in horizontal layouts | Use dividers as decorative elements without semantic purpose |
-| Let dividers inherit spacing from parent layout | Override gutter on every divider when layout spacing suffices |
+| ✅ Do                                            | ❌ Don't                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------- |
+| Use within `IressStack` or `IressInline` layouts | Add dividers between every single element in a list           |
+| Use vertical dividers in horizontal layouts      | Use dividers as decorative elements without semantic purpose  |
+| Let dividers inherit spacing from parent layout  | Override gutter on every divider when layout spacing suffices |
 
 ### Related patterns
 
@@ -3686,7 +3676,7 @@ Use the `vertical` prop to change the divider from horizontal to vertical.
   <IressText>Separate</IressText>
   <IressDivider vertical />
   <IressText>this</IressText>
-</IressInline>;
+</IressInline>
 ```
 
 ### Gutter
@@ -3767,11 +3757,10 @@ Query the divider by its `separator` role:
 const divider = screen.getByRole('separator');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                     | Recommended Query        | Test ID   |
+| ---- | ------------------------------- | ------------------------ | --------- |
 | main | The root element of the divider | `getByRole('separator')` | `divider` |
 
 ---
@@ -3786,11 +3775,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Horizontal (default) | Renders a full-width horizontal line |
-| Vertical | Renders a full-height vertical line |
-| With gutter | Adds vertical (`my`) or horizontal (`mx`) spacing around the divider |
+| State                | Behaviour                                                            |
+| -------------------- | -------------------------------------------------------------------- |
+| Horizontal (default) | Renders a full-width horizontal line                                 |
+| Vertical             | Renders a full-height vertical line                                  |
+| With gutter          | Adds vertical (`my`) or horizontal (`mx`) spacing around the divider |
 
 ### Accessibility
 
@@ -3832,15 +3821,15 @@ import { IressExpander } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| **activator** | `ReactNode` | — | The element used to activate the expandable container. |
-| activatorStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)` | `{}` | This allows you to customise the content styling specifically, which is the floating element. It accepts an object with any of the styling properties available on `IressCSSProps`, as well as `className` and `style`. |
-| children | `ReactNode` | — | Contents that will be expanded/collapsed when the expander is activated. |
-| onChange | `((newValue: boolean) => void)` | — | Emitted when the open state changes. |
-| mode | `link` , `section` | `section` | Controls the display mode of the activator element. Can be Section or Link. |
-| open | `boolean` | `false` | When true the expandable container will be visible and the activator will display as open. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop           | Type                                               | Default   | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **activator**  | `ReactNode`                                        | —         | The element used to activate the expandable container.                                                                                                                                                                                                                                                                                                                                             |
+| activatorStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)` | `{}`      | This allows you to customise the content styling specifically, which is the floating element. It accepts an object with any of the styling properties available on `IressCSSProps`, as well as `className` and `style`.                                                                                                                                                                            |
+| children       | `ReactNode`                                        | —         | Contents that will be expanded/collapsed when the expander is activated.                                                                                                                                                                                                                                                                                                                           |
+| onChange       | `((newValue: boolean) => void)`                    | —         | Emitted when the open state changes.                                                                                                                                                                                                                                                                                                                                                               |
+| mode           | `link` , `section`                                 | `section` | Controls the display mode of the activator element. Can be Section or Link.                                                                                                                                                                                                                                                                                                                        |
+| open           | `boolean`                                          | `false`   | When true the expandable container will be visible and the activator will display as open.                                                                                                                                                                                                                                                                                                         |
+| data-testid    | `string`                                           | —         | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Expander/Expander.d.ts)
 
@@ -3892,11 +3881,11 @@ export function ExpanderMode() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use descriptive activator labels | Use vague labels like "Click here" |
-| Use `section` mode for large content blocks | Hide form fields inside expanders |
-| Use `link` mode for brief additional context | Nest expanders within expanders |
+| ✅ Do                                        | ❌ Don't                                            |
+| -------------------------------------------- | --------------------------------------------------- |
+| Use descriptive activator labels             | Use vague labels like "Click here"                  |
+| Use `section` mode for large content blocks  | Hide form fields inside expanders                   |
+| Use `link` mode for brief additional context | Nest expanders within expanders                     |
 | Manage accordion state for exclusive opening | Leave all expanders open by default in an accordion |
 
 ### Content guidelines
@@ -3966,7 +3955,7 @@ The `open` prop controls the expanded state programmatically.
 ```tsx
 <IressExpander activator="Expander activator" open>
   Expander content will go here
-</IressExpander>;
+</IressExpander>
 ```
 
 #### Multiple expanders (accordion)
@@ -4025,7 +4014,7 @@ The chevron is aligned to the top of the activator. To vertically centre the `Ir
   }
 >
   Expander content will go here
-</IressExpander>;
+</IressExpander>
 ```
 
 ### Testing
@@ -4041,14 +4030,13 @@ expect(screen.getByText('Expanded content')).toBeVisible();
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the expander | — | `expander` |
-| activator | The expand/collapse trigger button | `getByRole('button', { name: '...' })` | `expander__activator` |
-| container | The collapsible content container (visible when expanded) | — | `expander__container` |
+| Part      | Description                                               | Recommended Query                      | Test ID               |
+| --------- | --------------------------------------------------------- | -------------------------------------- | --------------------- |
+| main      | The root element of the expander                          | —                                      | `expander`            |
+| activator | The expand/collapse trigger button                        | `getByRole('button', { name: '...' })` | `expander__activator` |
+| container | The collapsible content container (visible when expanded) | —                                      | `expander__container` |
 
 ---
 
@@ -4060,12 +4048,12 @@ expect(screen.getByText('Expanded content')).toBeVisible();
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Collapsed | Only the activator is visible; content is hidden |
-| Expanded | Content is visible below the activator |
-| Controlled | Open state driven by `open` prop |
-| Accordion | Multiple expanders managed via state so only one is open at a time |
+| State      | Behaviour                                                          |
+| ---------- | ------------------------------------------------------------------ |
+| Collapsed  | Only the activator is visible; content is hidden                   |
+| Expanded   | Content is visible below the activator                             |
+| Controlled | Open state driven by `open` prop                                   |
+| Accordion  | Multiple expanders managed via state so only one is open at a time |
 
 ### Accessibility
 
@@ -4079,10 +4067,10 @@ expect(screen.getByText('Expanded content')).toBeVisible();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Toggle the expander open/closed |
-| `Tab` | Move focus to/from the activator |
+| Key               | Action                           |
+| ----------------- | -------------------------------- |
+| `Enter` / `Space` | Toggle the expander open/closed  |
+| `Tab`             | Move focus to/from the activator |
 
 ### Edge cases
 
@@ -4111,25 +4099,25 @@ import { IressFieldGroup } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Should contain multiple `IressField`, or other elements supported in field group such as `IressButton`. |
-| inline | `boolean` | — | Displays multiple children inline rather than stacked, with a small gap. |
-| join | `boolean` | — | Displays multiple children inline and removes column gap. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| required | `boolean` | — | When set to true, the 'required asterisk (*)' is displayed next to the label text. |
-| hiddenLabel | `boolean` | — | Visually hides the label text, but still available to screen readers. |
-| hint | `ReactNode` | — | Text to be displayed as supporting field description. |
-| horizontal | `boolean` | — | Displays the label and input field inline instead of stacked vertically. |
-| labelWidth | `string` | — | Controls the width of the label container when in horizontal mode. Can be any valid CSS width value (e.g., '200px', '20%', 'auto'). Only applies when `horizontal` is true. |
-| htmlFor | `undefined` | — | Used to connect it to the input element, it should be the input's id. If provided, the label will be rendered as a `<label>` element, otherwise it will be rendered as a `<strong>` element.  [Learn more](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for) |
-| **label** | `ReactNode` | — | Text to be displayed in the label. |
-| error | `ReactNode` | — | Validation error to be displayed above the field. |
-| errorMessages | `[ValidationMessageObj](../../dist/interfaces.d.ts)[]` | — | Validation errors to be displayed above the field, an array of validation messages to be displayed in `IressValidationSummary`. |
-| errorId | `string` | — | ID for the error container element, used to associate the error message with the form control via `aria-describedby`. When `error` or `errorMessages` are present and `htmlFor` is set, this is automatically derived as `${htmlFor}-error`. Override only if you need a custom error container ID. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the group in a read-only state (no asterisk symbol). Use `'locked'` when the control is read-only due to permissions. |
-| removeErrorMargin | `boolean` | — | Removes the reserved space for error messages, allowing fields to stack with narrower gaps. When true, no margin is reserved for potential error messages. |
-| supplementary | `ReactNode` | — | Supplementary content to be displayed below the field. Is only shown when the field is not in an error state. |
+| Prop              | Type                                                   | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children          | `ReactNode`                                            | —       | Should contain multiple `IressField`, or other elements supported in field group such as `IressButton`.                                                                                                                                                                                                                                                                                            |
+| inline            | `boolean`                                              | —       | Displays multiple children inline rather than stacked, with a small gap.                                                                                                                                                                                                                                                                                                                           |
+| join              | `boolean`                                              | —       | Displays multiple children inline and removes column gap.                                                                                                                                                                                                                                                                                                                                          |
+| data-testid       | `string`                                               | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| required          | `boolean`                                              | —       | When set to true, the 'required asterisk (\*)' is displayed next to the label text.                                                                                                                                                                                                                                                                                                                |
+| hiddenLabel       | `boolean`                                              | —       | Visually hides the label text, but still available to screen readers.                                                                                                                                                                                                                                                                                                                              |
+| hint              | `ReactNode`                                            | —       | Text to be displayed as supporting field description.                                                                                                                                                                                                                                                                                                                                              |
+| horizontal        | `boolean`                                              | —       | Displays the label and input field inline instead of stacked vertically.                                                                                                                                                                                                                                                                                                                           |
+| labelWidth        | `string`                                               | —       | Controls the width of the label container when in horizontal mode. Can be any valid CSS width value (e.g., '200px', '20%', 'auto'). Only applies when `horizontal` is true.                                                                                                                                                                                                                        |
+| htmlFor           | `undefined`                                            | —       | Used to connect it to the input element, it should be the input's id. If provided, the label will be rendered as a `<label>` element, otherwise it will be rendered as a `<strong>` element. [Learn more](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for)                                                                                                                        |
+| **label**         | `ReactNode`                                            | —       | Text to be displayed in the label.                                                                                                                                                                                                                                                                                                                                                                 |
+| error             | `ReactNode`                                            | —       | Validation error to be displayed above the field.                                                                                                                                                                                                                                                                                                                                                  |
+| errorMessages     | `[ValidationMessageObj](../../dist/interfaces.d.ts)[]` | —       | Validation errors to be displayed above the field, an array of validation messages to be displayed in `IressValidationSummary`.                                                                                                                                                                                                                                                                    |
+| errorId           | `string`                                               | —       | ID for the error container element, used to associate the error message with the form control via `aria-describedby`. When `error` or `errorMessages` are present and `htmlFor` is set, this is automatically derived as `${htmlFor}-error`. Override only if you need a custom error container ID.                                                                                                |
+| readOnly          | `[FormControlReadOnly](../../dist/types.d.ts)`         | —       | Renders the group in a read-only state (no asterisk symbol). Use `'locked'` when the control is read-only due to permissions.                                                                                                                                                                                                                                                                      |
+| removeErrorMargin | `boolean`                                              | —       | Removes the reserved space for error messages, allowing fields to stack with narrower gaps. When true, no margin is reserved for potential error messages.                                                                                                                                                                                                                                         |
+| supplementary     | `ReactNode`                                            | —       | Supplementary content to be displayed below the field. Is only shown when the field is not in an error state.                                                                                                                                                                                                                                                                                      |
 
 📄 [Full type definition](../../dist/components/FieldGroup/FieldGroup.d.ts)
 
@@ -4145,7 +4133,7 @@ Groups multiple related fields together using a `fieldset` and `legend` for acce
   <IressField label="Last name" htmlFor="lastName">
     <IressInput id="lastName" />
   </IressField>
-</IressFieldGroup>;
+</IressFieldGroup>
 ```
 
 ## Design
@@ -4210,7 +4198,7 @@ Fields arranged horizontally within the group.
   <IressField label="Last name" htmlFor="lastName">
     <IressInput id="lastName" />
   </IressField>
-</IressFieldGroup>;
+</IressFieldGroup>
 ```
 
 #### Inline with sink
@@ -4266,7 +4254,7 @@ Inline fields with error messages that sink below without disrupting layout.
       Settings goes here
     </IressPopover>
   </IressFieldGroup>
-</form>;
+</form>
 ```
 
 #### Joined
@@ -4281,7 +4269,7 @@ Visually connected fields that form a single value.
   <IressField label="Last name" htmlFor="lastName">
     <IressInput id="lastName" />
   </IressField>
-</IressFieldGroup>;
+</IressFieldGroup>
 ```
 
 #### Joined with sink
@@ -4314,7 +4302,7 @@ Joined fields with error sink behaviour.
 
     <IressButton type="submit">Submit</IressButton>
   </IressFieldGroup>
-</form>;
+</form>
 ```
 
 ### Testing
@@ -4337,12 +4325,12 @@ const group = screen.getByRole('group', { name: 'Full name' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders a `<fieldset>` with a visible `<legend>` |
-| Inline | Children arranged horizontally with gap |
-| Join | Children visually connected (shared border radius) |
-| Error | Individual child fields show their own errors |
+| State   | Behaviour                                          |
+| ------- | -------------------------------------------------- |
+| Default | Renders a `<fieldset>` with a visible `<legend>`   |
+| Inline  | Children arranged horizontally with gap            |
+| Join    | Children visually connected (shared border radius) |
+| Error   | Individual child fields show their own errors      |
 
 ### Accessibility
 
@@ -4352,8 +4340,8 @@ const group = screen.getByRole('group', { name: 'Full name' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                |
+| ----- | ------------------------------------- |
 | `Tab` | Moves between fields within the group |
 
 ### Edge cases
@@ -4382,22 +4370,22 @@ import { IressField } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| required | `boolean` | — | When set to true, the 'required asterisk (*)' is displayed next to the label text. |
-| hiddenLabel | `boolean` | — | Visually hides the label text, but still available to screen readers. |
-| hint | `ReactNode` | — | Text to be displayed as supporting field description. |
-| horizontal | `boolean` | — | Displays the label and input field inline instead of stacked vertically. |
-| labelWidth | `string` | — | Controls the width of the label container when in horizontal mode. Can be any valid CSS width value (e.g., '200px', '20%', 'auto'). Only applies when `horizontal` is true. |
-| htmlFor | `string` | — | Used to connect it to the input element, it should be the input's id. If provided, the label will be rendered as a `<label>` element, otherwise it will be rendered as a `<strong>` element.  [Learn more](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for) |
-| **label** | `ReactNode` | — | Text to be displayed in the label. |
-| error | `ReactNode` | — | Validation error to be displayed above the field. |
-| errorMessages | `[ValidationMessageObj](../../dist/interfaces.d.ts)[]` | — | Validation errors to be displayed above the field, an array of validation messages to be displayed in `IressValidationSummary`. |
-| errorId | `string` | — | ID for the error container element, used to associate the error message with the form control via `aria-describedby`. When `error` or `errorMessages` are present and `htmlFor` is set, this is automatically derived as `${htmlFor}-error`. Override only if you need a custom error container ID. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the group in a read-only state (no asterisk symbol). Use `'locked'` when the control is read-only due to permissions. |
-| removeErrorMargin | `boolean` | `false` | Removes the reserved space for error messages, allowing fields to stack with narrower gaps. When true, no margin is reserved for potential error messages. |
-| supplementary | `ReactNode` | — | Supplementary content to be displayed below the field. Is only shown when the field is not in an error state. |
+| Prop              | Type                                                   | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid       | `string`                                               | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| required          | `boolean`                                              | —       | When set to true, the 'required asterisk (\*)' is displayed next to the label text.                                                                                                                                                                                                                                                                                                                |
+| hiddenLabel       | `boolean`                                              | —       | Visually hides the label text, but still available to screen readers.                                                                                                                                                                                                                                                                                                                              |
+| hint              | `ReactNode`                                            | —       | Text to be displayed as supporting field description.                                                                                                                                                                                                                                                                                                                                              |
+| horizontal        | `boolean`                                              | —       | Displays the label and input field inline instead of stacked vertically.                                                                                                                                                                                                                                                                                                                           |
+| labelWidth        | `string`                                               | —       | Controls the width of the label container when in horizontal mode. Can be any valid CSS width value (e.g., '200px', '20%', 'auto'). Only applies when `horizontal` is true.                                                                                                                                                                                                                        |
+| htmlFor           | `string`                                               | —       | Used to connect it to the input element, it should be the input's id. If provided, the label will be rendered as a `<label>` element, otherwise it will be rendered as a `<strong>` element. [Learn more](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for)                                                                                                                        |
+| **label**         | `ReactNode`                                            | —       | Text to be displayed in the label.                                                                                                                                                                                                                                                                                                                                                                 |
+| error             | `ReactNode`                                            | —       | Validation error to be displayed above the field.                                                                                                                                                                                                                                                                                                                                                  |
+| errorMessages     | `[ValidationMessageObj](../../dist/interfaces.d.ts)[]` | —       | Validation errors to be displayed above the field, an array of validation messages to be displayed in `IressValidationSummary`.                                                                                                                                                                                                                                                                    |
+| errorId           | `string`                                               | —       | ID for the error container element, used to associate the error message with the form control via `aria-describedby`. When `error` or `errorMessages` are present and `htmlFor` is set, this is automatically derived as `${htmlFor}-error`. Override only if you need a custom error container ID.                                                                                                |
+| readOnly          | `[FormControlReadOnly](../../dist/types.d.ts)`         | —       | Renders the group in a read-only state (no asterisk symbol). Use `'locked'` when the control is read-only due to permissions.                                                                                                                                                                                                                                                                      |
+| removeErrorMargin | `boolean`                                              | `false` | Removes the reserved space for error messages, allowing fields to stack with narrower gaps. When true, no margin is reserved for potential error messages.                                                                                                                                                                                                                                         |
+| supplementary     | `ReactNode`                                            | —       | Supplementary content to be displayed below the field. Is only shown when the field is not in an error state.                                                                                                                                                                                                                                                                                      |
 
 📄 [Full type definition](../../dist/components/Field/Field.d.ts)
 
@@ -4414,7 +4402,7 @@ The field component is used to place label, hint and error information around fo
   }
 >
   <IressInput id="address" name="address" />
-</IressField>;
+</IressField>
 ```
 
 ## Design
@@ -4432,12 +4420,12 @@ The field component is used to place label, hint and error information around fo
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide a `label` prop | Leave form controls without a label |
-| Use `hint` for supplementary guidance | Put lengthy instructions in the label |
-| Use `errorMessages` for validation feedback | Use `disabled` fields — keep enabled and validate on interaction |
-| Use `required` to show the asterisk indicator | Hide required indicators from users |
+| ✅ Do                                         | ❌ Don't                                                         |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| Always provide a `label` prop                 | Leave form controls without a label                              |
+| Use `hint` for supplementary guidance         | Put lengthy instructions in the label                            |
+| Use `errorMessages` for validation feedback   | Use `disabled` fields — keep enabled and validate on interaction |
+| Use `required` to show the asterisk indicator | Hide required indicators from users                              |
 
 ### Content guidelines
 
@@ -4480,7 +4468,7 @@ The `label` prop is required to describe the field.
   }
 >
   <IressInput id="address" name="address" />
-</IressField>;
+</IressField>
 ```
 
 #### Hint
@@ -4493,7 +4481,7 @@ Provide extra information using the `hint` prop. Accepts any React node.
   hint="For us to be able to contact you in the future"
 >
   <IressInput id="email" name="email" required type="email" />
-</IressField>;
+</IressField>
 ```
 
 #### Error message
@@ -4506,7 +4494,7 @@ Display errors with the `errorMessages` prop (array of `ValidationMessageObj`).
   errorMessages={[{ message: 'This field is required' }]}
 >
   <IressInput id="name" name="name" required />
-</IressField>;
+</IressField>
 ```
 
 #### Custom error
@@ -4523,7 +4511,7 @@ Use the `error` prop for custom error markup (e.g. icons).
   }
 >
   <IressInput id="name" name="name" required />
-</IressField>;
+</IressField>
 ```
 
 #### Hidden label
@@ -4537,7 +4525,7 @@ Use `hiddenLabel` to accessibly hide the label (e.g. for search fields).
   hiddenLabel
 >
   <IressInput id="name" name="input1" required type="text" />
-</IressField>;
+</IressField>
 ```
 
 Fields with hidden labels should still provide error feedback in an accessible way, either via `error` or `errorMessages`.
@@ -4554,7 +4542,7 @@ Fields with hidden labels should still provide error feedback in an accessible w
   hiddenLabel
 >
   <IressInput id="name" name="input1" required type="text" />
-</IressField>;
+</IressField>
 ```
 
 #### Required
@@ -4564,7 +4552,7 @@ Fields marked `required` display an asterisk on the label.
 ```tsx
 <IressField label="This field is required" required>
   <IressInput id="name" name="input1" required type="text" />
-</IressField>;
+</IressField>
 ```
 
 #### Readonly data
@@ -4574,7 +4562,7 @@ Display read-only data in a form-like layout. Use `readOnly="locked"` for permis
 ```tsx
 <IressField label="First name" hint="This field is readonly" readOnly required>
   <IressReadonly />
-</IressField>;
+</IressField>
 ```
 
 #### Supplementary
@@ -4634,7 +4622,7 @@ Use `horizontal` for label and input on the same line. In horizontal mode, hints
     type="email"
     placeholder="john.doe@example.com"
   />
-</IressField>;
+</IressField>
 ```
 
 #### Remove error margin
@@ -4768,15 +4756,14 @@ expect(input).toBeInTheDocument();
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-field--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root wrapper element (a div with no role) | No role-based query — use `getByTestId('field')`. To query the child input, use `getByRole('textbox', { name: '...' })` or `getByLabelText('...')` | `field` |
-| label | The field label element | `getByText('...')` | `field__label` |
-| hint | The hint text below the label | `getByText('...')` | `field__hint` |
-| error | The error message container | `getByText('...')` | `field__error` |
+| Part  | Description                                   | Recommended Query                                                                                                                                  | Test ID        |
+| ----- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| main  | The root wrapper element (a div with no role) | No role-based query — use `getByTestId('field')`. To query the child input, use `getByRole('textbox', { name: '...' })` or `getByLabelText('...')` | `field`        |
+| label | The field label element                       | `getByText('...')`                                                                                                                                 | `field__label` |
+| hint  | The hint text below the label                 | `getByText('...')`                                                                                                                                 | `field__hint`  |
+| error | The error message container                   | `getByText('...')`                                                                                                                                 | `field__error` |
 
 ---
 
@@ -4788,15 +4775,15 @@ expect(input).toBeInTheDocument();
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Label and input displayed vertically with reserved error space |
-| Label click | Clicking the label focuses its associated form control |
-| With hint | Hint text appears below the label |
-| With error | Error messages appear below the input; supplementary is hidden |
-| Horizontal | Label and input on the same line; hint shown as tooltip |
-| Read only | Displays value as text; removes form control appearance |
-| Required | Asterisk prepended to label |
+| State       | Behaviour                                                      |
+| ----------- | -------------------------------------------------------------- |
+| Default     | Label and input displayed vertically with reserved error space |
+| Label click | Clicking the label focuses its associated form control         |
+| With hint   | Hint text appears below the label                              |
+| With error  | Error messages appear below the input; supplementary is hidden |
+| Horizontal  | Label and input on the same line; hint shown as tooltip        |
+| Read only   | Displays value as text; removes form control appearance        |
+| Required    | Asterisk prepended to label                                    |
 
 ### Accessibility
 
@@ -4808,8 +4795,8 @@ expect(input).toBeInTheDocument();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                          |
+| ----- | ----------------------------------------------- |
 | `Tab` | Move focus to the form control within the field |
 
 ### Edge cases
@@ -4840,12 +4827,12 @@ import { IressHide } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| **children** | `ReactNode` | — | Content to hide. |
-| **hiddenOn** | `[ResponsiveProp](../../dist/types.d.ts)<boolean>` | — | Content will be hidden on any screen sizes that are set to true. |
-| visuallyHidden | `boolean` | — | If true, the content will not be visible, but will be available to screen readers |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop           | Type                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **children**   | `ReactNode`                                        | —       | Content to hide.                                                                                                                                                                                                                                                                                                                                                                                   |
+| **hiddenOn**   | `[ResponsiveProp](../../dist/types.d.ts)<boolean>` | —       | Content will be hidden on any screen sizes that are set to true.                                                                                                                                                                                                                                                                                                                                   |
+| visuallyHidden | `boolean`                                          | —       | If true, the content will not be visible, but will be available to screen readers                                                                                                                                                                                                                                                                                                                  |
+| data-testid    | `string`                                           | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Hide/Hide.d.ts)
 
@@ -4880,7 +4867,7 @@ Makes it easier to create adaptive designs that show or hide content based on sc
       This text is hidden on xl screens only.
     </IressText>
   </IressHide>
-</IressStack>;
+</IressStack>
 ```
 
 ## Design
@@ -4899,11 +4886,11 @@ Makes it easier to create adaptive designs that show or hide content based on sc
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Hide supplementary content on mobile | Hide primary content or navigation on any screen size |
-| Use `visuallyHidden` for screen reader labels | Use `display: none` directly — it removes from accessibility tree |
-| Specify both hide and show breakpoints clearly | Assume content is only viewed on desktop |
+| ✅ Do                                          | ❌ Don't                                                          |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| Hide supplementary content on mobile           | Hide primary content or navigation on any screen size             |
+| Use `visuallyHidden` for screen reader labels  | Use `display: none` directly — it removes from accessibility tree |
+| Specify both hide and show breakpoints clearly | Assume content is only viewed on desktop                          |
 
 ### Related patterns
 
@@ -4956,7 +4943,7 @@ The `hiddenOn` prop accepts a responsive object. Set a breakpoint to `true` to h
       This text is hidden on xl screens only.
     </IressText>
   </IressHide>
-</IressStack>;
+</IressStack>
 ```
 
 #### Visually hidden
@@ -4973,7 +4960,7 @@ Use `visuallyHidden` for content that should be accessible to screen readers but
       This text is visually hidden on md screens and above.
     </IressText>
   </IressHide>
-</IressStack>;
+</IressStack>
 ```
 
 ### Testing
@@ -4990,31 +4977,30 @@ const srContent = screen.getByText('Screen reader only');
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-hide--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the hide | — | `hide` |
+| Part | Description                  | Recommended Query | Test ID |
+| ---- | ---------------------------- | ----------------- | ------- |
+| main | The root element of the hide | —                 | `hide`  |
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| `hiddenOn` breakpoint active | Content removed from DOM (not rendered) |
-| `hiddenOn` breakpoint inactive | Content rendered normally |
-| `visuallyHidden` | Content rendered but positioned off-screen; accessible to screen readers |
+| State                          | Behaviour                                                                |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `hiddenOn` breakpoint active   | Content removed from DOM (not rendered)                                  |
+| `hiddenOn` breakpoint inactive | Content rendered normally                                                |
+| `visuallyHidden`               | Content rendered but positioned off-screen; accessible to screen readers |
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen Widths    |
+| ---------- | ---------------- |
+| `xs`       | 0 - 575px        |
+| `sm`       | 576px - 767px    |
+| `md`       | 768px - 1023px   |
+| `lg`       | 1024px - 1279px  |
+| `xl`       | 1280px - 1599px  |
+| `xxl`      | 1600px and above |
 
 ### Accessibility
 
@@ -5053,18 +5039,18 @@ import { IressIcon } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| filled | `boolean` | `false` | Filled variant for Material Symbols When true, icon uses filled style (fill=1) Useful for active/selected states |
-| fixedWidth | `boolean` | — | Adds fixed width class for Font Awesome icons - fa-fw @deprecated Font Awesome specific. Material Symbols inherit text size automatically. |
-| **name** | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | — | The name of the icon. Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
-| screenreaderText | `string` | — | Adds screen reader text if the icon needs to be visible to screen reader users |
-| rotate | 180 , `270`, 90  | — | Amount of degrees to rotate the icon. |
-| flip | `both` , `horizontal` , `vertical` | — | Flip the icon horizontally, vertically or both axes. |
-| set | `fab`, `fal`  | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols. |
-| spin | `half`, 1 , 2 , 3  | — | Accepts a numeric value for speed for one rotation. |
-| type | `IconType` | — | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
+| Prop             | Type                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------- | -------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid      | `string`                                                                   | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| filled           | `boolean`                                                                  | `false` | Filled variant for Material Symbols When true, icon uses filled style (fill=1) Useful for active/selected states                                                                                                                                                                                                                                                                                   |
+| fixedWidth       | `boolean`                                                                  | —       | Adds fixed width class for Font Awesome icons - fa-fw @deprecated Font Awesome specific. Material Symbols inherit text size automatically.                                                                                                                                                                                                                                                         |
+| **name**         | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | —       | The name of the icon. Note: Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                                                                                                        |
+| screenreaderText | `string`                                                                   | —       | Adds screen reader text if the icon needs to be visible to screen reader users                                                                                                                                                                                                                                                                                                                     |
+| rotate           | 180 , `270`, 90                                                            | —       | Amount of degrees to rotate the icon.                                                                                                                                                                                                                                                                                                                                                              |
+| flip             | `both` , `horizontal` , `vertical`                                         | —       | Flip the icon horizontally, vertically or both axes.                                                                                                                                                                                                                                                                                                                                               |
+| set              | `fab`, `fal`                                                               | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                   |
+| spin             | `half`, 1 , 2 , 3                                                          | —       | Accepts a numeric value for speed for one rotation.                                                                                                                                                                                                                                                                                                                                                |
+| type             | `IconType`                                                                 | —       | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                                                                                                     |
 
 📄 [Full type definition](../../dist/components/Icon/Icon.d.ts)
 
@@ -5073,7 +5059,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Icons enhance experiences by visually communicating meaning, actions, status, and feedback.
 
 ```tsx
-<IressIcon name="home" screenreaderText="Home" />;
+<IressIcon name="home" screenreaderText="Home" />
 ```
 
 ## Design
@@ -5093,12 +5079,12 @@ Icons enhance experiences by visually communicating meaning, actions, status, an
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                               | ❌ Don't                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------------ |
 | Add `screenreaderText` when an icon conveys meaning | Use icons purely for decoration without hiding from assistive tech |
-| Use Material Symbols (the default icon set) | Continue using Font Awesome for new work (deprecated) |
-| Let icons inherit size from parent | Manually set icon sizes (the `size` prop has been removed) |
-| Use `filled` to indicate active/selected states | Use colour alone to distinguish icon states |
+| Use Material Symbols (the default icon set)         | Continue using Font Awesome for new work (deprecated)              |
+| Let icons inherit size from parent                  | Manually set icon sizes (the `size` prop has been removed)         |
+| Use `filled` to indicate active/selected states     | Use colour alone to distinguish icon states                        |
 
 ### Content guidelines
 
@@ -5164,6 +5150,29 @@ The `IressProvider` component takes care of this for you when you use it with th
 Or even easier, use `IressShadow` as your root component which includes `IressProvider` with the correct configuration for Shadow DOM.
 
 </Details>
+
+**Embedded in Xplan**
+
+When Xplan loads the full Material Symbols Rounded font, an IDS icon subset
+under the same font family can cause Xplan icons to appear as text in Safari.
+Load the full font instead to retain the IDS loading behaviour:
+
+```tsx
+import { IressShadow } from '@iress-oss/ids-components';
+
+<IressShadow noSubsetting>
+  <App />
+</IressShadow>;
+```
+
+Use `noSubsetting` on `IressProvider` instead if you are not using
+`IressShadow`. This may load another full font alongside Xplan's font.
+
+Alternatively, if the host guarantees that the full font is available, use
+`noIconProvider` to avoid loading it again. In that case, provide the full font
+in standalone development as shown under manual font loading below. Without an
+icon provider, IDS does not hide icons while the font loads or if loading
+fails.
 
 **Option 2: Using the `IressIconProvider`**
 
@@ -5236,7 +5245,7 @@ import { IressIconProvider } from '@iress-oss/ids-components';
 By default icons are hidden from screen readers. The `screenreaderText` prop makes icons visible to screen readers users, providing a description of the icon.
 
 ```tsx
-<IressIcon name="home" screenreaderText="Home" />;
+<IressIcon name="home" screenreaderText="Home" />
 ```
 
 ### Filled
@@ -5389,7 +5398,7 @@ Icons now inherit the size of the parent component. This means you can use them 
   }
 >
   Go to this link
-</IressLink>;
+</IressLink>
 ```
 
 ### Reference
@@ -5414,42 +5423,42 @@ To help with migrating, we have mapped some common Font Awesome icons to their M
 
 As of version 6, these names will automatically be mapped when using the `IressIcon` component with the default `type` of `material`. However, we strongly recommend you change them to the material equivalent as soon as possible as the automatic mapping will be removed in a future release.
 
-| Font Awesome | Material Symbol |
-|-------------|-----------------|
-| `times-circle` | `cancel` |
-| `lock-alt` | `lock` |
-| `chevron-down` | `keyboard_arrow_down` |
-| `chevron-up` | `keyboard_arrow_up` |
-| `chevron-left` | `keyboard_arrow_left` |
-| `chevron-right` | `keyboard_arrow_right` |
-| `chevron-double-down` | `keyboard_double_arrow_down` |
-| `chevron-double-up` | `keyboard_double_arrow_up` |
-| `chevron-circle-down` | `expand_circle_down` |
-| `arrow-left` | `arrow_back` |
-| `arrow-right` | `arrow_forward` |
-| `arrow-up` | `arrow_upward` |
-| `arrow-down` | `arrow_downward` |
-| `user-circle` | `account_circle` |
-| `power-off` | `power_settings_new` |
-| `ellipsis-v` | `more_vert` |
-| `ellipsis-h` | `more_horiz` |
-| `file-image` | `image` |
-| `file-pdf` | `picture_as_pdf` |
-| `file-spreadsheet` | `table_chart` |
-| `file-word` | `description` |
-| `folder-open` | `folder_open` |
-| `info-circle` | `info` |
-| `question-circle` | `help` |
-| `exclamation-triangle` | `warning` |
-| `external-link` | `open_in_new` |
-| `info-square` | `info` |
-| `align-left` | `format_align_left` |
-| `align-center` | `format_align_center` |
-| `align-right` | `format_align_right` |
-| `align-justify` | `format_align_justify` |
-| `spinner-third` | `progress_activity` |
-| `file-alt` | `draft` |
-| `plus-circle` | `add_circle` |
+| Font Awesome           | Material Symbol              |
+| ---------------------- | ---------------------------- |
+| `times-circle`         | `cancel`                     |
+| `lock-alt`             | `lock`                       |
+| `chevron-down`         | `keyboard_arrow_down`        |
+| `chevron-up`           | `keyboard_arrow_up`          |
+| `chevron-left`         | `keyboard_arrow_left`        |
+| `chevron-right`        | `keyboard_arrow_right`       |
+| `chevron-double-down`  | `keyboard_double_arrow_down` |
+| `chevron-double-up`    | `keyboard_double_arrow_up`   |
+| `chevron-circle-down`  | `expand_circle_down`         |
+| `arrow-left`           | `arrow_back`                 |
+| `arrow-right`          | `arrow_forward`              |
+| `arrow-up`             | `arrow_upward`               |
+| `arrow-down`           | `arrow_downward`             |
+| `user-circle`          | `account_circle`             |
+| `power-off`            | `power_settings_new`         |
+| `ellipsis-v`           | `more_vert`                  |
+| `ellipsis-h`           | `more_horiz`                 |
+| `file-image`           | `image`                      |
+| `file-pdf`             | `picture_as_pdf`             |
+| `file-spreadsheet`     | `table_chart`                |
+| `file-word`            | `description`                |
+| `folder-open`          | `folder_open`                |
+| `info-circle`          | `info`                       |
+| `question-circle`      | `help`                       |
+| `exclamation-triangle` | `warning`                    |
+| `external-link`        | `open_in_new`                |
+| `info-square`          | `info`                       |
+| `align-left`           | `format_align_left`          |
+| `align-center`         | `format_align_center`        |
+| `align-right`          | `format_align_right`         |
+| `align-justify`        | `format_align_justify`       |
+| `spinner-third`        | `progress_activity`          |
+| `file-alt`             | `draft`                      |
+| `plus-circle`          | `add_circle`                 |
 
 ### Testing
 
@@ -5461,12 +5470,11 @@ const icon = screen.getByRole('img', { name: 'Close' });
 
 Decorative icons (without `screenreaderText`) are hidden from the accessibility tree and should not be queried directly.
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the icon | `getByRole('img', { name: '...' })` when a label is provided, otherwise `getByRole('img', { hidden: true })` | `icon` |
+| Part | Description                  | Recommended Query                                                                                            | Test ID |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ | ------- |
+| main | The root element of the icon | `getByRole('img', { name: '...' })` when a label is provided, otherwise `getByRole('img', { hidden: true })` | `icon`  |
 
 ---
 
@@ -5480,11 +5488,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders the named icon inline at the inherited font size |
-| Filled | Displays the filled variant of the icon |
-| Spin | Animates the icon with configurable speed |
+| State      | Behaviour                                                   |
+| ---------- | ----------------------------------------------------------- |
+| Default    | Renders the named icon inline at the inherited font size    |
+| Filled     | Displays the filled variant of the icon                     |
+| Spin       | Animates the icon with configurable speed                   |
 | Decorative | Hidden from assistive technologies via `aria-hidden="true"` |
 
 ### Accessibility
@@ -5534,12 +5542,12 @@ import { IressImage } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| **alt** | `string` | — | The alternative text representation of the image. It is used by screen readers to describe the image. If the image is intended for decoration purposes only, make it an empty string. |
-| maxWidth | `number, string ` | `100%` | Override the maximum width of the image |
-| **src** | `string` | — | The address of the image |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type              | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **alt**     | `string`          | —       | The alternative text representation of the image. It is used by screen readers to describe the image. If the image is intended for decoration purposes only, make it an empty string.                                                                                                                                                                                                              |
+| maxWidth    | `number, string ` | `100%`  | Override the maximum width of the image                                                                                                                                                                                                                                                                                                                                                            |
+| **src**     | `string`          | —       | The address of the image                                                                                                                                                                                                                                                                                                                                                                           |
+| data-testid | `string`          | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Image/Image.d.ts)
 
@@ -5552,7 +5560,7 @@ IressImage renders an image that resizes based on the user's screen width. The c
   src="https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp"
   alt="Placeholder image"
   maxWidth="200px"
-/>;
+/>
 ```
 
 ## Design
@@ -5571,11 +5579,11 @@ IressImage renders an image that resizes based on the user's screen width. The c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide meaningful `alt` text | Leave `alt` empty for informational images |
-| Export images at the largest required size | Use `maxWidth` to downscale oversized source images |
-| Use appropriate image formats (WebP for photos) | Use PNG for complex photographs |
+| ✅ Do                                           | ❌ Don't                                            |
+| ----------------------------------------------- | --------------------------------------------------- |
+| Always provide meaningful `alt` text            | Leave `alt` empty for informational images          |
+| Export images at the largest required size      | Use `maxWidth` to downscale oversized source images |
+| Use appropriate image formats (WebP for photos) | Use PNG for complex photographs                     |
 
 ### Content guidelines
 
@@ -5636,7 +5644,7 @@ import { IressImage } from '@iress-oss/ids-components';
     src="https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp"
     alt="Placeholder image"
   />
-</IressStack>;
+</IressStack>
 ```
 
 ### Testing
@@ -5647,11 +5655,10 @@ Query images by their `alt` text:
 const image = screen.getByRole('img', { name: 'Company logo' });
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                   | Recommended Query                                                 | Test ID |
+| ---- | ----------------------------- | ----------------------------------------------------------------- | ------- |
 | main | The root element of the image | `getByRole('img')`, or `getByAltText('...')` to match by alt text | `image` |
 
 ---
@@ -5666,11 +5673,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders at 100% width of container, maintaining aspect ratio |
-| With `maxWidth` | Constrains to specified width while remaining responsive |
-| Broken `src` | Browser default broken image indicator is shown |
+| State           | Behaviour                                                    |
+| --------------- | ------------------------------------------------------------ |
+| Default         | Renders at 100% width of container, maintaining aspect ratio |
+| With `maxWidth` | Constrains to specified width while remaining responsive     |
+| Broken `src`    | Browser default broken image indicator is shown              |
 
 ### Accessibility
 
@@ -5712,15 +5719,15 @@ import { IressInline } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content to be displayed inline. |
-| gap | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | — | Sets the gap between direct children. @see https://developer.mozilla.org/docs/Web/CSS/gap |
-| horizontalAlign | `any` | — | Sets the horizontal alignment of the inline content. |
-| noWrap | `boolean` | — | Wraps content when stretches beyond container. |
-| rowGap | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | — | Sets the size of the top and bottom gap between direct children when they begin to wrap. @see https://developer.mozilla.org/docs/Web/CSS/row-gap |
-| verticalAlign | `any` | — | Sets the vertical alignment of the inline content. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop            | Type                                                                                     | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children        | `ReactNode`                                                                              | —       | Content to be displayed inline.                                                                                                                                                                                                                                                                                                                                                                    |
+| gap             | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | —       | Sets the gap between direct children. @see https://developer.mozilla.org/docs/Web/CSS/gap                                                                                                                                                                                                                                                                                                          |
+| horizontalAlign | `any`                                                                                    | —       | Sets the horizontal alignment of the inline content.                                                                                                                                                                                                                                                                                                                                               |
+| noWrap          | `boolean`                                                                                | —       | Wraps content when stretches beyond container.                                                                                                                                                                                                                                                                                                                                                     |
+| rowGap          | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | —       | Sets the size of the top and bottom gap between direct children when they begin to wrap. @see https://developer.mozilla.org/docs/Web/CSS/row-gap                                                                                                                                                                                                                                                   |
+| verticalAlign   | `any`                                                                                    | —       | Sets the vertical alignment of the inline content.                                                                                                                                                                                                                                                                                                                                                 |
+| data-testid     | `string`                                                                                 | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Inline/Inline.d.ts)
 
@@ -5733,7 +5740,7 @@ IressInline renders a set of components in a row with equal spacing around them,
   <IressPlaceholder width="50" style={{ minHeight: '30px' }} />
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
   <IressPlaceholder width="50" style={{ minHeight: '40px' }} />
-</IressInline>;
+</IressInline>
 ```
 
 ## Design
@@ -5803,7 +5810,7 @@ The existing `gutter` values are still supported, as they are now aliases for th
     <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
     <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
   </IressInline>
-</IressStack>;
+</IressStack>
 ```
 
 #### Responsive gap
@@ -5821,7 +5828,7 @@ The `gap` prop can take an object that takes five key/value pairs that correlate
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
-</IressInline>;
+</IressInline>
 ```
 
 #### Horizontal align
@@ -5859,7 +5866,7 @@ Horizontal alignment of the children is controlled by the `horizontalAlign` prop
       <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
     </IressInline>
   </IressStack>
-</IressContainer>;
+</IressContainer>
 ```
 
 #### Vertical align
@@ -5911,7 +5918,7 @@ Vertical alignment of the children is controlled by the `verticalAlign` prop. It
       <IressPlaceholder width="50" style={{ minHeight: '40px' }} />
     </IressInline>
   </IressStack>
-</IressContainer>;
+</IressContainer>
 ```
 
 #### No wrap
@@ -5925,7 +5932,7 @@ The `IressInline` component automatically wraps children. There may be some scen
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
   <IressPlaceholder width="50" style={{ minHeight: '50px' }} />
-</IressInline>;
+</IressInline>
 ```
 
 ### Testing
@@ -5937,12 +5944,11 @@ directly or use a `data-testid`:
 const inline = screen.getByTestId('my-inline');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the inline | — | `inline` |
+| Part | Description                    | Recommended Query | Test ID  |
+| ---- | ------------------------------ | ----------------- | -------- |
+| main | The root element of the inline | —                 | `inline` |
 
 ---
 
@@ -5977,28 +5983,28 @@ import { IressInputCurrency } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| alignRight | `boolean` | — | Set input content align to right. |
-| currencyCode | `string` | — | Set the currency symbol and appended currency code, default is `AUD`. |
-| formatOptions | `Omit<NumberFormatOptions, "currency">` | — | Pass additional number format options. @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat |
-| locale | `LocalesArgument` | — | Set the region of the currency, default is `en-AU`. |
-| withSymbol | `boolean` | — | Set the currency symbol. |
-| actions | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | — | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead. |
-| width | `any` | — | The width of the input. |
-| defaultValue | `null, number , string ` | — | The value of the input. Can be a string or a number. Use for uncontrolled inputs. |
-| onChange | `((e: ChangeEvent<HTMLInputElement, Element>, value?: T) => void)` | — | Emitted when the input value changes with the new changed value. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| variant | `search` | — | The variant of the input, which will apply different styles to the input. The `search` variant is designed for search inputs and will have a different style for the clear button and loading spinner. |
-| inline | `boolean` | — | Make prepend/append element closer to the input content. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions. |
-| value | `null, number , string ` | — | The value of the input. Can be a string or a number. Use for controlled inputs. |
-| append | `ReactNode` | — | Content to append to the input field, usually a button or icon. |
-| loading | `boolean, string ` | — | The loading states of the input field. If provided a string, will use that text as the loading message. |
-| prepend | `ReactNode` | — | Content to prepended to the input field, usually an icon. |
-| formatter | `((value?: T) => string | number)` | — | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
-| onClear | `((e: ChangeEvent<HTMLInputElement, Element>) => void)` | — | Emitted when the input is manually cleared. |
-| clearable | `boolean` | `false` | If `true`, then user can clear the value of the input. |
+| Prop          | Type                                                                         | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| alignRight    | `boolean`                                                                    | —          | Set input content align to right.                                                                                                                                                                                                                                                                                                                                                                  |
+| currencyCode  | `string`                                                                     | —          | Set the currency symbol and appended currency code, default is `AUD`.                                                                                                                                                                                                                                                                                                                              |
+| formatOptions | `Omit<NumberFormatOptions, "currency">`                                      | —          | Pass additional number format options. @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat                                                                                                                                                                                                                                        |
+| locale        | `LocalesArgument`                                                            | —          | Set the region of the currency, default is `en-AU`.                                                                                                                                                                                                                                                                                                                                                |
+| withSymbol    | `boolean`                                                                    | —          | Set the currency symbol.                                                                                                                                                                                                                                                                                                                                                                           |
+| actions       | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | —                                                                                                                                                                                                                                                                                                                                                                                                  | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead.                               |
+| width         | `any`                                                                        | —          | The width of the input.                                                                                                                                                                                                                                                                                                                                                                            |
+| defaultValue  | `null, number , string `                                                     | —          | The value of the input. Can be a string or a number. Use for uncontrolled inputs.                                                                                                                                                                                                                                                                                                                  |
+| onChange      | `((e: ChangeEvent<HTMLInputElement, Element>, value?: T) => void)`           | —          | Emitted when the input value changes with the new changed value.                                                                                                                                                                                                                                                                                                                                   |
+| data-testid   | `string`                                                                     | —          | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| variant       | `search`                                                                     | —          | The variant of the input, which will apply different styles to the input. The `search` variant is designed for search inputs and will have a different style for the clear button and loading spinner.                                                                                                                                                                                             |
+| inline        | `boolean`                                                                    | —          | Make prepend/append element closer to the input content.                                                                                                                                                                                                                                                                                                                                           |
+| readOnly      | `[FormControlReadOnly](../../dist/types.d.ts)`                               | —          | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions.                                                                                                                                                                                                                                                                                                 |
+| value         | `null, number , string `                                                     | —          | The value of the input. Can be a string or a number. Use for controlled inputs.                                                                                                                                                                                                                                                                                                                    |
+| append        | `ReactNode`                                                                  | —          | Content to append to the input field, usually a button or icon.                                                                                                                                                                                                                                                                                                                                    |
+| loading       | `boolean, string `                                                           | —          | The loading states of the input field. If provided a string, will use that text as the loading message.                                                                                                                                                                                                                                                                                            |
+| prepend       | `ReactNode`                                                                  | —          | Content to prepended to the input field, usually an icon.                                                                                                                                                                                                                                                                                                                                          |
+| formatter     | `((value?: T) => string                                                      | number)`   | —                                                                                                                                                                                                                                                                                                                                                                                                  | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
+| onClear       | `((e: ChangeEvent<HTMLInputElement, Element>) => void)`                      | —          | Emitted when the input is manually cleared.                                                                                                                                                                                                                                                                                                                                                        |
+| clearable     | `boolean`                                                                    | `false`    | If `true`, then user can clear the value of the input.                                                                                                                                                                                                                                                                                                                                             |
 
 📄 [Full type definition](../../dist/components/InputCurrency/InputCurrency.d.ts)
 
@@ -6012,7 +6018,7 @@ InputCurrency allows a user to input and interact with currency number. It works
   locale="en-GB"
   currencyCode="GBP"
   placeholder="Enter amount and dispay currency currency separator on blur"
-/>;
+/>
 ```
 
 ## Design
@@ -6031,12 +6037,12 @@ InputCurrency allows a user to input and interact with currency number. It works
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always pass both `locale` and `currencyCode` together | Set `locale` without `currencyCode` or vice versa |
-| Use `alignRight` for numeric columns in tables | Use `readOnly` InputCurrency in tables — use column `format` instead |
-| Use `withSymbol` when the currency isn't obvious from context | Rely solely on the symbol when multiple currencies are present |
-| Use `formatOptions` for custom decimal places | Hardcode formatting logic outside the component |
+| ✅ Do                                                         | ❌ Don't                                                             |
+| ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Always pass both `locale` and `currencyCode` together         | Set `locale` without `currencyCode` or vice versa                    |
+| Use `alignRight` for numeric columns in tables                | Use `readOnly` InputCurrency in tables — use column `format` instead |
+| Use `withSymbol` when the currency isn't obvious from context | Rely solely on the symbol when multiple currencies are present       |
+| Use `formatOptions` for custom decimal places                 | Hardcode formatting logic outside the component                      |
 
 ### Content guidelines
 
@@ -6076,7 +6082,7 @@ Display the GBP with `locale="en-GB"` and `currencyCode="GBP"` props (must pass 
   locale="en-GB"
   currencyCode="GBP"
   placeholder="Enter amount and dispay currency currency separator on blur"
-/>;
+/>
 ```
 
 Display the JPY with `locale="ja-JPY"` and `currencyCode="JPY"` props (must pass both together)
@@ -6087,7 +6093,7 @@ Display the JPY with `locale="ja-JPY"` and `currencyCode="JPY"` props (must pass
   locale="ja-JP"
   currencyCode="JPY"
   placeholder="Enter amount and dispay currency currency separator on blur"
-/>;
+/>
 ```
 
 #### With Symbol
@@ -6101,7 +6107,7 @@ Display the currency symbol with `withSymbol` props
   currencyCode="AUD"
   withSymbol
   placeholder="Enter amount and dispay currency symbol on blur"
-/>;
+/>
 ```
 
 #### More Format Options
@@ -6115,7 +6121,7 @@ Pass more format options with `formatOptions` props. More format options in <a h
   currencyCode="AUD"
   placeholder="Pass and play around with other native Intl.NumberFormat options to the code sandbox"
   formatOptions={{ minimumFractionDigits: 2, maximumFractionDigits: 4 }}
-/>;
+/>
 ```
 
 #### Read Only
@@ -6130,7 +6136,7 @@ The `readOnly` prop can be set to prevent the user from changing the value of th
   readOnly
   alignRight
   withSymbol
-/>;
+/>
 ```
 
 #### Align Right
@@ -6143,7 +6149,7 @@ Set the input content align to right with `alignRight` prop, which is more frien
   locale="en-AU"
   currencyCode="AUD"
   alignRight
-/>;
+/>
 ```
 
 ### Recipes
@@ -6257,11 +6263,10 @@ const input = screen.getByRole('textbox', { name: 'Amount' });
 
 [View test roles/IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-inputcurrency--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                            | Recommended Query                                                                                                               | Test ID          |
+| ---- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | main | The root element of the input currency | `getByRole('textbox')`, or `getByLabelText('...')` when inside a Field. In focus, the input will have the role of `spinbutton`. | `input-currency` |
 
 ---
@@ -6276,13 +6281,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
+| State             | Behaviour                                                         |
+| ----------------- | ----------------------------------------------------------------- |
 | Default (blurred) | Displays formatted currency value with locale-specific separators |
-| Focused | Shows raw numeric value for editing |
-| Read only | Renders formatted value as plain text with hidden input |
-| Align right | Content aligns to the right of the input field |
-| With symbol | Currency symbol displayed as prepended content |
+| Focused           | Shows raw numeric value for editing                               |
+| Read only         | Renders formatted value as plain text with hidden input           |
+| Align right       | Content aligns to the right of the input field                    |
+| With symbol       | Currency symbol displayed as prepended content                    |
 
 ### Accessibility
 
@@ -6294,11 +6299,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus in/out of the input; triggers format on blur |
-| Standard numeric keys | Inputs digits and decimal separator |
-| `Backspace` / `Delete` | Removes characters from the raw value |
+| Key                    | Action                                                   |
+| ---------------------- | -------------------------------------------------------- |
+| `Tab`                  | Moves focus in/out of the input; triggers format on blur |
+| Standard numeric keys  | Inputs digits and decimal separator                      |
+| `Backspace` / `Delete` | Removes characters from the raw value                    |
 
 ### Edge cases
 
@@ -6407,7 +6412,6 @@ export const ValidValueOnChage = () => {
 };
 ```
 
-
 ---
 
 # Input
@@ -6430,26 +6434,26 @@ import { IressInput } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| rows | `number` | — | Number of rows in the `textarea` (when set the component renders a textarea element) |
-| actions | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | — | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead. |
-| alignRight | `boolean` | `false` | Set input content align to right, useful for numeric inputs. |
-| append | `ReactNode` | — | Content to append to the input field, usually a button or icon. |
-| defaultValue | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the input. Can be a string or a number. Use for uncontrolled inputs. |
-| formatter | `((value?: T) => string | number)` | — | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
-| inline | `boolean` | — | Make prepend/append element closer to the input content. |
-| loading | `boolean, string ` | — | The loading states of the input field. If provided a string, will use that text as the loading message. |
-| onChange | `((e: ChangeEvent<InputBaseElement<TRows>, Element>, value?: T) => void)` | — | Emitted when the input value changes with the new changed value. |
-| onClear | `((e: ChangeEvent<InputBaseElement<TRows>, Element>) => void)` | — | Emitted when the input is manually cleared. |
-| prepend | `ReactNode` | — | Content to prepended to the input field, usually an icon. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions. |
-| value | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the input. Can be a string or a number. Use for controlled inputs. |
-| width | `any` | — | The width of the input. |
-| clearable | boolean _(Only when rows is not set)_ | — | If true, the user can clear the value of the input. |
-| variant | 'search' _(Only when rows is not set)_ | — | The variant of the input. The search variant applies different styles for the clear button and loading spinner. |
-| autoGrow | boolean | number _(Only when rows is set)_ | `false` | Enables auto-grow for textarea. Set to true for default max 5 rows, or a number for custom max rows. |
+| Prop         | Type                                                                         | Default                          | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------ | ---------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid  | `string`                                                                     | —                                | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| rows         | `number`                                                                     | —                                | Number of rows in the `textarea` (when set the component renders a textarea element)                                                                                                                                                                                                                                                                                                               |
+| actions      | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]`                       | —                                                                                                                                                                                                                                                                                                                                                                                                  | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead.                               |
+| alignRight   | `boolean`                                                                    | `false`                          | Set input content align to right, useful for numeric inputs.                                                                                                                                                                                                                                                                                                                                       |
+| append       | `ReactNode`                                                                  | —                                | Content to append to the input field, usually a button or icon.                                                                                                                                                                                                                                                                                                                                    |
+| defaultValue | `[FormControlValue](../../dist/types.d.ts)`                                  | —                                | The value of the input. Can be a string or a number. Use for uncontrolled inputs.                                                                                                                                                                                                                                                                                                                  |
+| formatter    | `((value?: T) => string                                                      | number)`                         | —                                                                                                                                                                                                                                                                                                                                                                                                  | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
+| inline       | `boolean`                                                                    | —                                | Make prepend/append element closer to the input content.                                                                                                                                                                                                                                                                                                                                           |
+| loading      | `boolean, string `                                                           | —                                | The loading states of the input field. If provided a string, will use that text as the loading message.                                                                                                                                                                                                                                                                                            |
+| onChange     | `((e: ChangeEvent<InputBaseElement<TRows>, Element>, value?: T) => void)`    | —                                | Emitted when the input value changes with the new changed value.                                                                                                                                                                                                                                                                                                                                   |
+| onClear      | `((e: ChangeEvent<InputBaseElement<TRows>, Element>) => void)`               | —                                | Emitted when the input is manually cleared.                                                                                                                                                                                                                                                                                                                                                        |
+| prepend      | `ReactNode`                                                                  | —                                | Content to prepended to the input field, usually an icon.                                                                                                                                                                                                                                                                                                                                          |
+| readOnly     | `[FormControlReadOnly](../../dist/types.d.ts)`                               | —                                | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions.                                                                                                                                                                                                                                                                                                 |
+| value        | `[FormControlValue](../../dist/types.d.ts)`                                  | —                                | The value of the input. Can be a string or a number. Use for controlled inputs.                                                                                                                                                                                                                                                                                                                    |
+| width        | `any`                                                                        | —                                | The width of the input.                                                                                                                                                                                                                                                                                                                                                                            |
+| clearable    | boolean _(Only when rows is not set)_                                        | —                                | If true, the user can clear the value of the input.                                                                                                                                                                                                                                                                                                                                                |
+| variant      | 'search' _(Only when rows is not set)_                                       | —                                | The variant of the input. The search variant applies different styles for the clear button and loading spinner.                                                                                                                                                                                                                                                                                    |
+| autoGrow     | boolean                                                                      | number _(Only when rows is set)_ | `false`                                                                                                                                                                                                                                                                                                                                                                                            | Enables auto-grow for textarea. Set to true for default max 5 rows, or a number for custom max rows.                                                                                                                                        |
 
 📄 [Full type definition](../../dist/components/Input/Input.d.ts)
 
@@ -6462,7 +6466,7 @@ Inputs allow a user to input and interact with data. This component should be us
   clearable
   placeholder="Search"
   prepend={<IressIcon name="search" />}
-/>;
+/>
 ```
 
 ## Design
@@ -6482,12 +6486,12 @@ Inputs allow a user to input and interact with data. This component should be us
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use appropriate `type` for the data (email, tel, url) | Default everything to `type="text"` |
-| Set `inputmode` for mobile keyboard hints | Rely on `type="number"` for all numeric input |
-| Use `sizing` to hint at expected input length | Make all inputs the same width regardless of content |
-| Wrap in `IressFormField` for label and validation | Use a standalone input without an accessible label |
+| ✅ Do                                                 | ❌ Don't                                             |
+| ----------------------------------------------------- | ---------------------------------------------------- |
+| Use appropriate `type` for the data (email, tel, url) | Default everything to `type="text"`                  |
+| Set `inputmode` for mobile keyboard hints             | Rely on `type="number"` for all numeric input        |
+| Use `sizing` to hint at expected input length         | Make all inputs the same width regardless of content |
+| Wrap in `IressFormField` for label and validation     | Use a standalone input without an accessible label   |
 
 ### Content guidelines
 
@@ -6591,7 +6595,7 @@ By setting the `clearable` prop to `true` a clear button will appear when the us
   clearable
   placeholder="Search"
   prepend={<IressIcon name="search" />}
-/>;
+/>
 ```
 
 #### Sizing
@@ -6625,7 +6629,7 @@ export function InputSizing() {
 Set the `rows` prop to render a `textarea` instead of an `input`.
 
 ```tsx
-<IressInput rows={5} />;
+<IressInput rows={5} />
 ```
 
 #### Prepend & Append
@@ -6677,7 +6681,7 @@ The `actions` prop allows you to add buttons to the input.
     },
   ]}
   placeholder="Input with action button"
-/>;
+/>
 ```
 
 #### Read only
@@ -6685,7 +6689,7 @@ The `actions` prop allows you to add buttons to the input.
 The `readOnly` prop can be set to prevent the user from changing the value of the input.
 
 ```tsx
-<IressInput placeholder="Enter your name" readOnly value="Value" />;
+<IressInput placeholder="Enter your name" readOnly value="Value" />
 ```
 
 #### Formatter
@@ -6701,7 +6705,7 @@ The `readOnly` prop can be set to prevent the user from changing the value of th
 <IressInput
   placeholder="Enter a string and it will show in UPPERCASE when not focused, and show the raw value on focus"
   formatter={(value) => (value ? value.toString().toUpperCase() : '')}
-/>;
+/>
 ```
 
 ##### Currency formatting example
@@ -6739,7 +6743,7 @@ export function InputCurrencyFormatter() {
 For textareas (when `rows` prop is set), you can enable the `autoGrow` prop to automatically expand the textarea height as the user types more lines.
 
 ```tsx
-<IressInput rows={1} autoGrow append={<IressIcon name="wand_shine" />} />;
+<IressInput rows={1} autoGrow append={<IressIcon name="wand_shine" />} />
 ```
 
 #### `variant`
@@ -6753,7 +6757,7 @@ The `variant` prop allows you to apply different styles to the input.
   variant="search"
   placeholder="Start your search..."
   prepend={<IressIcon name="search" />}
-/>;
+/>
 ```
 
 #### Percentage formatting
@@ -6809,9 +6813,11 @@ const input = screen.getByRole('spinbutton', { name: 'Quantity' });
   `<input>` with a `__input` suffix.
 
   ```tsx
-screen.getByTestId('my-input__input'); // Single-line
-screen.getByTestId('my-input__textarea'); // Textarea (rows > 0)
-```
+  screen.getByTestId('my-input__input'); // Single-line
+  screen.getByTestId('my-input__textarea'); // Textarea (rows > 0)
+  ```
+
+````
 
 - **clearable inputs**: The clear button only appears when the input has a value.
 
@@ -6970,8 +6976,7 @@ export const ReactHookFormsInput = () => {
     </form>
   );
 };
-```
-
+````
 
 ---
 
@@ -6994,14 +6999,14 @@ import { IressLabel } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| readOnly | `locked`, boolean  | — | Renders the label in a read-only state. Use `'locked'` to show a lock indicator when the related field is permission-locked. |
-| required | `boolean` | — | When set to true, the 'required asterisk (*)' is displayed next to the label text. |
-| append | `ReactNode` | — | Content to be appended to the label. This is not affected by the `hiddenLabel` prop. |
-| hiddenLabel | `boolean` | — | Visually hides the label text, but still available to screen readers. |
-| htmlFor | `string` | — | Used to connect it to the input element, it should be the input's id. If provided, the label will be rendered as a `<label>` element, otherwise it will be rendered as a `<strong>` element.  [Learn more](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for) |
+| Prop        | Type              | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid | `string`          | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| readOnly    | `locked`, boolean | —       | Renders the label in a read-only state. Use `'locked'` to show a lock indicator when the related field is permission-locked.                                                                                                                                                                                                                                                                       |
+| required    | `boolean`         | —       | When set to true, the 'required asterisk (\*)' is displayed next to the label text.                                                                                                                                                                                                                                                                                                                |
+| append      | `ReactNode`       | —       | Content to be appended to the label. This is not affected by the `hiddenLabel` prop.                                                                                                                                                                                                                                                                                                               |
+| hiddenLabel | `boolean`         | —       | Visually hides the label text, but still available to screen readers.                                                                                                                                                                                                                                                                                                                              |
+| htmlFor     | `string`          | —       | Used to connect it to the input element, it should be the input's id. If provided, the label will be rendered as a `<label>` element, otherwise it will be rendered as a `<strong>` element. [Learn more](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for)                                                                                                                        |
 
 📄 [Full type definition](../../dist/components/Label/Label.d.ts)
 
@@ -7010,7 +7015,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Use the IressLabel component when building bespoke form inputs and IressField is too restrictive.
 
 ```tsx
-<IressLabel required>This is a label for a required input</IressLabel>;
+<IressLabel required>This is a label for a required input</IressLabel>
 ```
 
 ## Design
@@ -7028,11 +7033,11 @@ Use the IressLabel component when building bespoke form inputs and IressField is
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Pair with a form control using `htmlFor` | Place interactive elements (links, buttons) inside the label |
-| Use `hiddenLabel` for visually hidden but accessible labels | Omit labels entirely — screen readers need them |
-| Use `readOnly="locked"` for permission-based read-only | Use a label without any associated content |
+| ✅ Do                                                       | ❌ Don't                                                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| Pair with a form control using `htmlFor`                    | Place interactive elements (links, buttons) inside the label |
+| Use `hiddenLabel` for visually hidden but accessible labels | Omit labels entirely — screen readers need them              |
+| Use `readOnly="locked"` for permission-based read-only      | Use a label without any associated content                   |
 
 ### Content guidelines
 
@@ -7062,7 +7067,7 @@ import { IressLabel } from '@iress-oss/ids-components';
 Use the `required` prop to distinguish the label with an asterisk.
 
 ```tsx
-<IressLabel required>This is a label for a required input</IressLabel>;
+<IressLabel required>This is a label for a required input</IressLabel>
 ```
 
 #### Hidden label
@@ -7070,9 +7075,7 @@ Use the `required` prop to distinguish the label with an asterisk.
 Set `hiddenLabel` to visually hide the label while keeping it accessible.
 
 ```tsx
-<IressLabel hiddenLabel>
-  This text is visible to screen readers only
-</IressLabel>;
+<IressLabel hiddenLabel>This text is visible to screen readers only</IressLabel>
 ```
 
 #### Rich content
@@ -7086,7 +7089,7 @@ Render custom content into the label.
     Home settings
     <IressIcon name="cog" />
   </IressInline>
-</IressLabel>;
+</IressLabel>
 ```
 
 #### Locked readonly
@@ -7094,7 +7097,7 @@ Render custom content into the label.
 Use `readOnly="locked"` when the field is read-only due to permissions. Adds a lock indicator.
 
 ```tsx
-<IressLabel readOnly="locked">This label is locked</IressLabel>;
+<IressLabel readOnly="locked">This label is locked</IressLabel>
 ```
 
 ### Testing
@@ -7107,13 +7110,12 @@ const input = screen.getByLabelText('Email address');
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the label | `getByText('...')` | `label` |
-| text | The label text content | — | `label__text` |
+| Part | Description                   | Recommended Query  | Test ID       |
+| ---- | ----------------------------- | ------------------ | ------------- |
+| main | The root element of the label | `getByText('...')` | `label`       |
+| text | The label text content        | —                  | `label__text` |
 
 ---
 
@@ -7125,13 +7127,13 @@ const input = screen.getByLabelText('Email address');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as a `<label>` element associated via `htmlFor` |
+| State             | Behaviour                                                   |
+| ----------------- | ----------------------------------------------------------- |
+| Default           | Renders as a `<label>` element associated via `htmlFor`     |
 | Without `htmlFor` | Renders as a `<strong>` element for non-interactive content |
-| Required | Displays an asterisk before the label text |
-| Hidden | Visually hidden but remains in the accessibility tree |
-| Locked readonly | Displays a lock icon indicator |
+| Required          | Displays an asterisk before the label text                  |
+| Hidden            | Visually hidden but remains in the accessibility tree       |
+| Locked readonly   | Displays a lock icon indicator                              |
 
 ### Accessibility
 
@@ -7144,8 +7146,8 @@ const input = screen.getByLabelText('Email address');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key            | Action                              |
+| -------------- | ----------------------------------- |
 | Click on label | Focuses the associated form control |
 
 ### Edge cases
@@ -7175,17 +7177,17 @@ import { IressLink } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| active | `boolean` | — | Sets the active state of the link, usually used to indicate the link has activated a modal, popover or slideout. |
-| append | `ReactNode` | — | Content for the append slot. |
-| children | `ReactNode` | — | Content is placed between prepend and append if provided. Used to describe the expected intention of this link. |
-| element | `ElementType` | — | Change the component that will be rendered as the link, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop. |
-| href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered. |
-| loading | `boolean, string ` | `false` | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers. |
-| onClick | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | — | Emitted when the menu item is clicked. |
-| prepend | `ReactNode` | — | Content for the prepend slot. |
+| Prop        | Type                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid | `string`                                                                                   | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| active      | `boolean`                                                                                  | —       | Sets the active state of the link, usually used to indicate the link has activated a modal, popover or slideout.                                                                                                                                                                                                                                                                                   |
+| append      | `ReactNode`                                                                                | —       | Content for the append slot.                                                                                                                                                                                                                                                                                                                                                                       |
+| children    | `ReactNode`                                                                                | —       | Content is placed between prepend and append if provided. Used to describe the expected intention of this link.                                                                                                                                                                                                                                                                                    |
+| element     | `ElementType`                                                                              | —       | Change the component that will be rendered as the link, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop.                                                                                                                                                                                        |
+| href        | `string`                                                                                   | —       | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered.                                                                                                                                                                                                                                                                            |
+| loading     | `boolean, string `                                                                         | `false` | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers.                                                                                                                                                                                                                                                                                  |
+| onClick     | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | —       | Emitted when the menu item is clicked.                                                                                                                                                                                                                                                                                                                                                             |
+| prepend     | `ReactNode`                                                                                | —       | Content for the prepend slot.                                                                                                                                                                                                                                                                                                                                                                      |
 
 📄 [Full type definition](../../dist/components/Link/Link.d.ts)
 
@@ -7198,7 +7200,7 @@ A link is used to navigate to another page or location.
   <IressLink prepend={<IressIcon name="home" />}>Prepend icon</IressLink>
 
   <IressLink append={<IressIcon name="home" />}>Append icon</IressLink>
-</IressInline>;
+</IressInline>
 ```
 
 ## Design
@@ -7217,12 +7219,12 @@ A link is used to navigate to another page or location.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use descriptive link text that makes sense out of context | Use "click here" or "read more" as link text |
-| Use `href` for navigation to render as `<a>` | Omit `href` when the link navigates (renders as `<button>`) |
-| Use `prepend`/`append` for icons | Use `slot` attributes on children (legacy v4 pattern) |
-| Keep link text concise | Wrap entire paragraphs in a link |
+| ✅ Do                                                     | ❌ Don't                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------- |
+| Use descriptive link text that makes sense out of context | Use "click here" or "read more" as link text                |
+| Use `href` for navigation to render as `<a>`              | Omit `href` when the link navigates (renders as `<button>`) |
+| Use `prepend`/`append` for icons                          | Use `slot` attributes on children (legacy v4 pattern)       |
+| Keep link text concise                                    | Wrap entire paragraphs in a link                            |
 
 ### Content guidelines
 
@@ -7263,7 +7265,7 @@ The loading state can be activated by setting the `loading` prop to `true` and p
 When the loading state is activated, any click events on the link are disabled.
 
 ```tsx
-<IressLink loading>Link text</IressLink>;
+<IressLink loading>Link text</IressLink>
 ```
 
 #### Prepend & Append
@@ -7280,7 +7282,7 @@ Use the `prepend` and `append` props to correctly position icons or badges insid
   <IressLink prepend={<IressIcon name="home" />}>Prepend icon</IressLink>
 
   <IressLink append={<IressIcon name="home" />}>Append icon</IressLink>
-</IressInline>;
+</IressInline>
 ```
 
 #### Element
@@ -7326,12 +7328,11 @@ When no `href` is provided, the link renders as a button:
 const button = screen.getByRole('button', { name: 'Show details' });
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the link | `getByRole('link', { name: '...' })` when an href is provided, otherwise `getByRole('button', { name: '...' })` | `link` |
+| Part | Description                  | Recommended Query                                                                                               | Test ID |
+| ---- | ---------------------------- | --------------------------------------------------------------------------------------------------------------- | ------- |
+| main | The root element of the link | `getByRole('link', { name: '...' })` when an href is provided, otherwise `getByRole('button', { name: '...' })` | `link`  |
 
 ---
 
@@ -7345,11 +7346,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as `<a>` when `href` is provided, otherwise `<button>` |
-| Loading | Disables click events and announces `loadingText` to screen readers |
-| With `element` prop | Renders as a custom component (e.g. React Router `Link`) |
+| State               | Behaviour                                                           |
+| ------------------- | ------------------------------------------------------------------- |
+| Default             | Renders as `<a>` when `href` is provided, otherwise `<button>`      |
+| Loading             | Disables click events and announces `loadingText` to screen readers |
+| With `element` prop | Renders as a custom component (e.g. React Router `Link`)            |
 
 ### Accessibility
 
@@ -7361,10 +7362,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` | Activates the link |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Enter` | Activates the link                        |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 
@@ -7400,22 +7401,22 @@ import { IressMenu } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| changeOnBlur | `boolean` | — | If set to true, change event will be fired with the correctly selected value. |
-| children | `ReactNode` | — | Content of the menu, usually multiple `IressMenuItem`, `IressMenuHeading`, `IressMenuText` or `IressMenuDivider`. |
-| defaultSelected | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>` | — | Initially selected values of menu when `role` is listbox. Used for uncontrolled menus. |
-| fluid | `boolean` | — | If set to true, menu will fill the width of its container. |
-| id | `string` | — | Unique ID of the menu. If not provided, will be automatically generated. Used to add aria attributes for accessibility. |
-| layout | `inline-equal-width`, `inline` , `stack`  | `stack` | Sets whether the layout is vertical (stack) or horizontal (inline/inline-equal-width). |
-| multiSelect | `boolean` | — | If set to true, menu items will contain checkboxes. |
-| noWrap | `boolean` | — | If set to true, menu items will not wrap onto a separate line when space is exceeded. |
-| numbered | `boolean` | — | Add a numbered header style to the menu group. Only used when variant is 'side'. |
-| onChange | `((value?: [ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple> , null) => void)` | — | Emitted when the menu value changes |
-| selected | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>` | — | Selected values of menu when `role` is listbox. Used for controlled menus. |
-| role | `list` , `listbox`, `menu`  | `list` | Type of menu, corresponding to [aria-roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles). Will be set automatically when used inside popover or when the `multiSelect` prop is set to true. |
-| variant | `[IressMenuVariants](../../dist/components/Menu/Menu.d.ts)` | — | The variant of the menu, which determines some opinionated styles for the menu items |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop            | Type                                                                                                   | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| changeOnBlur    | `boolean`                                                                                              | —       | If set to true, change event will be fired with the correctly selected value.                                                                                                                                                                                                                                                                                                                      |
+| children        | `ReactNode`                                                                                            | —       | Content of the menu, usually multiple `IressMenuItem`, `IressMenuHeading`, `IressMenuText` or `IressMenuDivider`.                                                                                                                                                                                                                                                                                  |
+| defaultSelected | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>`                            | —       | Initially selected values of menu when `role` is listbox. Used for uncontrolled menus.                                                                                                                                                                                                                                                                                                             |
+| fluid           | `boolean`                                                                                              | —       | If set to true, menu will fill the width of its container.                                                                                                                                                                                                                                                                                                                                         |
+| id              | `string`                                                                                               | —       | Unique ID of the menu. If not provided, will be automatically generated. Used to add aria attributes for accessibility.                                                                                                                                                                                                                                                                            |
+| layout          | `inline-equal-width`, `inline` , `stack`                                                               | `stack` | Sets whether the layout is vertical (stack) or horizontal (inline/inline-equal-width).                                                                                                                                                                                                                                                                                                             |
+| multiSelect     | `boolean`                                                                                              | —       | If set to true, menu items will contain checkboxes.                                                                                                                                                                                                                                                                                                                                                |
+| noWrap          | `boolean`                                                                                              | —       | If set to true, menu items will not wrap onto a separate line when space is exceeded.                                                                                                                                                                                                                                                                                                              |
+| numbered        | `boolean`                                                                                              | —       | Add a numbered header style to the menu group. Only used when variant is 'side'.                                                                                                                                                                                                                                                                                                                   |
+| onChange        | `((value?: [ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple> , null) => void)` | —       | Emitted when the menu value changes                                                                                                                                                                                                                                                                                                                                                                |
+| selected        | `[ControlledValue](../../dist/hooks/useControlledState.d.ts)<T, TMultiple>`                            | —       | Selected values of menu when `role` is listbox. Used for controlled menus.                                                                                                                                                                                                                                                                                                                         |
+| role            | `list` , `listbox`, `menu`                                                                             | `list`  | Type of menu, corresponding to [aria-roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles). Will be set automatically when used inside popover or when the `multiSelect` prop is set to true.                                                                                                                                                                              |
+| variant         | `[IressMenuVariants](../../dist/components/Menu/Menu.d.ts)`                                            | —       | The variant of the menu, which determines some opinionated styles for the menu items                                                                                                                                                                                                                                                                                                               |
+| data-testid     | `string`                                                                                               | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Menu/Menu.d.ts)
 
@@ -7423,63 +7424,63 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 
 ### IressMenuItem Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| append | `ReactNode` | — | Section after menu item content. |
-| canToggle | `boolean` | — | When true, the item can be toggled even in single-select mode. |
-| children | `ReactNode` | — | The children to be rendered inside the menu item, describing the action. |
-| className | `string` | — | The class name to be applied to the menu item. |
-| divider | `boolean` | — | Adds a divider after any content. If you would like to add a divider before the menu item, use a `<IressMenuDivider />` instead. |
-| element | `ElementType` | — | Change the component that will be rendered as the menu item, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop. |
-| href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set and no `element` was set, an anchor tag will be rendered. Otherwise, a button will be rendered. |
-| icon | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | — | The icon to be displayed in the button. If provided, the icon will be displayed and the `children` will be used as screen reader text (although you can explicitly override this with `aria-label`) |
-| listItemStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)` | — | Style overrides for the menu item wrapper, which is the element rendered at the top level and contains a `role` attribute for accessibility. This is useful for menu item variants that require additional structure, such as the side nav drawer items. This is only applicable for the `listitem` role, as other roles will have the `role` attribute applied directly to the menu item element itself. |
-| onBlur | `FocusEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | — | Emitted when the menu item is blurred. |
-| onClick | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | — | Emitted when the menu item is clicked. |
-| onKeyDown | `KeyboardEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | — | Emitted when a key is pressed while focused on the menu item. |
-| loading | `boolean, string ` | — | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers. |
-| prepend | `ReactNode` | — | Section before menu item content. |
-| selected | `boolean` | — | When true, shows the item in selected state. |
-| value | `[FormControlValue](../../dist/types.d.ts)` | — | To be used when menu type is listbox. |
+| Prop          | Type                                                                                          | Default | Description                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid   | `string`                                                                                      | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid        |
+| append        | `ReactNode`                                                                                   | —       | Section after menu item content.                                                                                                                                                                                                                                                                                                                                                                          |
+| canToggle     | `boolean`                                                                                     | —       | When true, the item can be toggled even in single-select mode.                                                                                                                                                                                                                                                                                                                                            |
+| children      | `ReactNode`                                                                                   | —       | The children to be rendered inside the menu item, describing the action.                                                                                                                                                                                                                                                                                                                                  |
+| className     | `string`                                                                                      | —       | The class name to be applied to the menu item.                                                                                                                                                                                                                                                                                                                                                            |
+| divider       | `boolean`                                                                                     | —       | Adds a divider after any content. If you would like to add a divider before the menu item, use a `<IressMenuDivider />` instead.                                                                                                                                                                                                                                                                          |
+| element       | `ElementType`                                                                                 | —       | Change the component that will be rendered as the menu item, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop.                                                                                                                                                                                          |
+| href          | `string`                                                                                      | —       | Contains a URL or a URL fragment that the hyperlink points to. If this property is set and no `element` was set, an anchor tag will be rendered. Otherwise, a button will be rendered.                                                                                                                                                                                                                    |
+| icon          | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)                    | —       | The icon to be displayed in the button. If provided, the icon will be displayed and the `children` will be used as screen reader text (although you can explicitly override this with `aria-label`)                                                                                                                                                                                                       |
+| listItemStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)`                                            | —       | Style overrides for the menu item wrapper, which is the element rendered at the top level and contains a `role` attribute for accessibility. This is useful for menu item variants that require additional structure, such as the side nav drawer items. This is only applicable for the `listitem` role, as other roles will have the `role` attribute applied directly to the menu item element itself. |
+| onBlur        | `FocusEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>`    | —       | Emitted when the menu item is blurred.                                                                                                                                                                                                                                                                                                                                                                    |
+| onClick       | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>`    | —       | Emitted when the menu item is clicked.                                                                                                                                                                                                                                                                                                                                                                    |
+| onKeyDown     | `KeyboardEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | —       | Emitted when a key is pressed while focused on the menu item.                                                                                                                                                                                                                                                                                                                                             |
+| loading       | `boolean, string `                                                                            | —       | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers.                                                                                                                                                                                                                                                                                         |
+| prepend       | `ReactNode`                                                                                   | —       | Section before menu item content.                                                                                                                                                                                                                                                                                                                                                                         |
+| selected      | `boolean`                                                                                     | —       | When true, shows the item in selected state.                                                                                                                                                                                                                                                                                                                                                              |
+| value         | `[FormControlValue](../../dist/types.d.ts)`                                                   | —       | To be used when menu type is listbox.                                                                                                                                                                                                                                                                                                                                                                     |
 
 📄 [Full type definition](../../dist/components/MenuItem/MenuItem.d.ts)
 
 ### IressMenuHeading Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| element | `[IressTextElements](../../dist/components/MenuHeading/MenuHeading.d.ts)` | `'h2' as E` | The HTML element that should be rendered. |
-| append | `ReactNode` | — | Section after menu item content. |
-| divider | `boolean` | — | Adds a divider after any content. If you would like to add content before the menu item, use a `<hr />` instead. |
-| prepend | `ReactNode` | — | Section before menu item content. |
+| Prop        | Type                                                                      | Default     | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid | `string`                                                                  | —           | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| element     | `[IressTextElements](../../dist/components/MenuHeading/MenuHeading.d.ts)` | `'h2' as E` | The HTML element that should be rendered.                                                                                                                                                                                                                                                                                                                                                          |
+| append      | `ReactNode`                                                               | —           | Section after menu item content.                                                                                                                                                                                                                                                                                                                                                                   |
+| divider     | `boolean`                                                                 | —           | Adds a divider after any content. If you would like to add content before the menu item, use a `<hr />` instead.                                                                                                                                                                                                                                                                                   |
+| prepend     | `ReactNode`                                                               | —           | Section before menu item content.                                                                                                                                                                                                                                                                                                                                                                  |
 
 📄 [Full type definition](../../dist/components/MenuHeading/MenuHeading.d.ts)
 
 ### IressMenuDivider Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type     | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid | `string` | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/MenuDivider/MenuDivider.d.ts)
 
 ### IressMenuGroup Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| active | `boolean` | — | Whether this header is active/expanded, revealing child drawer items. Only used when parent Menu has variant="side". |
-| append | `string , number , bigint , boolean , (ReactElement> & string) | (Iterable<ReactNode> & string) | ... 23 more ...` | — | Append an element after the label. Only used when variant is 'subdraw' to add an icon indicating a submenu. By default, a right arrow icon is used when variant is 'subdraw', so this prop is only needed if you want to override that. Section after menu item content. |
-| **label** | `ReactNode` | — | Label for the group, displayed as a non-selectable heading. |
-| children | `ReactNode` | — | Items within the group (typically menu items). |
-| defaultActive | `boolean` | — | Uncontrolled default for the active/expanded state. Only used when parent Menu has variant="side". |
-| divider | `boolean` | — | Adds a divider after the group. Adds a divider after any content. If you would like to add content before the menu item, use a `<hr />` instead. |
-| element | `ElementType` | — | Custom element type for the activator (e.g. for third-party routing). Only used when parent Menu has variant="side". |
-| href | `string` | — | URL for the group activator link. Only used when parent Menu has variant="side". |
-| onActiveChange | `((active?: boolean) => void)` | — | Callback fired when the active/expanded state changes. Only used when parent Menu has variant="side". |
-| variant | `[IressMenuVariants](../../dist/components/Menu/Menu.d.ts)` | — | Variant of the menu group. - `undefined` (default): Renders inline with label as heading and children below. - `'subdraw'`: Renders as a trigger that opens a fly-over submenu containing children. - `'side'`: Renders as a numbered header with an expandable drawer containing children. |
+| Prop           | Type                                                           | Default                        | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| data-testid    | `string`                                                       | —                              | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| active         | `boolean`                                                      | —                              | Whether this header is active/expanded, revealing child drawer items. Only used when parent Menu has variant="side".                                                                                                                                                                                                                                                                               |
+| append         | `string , number , bigint , boolean , (ReactElement> & string) | (Iterable<ReactNode> & string) | ... 23 more ...`                                                                                                                                                                                                                                                                                                                                                                                   | —   | Append an element after the label. Only used when variant is 'subdraw' to add an icon indicating a submenu. By default, a right arrow icon is used when variant is 'subdraw', so this prop is only needed if you want to override that. Section after menu item content. |
+| **label**      | `ReactNode`                                                    | —                              | Label for the group, displayed as a non-selectable heading.                                                                                                                                                                                                                                                                                                                                        |
+| children       | `ReactNode`                                                    | —                              | Items within the group (typically menu items).                                                                                                                                                                                                                                                                                                                                                     |
+| defaultActive  | `boolean`                                                      | —                              | Uncontrolled default for the active/expanded state. Only used when parent Menu has variant="side".                                                                                                                                                                                                                                                                                                 |
+| divider        | `boolean`                                                      | —                              | Adds a divider after the group. Adds a divider after any content. If you would like to add content before the menu item, use a `<hr />` instead.                                                                                                                                                                                                                                                   |
+| element        | `ElementType`                                                  | —                              | Custom element type for the activator (e.g. for third-party routing). Only used when parent Menu has variant="side".                                                                                                                                                                                                                                                                               |
+| href           | `string`                                                       | —                              | URL for the group activator link. Only used when parent Menu has variant="side".                                                                                                                                                                                                                                                                                                                   |
+| onActiveChange | `((active?: boolean) => void)`                                 | —                              | Callback fired when the active/expanded state changes. Only used when parent Menu has variant="side".                                                                                                                                                                                                                                                                                              |
+| variant        | `[IressMenuVariants](../../dist/components/Menu/Menu.d.ts)`    | —                              | Variant of the menu group. - `undefined` (default): Renders inline with label as heading and children below. - `'subdraw'`: Renders as a trigger that opens a fly-over submenu containing children. - `'side'`: Renders as a numbered header with an expandable drawer containing children.                                                                                                        |
 
 📄 [Full type definition](../../dist/components/MenuGroup/MenuGroup.d.ts)
 
@@ -7514,13 +7515,13 @@ export function MenuBasic() {
 
 Most menu use cases are already covered by higher-level patterns. Use `IressMenu` directly only when these don't fit:
 
-| Need | Use instead |
-|------|-------------|
-| Action menu on a button click | [ContextualMenu](../patterns/contextual-menu.md) |
-| Filterable option list in a dropdown | [DropdownMenu](../patterns/dropdown-menu.md) |
-| Select from a list of options | [Select](../components/select.md) |
-| Sidebar navigation with sections | [SideNav](../patterns/side-nav.md) |
-| Overflow items in breadcrumbs | [Breadcrumbs](../patterns/breadcrumbs.md) |
+| Need                                 | Use instead                                      |
+| ------------------------------------ | ------------------------------------------------ |
+| Action menu on a button click        | [ContextualMenu](../patterns/contextual-menu.md) |
+| Filterable option list in a dropdown | [DropdownMenu](../patterns/dropdown-menu.md)     |
+| Select from a list of options        | [Select](../components/select.md)                |
+| Sidebar navigation with sections     | [SideNav](../patterns/side-nav.md)               |
+| Overflow items in breadcrumbs        | [Breadcrumbs](../patterns/breadcrumbs.md)        |
 
 Use raw `IressMenu` for:
 
@@ -7536,12 +7537,12 @@ Use raw `IressMenu` for:
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Set the correct `role` for the menu's purpose | Mix navigation links and action buttons in the same menu |
-| Wrap navigation menus in a `<nav>` element | Use `slot` attributes on children (legacy v4 pattern) |
-| Use `IressMenuDivider` to separate logical groups | Stack too many items without headings or dividers |
-| Use `prepend` and `append` props for icons | Place complex interactive content inside menu items |
+| ✅ Do                                             | ❌ Don't                                                 |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| Set the correct `role` for the menu's purpose     | Mix navigation links and action buttons in the same menu |
+| Wrap navigation menus in a `<nav>` element        | Use `slot` attributes on children (legacy v4 pattern)    |
+| Use `IressMenuDivider` to separate logical groups | Stack too many items without headings or dividers        |
+| Use `prepend` and `append` props for icons        | Place complex interactive content inside menu items      |
 
 ### Content guidelines
 
@@ -7746,7 +7747,7 @@ Set `fluid` to stretch the menu to its container width.
 <IressMenu fluid>
   <IressMenuItem value="1">Menu item 1</IressMenuItem>
   <IressMenuItem value="2">Menu item 2</IressMenuItem>
-</IressMenu>;
+</IressMenu>
 ```
 
 #### Layout
@@ -7811,7 +7812,7 @@ Use `noWrap` to prevent menu item text from wrapping.
   <IressMenu width="input.12" noWrap>
     <IressMenuItem>Non wrapping menu item with some text</IressMenuItem>
   </IressMenu>
-</IressInline>;
+</IressInline>
 ```
 
 #### Prepend & Append
@@ -8010,7 +8011,7 @@ export function MenuVariants() {
     <IressMenuItem>Carrot</IressMenuItem>
     <IressMenuItem>Broccoli</IressMenuItem>
   </IressMenuGroup>
-</IressMenu>;
+</IressMenu>
 ```
 
 ### Menu Item
@@ -8031,7 +8032,7 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
 #### Selected
 
 ```tsx
-<IressMenuItem selected>Menu item</IressMenuItem>;
+<IressMenuItem selected>Menu item</IressMenuItem>
 ```
 
 #### canToggle
@@ -8039,7 +8040,7 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
 ```tsx
 <IressMenuItem value={9} canToggle>
   Menu item
-</IressMenuItem>;
+</IressMenuItem>
 ```
 
 #### Prepend and append
@@ -8050,7 +8051,7 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
   append={<IressPill mode="70">New</IressPill>}
 >
   Menu item
-</IressMenuItem>;
+</IressMenuItem>
 ```
 
 #### Element (custom routing)
@@ -8093,17 +8094,16 @@ const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the menu | `getByRole('list')` by default, or `getByRole('menu')` / `getByRole('listbox')` depending on role prop | `menu` |
-| activator | A menu group activator (propagated from IressMenuGroup data-testid) | `getByRole('button', { name: '...' })` | `<menugroup-testid>__activator` |
-| subdraw | A subdraw container (propagated from IressMenuGroup data-testid) | — | `<menugroup-testid>__subdraw` |
-| subdraw trigger | A subdraw trigger item (propagated from IressMenuGroup data-testid) | — | `<menugroup-testid>__subdraw__trigger` |
-| checkbox mark | Checkbox indicator on a selectable item (propagated from IressMenuItem data-testid) | — | `<menuitem-testid>__checkbox-mark` |
-| checkbox | Checkbox on a multi-select item (propagated from IressMenuItem data-testid) | — | `<menuitem-testid>__checkbox` |
+| Part            | Description                                                                         | Recommended Query                                                                                      | Test ID                                |
+| --------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| main            | The root element of the menu                                                        | `getByRole('list')` by default, or `getByRole('menu')` / `getByRole('listbox')` depending on role prop | `menu`                                 |
+| activator       | A menu group activator (propagated from IressMenuGroup data-testid)                 | `getByRole('button', { name: '...' })`                                                                 | `<menugroup-testid>__activator`        |
+| subdraw         | A subdraw container (propagated from IressMenuGroup data-testid)                    | —                                                                                                      | `<menugroup-testid>__subdraw`          |
+| subdraw trigger | A subdraw trigger item (propagated from IressMenuGroup data-testid)                 | —                                                                                                      | `<menugroup-testid>__subdraw__trigger` |
+| checkbox mark   | Checkbox indicator on a selectable item (propagated from IressMenuItem data-testid) | —                                                                                                      | `<menuitem-testid>__checkbox-mark`     |
+| checkbox        | Checkbox on a multi-select item (propagated from IressMenuItem data-testid)         | —                                                                                                      | `<menuitem-testid>__checkbox`          |
 
 ---
 
@@ -8115,13 +8115,13 @@ const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| List role | Items navigated with `Tab`, rendered as `listitem` |
-| Menu role | Items navigated with arrow keys, rendered as `menuitem` |
-| Listbox role | Items are selectable, rendered as `option` |
-| Fluid | Menu stretches to container width |
-| Subdraw variant | Group labels open fly-over submenus on click |
+| State           | Behaviour                                               |
+| --------------- | ------------------------------------------------------- |
+| List role       | Items navigated with `Tab`, rendered as `listitem`      |
+| Menu role       | Items navigated with arrow keys, rendered as `menuitem` |
+| Listbox role    | Items are selectable, rendered as `option`              |
+| Fluid           | Menu stretches to container width                       |
+| Subdraw variant | Group labels open fly-over submenus on click            |
 
 ### Accessibility
 
@@ -8133,13 +8133,13 @@ const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Navigate items (list role) |
-| `Arrow Up` / `Arrow Down` | Navigate items (menu/listbox role) |
-| `Enter` / `Space` | Activate focused item or toggle selection |
-| `Escape` | Close subdraw menus |
-| `Home` / `End` | Jump to first/last item (menu/listbox role) |
+| Key                       | Action                                      |
+| ------------------------- | ------------------------------------------- |
+| `Tab`                     | Navigate items (list role)                  |
+| `Arrow Up` / `Arrow Down` | Navigate items (menu/listbox role)          |
+| `Enter` / `Space`         | Activate focused item or toggle selection   |
+| `Escape`                  | Close subdraw menus                         |
+| `Home` / `End`            | Jump to first/last item (menu/listbox role) |
 
 ### Edge cases
 
@@ -8169,28 +8169,28 @@ import { IressModal } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| actions | `[IressAlertButtonProps](../../dist/components/Modal/Modal.d.ts)[]` | — | Opinionated action buttons rendered in the modal footer. Each action is rendered as an `IressButton` with the modal's status automatically applied. |
-| children | `ReactNode` | — | Text to be displayed inside the modal. |
-| closeText | `string` | `Close` | Screenreader text for close button. |
-| container | `[FloatingUIContainer](../../dist/types.d.ts)` | — | The container element to render the modal into. By default, the modal will render at the end of the document body. |
-| defaultShow | `boolean` | `false` | When set to `true` the modal will be visible by default. Use for uncontrolled modals. |
-| disableBackdropClick | `no-esc`, boolean  | — | When set to `true`, users cannot exit the modal by clicking the backdrop. When set to `"no-esc"`, users also cannot exit the modal using the escape key. |
-| fixedFooter | `boolean` | — | When set to `true` the modal's footer will always be visible and fixed to the bottom of the modal. |
-| footer | `ReactNode` | — | Content to be rendered in the modal footer. If `actions` are also provided, this content will be rendered below the actions. |
-| heading | `ReactElement>, string ` | — | Sets the heading for the modal. If passed an element, it will render the element with an id, to ensure its connection to the modal. |
-| id | `string` | — | Unique ID for the modal. Use if you would like to open this modal from anywhere in your app using the `useModal` hook. |
-| noCloseButton | `boolean` | — | When set to `true`, no close button will be rendered. You must add your own closing mechanism to ensure accessibility. |
-| onShowChange | `((show: boolean) => void)` | — | Emitted when the modal has opened or closed internally. Use for controlled modals. |
-| onStatus | ((status: `close` , `initial` , `open` , `unmounted`) => void) | — | Emitted when the modal has mounted, unmounted, opened or closed. Open and close occur before animation begins. |
-| onEntered | `(() => void)` | — | Emitted when the modal has opened. |
-| onExited | `(() => void)` | — | Emitted when the modal has closed. |
-| show | `boolean` | — | When set to `true` the modal will be visible. Use for controlled modals. |
-| size | `lg`, `md` , `sm`  | — | Size of the modal: - `sm`: Small modals communicate the outcome of an irreversible action. They should be concise and straightforward, containing a single action and, in some cases, a single input field. - `md`: Medium modals provide optional supporting information to help users understand the context of a word or screen. They may contain a single action and, in some cases, a larger input such as a textarea. - `lg`: Large modals are used for more complex tasks that require multiple steps or a lot of information as well as media such as video and PDF documents. They can contain multiple actions, inputs, and supporting information.  If status is set, size can only be `sm` or `md`, and will default to `sm`. If status is not set, size can be `sm`, `md` or `lg`, and will default to `md`. |
-| static | `boolean` | — | When set to `true`, the modal will act like a static element when open. This means it will not lock scroll or focus within the modal. Note: This is used internally to display modals in Styler. It is not recommended to use this prop in your own applications. |
-| status | `ModalStatus` | — | Sets the status style of the modal with an accompanying status icon. Use status modals for communicating outcomes of actions. - `danger`: Communicates destructive or critical action outcomes. - `success`: Communicates successful completions. - `warning`: Communicates important cautions before proceeding. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop                 | Type                                                                | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------- | ------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| actions              | `[IressAlertButtonProps](../../dist/components/Modal/Modal.d.ts)[]` | —       | Opinionated action buttons rendered in the modal footer. Each action is rendered as an `IressButton` with the modal's status automatically applied.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| children             | `ReactNode`                                                         | —       | Text to be displayed inside the modal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| closeText            | `string`                                                            | `Close` | Screenreader text for close button.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| container            | `[FloatingUIContainer](../../dist/types.d.ts)`                      | —       | The container element to render the modal into. By default, the modal will render at the end of the document body.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| defaultShow          | `boolean`                                                           | `false` | When set to `true` the modal will be visible by default. Use for uncontrolled modals.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| disableBackdropClick | `no-esc`, boolean                                                   | —       | When set to `true`, users cannot exit the modal by clicking the backdrop. When set to `"no-esc"`, users also cannot exit the modal using the escape key.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| fixedFooter          | `boolean`                                                           | —       | When set to `true` the modal's footer will always be visible and fixed to the bottom of the modal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| footer               | `ReactNode`                                                         | —       | Content to be rendered in the modal footer. If `actions` are also provided, this content will be rendered below the actions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| heading              | `ReactElement>, string `                                            | —       | Sets the heading for the modal. If passed an element, it will render the element with an id, to ensure its connection to the modal.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| id                   | `string`                                                            | —       | Unique ID for the modal. Use if you would like to open this modal from anywhere in your app using the `useModal` hook.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| noCloseButton        | `boolean`                                                           | —       | When set to `true`, no close button will be rendered. You must add your own closing mechanism to ensure accessibility.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| onShowChange         | `((show: boolean) => void)`                                         | —       | Emitted when the modal has opened or closed internally. Use for controlled modals.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| onStatus             | ((status: `close` , `initial` , `open` , `unmounted`) => void)      | —       | Emitted when the modal has mounted, unmounted, opened or closed. Open and close occur before animation begins.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| onEntered            | `(() => void)`                                                      | —       | Emitted when the modal has opened.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| onExited             | `(() => void)`                                                      | —       | Emitted when the modal has closed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| show                 | `boolean`                                                           | —       | When set to `true` the modal will be visible. Use for controlled modals.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| size                 | `lg`, `md` , `sm`                                                   | —       | Size of the modal: - `sm`: Small modals communicate the outcome of an irreversible action. They should be concise and straightforward, containing a single action and, in some cases, a single input field. - `md`: Medium modals provide optional supporting information to help users understand the context of a word or screen. They may contain a single action and, in some cases, a larger input such as a textarea. - `lg`: Large modals are used for more complex tasks that require multiple steps or a lot of information as well as media such as video and PDF documents. They can contain multiple actions, inputs, and supporting information. If status is set, size can only be `sm` or `md`, and will default to `sm`. If status is not set, size can be `sm`, `md` or `lg`, and will default to `md`. |
+| static               | `boolean`                                                           | —       | When set to `true`, the modal will act like a static element when open. This means it will not lock scroll or focus within the modal. Note: This is used internally to display modals in Styler. It is not recommended to use this prop in your own applications.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| status               | `ModalStatus`                                                       | —       | Sets the status style of the modal with an accompanying status icon. Use status modals for communicating outcomes of actions. - `danger`: Communicates destructive or critical action outcomes. - `success`: Communicates successful completions. - `warning`: Communicates important cautions before proceeding.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| data-testid          | `string`                                                            | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 📄 [Full type definition](../../dist/components/Modal/Modal.d.ts)
 
@@ -8201,7 +8201,7 @@ Modals gather information, complete a subtask, or provide additional information
 ```tsx
 <IressModal footer="Footer slot" show static>
   Modal content
-</IressModal>;
+</IressModal>
 ```
 
 ## Design
@@ -8217,11 +8217,11 @@ Use modals sparingly — only when the task has a **direct relationship** to the
 
 #### Choosing a size
 
-| Size | Use case | Example |
-|------|----------|---------|
-| **Small** | Communicate the outcome of an irreversible action. Concise, single action, optionally one input field. | Terms acceptance, delete confirmation, simple acknowledgement |
-| **Medium** | Provide optional supporting information or context. May contain a single action and larger inputs like a textarea. | Help content, detailed descriptions, feedback forms |
-| **Large** | Facilitate sub-flows within a primary flow. Used when the action impacts the underlying screen but doesn't warrant a separate page. | CSV upload wizard, multi-step forms, bulk operations |
+| Size       | Use case                                                                                                                            | Example                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Small**  | Communicate the outcome of an irreversible action. Concise, single action, optionally one input field.                              | Terms acceptance, delete confirmation, simple acknowledgement |
+| **Medium** | Provide optional supporting information or context. May contain a single action and larger inputs like a textarea.                  | Help content, detailed descriptions, feedback forms           |
+| **Large**  | Facilitate sub-flows within a primary flow. Used when the action impacts the underlying screen but doesn't warrant a separate page. | CSV upload wizard, multi-step forms, bulk operations          |
 
 ### When not to use
 
@@ -8244,12 +8244,12 @@ For a full comparison of feedback components, see the [Feedback pattern](../patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                                                  | ❌ Don't                                                      |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Provide a clear way to dismiss the modal (close button, cancel action) | Remove all dismissal methods without providing an alternative |
-| Use status modals for confirmations and alerts | Use modals for transient success messages |
-| Keep modal content focused on a single task | Nest modals inside other modals |
-| Use appropriate size for the content | Use large modals for short confirmation messages |
+| Use status modals for confirmations and alerts                         | Use modals for transient success messages                     |
+| Keep modal content focused on a single task                            | Nest modals inside other modals                               |
+| Use appropriate size for the content                                   | Use large modals for short confirmation messages              |
 
 ### Content guidelines
 
@@ -8365,7 +8365,7 @@ The `heading` prop sets a heading for the modal, rendered in the header and anno
 ```tsx
 <IressModal heading="Modal heading" id={MODAL_ID}>
   Modal content goes here.
-</IressModal>;
+</IressModal>
 ```
 
 #### Footer
@@ -8997,19 +8997,18 @@ DOM until shown. Use `findByRole` when waiting for a modal to appear.
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| backdrop | The overlay backdrop (outermost element) | — | `modal__backdrop` |
-| main | The dialog element (nested inside backdrop) | `findByRole('dialog', { name: '...' })` | `modal` |
-| heading | The modal heading | `getByRole('heading', { name: '...' })` | `modal__heading` |
-| close button | The close button | `findByRole('button', { name: 'Close' })` | `modal__close-button__button` |
-| content | The modal content area | — | `modal__content` |
-| status header | The status icon header (when status is set) | — | `modal__status-header` |
-| status icon | The status icon (when status is set) | — | `modal__status-icon` |
-| footer | The modal footer | `getByText('...')` | `modal__footer` |
+| Part          | Description                                 | Recommended Query                         | Test ID                       |
+| ------------- | ------------------------------------------- | ----------------------------------------- | ----------------------------- |
+| backdrop      | The overlay backdrop (outermost element)    | —                                         | `modal__backdrop`             |
+| main          | The dialog element (nested inside backdrop) | `findByRole('dialog', { name: '...' })`   | `modal`                       |
+| heading       | The modal heading                           | `getByRole('heading', { name: '...' })`   | `modal__heading`              |
+| close button  | The close button                            | `findByRole('button', { name: 'Close' })` | `modal__close-button__button` |
+| content       | The modal content area                      | —                                         | `modal__content`              |
+| status header | The status icon header (when status is set) | —                                         | `modal__status-header`        |
+| status icon   | The status icon (when status is set)        | —                                         | `modal__status-icon`          |
+| footer        | The modal footer                            | `getByText('...')`                        | `modal__footer`               |
 
 ---
 
@@ -9023,13 +9022,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Modal is hidden until `show` is `true` or opened via `useModal` |
-| Active | Backdrop covers page, body scroll is disabled, focus is trapped inside |
-| Dismissed | Clicking backdrop, pressing Escape, or clicking close button hides the modal |
-| Fixed footer | Footer stays pinned to bottom, content scrolls above it |
-| Status | Shows contextual icon in header, restricts size to `sm`/`md` |
+| State        | Behaviour                                                                    |
+| ------------ | ---------------------------------------------------------------------------- |
+| Default      | Modal is hidden until `show` is `true` or opened via `useModal`              |
+| Active       | Backdrop covers page, body scroll is disabled, focus is trapped inside       |
+| Dismissed    | Clicking backdrop, pressing Escape, or clicking close button hides the modal |
+| Fixed footer | Footer stays pinned to bottom, content scrolls above it                      |
+| Status       | Shows contextual icon in header, restricts size to `sm`/`md`                 |
 
 ### Accessibility
 
@@ -9041,19 +9040,19 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Modal container | `dialog` | Identifies the modal as a dialog |
-| Heading | referenced via `aria-labelledby` | Provides accessible name |
+| Element         | Role                             | Description                      |
+| --------------- | -------------------------------- | -------------------------------- |
+| Modal container | `dialog`                         | Identifies the modal as a dialog |
+| Heading         | referenced via `aria-labelledby` | Provides accessible name         |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Escape` | Closes the modal (unless disabled) |
-| `Tab` | Moves focus to next focusable element within the modal |
-| `Shift+Tab` | Moves focus to previous focusable element within the modal |
-| `Enter` / `Space` | Activates focused button |
+| Key               | Action                                                     |
+| ----------------- | ---------------------------------------------------------- |
+| `Escape`          | Closes the modal (unless disabled)                         |
+| `Tab`             | Moves focus to next focusable element within the modal     |
+| `Shift+Tab`       | Moves focus to previous focusable element within the modal |
+| `Enter` / `Space` | Activates focused button                                   |
 
 ### Edge cases
 
@@ -9076,68 +9075,68 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Explore
 
-| Component | Description |
-|-----------|-------------|
-| [IressAlert](alert.md) | The root element of the alert |
-| [IressAutocomplete](autocomplete.md) | The root wrapper element (no semantic role) |
-| [IressAvatar](avatar.md) | Avatars display user identity in a circular frame, with optional badge and type indicators. |
-| [IressBreadcrumbs](../patterns/breadcrumbs.md) | Shows the current location within a navigational hierarchy. |
-| [IressButton](button.md) | The root element of the button |
-| [IressButtonGroup](button-group.md) | The root element of the button group |
-| [IressCard](card.md) | The root element of the card |
-| [IressCheckbox](checkbox.md) | The root wrapper element |
-| [IressCheckboxGroup](checkbox-group.md) | The root element of the checkbox group |
-| [IressCol](col.md) | The root element of the col |
-| [IressContainer](container.md) | The root element of the container |
-| [IressContextual Menu](../patterns/contextual-menu.md) | Displays a context-sensitive menu of actions triggered by user interaction. |
-| [IressDivider](divider.md) | The root element of the divider |
-| [IressExpander](expander.md) | The root element of the expander |
-| [IressFeedback](../patterns/feedback.md) | Displays transient feedback messages to communicate the result of an action. |
-| [IressField](field.md) | The root wrapper element (a div with no role) |
-| [IressField Group](field-group.md) | Groups related form fields together with a shared legend, description, and validation message. |
-| [IressFilter](../patterns/dropdown-menu.md) | Presents a list of actions or options revealed by a trigger button. |
-| [IressForm](../patterns/form.md) | Manages form state, validation, and submission for a group of input fields. |
-| [IressHide](hide.md) | The root element of the hide |
-| [IressIcon](icon.md) | The root element of the icon |
-| [IressImage](image.md) | The root element of the image |
-| [IressInline](inline.md) | The root element of the inline |
-| [IressInput](input.md) | The root element of the input |
-| [IressInputCurrency](input-currency.md) | The root element of the input currency |
-| [IressLabel](label.md) | The root element of the label |
-| [IressLink](link.md) | The root element of the link |
-| [IressLoading](../patterns/loading.md) | Displays a loading state to indicate content is being fetched or processed. |
-| [IressMenu](menu.md) | The root element of the menu |
-| [IressModal](modal.md) | The overlay backdrop (outermost element) |
-| [IressPanel](panel.md) | The root element of the panel |
-| [IressPill](pill.md) | The root element of the pill |
-| [IressPlaceholder](placeholder.md) | The root element of the placeholder |
-| [IressPopover](popover.md) | The root element of the popover |
-| [IressProgress](progress.md) | The root element of the progress |
-| [IressProvider](provider.md) | Application-level wrapper that provides shared context for Modal, Slideout, Toaster, Tooltip, and Popover components. |
-| [IressRadio](radio.md) | The root element of the radio |
-| [IressRadioGroup](radio-group.md) | The root element of the radio group |
-| [IressReadonly](readonly.md) | The root element of the readonly |
-| [IressRow](row.md) | The root element of the row |
-| [IressSearch & Selection](../patterns/search-selection.md) | Decision guide for choosing between Autocomplete, Select, DropdownMenu, InputPopover, and Popover. |
-| [IressSelect](select.md) | The root element of the select |
-| [IressShadow](../patterns/shadow.md) | Applies an elevated shadow effect to visually separate content layers. |
-| [IressSide Nav](../patterns/side-nav.md) | Provides a vertical navigation menu typically used in application sidebars. |
-| [IressSkeleton](skeleton.md) | The root element of the skeleton |
-| [IressSkipLink](skip-link.md) | The root element of the skip link |
-| [IressSlideout](slideout.md) | The root element of the slideout |
-| [IressSlider](slider.md) | The root element of the slider |
-| [IressSpinner](spinner.md) | The root element of the spinner. Default variant is decorative (aria-hidden); chatty variant has role= |
-| [IressStack](stack.md) | The root element of the stack |
-| [IressStyled](styled.md) | A polymorphic utility component that applies design tokens and styling props to any HTML element or custom component. |
-| [IressTable](table.md) | The root element of the table |
-| [IressTabSet](tab-set.md) | The root wrapper element (tablist is a nested child) |
-| [IressTag](tag.md) | The root element of the tag |
-| [IressTag Input](tag-input.md) | A form control that allows users to enter and manage a collection of tags via keyboard input. |
-| [IressText](text.md) | The root element of the text |
-| [IressToaster](toaster.md) | The visible toast list container (rendered inside the aria-live region) |
-| [IressToggle](toggle.md) | The root element of the toggle |
-| [IressTooltip](tooltip.md) | The root wrapper element (contains activator and tooltip) |
-| [IressValidation Message](validation-message.md) | The root element of the validation message |
+| Component                                                  | Description                                                                                                           |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [IressAlert](alert.md)                                     | The root element of the alert                                                                                         |
+| [IressAutocomplete](autocomplete.md)                       | The root wrapper element (no semantic role)                                                                           |
+| [IressAvatar](avatar.md)                                   | Avatars display user identity in a circular frame, with optional badge and type indicators.                           |
+| [IressBreadcrumbs](../patterns/breadcrumbs.md)             | Shows the current location within a navigational hierarchy.                                                           |
+| [IressButton](button.md)                                   | The root element of the button                                                                                        |
+| [IressButtonGroup](button-group.md)                        | The root element of the button group                                                                                  |
+| [IressCard](card.md)                                       | The root element of the card                                                                                          |
+| [IressCheckbox](checkbox.md)                               | The root wrapper element                                                                                              |
+| [IressCheckboxGroup](checkbox-group.md)                    | The root element of the checkbox group                                                                                |
+| [IressCol](col.md)                                         | The root element of the col                                                                                           |
+| [IressContainer](container.md)                             | The root element of the container                                                                                     |
+| [IressContextual Menu](../patterns/contextual-menu.md)     | Displays a context-sensitive menu of actions triggered by user interaction.                                           |
+| [IressDivider](divider.md)                                 | The root element of the divider                                                                                       |
+| [IressExpander](expander.md)                               | The root element of the expander                                                                                      |
+| [IressFeedback](../patterns/feedback.md)                   | Displays transient feedback messages to communicate the result of an action.                                          |
+| [IressField](field.md)                                     | The root wrapper element (a div with no role)                                                                         |
+| [IressField Group](field-group.md)                         | Groups related form fields together with a shared legend, description, and validation message.                        |
+| [IressFilter](../patterns/dropdown-menu.md)                | Presents a list of actions or options revealed by a trigger button.                                                   |
+| [IressForm](../patterns/form.md)                           | Manages form state, validation, and submission for a group of input fields.                                           |
+| [IressHide](hide.md)                                       | The root element of the hide                                                                                          |
+| [IressIcon](icon.md)                                       | The root element of the icon                                                                                          |
+| [IressImage](image.md)                                     | The root element of the image                                                                                         |
+| [IressInline](inline.md)                                   | The root element of the inline                                                                                        |
+| [IressInput](input.md)                                     | The root element of the input                                                                                         |
+| [IressInputCurrency](input-currency.md)                    | The root element of the input currency                                                                                |
+| [IressLabel](label.md)                                     | The root element of the label                                                                                         |
+| [IressLink](link.md)                                       | The root element of the link                                                                                          |
+| [IressLoading](../patterns/loading.md)                     | Displays a loading state to indicate content is being fetched or processed.                                           |
+| [IressMenu](menu.md)                                       | The root element of the menu                                                                                          |
+| [IressModal](modal.md)                                     | The overlay backdrop (outermost element)                                                                              |
+| [IressPanel](panel.md)                                     | The root element of the panel                                                                                         |
+| [IressPill](pill.md)                                       | The root element of the pill                                                                                          |
+| [IressPlaceholder](placeholder.md)                         | The root element of the placeholder                                                                                   |
+| [IressPopover](popover.md)                                 | The root element of the popover                                                                                       |
+| [IressProgress](progress.md)                               | The root element of the progress                                                                                      |
+| [IressProvider](provider.md)                               | Application-level wrapper that provides shared context for Modal, Slideout, Toaster, Tooltip, and Popover components. |
+| [IressRadio](radio.md)                                     | The root element of the radio                                                                                         |
+| [IressRadioGroup](radio-group.md)                          | The root element of the radio group                                                                                   |
+| [IressReadonly](readonly.md)                               | The root element of the readonly                                                                                      |
+| [IressRow](row.md)                                         | The root element of the row                                                                                           |
+| [IressSearch & Selection](../patterns/search-selection.md) | Decision guide for choosing between Autocomplete, Select, DropdownMenu, InputPopover, and Popover.                    |
+| [IressSelect](select.md)                                   | The root element of the select                                                                                        |
+| [IressShadow](../patterns/shadow.md)                       | Applies an elevated shadow effect to visually separate content layers.                                                |
+| [IressSide Nav](../patterns/side-nav.md)                   | Provides a vertical navigation menu typically used in application sidebars.                                           |
+| [IressSkeleton](skeleton.md)                               | The root element of the skeleton                                                                                      |
+| [IressSkipLink](skip-link.md)                              | The root element of the skip link                                                                                     |
+| [IressSlideout](slideout.md)                               | The root element of the slideout                                                                                      |
+| [IressSlider](slider.md)                                   | The root element of the slider                                                                                        |
+| [IressSpinner](spinner.md)                                 | The root element of the spinner. Default variant is decorative (aria-hidden); chatty variant has role=                |
+| [IressStack](stack.md)                                     | The root element of the stack                                                                                         |
+| [IressStyled](styled.md)                                   | A polymorphic utility component that applies design tokens and styling props to any HTML element or custom component. |
+| [IressTable](table.md)                                     | The root element of the table                                                                                         |
+| [IressTabSet](tab-set.md)                                  | The root wrapper element (tablist is a nested child)                                                                  |
+| [IressTag](tag.md)                                         | The root element of the tag                                                                                           |
+| [IressTag Input](tag-input.md)                             | A form control that allows users to enter and manage a collection of tags via keyboard input.                         |
+| [IressText](text.md)                                       | The root element of the text                                                                                          |
+| [IressToaster](toaster.md)                                 | The visible toast list container (rendered inside the aria-live region)                                               |
+| [IressToggle](toggle.md)                                   | The root element of the toggle                                                                                        |
+| [IressTooltip](tooltip.md)                                 | The root wrapper element (contains activator and tooltip)                                                             |
+| [IressValidation Message](validation-message.md)           | The root element of the validation message                                                                            |
 
 ### What are components?
 
@@ -9149,25 +9148,25 @@ so product teams can focus on business logic rather than UI plumbing.
 
 Every component page in this documentation follows the same format:
 
-| Section | What it covers |
-|---------|---------------|
-| **Design** | When to use, when not to use, do's and don'ts, content guidelines, and related patterns. |
-| **Develop** | Quick start code, prop highlights, usage examples with live Storybook embeds, and testing guidance. |
-| **Specifications** | Behaviour states, WCAG compliance, keyboard interaction, and edge cases. |
+| Section            | What it covers                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| **Design**         | When to use, when not to use, do's and don'ts, content guidelines, and related patterns.            |
+| **Develop**        | Quick start code, prop highlights, usage examples with live Storybook embeds, and testing guidance. |
+| **Specifications** | Behaviour states, WCAG compliance, keyboard interaction, and edge cases.                            |
 
 ## Component categories
 
-| Category | Components | Purpose |
-|----------|-----------|---------|
-| **Layout** | Container, Row, Col, Stack, Inline, Hide | Structure and position content on the page. |
-| **Typography** | Text, Label | Render text with correct tokens and semantic elements. |
-| **Forms** | Input, InputCurrency, Select, Checkbox, Radio, Toggle, Slider, TagInput, Field, FieldGroup, ValidationMessage | Collect and validate user input. |
-| **Actions** | Button, ButtonGroup, Link | Trigger actions or navigate. |
-| **Feedback** | Alert, Toaster, Spinner, Progress, Skeleton, Placeholder | Communicate status, loading, and errors. |
-| **Overlays** | Modal, Slideout, Popover, Tooltip | Surface content above the page. |
-| **Navigation** | Menu, TabSet, SkipLink | Move between views or sections. |
-| **Data display** | Table, Tag, Pill, Readonly, Icon, Image, Divider | Present and organise information. |
-| **Utilities** | Provider, Styled, Panel, Expander | App-level setup, style escape hatches, and content grouping. |
+| Category         | Components                                                                                                    | Purpose                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Layout**       | Container, Row, Col, Stack, Inline, Hide                                                                      | Structure and position content on the page.                  |
+| **Typography**   | Text, Label                                                                                                   | Render text with correct tokens and semantic elements.       |
+| **Forms**        | Input, InputCurrency, Select, Checkbox, Radio, Toggle, Slider, TagInput, Field, FieldGroup, ValidationMessage | Collect and validate user input.                             |
+| **Actions**      | Button, ButtonGroup, Link                                                                                     | Trigger actions or navigate.                                 |
+| **Feedback**     | Alert, Toaster, Spinner, Progress, Skeleton, Placeholder                                                      | Communicate status, loading, and errors.                     |
+| **Overlays**     | Modal, Slideout, Popover, Tooltip                                                                             | Surface content above the page.                              |
+| **Navigation**   | Menu, TabSet, SkipLink                                                                                        | Move between views or sections.                              |
+| **Data display** | Table, Tag, Pill, Readonly, Icon, Image, Divider                                                              | Present and organise information.                            |
+| **Utilities**    | Provider, Styled, Panel, Expander                                                                             | App-level setup, style escape hatches, and content grouping. |
 
 ## Choosing a component
 
@@ -9211,18 +9210,18 @@ import { IressPanel } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Main body of the card |
-| element | `div` | — | Element type to render the Card as. |
-| footer | `ReactNode` | — | Section that sticks to the bottom of the card |
-| heading | `ReactNode` | — | Heading slot. Often used for a title or description. |
-| media | `ReactNode` | — | Section (often for an image, table or chart) that appears before the heading |
-| noBorder | `boolean` | — | When set to true, the card will not have a border. This is useful to de-prioritise a card within another bordered container, such as a card within a sidebar. |
-| prepend | `ReactNode` | — | Slot to the left of card content. |
-| selected | `boolean` | — | When set to true, card appears selected. |
-| topRight | `ReactNode` | — | Slot positioned to the top right of the card, often used for an icon or action menu |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type        | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children    | `ReactNode` | —       | Main body of the card                                                                                                                                                                                                                                                                                                                                                                              |
+| element     | `div`       | —       | Element type to render the Card as.                                                                                                                                                                                                                                                                                                                                                                |
+| footer      | `ReactNode` | —       | Section that sticks to the bottom of the card                                                                                                                                                                                                                                                                                                                                                      |
+| heading     | `ReactNode` | —       | Heading slot. Often used for a title or description.                                                                                                                                                                                                                                                                                                                                               |
+| media       | `ReactNode` | —       | Section (often for an image, table or chart) that appears before the heading                                                                                                                                                                                                                                                                                                                       |
+| noBorder    | `boolean`   | —       | When set to true, the card will not have a border. This is useful to de-prioritise a card within another bordered container, such as a card within a sidebar.                                                                                                                                                                                                                                      |
+| prepend     | `ReactNode` | —       | Slot to the left of card content.                                                                                                                                                                                                                                                                                                                                                                  |
+| selected    | `boolean`   | —       | When set to true, card appears selected.                                                                                                                                                                                                                                                                                                                                                           |
+| topRight    | `ReactNode` | —       | Slot positioned to the top right of the card, often used for an icon or action menu                                                                                                                                                                                                                                                                                                                |
+| data-testid | `string`    | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Panel/Panel.d.ts)
 
@@ -9233,7 +9232,7 @@ A panel is used to group related content.
 ```tsx
 <IressPanel heading="Panel Heading">
   <p>Content goes here.</p>
-</IressPanel>;
+</IressPanel>
 ```
 
 ## Design
@@ -9278,12 +9277,11 @@ children directly:
 const panel = screen.getByTestId('my-panel');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the panel | — | `panel` |
+| Part | Description                   | Recommended Query | Test ID |
+| ---- | ----------------------------- | ----------------- | ------- |
+| main | The root element of the panel | —                 | `panel` |
 
 ---
 
@@ -9319,11 +9317,11 @@ import { IressPill } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content of the badge. |
-| mode | `10` , `20` , `30` , `40` , `50` , `60` , `70` , `80` , `90`, `danger` , `info` , `success` , `warning` , 10 , 20 , 30 , 40 , 50 , 60 , 70 , 80 , 90  | `90` | Style of the badge, based on the data colour palette (10-90) or system status colours (danger, info, success, warning). Can be a number (10-90), a string ('10'-'90'), or a system status ('danger', 'info', 'success', 'warning'). |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type                                                                                                                                                 | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children    | `ReactNode`                                                                                                                                          | —       | Content of the badge.                                                                                                                                                                                                                                                                                                                                                                              |
+| mode        | `10` , `20` , `30` , `40` , `50` , `60` , `70` , `80` , `90`, `danger` , `info` , `success` , `warning` , 10 , 20 , 30 , 40 , 50 , 60 , 70 , 80 , 90 | `90`    | Style of the badge, based on the data colour palette (10-90) or system status colours (danger, info, success, warning). Can be a number (10-90), a string ('10'-'90'), or a system status ('danger', 'info', 'success', 'warning').                                                                                                                                                                |
+| data-testid | `string`                                                                                                                                             | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Pill/Pill.d.ts)
 
@@ -9444,12 +9442,11 @@ Query pills by their text content:
 const pill = screen.getByText('Active');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the pill | `getByText('...')` | `pill` |
+| Part | Description                  | Recommended Query  | Test ID |
+| ---- | ---------------------------- | ------------------ | ------- |
+| main | The root element of the pill | `getByText('...')` | `pill`  |
 
 ---
 
@@ -9461,10 +9458,10 @@ const pill = screen.getByText('Active');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders an inline badge with text content |
-| Mode | Colour controlled by `mode` prop (data palette or status colours) |
+| State   | Behaviour                                                         |
+| ------- | ----------------------------------------------------------------- |
+| Default | Renders an inline badge with text content                         |
+| Mode    | Colour controlled by `mode` prop (data palette or status colours) |
 
 ### Accessibility
 
@@ -9492,14 +9489,14 @@ import { IressPlaceholder } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Description of the placeholder's envisioned contents. |
-| heading | `ReactNode` | — | Title for the placeholder content. |
-| height | `number, string ` | `auto` | Sets the height of the placeholder. |
-| stretch | `boolean` | — | Sets the placeholder to be full width if true. |
-| width | `number, string ` | `auto` | Sets the width of the placeholder. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type              | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children    | `ReactNode`       | —       | Description of the placeholder's envisioned contents.                                                                                                                                                                                                                                                                                                                                              |
+| heading     | `ReactNode`       | —       | Title for the placeholder content.                                                                                                                                                                                                                                                                                                                                                                 |
+| height      | `number, string ` | `auto`  | Sets the height of the placeholder.                                                                                                                                                                                                                                                                                                                                                                |
+| stretch     | `boolean`         | —       | Sets the placeholder to be full width if true.                                                                                                                                                                                                                                                                                                                                                     |
+| width       | `number, string ` | `auto`  | Sets the width of the placeholder.                                                                                                                                                                                                                                                                                                                                                                 |
+| data-testid | `string`          | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Placeholder/Placeholder.d.ts)
 
@@ -9510,7 +9507,7 @@ A placeholder is a UI element that allows you to reserve space for content that 
 ```tsx
 <IressPlaceholder heading="Placeholder" width="300" height="300">
   This should be a description of the expected content
-</IressPlaceholder>;
+</IressPlaceholder>
 ```
 
 ## Design
@@ -9557,11 +9554,10 @@ It is recommended to use placeholders that emulate the content that will be plac
 const placeholder = screen.getByTestId('my-placeholder');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                         | Recommended Query  | Test ID       |
+| ---- | ----------------------------------- | ------------------ | ------------- |
 | main | The root element of the placeholder | `getByText('...')` | `placeholder` |
 
 ---
@@ -9597,28 +9593,28 @@ import { IressPopover } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| **activator** | `ReactElement> | undefined` | — | Content for an activator element, usually an `IressButton`. |
-| align | `[FloatingUIAligns](../../dist/types.d.ts)` | `auto` | Sets the alignment of the popover relative to the activator element. |
-| children | `ReactNode` | — | The content to render within the popover. |
-| container | `[FloatingUIContainer](../../dist/types.d.ts)` | — | The container element to render the popover into. By default, the popover will render where its parent is rendered.  **Note:** If the `container` doesn’t exist when the popover is mounted, ensure you pass an element directly (not a ref) and specify null as the default value before it is set. This lets it wait for the root to be available. For example, if you reference the parent element of a popover. |
-| contentClassName | `string` | — | Class name of the popover content. @deprecated Use `contentStyle` instead. |
-| contentStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)` | `{}` | This allows you to customise the content styling specifically, which is the floating element. It accepts an object with any of the styling properties available on `IressCSSProps`, as well as `className` and `style`. |
-| defaultShow | `boolean` | — | When set to `true` the popover will be visible by default. Use for uncontrolled popovers. |
-| displayMode | `inline` , `overlay` | `overlay` | Sets the display mode of popover. |
-| fluid | `boolean` | — | Popovers can be fluid, meaning they will take up the full width of their container. |
-| focusStartIndex | `number` | — | Which index to start the focus on when the popover is opened. Only works with `type` listbox and menu. Note: The index must exist in the list of items, otherwise it will not work. |
-| matchActivatorWidth | `boolean` | — | Sets the popover to match the width of the activator. Note: This only works when `displayMode="overlay"`. |
-| offset | `OffsetOptions` | `5` | The offset of the popover from its default position. This can be a number or an object with `mainAxis` and `crossAxis` properties, which specify the offset in pixels along the main axis (the axis along which the popover is aligned) and the cross axis (the perpendicular axis). |
-| onActivated | `((e?: Event, reason?: OpenChangeReason, activeIndex?: number , null , undefined) => void) | undefined` | — | Is called when popover is activated. |
-| onDeactivated | `((e?: Event, reason?: OpenChangeReason, activeIndex?: number , null , undefined) => void) | undefined` | — | Is called when popover is deactivated. |
-| onNavigate | `((activeIndex: number , null) => void)` | — | Is called when registered popover items are navigated using arrow keys. Only works with `type` listbox and menu. |
-| show | `boolean` | — | When set to `true` the modal will be visible. Use for controlled popovers. |
-| type | `dialog` , `grid` , `listbox`, `menu` , `tree`  | — | Describes the type of content contained in the popover. |
-| virtualFocus | `boolean` | `false` | Whether the focus is virtual (using `aria-activedescendant`). Use this if you need focus to remain on the reference element (such as an input), but allow arrow keys to navigate items. Note: This is only applicable when type is set to: `listbox` or `menu`, and only works out of the box with `IressMenu` and its subcomponents. |
-| nested | `boolean` | — | Whether this popover uses nested navigation (ArrowRight to open, ArrowLeft to close). When not set, this is auto-detected based on whether the popover is inside another popover. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop                | Type                                                                                       | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| **activator**       | `ReactElement>                                                                             | undefined` | —                                                                                                                                                                                                                                                                                                                                                                                                                  | Content for an activator element, usually an `IressButton`. |
+| align               | `[FloatingUIAligns](../../dist/types.d.ts)`                                                | `auto`     | Sets the alignment of the popover relative to the activator element.                                                                                                                                                                                                                                                                                                                                               |
+| children            | `ReactNode`                                                                                | —          | The content to render within the popover.                                                                                                                                                                                                                                                                                                                                                                          |
+| container           | `[FloatingUIContainer](../../dist/types.d.ts)`                                             | —          | The container element to render the popover into. By default, the popover will render where its parent is rendered. **Note:** If the `container` doesn’t exist when the popover is mounted, ensure you pass an element directly (not a ref) and specify null as the default value before it is set. This lets it wait for the root to be available. For example, if you reference the parent element of a popover. |
+| contentClassName    | `string`                                                                                   | —          | Class name of the popover content. @deprecated Use `contentStyle` instead.                                                                                                                                                                                                                                                                                                                                         |
+| contentStyle        | `[IressCustomiseSlot](../../dist/interfaces.d.ts)`                                         | `{}`       | This allows you to customise the content styling specifically, which is the floating element. It accepts an object with any of the styling properties available on `IressCSSProps`, as well as `className` and `style`.                                                                                                                                                                                            |
+| defaultShow         | `boolean`                                                                                  | —          | When set to `true` the popover will be visible by default. Use for uncontrolled popovers.                                                                                                                                                                                                                                                                                                                          |
+| displayMode         | `inline` , `overlay`                                                                       | `overlay`  | Sets the display mode of popover.                                                                                                                                                                                                                                                                                                                                                                                  |
+| fluid               | `boolean`                                                                                  | —          | Popovers can be fluid, meaning they will take up the full width of their container.                                                                                                                                                                                                                                                                                                                                |
+| focusStartIndex     | `number`                                                                                   | —          | Which index to start the focus on when the popover is opened. Only works with `type` listbox and menu. Note: The index must exist in the list of items, otherwise it will not work.                                                                                                                                                                                                                                |
+| matchActivatorWidth | `boolean`                                                                                  | —          | Sets the popover to match the width of the activator. Note: This only works when `displayMode="overlay"`.                                                                                                                                                                                                                                                                                                          |
+| offset              | `OffsetOptions`                                                                            | `5`        | The offset of the popover from its default position. This can be a number or an object with `mainAxis` and `crossAxis` properties, which specify the offset in pixels along the main axis (the axis along which the popover is aligned) and the cross axis (the perpendicular axis).                                                                                                                               |
+| onActivated         | `((e?: Event, reason?: OpenChangeReason, activeIndex?: number , null , undefined) => void) | undefined` | —                                                                                                                                                                                                                                                                                                                                                                                                                  | Is called when popover is activated.                        |
+| onDeactivated       | `((e?: Event, reason?: OpenChangeReason, activeIndex?: number , null , undefined) => void) | undefined` | —                                                                                                                                                                                                                                                                                                                                                                                                                  | Is called when popover is deactivated.                      |
+| onNavigate          | `((activeIndex: number , null) => void)`                                                   | —          | Is called when registered popover items are navigated using arrow keys. Only works with `type` listbox and menu.                                                                                                                                                                                                                                                                                                   |
+| show                | `boolean`                                                                                  | —          | When set to `true` the modal will be visible. Use for controlled popovers.                                                                                                                                                                                                                                                                                                                                         |
+| type                | `dialog` , `grid` , `listbox`, `menu` , `tree`                                             | —          | Describes the type of content contained in the popover.                                                                                                                                                                                                                                                                                                                                                            |
+| virtualFocus        | `boolean`                                                                                  | `false`    | Whether the focus is virtual (using `aria-activedescendant`). Use this if you need focus to remain on the reference element (such as an input), but allow arrow keys to navigate items. Note: This is only applicable when type is set to: `listbox` or `menu`, and only works out of the box with `IressMenu` and its subcomponents.                                                                              |
+| nested              | `boolean`                                                                                  | —          | Whether this popover uses nested navigation (ArrowRight to open, ArrowLeft to close). When not set, this is auto-detected based on whether the popover is inside another popover.                                                                                                                                                                                                                                  |
+| data-testid         | `string`                                                                                   | —          | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid                 |
 
 📄 [Full type definition](../../dist/components/Popover/Popover.d.ts)
 
@@ -9629,7 +9625,7 @@ A popover is a panel that is toggled on/off by an activator button or text input
 ```tsx
 <IressPopover activator={<IressButton>Toggle popover</IressButton>}>
   <p>Content goes here.</p>
-</IressPopover>;
+</IressPopover>
 ```
 
 ## Design
@@ -9638,14 +9634,14 @@ A popover is a panel that is toggled on/off by an activator button or text input
 
 Most popover use cases are already covered by higher-level components. Use `IressPopover` directly only when none of these fit:
 
-| Need | Use instead |
-|------|-------------|
+| Need                    | Use instead                                      |
+| ----------------------- | ------------------------------------------------ |
 | Action menu on a button | [ContextualMenu](../patterns/contextual-menu.md) |
-| Filterable dropdown | [DropdownMenu](../patterns/dropdown-menu.md) |
-| Select from options | [Select](../components/select.md) |
-| Search with suggestions | [Autocomplete](../components/autocomplete.md) |
-| Overflow navigation | [Breadcrumbs](../patterns/breadcrumbs.md) |
-| Brief hover hint | [Tooltip](../components/tooltip.md) |
+| Filterable dropdown     | [DropdownMenu](../patterns/dropdown-menu.md)     |
+| Select from options     | [Select](../components/select.md)                |
+| Search with suggestions | [Autocomplete](../components/autocomplete.md)    |
+| Overflow navigation     | [Breadcrumbs](../patterns/breadcrumbs.md)        |
+| Brief hover hint        | [Tooltip](../components/tooltip.md)              |
 
 Use raw `IressPopover` for **custom floating content** that doesn't fit the patterns above (e.g. colour pickers, date pickers, custom filter panels).
 
@@ -9657,11 +9653,11 @@ Use raw `IressPopover` for **custom floating content** that doesn't fit the patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep popover content focused and concise | Put complex multi-step forms inside a popover |
-| Use an `IressButton` as the activator | Use non-interactive elements as activators |
-| Allow the popover to close on outside click | Prevent all dismissal methods without clear reason |
+| ✅ Do                                                         | ❌ Don't                                              |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| Keep popover content focused and concise                      | Put complex multi-step forms inside a popover         |
+| Use an `IressButton` as the activator                         | Use non-interactive elements as activators            |
+| Allow the popover to close on outside click                   | Prevent all dismissal methods without clear reason    |
 | Consider mobile viewports — popovers reposition automatically | Assume a fixed position will work on all screen sizes |
 
 ### Content guidelines
@@ -9704,7 +9700,7 @@ The `activator` prop is required. It is the element used to trigger the popover,
 ```tsx
 <IressPopover activator={<IressButton>Toggle popover</IressButton>}>
   <p>Content goes here.</p>
-</IressPopover>;
+</IressPopover>
 ```
 
 #### The `show` property
@@ -9817,7 +9813,7 @@ The popover panel can be aligned in one of 12 positions relative to the activato
       />
     </IressInline>
   </IressStack>
-</div>;
+</div>
 ```
 
 #### Width
@@ -9830,7 +9826,7 @@ Set a custom width when content needs more space than the theme default.
   contentStyle={{ style: { maxWidth: '30rem' } }}
 >
   details
-</IressPopover>;
+</IressPopover>
 ```
 
 #### Overflow
@@ -9854,7 +9850,7 @@ By default popovers grow in height based on content. Use `maxHeight` and `overfl
   >
     paragraph
   </IressPopover>
-</IressInline>;
+</IressInline>
 ```
 
 #### Container
@@ -9954,7 +9950,7 @@ A popover triggered by input changes. The `minLength` prop specifies the minimum
 ```tsx
 <IressInputPopover activator={<IressInput />} container={document.body}>
   basic
-</IressInputPopover>;
+</IressInputPopover>
 ```
 
 #### With menus
@@ -10009,14 +10005,13 @@ expect(screen.getByText('Popover content')).toBeVisible();
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-popover--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the popover | — | `popover` |
-| activator | The popover trigger element | `getByRole('button')` | `popover__activator` |
-| content | The popover content panel | — | `popover__content` |
+| Part      | Description                     | Recommended Query     | Test ID              |
+| --------- | ------------------------------- | --------------------- | -------------------- |
+| main      | The root element of the popover | —                     | `popover`            |
+| activator | The popover trigger element     | `getByRole('button')` | `popover__activator` |
+| content   | The popover content panel       | —                     | `popover__content`   |
 
 ---
 
@@ -10030,13 +10025,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Closed | Popover panel is hidden |
-| Opened | Panel appears positioned relative to activator, focus moves to content |
-| Activator pressed while open | Popover closes |
-| Focus lost | Popover closes when panel loses focus |
-| Input popover | Opens when input meets `minLength`, uses virtual focus |
+| State                        | Behaviour                                                              |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Closed                       | Popover panel is hidden                                                |
+| Opened                       | Panel appears positioned relative to activator, focus moves to content |
+| Activator pressed while open | Popover closes                                                         |
+| Focus lost                   | Popover closes when panel loses focus                                  |
+| Input popover                | Opens when input meets `minLength`, uses virtual focus                 |
 
 ### Accessibility
 
@@ -10048,20 +10043,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA attributes:**
 
-| Element | Attribute | Description |
-|---------|-----------|-------------|
-| Activator | `aria-expanded` | Indicates whether the popover is open |
-| Activator | `aria-controls` | References the popover content panel |
-| Content (input popover) | `aria-activedescendant` | Points to the virtually focused item |
+| Element                 | Attribute               | Description                           |
+| ----------------------- | ----------------------- | ------------------------------------- |
+| Activator               | `aria-expanded`         | Indicates whether the popover is open |
+| Activator               | `aria-controls`         | References the popover content panel  |
+| Content (input popover) | `aria-activedescendant` | Points to the virtually focused item  |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Opens/closes the popover via the activator |
-| `Escape` | Closes the popover |
-| `Tab` | Moves focus through focusable content inside the popover |
-| `ArrowDown` / `ArrowUp` | Navigates items in menu/listbox popovers |
+| Key                     | Action                                                   |
+| ----------------------- | -------------------------------------------------------- |
+| `Enter` / `Space`       | Opens/closes the popover via the activator               |
+| `Escape`                | Closes the popover                                       |
+| `Tab`                   | Moves focus through focusable content inside the popover |
+| `ArrowDown` / `ArrowUp` | Navigates items in menu/listbox popovers                 |
 
 ### Edge cases
 
@@ -10162,7 +10157,6 @@ export function PopoverWithListbox() {
 }
 ```
 
-
 ---
 
 # Progress
@@ -10184,14 +10178,14 @@ import { IressProgress } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| backgroundImage | `string` | — | A background image URL to be used as the background of the progress bar. |
-| borderRadius | `RadiusToken` | — | The **`border-radius`** CSS property rounds the corners of an element's outer border edge using the radius tokens in the design system. @see https://developer.mozilla.org/docs/Web/CSS/border-radius |
-| min | `number` | `0` | The minimum value of the progress indicator. If `min` is set, the progress indicator will render as a `<meter />` element instead of a `<progress />` element, thereby changing its role to `meter` instead of `progressbar`. |
-| sectionTitle | `string` | `Progress is {{current}} of {{max}}` | The text that is announced by the screen reader. Should contain a description of the section the progress is being measured for. You can use {{current}} and {{max}} as string replacers for the current value and maximum value respectively. |
-| value | `number` | `0` | The current value of the progress indicator. |
+| Prop            | Type          | Default                              | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid     | `string`      | —                                    | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| backgroundImage | `string`      | —                                    | A background image URL to be used as the background of the progress bar.                                                                                                                                                                                                                                                                                                                           |
+| borderRadius    | `RadiusToken` | —                                    | The **`border-radius`** CSS property rounds the corners of an element's outer border edge using the radius tokens in the design system. @see https://developer.mozilla.org/docs/Web/CSS/border-radius                                                                                                                                                                                              |
+| min             | `number`      | `0`                                  | The minimum value of the progress indicator. If `min` is set, the progress indicator will render as a `<meter />` element instead of a `<progress />` element, thereby changing its role to `meter` instead of `progressbar`.                                                                                                                                                                      |
+| sectionTitle    | `string`      | `Progress is {{current}} of {{max}}` | The text that is announced by the screen reader. Should contain a description of the section the progress is being measured for. You can use {{current}} and {{max}} as string replacers for the current value and maximum value respectively.                                                                                                                                                     |
+| value           | `number`      | `0`                                  | The current value of the progress indicator.                                                                                                                                                                                                                                                                                                                                                       |
 
 📄 [Full type definition](../../dist/components/Progress/Progress.d.ts)
 
@@ -10200,7 +10194,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 A progress component is used to indicate to a user the completion of a set of tasks or a process.
 
 ```tsx
-<IressProgress min={10} max={30} value={20} />;
+<IressProgress min={10} max={30} value={20} />
 ```
 
 ## Design
@@ -10221,11 +10215,11 @@ A progress component is used to indicate to a user the completion of a set of ta
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Set `min` and `max` to match your data range | Leave default 0–100 when your values differ |
-| Use `sectionTitle` with tokens for screen readers | Display a progress bar without context for the user |
-| Update progress in meaningful increments | Animate progress too frequently (causes layout thrashing) |
+| ✅ Do                                             | ❌ Don't                                                  |
+| ------------------------------------------------- | --------------------------------------------------------- |
+| Set `min` and `max` to match your data range      | Leave default 0–100 when your values differ               |
+| Use `sectionTitle` with tokens for screen readers | Display a progress bar without context for the user       |
+| Update progress in meaningful increments          | Animate progress too frequently (causes layout thrashing) |
 
 ### Content guidelines
 
@@ -10321,11 +10315,10 @@ const progress = screen.getByRole('progressbar');
 expect(progress).toHaveValue(75);
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                      | Recommended Query                                                                                    | Test ID    |
+| ---- | -------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------- |
 | main | The root element of the progress | `getByRole('meter')` when min, max, and value are all provided, otherwise `getByRole('progressbar')` | `progress` |
 
 ---
@@ -10340,12 +10333,12 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders a horizontal bar filled to the calculated percentage |
-| Value below min | Clamped to `min` value |
-| Value above max | Clamped to `max` value |
-| With section title | Assistive technologies announce contextual progress message |
+| State              | Behaviour                                                    |
+| ------------------ | ------------------------------------------------------------ |
+| Default            | Renders a horizontal bar filled to the calculated percentage |
+| Value below min    | Clamped to `min` value                                       |
+| Value above max    | Clamped to `max` value                                       |
+| With section title | Assistive technologies announce contextual progress message  |
 
 ### Accessibility
 
@@ -10393,17 +10386,17 @@ import { IressProvider } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | The contents of your application, and/or the components which will be calling slideouts, modals and toasts. |
-| container | `[FloatingUIContainer](../../dist/types.d.ts)` | — | Container to render modals, slideouts and toasts into. If not provided, will render into the body of the document.  **Note:** This does not affect popovers. Use `popoverContainer` to set a shared container for all nested popovers. |
-| noIconProvider | `boolean` | `false` | Disable the built-in IconProvider. When true, no IconProvider is rendered, allowing you to provide your own icon loading mechanism (e.g. hiding the app until the Material Symbols font is fully loaded). |
-| noSubsetting | `boolean` | `false` | Disable automatic font subsetting via Google Fonts CDN When false, only icons actually used in the component tree are loaded When true, the full Material Symbols font is loaded Ignored when `noIconProvider` is true. |
-| noDefaultFont | `boolean` | — | If you don't want to load the default Iress font from the CDN, set this to true. |
-| popoverContainer | `container` , [FloatingUIContainer](../../dist/types.d.ts) | — | Container to render popovers into. By default, popovers render where their parent is rendered (no portal).  Set to `"container"` to reuse the same container as the `container` prop (useful when you want modals, slideouts, toasts **and** popovers in the same DOM node).  Individual popovers can still override this by setting their own `container` prop. |
-| zIndexOffset | `number` | — | A value added to every IDS z-index layer via `calc()`. Use this when your application has a navigation element with a high z-index and IDS overlays (modal, slideout, toast) appear behind it. @example // Navbar sits at z-index 995 — shift IDS layers above it: <IressProvider zIndexOffset={1000}>...</IressProvider> // Modal → 1400, Toast → 1500, Tooltip → 1600 |
-| toasterOffset | `string` | — | Offsets the toaster from the viewport edge (block axis). Useful when a fixed navbar would overlap the toaster. Accepts any valid CSS length value (e.g. `'60px'`, `'4rem'`). @example <IressProvider toasterOffset="60px">...</IressProvider> |
-| position | `bottom-center` , `bottom-end` , `bottom-start` , `top-center`, `top-end` , `top-start`  | `top-end` | The position on the screen where the toast will appear. |
+| Prop             | Type                                                                                    | Default   | Description                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children         | `ReactNode`                                                                             | —         | The contents of your application, and/or the components which will be calling slideouts, modals and toasts.                                                                                                                                                                                                                                                             |
+| container        | `[FloatingUIContainer](../../dist/types.d.ts)`                                          | —         | Container to render modals, slideouts and toasts into. If not provided, will render into the body of the document. **Note:** This does not affect popovers. Use `popoverContainer` to set a shared container for all nested popovers.                                                                                                                                   |
+| noIconProvider   | `boolean`                                                                               | `false`   | Disable the built-in IconProvider. When true, no IconProvider is rendered, allowing you to provide your own icon loading mechanism (e.g. hiding the app until the Material Symbols font is fully loaded).                                                                                                                                                               |
+| noSubsetting     | `boolean`                                                                               | `false`   | Disable automatic font subsetting via Google Fonts CDN When false, only icons actually used in the component tree are loaded When true, the full Material Symbols font is loaded Ignored when `noIconProvider` is true.                                                                                                                                                 |
+| noDefaultFont    | `boolean`                                                                               | —         | If you don't want to load the default Iress font from the CDN, set this to true.                                                                                                                                                                                                                                                                                        |
+| popoverContainer | `container` , [FloatingUIContainer](../../dist/types.d.ts)                              | —         | Container to render popovers into. By default, popovers render where their parent is rendered (no portal). Set to `"container"` to reuse the same container as the `container` prop (useful when you want modals, slideouts, toasts **and** popovers in the same DOM node). Individual popovers can still override this by setting their own `container` prop.          |
+| zIndexOffset     | `number`                                                                                | —         | A value added to every IDS z-index layer via `calc()`. Use this when your application has a navigation element with a high z-index and IDS overlays (modal, slideout, toast) appear behind it. @example // Navbar sits at z-index 995 — shift IDS layers above it: <IressProvider zIndexOffset={1000}>...</IressProvider> // Modal → 1400, Toast → 1500, Tooltip → 1600 |
+| toasterOffset    | `string`                                                                                | —         | Offsets the toaster from the viewport edge (block axis). Useful when a fixed navbar would overlap the toaster. Accepts any valid CSS length value (e.g. `'60px'`, `'4rem'`). @example <IressProvider toasterOffset="60px">...</IressProvider>                                                                                                                           |
+| position         | `bottom-center` , `bottom-end` , `bottom-start` , `top-center`, `top-end` , `top-start` | `top-end` | The position on the screen where the toast will appear.                                                                                                                                                                                                                                                                                                                 |
 
 📄 [Full type definition](../../dist/components/Provider/Provider.d.ts)
 
@@ -10540,17 +10533,17 @@ import { IressRadioGroup } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content of the radio group, usually multiple `IressRadio` components. |
-| layout | `'block' , 'inline' , 'inlineEqualWidth', 'inlineFlex' , 'stack' ` | `'stack'` | Sets which of the block / inline layout options apply. |
-| name | `string` | — | Name to be applied to all radios in the group. |
-| onChange | `(e: ChangeEvent<HTMLInputElement>, value?: T) => void` | — | Called when a user selects one of its children radio buttons. If you pass in a non-string value, you can access it using the second parameter of the function. |
-| required | `boolean` | — | When true, marks the field as required |
-| defaultValue | `T` | — | Initial value of radio group when in uncontrolled mode. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders a readOnly radio group. |
-| value | `T` | — | Value of radio group when in controlled mode. |
-| variant | `CheckboxVariants` | — | The visual variant of the radios in the group. This is passed down to child radios, but can be overridden at the individual radio level. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default radio style. |
+| Prop         | Type                                                               | Default   | Description                                                                                                                                                                                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children     | `ReactNode`                                                        | —         | Content of the radio group, usually multiple `IressRadio` components.                                                                                                                                                                                                                                                         |
+| layout       | `'block' , 'inline' , 'inlineEqualWidth', 'inlineFlex' , 'stack' ` | `'stack'` | Sets which of the block / inline layout options apply.                                                                                                                                                                                                                                                                        |
+| name         | `string`                                                           | —         | Name to be applied to all radios in the group.                                                                                                                                                                                                                                                                                |
+| onChange     | `(e: ChangeEvent<HTMLInputElement>, value?: T) => void`            | —         | Called when a user selects one of its children radio buttons. If you pass in a non-string value, you can access it using the second parameter of the function.                                                                                                                                                                |
+| required     | `boolean`                                                          | —         | When true, marks the field as required                                                                                                                                                                                                                                                                                        |
+| defaultValue | `T`                                                                | —         | Initial value of radio group when in uncontrolled mode.                                                                                                                                                                                                                                                                       |
+| readOnly     | `[FormControlReadOnly](../../dist/types.d.ts)`                     | —         | Renders a readOnly radio group.                                                                                                                                                                                                                                                                                               |
+| value        | `T`                                                                | —         | Value of radio group when in controlled mode.                                                                                                                                                                                                                                                                                 |
+| variant      | `CheckboxVariants`                                                 | —         | The visual variant of the radios in the group. This is passed down to child radios, but can be overridden at the individual radio level. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default radio style. |
 
 📄 [Full type definition](../../dist/components/RadioGroup/RadioGroup.d.ts)
 
@@ -10564,7 +10557,7 @@ A radio group is a group of radio buttons that allows the user to select one opt
   <IressRadio value="newspaper">Newspaper</IressRadio>
   <IressRadio value="friend">Friend</IressRadio>
   <IressRadio value="other">Other</IressRadio>
-</IressRadioGroup>;
+</IressRadioGroup>
 ```
 
 ## Design
@@ -10620,7 +10613,7 @@ Individual radio buttons can be passed directly into `IressRadioGroup`.
   <IressRadio value="newspaper">Newspaper</IressRadio>
   <IressRadio value="friend">Friend</IressRadio>
   <IressRadio value="other">Other</IressRadio>
-</IressRadioGroup>;
+</IressRadioGroup>
 ```
 
 #### Selection
@@ -10635,7 +10628,7 @@ The default checked state of the radio children should always be set using the `
   <IressRadio value="newspaper">Newspaper</IressRadio>
   <IressRadio value="friend">Friend</IressRadio>
   <IressRadio value="other">Other</IressRadio>
-</IressRadioGroup>;
+</IressRadioGroup>
 ```
 
 #### Layout
@@ -10650,8 +10643,8 @@ The layout prop controls how the radio group is displayed and can have three bas
 
 > **Note:**
 >
-> If using any of the inline* props within a `Field` component, the `Field` also
->   needs the inline prop to be set for the inline layouts to take effect.
+> If using any of the inline\* props within a `Field` component, the `Field` also
+> needs the inline prop to be set for the inline layouts to take effect.
 
 ```tsx
 import {
@@ -10731,7 +10724,7 @@ When `hiddenRadio` is enabled, the label will have no padding. Padding can be ad
     layout="inline"
     variant="card"
   />
-</IressField>;
+</IressField>
 ```
 
 #### Laying out custom radio buttons
@@ -10767,7 +10760,7 @@ The example below uses CSS grid to give us evenly spaced / sized radio buttons, 
       {children}
     </div>
   </IressRadioGroup>
-</IressField>;
+</IressField>
 ```
 
 #### Read only
@@ -10782,7 +10775,7 @@ It is understandable that this may not be the desired behavior for all use cases
   <IressRadio value="newspaper">Newspaper</IressRadio>
   <IressRadio value="friend">Friend</IressRadio>
   <IressRadio value="other">Other</IressRadio>
-</IressRadioGroup>;
+</IressRadioGroup>
 ```
 
 #### Touch
@@ -10795,7 +10788,7 @@ The `touch` prop adds the button-like border and padding to radio.
   <IressRadio value="newspaper">Newspaper</IressRadio>
   <IressRadio value="friend">Friend</IressRadio>
   <IressRadio value="other">Other</IressRadio>
-</IressRadioGroup>;
+</IressRadioGroup>
 ```
 
 ### Testing
@@ -10836,11 +10829,10 @@ await user.click(yes);
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                         | Recommended Query         | Test ID       |
+| ---- | ----------------------------------- | ------------------------- | ------------- |
 | main | The root element of the radio group | `getByRole('radiogroup')` | `radio-group` |
 
 ---
@@ -10853,11 +10845,11 @@ await user.click(yes);
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Single-select, stack layout |
+| State     | Behaviour                                               |
+| --------- | ------------------------------------------------------- |
+| Default   | Single-select, stack layout                             |
 | Read only | Only renders the selected option as text + hidden input |
-| Touch | Adds button-like border and padding |
+| Touch     | Adds button-like border and padding                     |
 
 ### Accessibility
 
@@ -10867,12 +10859,12 @@ await user.click(yes);
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus into/out of the radio group |
-| `Arrow Up/Down` | Moves selection between radio options (stack layout) |
+| Key                | Action                                                |
+| ------------------ | ----------------------------------------------------- |
+| `Tab`              | Moves focus into/out of the radio group               |
+| `Arrow Up/Down`    | Moves selection between radio options (stack layout)  |
 | `Arrow Left/Right` | Moves selection between radio options (inline layout) |
-| `Space` | Selects the focused radio (if not already selected) |
+| `Space`            | Selects the focused radio (if not already selected)   |
 
 ---
 
@@ -10896,18 +10888,18 @@ import { IressRadio } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| checked | `boolean` | — | Sets the checked state of the radio. If it is within a radio group, it will be overridden by the radio group's value and whether it matches this radio's value. |
-| children | `ReactNode` | — | Label of the radio |
-| heading | `ReactNode` | — | Sets the heading for the radio when using the `card` variant |
-| name | `string` | — | Sets the name attribute on the radio input. If it is within a radio group, it will be overridden with the radio group's name. |
-| onChange | `((e: ChangeEvent<HTMLInputElement, Element>, value?: T) => void)` | — | Handles the onChange event of the radio input. If you pass in a non-string value, you can access it using the second parameter of the function. |
-| required | `boolean` | — | If `true`, the radio is a required field and will be validated as such. If it is within a radio group, it will be overridden with the radio group's required state. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the radio as read-only. Use `'locked'` when the value is read-only because of permissions. |
-| value | `T` | — | The value which is submitted with the form data when this radio button is checked. To set this radio as checked by default, use the `checked` property. |
-| variant | `[IressCheckboxVariants](../../dist/components/Checkbox/Checkbox.d.ts)` | — | The visual variant of the radio. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default radio style. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type                                                                    | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| checked     | `boolean`                                                               | —       | Sets the checked state of the radio. If it is within a radio group, it will be overridden by the radio group's value and whether it matches this radio's value.                                                                                                                                                                                                                                    |
+| children    | `ReactNode`                                                             | —       | Label of the radio                                                                                                                                                                                                                                                                                                                                                                                 |
+| heading     | `ReactNode`                                                             | —       | Sets the heading for the radio when using the `card` variant                                                                                                                                                                                                                                                                                                                                       |
+| name        | `string`                                                                | —       | Sets the name attribute on the radio input. If it is within a radio group, it will be overridden with the radio group's name.                                                                                                                                                                                                                                                                      |
+| onChange    | `((e: ChangeEvent<HTMLInputElement, Element>, value?: T) => void)`      | —       | Handles the onChange event of the radio input. If you pass in a non-string value, you can access it using the second parameter of the function.                                                                                                                                                                                                                                                    |
+| required    | `boolean`                                                               | —       | If `true`, the radio is a required field and will be validated as such. If it is within a radio group, it will be overridden with the radio group's required state.                                                                                                                                                                                                                                |
+| readOnly    | `[FormControlReadOnly](../../dist/types.d.ts)`                          | —       | Renders the radio as read-only. Use `'locked'` when the value is read-only because of permissions.                                                                                                                                                                                                                                                                                                 |
+| value       | `T`                                                                     | —       | The value which is submitted with the form data when this radio button is checked. To set this radio as checked by default, use the `checked` property.                                                                                                                                                                                                                                            |
+| variant     | `[IressCheckboxVariants](../../dist/components/Checkbox/Checkbox.d.ts)` | —       | The visual variant of the radio. - `card`: Provides a larger, card-like style with a heading slot. - `touch`: Provides a larger, button-like style, great for mobile devices. - `undefined`: The default radio style.                                                                                                                                                                              |
+| data-testid | `string`                                                                | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Radio/Radio.d.ts)
 
@@ -10916,7 +10908,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 A radio is a single option presented with a radio button. It is used to select a single option from multiple options. It is typically used in an IressRadioGroup.
 
 ```tsx
-<IressRadio checked>Checked radio button</IressRadio>;
+<IressRadio checked>Checked radio button</IressRadio>
 ```
 
 ## Design
@@ -10957,7 +10949,7 @@ You can set the radio to `checked` by default. This is useful when you want to p
 **Note:** If you are using an `IressRadioGroup`, you should use the `value` prop on the `IressRadioGroup` to set the checked state of its `<IressRadio />` children, as the `checked` prop will be ignored.
 
 ```tsx
-<IressRadio checked>Checked radio button</IressRadio>;
+<IressRadio checked>Checked radio button</IressRadio>
 ```
 
 #### Read only
@@ -11031,14 +11023,13 @@ const yes = within(group).getByRole('radio', { name: 'Yes' });
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radio--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the radio | — | `radio` |
-| input | The underlying radio input element | `getByRole('radio', { name: '...' })` | `radio__input` |
-| radioMark | The visual radio indicator | — | `radio__radioMark` |
+| Part      | Description                        | Recommended Query                     | Test ID            |
+| --------- | ---------------------------------- | ------------------------------------- | ------------------ |
+| main      | The root element of the radio      | —                                     | `radio`            |
+| input     | The underlying radio input element | `getByRole('radio', { name: '...' })` | `radio__input`     |
+| radioMark | The visual radio indicator         | —                                     | `radio__radioMark` |
 
 ---
 
@@ -11050,12 +11041,12 @@ const yes = within(group).getByRole('radio', { name: 'Yes' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Unchecked radio with label |
-| Checked | Radio indicator filled |
+| State     | Behaviour                                          |
+| --------- | -------------------------------------------------- |
+| Default   | Unchecked radio with label                         |
+| Checked   | Radio indicator filled                             |
 | Read only | Only renders if checked; otherwise renders nothing |
-| Variants | `card` adds border; `touch` adds border + padding |
+| Variants  | `card` adds border; `touch` adds border + padding  |
 
 ### Accessibility
 
@@ -11064,9 +11055,9 @@ const yes = within(group).getByRole('radio', { name: 'Yes' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Space` | Selects the radio if not already selected |
+| Key          | Action                                        |
+| ------------ | --------------------------------------------- |
+| `Space`      | Selects the radio if not already selected     |
 | `Arrow keys` | Moves between radios when inside a RadioGroup |
 
 ---
@@ -11090,21 +11081,21 @@ import { IressReadonly } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | The formatted value. If not provided, the value will be displayed. |
-| inline | `boolean` | — | Make prepend/append element closer to the input content. |
-| variant | `[FormControlReadOnly](../../dist/types.d.ts)` | — | The readonly variant. - `'locked'`: Applies disabled-like styling (greyed out, `not-allowed`   cursor). The value is still submitted via a hidden input. |
-| actions | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | — | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead. |
-| width | `any` | — | The width of the input. |
-| defaultValue | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the input. Can be a string or a number. Use for uncontrolled inputs. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| value | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the input. Can be a string or a number. Use for controlled inputs. |
-| append | `ReactNode` | — | Content to append to the input field, usually a button or icon. |
-| loading | `boolean, string ` | — | The loading states of the input field. If provided a string, will use that text as the loading message. |
-| prepend | `ReactNode` | — | Content to prepended to the input field, usually an icon. |
-| alignRight | `boolean` | `false` | Set input content align to right, useful for numeric inputs. |
-| formatter | `((value?: T) => string | number)` | — | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
+| Prop         | Type                                                                         | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------ | ---------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children     | `ReactNode`                                                                  | —          | The formatted value. If not provided, the value will be displayed.                                                                                                                                                                                                                                                                                                                                 |
+| inline       | `boolean`                                                                    | —          | Make prepend/append element closer to the input content.                                                                                                                                                                                                                                                                                                                                           |
+| variant      | `[FormControlReadOnly](../../dist/types.d.ts)`                               | —          | The readonly variant. - `'locked'`: Applies disabled-like styling (greyed out, `not-allowed` cursor). The value is still submitted via a hidden input.                                                                                                                                                                                                                                             |
+| actions      | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | —                                                                                                                                                                                                                                                                                                                                                                                                  | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead.                               |
+| width        | `any`                                                                        | —          | The width of the input.                                                                                                                                                                                                                                                                                                                                                                            |
+| defaultValue | `[FormControlValue](../../dist/types.d.ts)`                                  | —          | The value of the input. Can be a string or a number. Use for uncontrolled inputs.                                                                                                                                                                                                                                                                                                                  |
+| data-testid  | `string`                                                                     | —          | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| value        | `[FormControlValue](../../dist/types.d.ts)`                                  | —          | The value of the input. Can be a string or a number. Use for controlled inputs.                                                                                                                                                                                                                                                                                                                    |
+| append       | `ReactNode`                                                                  | —          | Content to append to the input field, usually a button or icon.                                                                                                                                                                                                                                                                                                                                    |
+| loading      | `boolean, string `                                                           | —          | The loading states of the input field. If provided a string, will use that text as the loading message.                                                                                                                                                                                                                                                                                            |
+| prepend      | `ReactNode`                                                                  | —          | Content to prepended to the input field, usually an icon.                                                                                                                                                                                                                                                                                                                                          |
+| alignRight   | `boolean`                                                                    | `false`    | Set input content align to right, useful for numeric inputs.                                                                                                                                                                                                                                                                                                                                       |
+| formatter    | `((value?: T) => string                                                      | number)`   | —                                                                                                                                                                                                                                                                                                                                                                                                  | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
 
 📄 [Full type definition](../../dist/components/Readonly/Readonly.d.ts)
 
@@ -11117,7 +11108,7 @@ Readonly displays a value that cannot be edited by the user. It renders a hidden
   <IressInline verticalAlign="middle" gap="sm">
     <IressIcon name="flag" /> Australia
   </IressInline>
-</IressReadonly>;
+</IressReadonly>
 ```
 
 ## Design
@@ -11137,11 +11128,11 @@ Readonly displays a value that cannot be edited by the user. It renders a hidden
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `variant="locked"` for permission-restricted values | Use readonly for fields the user will later edit |
+| ✅ Do                                                      | ❌ Don't                                                  |
+| ---------------------------------------------------------- | --------------------------------------------------------- |
+| Use `variant="locked"` for permission-restricted values    | Use readonly for fields the user will later edit          |
 | Provide `actions` for copy-to-clipboard or related actions | Add edit actions that navigate away from the current view |
-| Use `children` for rich content that represents the value | Put interactive form controls inside a readonly field |
+| Use `children` for rich content that represents the value  | Put interactive form controls inside a readonly field     |
 
 ### Content guidelines
 
@@ -11178,7 +11169,7 @@ You can pass in stylised content that represents the value by using the `childre
   <IressInline verticalAlign="middle" gap="sm">
     <IressIcon name="flag" /> Australia
   </IressInline>
-</IressReadonly>;
+</IressReadonly>
 ```
 
 #### Inline
@@ -11195,7 +11186,7 @@ You can make the prepend/append element closer to the input content using the `i
   <IressInline verticalAlign="middle" gap="sm">
     <IressIcon name="flag" /> Australia
   </IressInline>
-</IressReadonly>;
+</IressReadonly>
 ```
 
 #### Actions
@@ -11254,7 +11245,7 @@ Use `variant="locked"` to indicate the value is read-only due to permissions. Th
 When form controls such as `IressInput` or `IressSelect` are rendered with `readOnly="locked"`, they automatically pass the locked variant through to `IressReadonly`.
 
 ```tsx
-<IressReadonly value="AU" variant="locked" />;
+<IressReadonly value="AU" variant="locked" />
 ```
 
 ### Testing
@@ -11269,13 +11260,12 @@ const value = screen.getByText('Read-only value');
 
 - **No input role**: `IressReadonly` does not render a visible input element. The value is displayed as plain text. A hidden `<input>` preserves the form value but is not queryable by role.
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the readonly | `getByText('...')` | `readonly` |
-| input | The hidden input element | — | `readonly__input` |
+| Part  | Description                      | Recommended Query  | Test ID           |
+| ----- | -------------------------------- | ------------------ | ----------------- |
+| main  | The root element of the readonly | `getByText('...')` | `readonly`        |
+| input | The hidden input element         | —                  | `readonly__input` |
 
 ---
 
@@ -11289,13 +11279,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Displays the `value` as plain text with a hidden `<input>` for form submission |
-| Rich content | Displays `children` visually while submitting the `value` via hidden input |
-| Inline | Prepend/append elements are positioned closer to the content |
-| Locked | Greyed out styling with `not-allowed` cursor; not focusable |
-| With actions | Displays action buttons adjacent to the readonly value |
+| State        | Behaviour                                                                      |
+| ------------ | ------------------------------------------------------------------------------ |
+| Default      | Displays the `value` as plain text with a hidden `<input>` for form submission |
+| Rich content | Displays `children` visually while submitting the `value` via hidden input     |
+| Inline       | Prepend/append elements are positioned closer to the content                   |
+| Locked       | Greyed out styling with `not-allowed` cursor; not focusable                    |
+| With actions | Displays action buttons adjacent to the readonly value                         |
 
 ### Accessibility
 
@@ -11306,8 +11296,8 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                                                      |
+| ----- | --------------------------------------------------------------------------- |
 | `Tab` | Moves focus to action buttons (if present); skips the readonly value itself |
 
 ### Edge cases
@@ -11345,14 +11335,14 @@ import { IressRow } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Any content you would like to be contained. Best used with `IressCol`. |
-| gutter | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | — | Sets the gap between the children `<IressCol />` components. |
-| horizontalAlign | `any` | `left` | Horizontal alignment, follows flexbox justify-content |
-| rowGap | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | — | Sets the size of the top and bottom gap between direct children when they begin to wrap. @see https://developer.mozilla.org/docs/Web/CSS/row-gap |
-| verticalAlign | `any` | `top` | Vertical alignment, follows flexbox align-items |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop            | Type                                                                                     | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children        | `ReactNode`                                                                              | —       | Any content you would like to be contained. Best used with `IressCol`.                                                                                                                                                                                                                                                                                                                             |
+| gutter          | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | —       | Sets the gap between the children `<IressCol />` components.                                                                                                                                                                                                                                                                                                                                       |
+| horizontalAlign | `any`                                                                                    | `left`  | Horizontal alignment, follows flexbox justify-content                                                                                                                                                                                                                                                                                                                                              |
+| rowGap          | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | —       | Sets the size of the top and bottom gap between direct children when they begin to wrap. @see https://developer.mozilla.org/docs/Web/CSS/row-gap                                                                                                                                                                                                                                                   |
+| verticalAlign   | `any`                                                                                    | `top`   | Vertical alignment, follows flexbox align-items                                                                                                                                                                                                                                                                                                                                                    |
+| data-testid     | `string`                                                                                 | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Row/Row.d.ts)
 
@@ -11371,7 +11361,7 @@ Used in conjunction with the IressCol component to lay out page content.
   <IressCol span={4}>
     <IressPlaceholder>Column 3</IressPlaceholder>
   </IressCol>
-</IressRow>;
+</IressRow>
 ```
 
 ## Design
@@ -11501,7 +11491,7 @@ Note: The `gutter` prop only works with `IressCol` components. If you are using 
       </IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressStack>;
+</IressStack>
 ```
 
 #### Responsive Gutter
@@ -11544,7 +11534,7 @@ The `gutter` prop can take an object that takes five key/value pairs that correl
       </IressPlaceholder>
     </IressCol>
   </IressRow>
-</IressContainer>;
+</IressContainer>
 ```
 
 #### Horizontal alignment
@@ -11627,7 +11617,7 @@ The `gutter` prop can take an object that takes five key/value pairs that correl
       </IressCol>
     </IressRow>
   </IressStack>
-</IressContainer>;
+</IressContainer>
 ```
 
 #### Vertical alignment
@@ -11710,7 +11700,7 @@ The `gutter` prop can take an object that takes five key/value pairs that correl
       </IressCol>
     </IressRow>
   </IressStack>
-</IressContainer>;
+</IressContainer>
 ```
 
 ### Testing
@@ -11722,12 +11712,11 @@ directly or use a `data-testid`:
 const row = screen.getByTestId('my-row');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the row | — | `row` |
+| Part | Description                 | Recommended Query | Test ID |
+| ---- | --------------------------- | ----------------- | ------- |
+| main | The root element of the row | —                 | `row`   |
 
 ---
 
@@ -11741,14 +11730,14 @@ const row = screen.getByTestId('my-row');
 
 A CSS grid row container. Supports `gutter`, `horizontalAlign`, and `verticalAlign` props with responsive object values.
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen Widths    |
+| ---------- | ---------------- |
+| `xs`       | 0 - 575px        |
+| `sm`       | 576px - 767px    |
+| `md`       | 768px - 1023px   |
+| `lg`       | 1024px - 1279px  |
+| `xl`       | 1280px - 1599px  |
+| `xxl`      | 1600px and above |
 
 ---
 
@@ -11772,35 +11761,35 @@ import { IressSelect } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| align | `[FloatingUIAligns](../../dist/types.d.ts)` | `bottom-start` | Sets the alignment of the dropdown relative to the activator element. |
-| autoHighlight | `boolean` | `true` | By default, the Select will automatically highlight the first option in the list when it is opened. Set this to false to disable that behaviour. |
-| disabled | `boolean` | — |  |
-| defaultValue | `any` | — | Value of selected option for uncontrolled select. |
-| multiSelect | `boolean` | — | Set to true if the user can select multiple options. |
-| multiSelectLimit | `number` | `5` | Limits the number of selected value tags shown before the rest are collapsed into a summary tag (e.g. "+3 more"). Only applies when `multiSelect` is `true`. This is not for validation — it only controls how many tags are visibly rendered. |
-| name | `string` | — | Name of the select. Used to pass data when submitted within a form. |
-| native | `any` | — | If `true`, the select will render a native select element instead of the custom select. This is for use in contexts where the select's popover may not work, such as within modals or tables, or when you want to use the native select's features such as optgroups. |
-| onBlur | `((event: Event , FocusEvent<HTMLElement, Element>) => void)` | — | Callback fired when the user has completely blurred away from the Select. This is to kill the blur event bubbling. (component is no longer in focus and popover is closed). |
-| onChange | `any` | — | Emitted when the value changes. Required for integration with `IressForm`. When using custom `renderOptions`, pass `handleMenuChange` to your menu's `onChange` to ensure this callback fires. |
-| **options** | `FormattedLabelValueMeta<[FormControlValue](../../dist/types.d.ts)>[] , ((query: string) => Promise<[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[]>)` | — | The available options that the user can select from. |
-| placeholder | `any` | — | Placeholder, shown when there is nothing selected. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the select as read-only. |
-| renderHiddenInput | `((props: SelectHiddenInputRenderProps<TMultiple>) => ReactNode)` | — | Completely customise the rendering of the hidden input. |
-| renderLabel | `((props: SelectLabelRenderProps<TMultiple>) => ReactElement>)` | — | Completely customise the rendering of the select label. |
-| renderOptions | `((props: SelectOptionsRenderProps<TMultiple>) => ReactNode)` | — | Completely customise the rendering of the select options. |
-| searchInputProps | `SelectSearchInputProps` | — | Passive props to apply to the internal async search input shown when `options` is a function, such as input constraints and non-interactive presentation props. Supported keys are `className`, `data-testid`, `inputMode`, `maxLength`, `minLength`, `pattern`, and `spellCheck`. Selection state, query updates, built-in placeholder text, and accessibility labelling remain controlled by `IressSelect`. |
-| required | `boolean` | — | Whether its required. Will be passed to the hidden input. |
-| type | `dialog` , `grid` , `listbox`, `menu` , `tree`  | — |  |
-| value | `any` | — | Value of selected option for controlled select. |
-| virtualFocus | `boolean` | — |  |
-| errorText | `ReactNode , ((error: string , boolean) => ReactNode)` | `<IressAlert status="danger" variant="full-width" mb="none">An unknown error occurred. Please contact support if the error persists.</IressAlert>` | Text to be displayed when the options function errors out. It is not used when the options are provided as an array. Can be a ReactNode or a render function that receives the error value. |
-| header | `ReactNode` | — | Header showed in option panel when expanded. |
-| footer | `ReactNode` | — | Footer showed in option panel when expanded. |
-| width | `any` | — | The width of the select. |
-| matchActivatorWidth | `boolean` | `true` | Whether the popover should match the width of the activator element. When true, the dropdown will have the same width as the select input. When false, the dropdown will size based on its content. |
-| minSearchLength | number _(Only when options is a function (async))_ | — | Minimum number of characters required before search results are shown. |
+| Prop                | Type                                                                                                                                                                                             | Default                                                                                                                                            | Description                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| align               | `[FloatingUIAligns](../../dist/types.d.ts)`                                                                                                                                                      | `bottom-start`                                                                                                                                     | Sets the alignment of the dropdown relative to the activator element.                                                                                                                                                                                                                                                                                                                                         |
+| autoHighlight       | `boolean`                                                                                                                                                                                        | `true`                                                                                                                                             | By default, the Select will automatically highlight the first option in the list when it is opened. Set this to false to disable that behaviour.                                                                                                                                                                                                                                                              |
+| disabled            | `boolean`                                                                                                                                                                                        | —                                                                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                                                               |
+| defaultValue        | `any`                                                                                                                                                                                            | —                                                                                                                                                  | Value of selected option for uncontrolled select.                                                                                                                                                                                                                                                                                                                                                             |
+| multiSelect         | `boolean`                                                                                                                                                                                        | —                                                                                                                                                  | Set to true if the user can select multiple options.                                                                                                                                                                                                                                                                                                                                                          |
+| multiSelectLimit    | `number`                                                                                                                                                                                         | `5`                                                                                                                                                | Limits the number of selected value tags shown before the rest are collapsed into a summary tag (e.g. "+3 more"). Only applies when `multiSelect` is `true`. This is not for validation — it only controls how many tags are visibly rendered.                                                                                                                                                                |
+| name                | `string`                                                                                                                                                                                         | —                                                                                                                                                  | Name of the select. Used to pass data when submitted within a form.                                                                                                                                                                                                                                                                                                                                           |
+| native              | `any`                                                                                                                                                                                            | —                                                                                                                                                  | If `true`, the select will render a native select element instead of the custom select. This is for use in contexts where the select's popover may not work, such as within modals or tables, or when you want to use the native select's features such as optgroups.                                                                                                                                         |
+| onBlur              | `((event: Event , FocusEvent<HTMLElement, Element>) => void)`                                                                                                                                    | —                                                                                                                                                  | Callback fired when the user has completely blurred away from the Select. This is to kill the blur event bubbling. (component is no longer in focus and popover is closed).                                                                                                                                                                                                                                   |
+| onChange            | `any`                                                                                                                                                                                            | —                                                                                                                                                  | Emitted when the value changes. Required for integration with `IressForm`. When using custom `renderOptions`, pass `handleMenuChange` to your menu's `onChange` to ensure this callback fires.                                                                                                                                                                                                                |
+| **options**         | `FormattedLabelValueMeta<[FormControlValue](../../dist/types.d.ts)>[] , ((query: string) => Promise<[LabelValueMeta](../../dist/interfaces.d.ts)<[FormControlValue](../../dist/types.d.ts)>[]>)` | —                                                                                                                                                  | The available options that the user can select from.                                                                                                                                                                                                                                                                                                                                                          |
+| placeholder         | `any`                                                                                                                                                                                            | —                                                                                                                                                  | Placeholder, shown when there is nothing selected.                                                                                                                                                                                                                                                                                                                                                            |
+| readOnly            | `[FormControlReadOnly](../../dist/types.d.ts)`                                                                                                                                                   | —                                                                                                                                                  | Renders the select as read-only.                                                                                                                                                                                                                                                                                                                                                                              |
+| renderHiddenInput   | `((props: SelectHiddenInputRenderProps<TMultiple>) => ReactNode)`                                                                                                                                | —                                                                                                                                                  | Completely customise the rendering of the hidden input.                                                                                                                                                                                                                                                                                                                                                       |
+| renderLabel         | `((props: SelectLabelRenderProps<TMultiple>) => ReactElement>)`                                                                                                                                  | —                                                                                                                                                  | Completely customise the rendering of the select label.                                                                                                                                                                                                                                                                                                                                                       |
+| renderOptions       | `((props: SelectOptionsRenderProps<TMultiple>) => ReactNode)`                                                                                                                                    | —                                                                                                                                                  | Completely customise the rendering of the select options.                                                                                                                                                                                                                                                                                                                                                     |
+| searchInputProps    | `SelectSearchInputProps`                                                                                                                                                                         | —                                                                                                                                                  | Passive props to apply to the internal async search input shown when `options` is a function, such as input constraints and non-interactive presentation props. Supported keys are `className`, `data-testid`, `inputMode`, `maxLength`, `minLength`, `pattern`, and `spellCheck`. Selection state, query updates, built-in placeholder text, and accessibility labelling remain controlled by `IressSelect`. |
+| required            | `boolean`                                                                                                                                                                                        | —                                                                                                                                                  | Whether its required. Will be passed to the hidden input.                                                                                                                                                                                                                                                                                                                                                     |
+| type                | `dialog` , `grid` , `listbox`, `menu` , `tree`                                                                                                                                                   | —                                                                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                                                               |
+| value               | `any`                                                                                                                                                                                            | —                                                                                                                                                  | Value of selected option for controlled select.                                                                                                                                                                                                                                                                                                                                                               |
+| virtualFocus        | `boolean`                                                                                                                                                                                        | —                                                                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                                                               |
+| errorText           | `ReactNode , ((error: string , boolean) => ReactNode)`                                                                                                                                           | `<IressAlert status="danger" variant="full-width" mb="none">An unknown error occurred. Please contact support if the error persists.</IressAlert>` | Text to be displayed when the options function errors out. It is not used when the options are provided as an array. Can be a ReactNode or a render function that receives the error value.                                                                                                                                                                                                                   |
+| header              | `ReactNode`                                                                                                                                                                                      | —                                                                                                                                                  | Header showed in option panel when expanded.                                                                                                                                                                                                                                                                                                                                                                  |
+| footer              | `ReactNode`                                                                                                                                                                                      | —                                                                                                                                                  | Footer showed in option panel when expanded.                                                                                                                                                                                                                                                                                                                                                                  |
+| width               | `any`                                                                                                                                                                                            | —                                                                                                                                                  | The width of the select.                                                                                                                                                                                                                                                                                                                                                                                      |
+| matchActivatorWidth | `boolean`                                                                                                                                                                                        | `true`                                                                                                                                             | Whether the popover should match the width of the activator element. When true, the dropdown will have the same width as the select input. When false, the dropdown will size based on its content.                                                                                                                                                                                                           |
+| minSearchLength     | number _(Only when options is a function (async))_                                                                                                                                               | —                                                                                                                                                  | Minimum number of characters required before search results are shown.                                                                                                                                                                                                                                                                                                                                        |
 
 📄 [Full type definition](../../dist/components/Select/Select.d.ts)
 
@@ -11817,7 +11806,7 @@ Renders a dropdown select input for choosing one option from a list.
     { label: 'Option 4', value: '4' },
     { label: 'Option 5', value: '5' },
   ]}
-/>;
+/>
 ```
 
 ## Design
@@ -11837,12 +11826,12 @@ Renders a dropdown select input for choosing one option from a list.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Provide a placeholder that hints at what to select | Leave placeholder empty with no context |
-| Use async options for large datasets | Load thousands of options upfront |
-| Group related options for easier scanning | Mix unrelated options without grouping |
-| Set a sensible `limit` for multi-select | Allow unlimited selections when a max makes sense |
+| ✅ Do                                              | ❌ Don't                                          |
+| -------------------------------------------------- | ------------------------------------------------- |
+| Provide a placeholder that hints at what to select | Leave placeholder empty with no context           |
+| Use async options for large datasets               | Load thousands of options upfront                 |
+| Group related options for easier scanning          | Mix unrelated options without grouping            |
+| Set a sensible `limit` for multi-select            | Allow unlimited selections when a max makes sense |
 
 ### Content guidelines
 
@@ -11889,7 +11878,7 @@ Basic single-value selection from a list of options.
     { label: 'Option 4', value: '4' },
     { label: 'Option 5', value: '5' },
   ]}
-/>;
+/>
 ```
 
 #### Multi Select
@@ -11906,7 +11895,7 @@ Enable multiple selection with the `multi` prop. Use `limit` to cap the number o
     { label: 'Option 5', value: '5' },
   ]}
   multiSelect
-/>;
+/>
 ```
 
 ##### Limit the multi-select
@@ -11925,7 +11914,7 @@ Add a `multiSelectLimit` prop to restrict the number of selections visible to th
   multiSelect
   multiSelectLimit={2}
   defaultValue={['1', '2', '3', '4', '5']}
-/>;
+/>
 ```
 
 #### Async Options
@@ -11942,7 +11931,7 @@ controls query state, placeholder text, and accessibility labelling. Use
 `renderOptions` only when replacing the full built-in async options UI.
 
 ```tsx
-<IressSelect options={searchOptions} searchInputProps={{ maxLength: 100 }} />;
+<IressSelect options={searchOptions} searchInputProps={{ maxLength: 100 }} />
 ```
 
 **Note:** When using async options inside `IressFormField`, you must store the full `{ label, value }` option object in form state (not just the primitive value). This is because `IressSelect` cannot resolve a primitive value back to a display label without re-fetching. See the [Form caveats](../patterns/form.md#storing-select-values-in-form-state) for examples.
@@ -12173,7 +12162,7 @@ You can set a default selected value using the `defaultValue` prop. This is usef
     { label: 'Option 5', value: '5' },
   ]}
   defaultValue="2"
-/>;
+/>
 ```
 
 #### Placeholder
@@ -12190,7 +12179,7 @@ You can provide a placeholder to guide users on what to select. The placeholder 
     { label: 'Option 4', value: '4' },
     { label: 'Option 5', value: '5' },
   ]}
-/>;
+/>
 ```
 
 #### Sizing
@@ -12595,7 +12584,7 @@ You can add a header and footer to the options menu using the `header` and `foot
       </IressMenuText>
     </>
   }
-/>;
+/>
 ```
 
 #### Grouped Options
@@ -12632,7 +12621,7 @@ You can group related options together using the `children` key of each item in 
       ],
     },
   ]}
-/>;
+/>
 ```
 
 #### Native
@@ -12650,7 +12639,7 @@ Use the `native` prop to render a native `<select>` element on mobile devices.
   ]}
   native="md"
   defaultValue="2"
-/>;
+/>
 ```
 
 ### Testing
@@ -12676,18 +12665,17 @@ const option = screen.getByRole('option', { name: 'Option 1' });
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-select--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the select | `getByRole('combobox')` for the activator, or `getByLabelText('...')` when inside a Field | `select` |
-| hidden input | The hidden form input | — | `select__hidden-input` |
-| select | The native select element (when native mode is enabled) | — | `select__select` |
-| menu group | A grouped options heading | — | `select__menu-group` |
-| menu | The options dropdown (visible when open) | `getByRole('listbox')` | `select__menu` |
-| menu item | An individual menu option | `getByRole('option', { name: '...' })` | `select__menu-item` |
-| tag | A selected value tag (multi-select) | — | `select__tag` |
+| Part         | Description                                             | Recommended Query                                                                         | Test ID                |
+| ------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- |
+| main         | The root element of the select                          | `getByRole('combobox')` for the activator, or `getByLabelText('...')` when inside a Field | `select`               |
+| hidden input | The hidden form input                                   | —                                                                                         | `select__hidden-input` |
+| select       | The native select element (when native mode is enabled) | —                                                                                         | `select__select`       |
+| menu group   | A grouped options heading                               | —                                                                                         | `select__menu-group`   |
+| menu         | The options dropdown (visible when open)                | `getByRole('listbox')`                                                                    | `select__menu`         |
+| menu item    | An individual menu option                               | `getByRole('option', { name: '...' })`                                                    | `select__menu-item`    |
+| tag          | A selected value tag (multi-select)                     | —                                                                                         | `select__tag`          |
 
 ---
 
@@ -12701,13 +12689,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Closed | Displays selected value or placeholder |
-| Open | Shows options list positioned below the activator |
-| Searching | Filters options based on typed input |
+| State        | Behaviour                                             |
+| ------------ | ----------------------------------------------------- |
+| Closed       | Displays selected value or placeholder                |
+| Open         | Shows options list positioned below the activator     |
+| Searching    | Filters options based on typed input                  |
 | Multi-select | Selected values shown as tags; removable individually |
-| Native mode | Renders a native `<select>` element |
+| Native mode  | Renders a native `<select>` element                   |
 
 ### Accessibility
 
@@ -12719,23 +12707,23 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Activator | `combobox` | The select trigger input |
-| Menu | `listbox` | The dropdown options list |
-| Option | `option` | Individual selectable items |
+| Element   | Role       | Description                 |
+| --------- | ---------- | --------------------------- |
+| Activator | `combobox` | The select trigger input    |
+| Menu      | `listbox`  | The dropdown options list   |
+| Option    | `option`   | Individual selectable items |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key               | Action                                       |
+| ----------------- | -------------------------------------------- |
 | `Enter` / `Space` | Opens the menu or selects the focused option |
-| `ArrowDown` | Moves focus to the next option |
-| `ArrowUp` | Moves focus to the previous option |
-| `Escape` | Closes the menu |
-| `Home` | Moves focus to the first option |
-| `End` | Moves focus to the last option |
-| Type-ahead | Jumps to the first matching option |
+| `ArrowDown`       | Moves focus to the next option               |
+| `ArrowUp`         | Moves focus to the previous option           |
+| `Escape`          | Closes the menu                              |
+| `Home`            | Moves focus to the first option              |
+| `End`             | Moves focus to the last option               |
+| Type-ahead        | Jumps to the first matching option           |
 
 ### Edge cases
 
@@ -12773,13 +12761,13 @@ import { IressSkeleton } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| height | `string` | — | Sets the height of the skeleton bones. If no unit is specified it will default to pixels. Not allowed when in `text` mode. |
-| mode | `SkeletonMode` | `text` | Mode of the skeleton. `rect` and `circle` must have `width` and `height` specified. `text` works with `textStyle`. |
-| textStyle | ... 9 more ..., `inherit` , `typography.body.sm.regular` , `typography.body.sm` , `typography.heading.1` , `typography.heading.2` , `typography.heading.3` , `typography.heading.4` , `typography.heading.5`  | — | Use `textStyle` to specify what the Skeleton should emulate. If set to `h1` a non-break space with the same font-size and line-height of a h1 will be rendered. |
-| width | `string` | — | Sets the width of the skeleton bones. If no unit is specified it will default to pixels. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type                                                                                                                                                                                                         | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| height      | `string`                                                                                                                                                                                                     | —       | Sets the height of the skeleton bones. If no unit is specified it will default to pixels. Not allowed when in `text` mode.                                                                                                                                                                                                                                                                         |
+| mode        | `SkeletonMode`                                                                                                                                                                                               | `text`  | Mode of the skeleton. `rect` and `circle` must have `width` and `height` specified. `text` works with `textStyle`.                                                                                                                                                                                                                                                                                 |
+| textStyle   | ... 9 more ..., `inherit` , `typography.body.sm.regular` , `typography.body.sm` , `typography.heading.1` , `typography.heading.2` , `typography.heading.3` , `typography.heading.4` , `typography.heading.5` | —       | Use `textStyle` to specify what the Skeleton should emulate. If set to `h1` a non-break space with the same font-size and line-height of a h1 will be rendered.                                                                                                                                                                                                                                    |
+| width       | `string`                                                                                                                                                                                                     | —       | Sets the width of the skeleton bones. If no unit is specified it will default to pixels.                                                                                                                                                                                                                                                                                                           |
+| data-testid | `string`                                                                                                                                                                                                     | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Skeleton/Skeleton.d.ts)
 
@@ -12819,12 +12807,12 @@ export function SkeletonMode() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Match the skeleton shape to the actual content layout | Use a single generic rectangle for all loading states |
+| ✅ Do                                                      | ❌ Don't                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Match the skeleton shape to the actual content layout      | Use a single generic rectangle for all loading states        |
 | Use `text` mode with matching `textStyle` for text content | Show skeletons for longer than 3 seconds without explanation |
-| Transition smoothly from skeleton to real content | Animate skeletons with jarring effects |
-| Keep skeleton layouts stable to avoid layout shift | Change layout dimensions when real content appears |
+| Transition smoothly from skeleton to real content          | Animate skeletons with jarring effects                       |
+| Keep skeleton layouts stable to avoid layout shift         | Change layout dimensions when real content appears           |
 
 ### Content guidelines
 
@@ -13090,12 +13078,11 @@ The skeleton has `aria-hidden="true"` and cannot be queried by role. Query by te
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the skeleton | — | `skeleton` |
+| Part | Description                      | Recommended Query | Test ID    |
+| ---- | -------------------------------- | ----------------- | ---------- |
+| main | The root element of the skeleton | —                 | `skeleton` |
 
 ---
 
@@ -13109,13 +13096,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Loading | Displays animated placeholder matching the expected content shape |
-| Loaded | Skeleton is replaced by real content (conditional rendering) |
-| Text mode | Height derived from font size/line height, width configurable |
-| Rect mode | Block placeholder with configurable width and height |
-| Circle mode | Circular placeholder with configurable dimensions |
+| State       | Behaviour                                                         |
+| ----------- | ----------------------------------------------------------------- |
+| Loading     | Displays animated placeholder matching the expected content shape |
+| Loaded      | Skeleton is replaced by real content (conditional rendering)      |
+| Text mode   | Height derived from font size/line height, width configurable     |
+| Rect mode   | Block placeholder with configurable width and height              |
+| Circle mode | Circular placeholder with configurable dimensions                 |
 
 ### Accessibility
 
@@ -13166,25 +13153,25 @@ import { IressSkipLink } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| active | `boolean` | — | Sets the active state of the button, usually used to indicate the button has activated a modal, popover or slideout. |
-| append | `ReactNode` | — | Content for the append slot. |
-| children | `ReactNode` | `Skip to content` | Content is placed between prepend and append if provided. Used to describe the expected action of this button. Description of where the skip link jumps to. |
-| compact | `boolean` | — | Makes the button more compact by reducing padding and font size. Used for buttons with icon only or when space is limited. |
-| disabled | `boolean` | — | **Discouraged: prefer an enabled button with clear feedback.** Disabled buttons do not explain why an action is unavailable or how to proceed.  Before using this prop, read the [IDS best practices and alternatives to disabled buttons](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-button--docs#avoid-using-disabled). - Incomplete forms, including long or complex forms: keep submit enabled and use `IressForm` validation on submit. - Actions in progress: use `loading` to communicate progress and prevent duplicate clicks. - Missing permissions or prerequisites: hide unavailable actions or explain what is needed.  When true, uses `aria-disabled` rather than native `disabled`. The default button remains keyboard-focusable and available to screen readers, but activation and `onClick` are blocked. If unavoidable, provide visible text adjacent to the button explaining why and what to do next, associated using `aria-describedby`. Do not rely on a tooltip or an `onClick` toast to explain a disabled button. |
-| element | `ElementType` | — | Change the component that will be rendered as the button, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop. |
-| fluid | `any` | — | If `true`, the button will stretch to fill it's container. The prop is responsive, so you can set the breakpoint(s) at which the button will be fluid.  All breakpoints: `fluid={true}` Up to a specific breakpoint: `fluid="md"` |
-| href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered. Contains a URL or a URL fragment that the skip link points to. If this property is set, an anchor tag will be rendered. |
-| icon | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | — | The icon to be displayed in the button. If provided, the icon will be displayed and the `children` will be used as screen reader text (although you can explicitly override this with `aria-label`) |
-| loading | `boolean, string ` | — | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers. |
-| mode | `muted` , `primary` , `quaternary`, `secondary` , `tertiary`  | — | Style of the button. - Primary: Used for the main action on a page. Usually only used once per screen. - Secondary: Used for secondary actions on a page, often an action on multiple `IressPanel`s. Can used multiple times per screen. - Tertiary: Used for tertiary actions on a page, often the secondary action on multiple `IressPanel`s. Can used multiple times per screen. - Quaternary: Used for less prominent actions, often used for preference toggles (eg. Collapse all). - Muted: Used for less prominent actions, often used inline with headings. They are mainly used with icons only.  **Migrating to version 6** - `link` mode has been removed. If it is an action, use the `tertiary` mode. If it is a link inside a paragraph, use the new `IressLink` component instead. - `danger` has been removed. Please use the `status` prop instead. - `positive` and `success` have been removed. Please use the `status` prop instead. |
-| onClick | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | — | Emitted when the menu item is clicked. |
-| prepend | `ReactNode` | — | Content for the prepend slot. |
-| noWrap | `boolean` | — | Prevents text wrapping if set to true. |
-| status | `danger` , `success` | — | An optional status to assign to the button. - `success`: Indicates a successful or positive action. - `danger`: Indicates a dangerous or potentially negative action. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| value | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the button, when used in `IressButtonGroup`. |
+| Prop        | Type                                                                                       | Default           | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| active      | `boolean`                                                                                  | —                 | Sets the active state of the button, usually used to indicate the button has activated a modal, popover or slideout.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| append      | `ReactNode`                                                                                | —                 | Content for the append slot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| children    | `ReactNode`                                                                                | `Skip to content` | Content is placed between prepend and append if provided. Used to describe the expected action of this button. Description of where the skip link jumps to.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| compact     | `boolean`                                                                                  | —                 | Makes the button more compact by reducing padding and font size. Used for buttons with icon only or when space is limited.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| disabled    | `boolean`                                                                                  | —                 | **Discouraged: prefer an enabled button with clear feedback.** Disabled buttons do not explain why an action is unavailable or how to proceed. Before using this prop, read the [IDS best practices and alternatives to disabled buttons](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-button--docs#avoid-using-disabled). - Incomplete forms, including long or complex forms: keep submit enabled and use `IressForm` validation on submit. - Actions in progress: use `loading` to communicate progress and prevent duplicate clicks. - Missing permissions or prerequisites: hide unavailable actions or explain what is needed. When true, uses `aria-disabled` rather than native `disabled`. The default button remains keyboard-focusable and available to screen readers, but activation and `onClick` are blocked. If unavoidable, provide visible text adjacent to the button explaining why and what to do next, associated using `aria-describedby`. Do not rely on a tooltip or an `onClick` toast to explain a disabled button. |
+| element     | `ElementType`                                                                              | —                 | Change the component that will be rendered as the button, used for third-party libraries that require a specific element type. By default, it will render a button or an anchor tag based on the `href` prop.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| fluid       | `any`                                                                                      | —                 | If `true`, the button will stretch to fill it's container. The prop is responsive, so you can set the breakpoint(s) at which the button will be fluid. All breakpoints: `fluid={true}` Up to a specific breakpoint: `fluid="md"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| href        | `string`                                                                                   | —                 | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered. Contains a URL or a URL fragment that the skip link points to. If this property is set, an anchor tag will be rendered.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| icon        | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)                 | —                 | The icon to be displayed in the button. If provided, the icon will be displayed and the `children` will be used as screen reader text (although you can explicitly override this with `aria-label`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| loading     | `boolean, string `                                                                         | —                 | When true, button is in loading state. If provided a string, will be used as the loading text for screen readers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| mode        | `muted` , `primary` , `quaternary`, `secondary` , `tertiary`                               | —                 | Style of the button. - Primary: Used for the main action on a page. Usually only used once per screen. - Secondary: Used for secondary actions on a page, often an action on multiple `IressPanel`s. Can used multiple times per screen. - Tertiary: Used for tertiary actions on a page, often the secondary action on multiple `IressPanel`s. Can used multiple times per screen. - Quaternary: Used for less prominent actions, often used for preference toggles (eg. Collapse all). - Muted: Used for less prominent actions, often used inline with headings. They are mainly used with icons only. **Migrating to version 6** - `link` mode has been removed. If it is an action, use the `tertiary` mode. If it is a link inside a paragraph, use the new `IressLink` component instead. - `danger` has been removed. Please use the `status` prop instead. - `positive` and `success` have been removed. Please use the `status` prop instead.                                                                                                                                  |
+| onClick     | `MouseEventHandler<Exclude<Parameters<Exclude<ButtonRef<C, THref>, undefined>>[0], null>>` | —                 | Emitted when the menu item is clicked.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| prepend     | `ReactNode`                                                                                | —                 | Content for the prepend slot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| noWrap      | `boolean`                                                                                  | —                 | Prevents text wrapping if set to true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| status      | `danger` , `success`                                                                       | —                 | An optional status to assign to the button. - `success`: Indicates a successful or positive action. - `danger`: Indicates a dangerous or potentially negative action.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| data-testid | `string`                                                                                   | —                 | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| value       | `[FormControlValue](../../dist/types.d.ts)`                                                | —                 | The value of the button, when used in `IressButtonGroup`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 📄 [Full type definition](../../dist/components/SkipLink/SkipLink.d.ts)
 
@@ -13220,7 +13207,7 @@ The skip link component allows keyboard users to quickly bypass the top-level na
       </p>
     </IressPanel>
   </main>
-</IressContainer>;
+</IressContainer>
 ```
 
 ## Design
@@ -13263,11 +13250,10 @@ otherwise as a button:
 const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                       | Recommended Query                                | Test ID     |
+| ---- | --------------------------------- | ------------------------------------------------ | ----------- |
 | main | The root element of the skip link | `getByRole('link', { name: 'Skip to content' })` | `skip-link` |
 
 ---
@@ -13280,10 +13266,10 @@ const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Visually hidden, positioned off-screen |
-| Focused | Becomes visible at the top of the page |
+| State     | Behaviour                                  |
+| --------- | ------------------------------------------ |
+| Default   | Visually hidden, positioned off-screen     |
+| Focused   | Becomes visible at the top of the page     |
 | Activated | Moves focus to the target element (`href`) |
 
 ### Accessibility
@@ -13294,9 +13280,9 @@ const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Reveals the skip link when it receives focus |
+| Key     | Action                                                |
+| ------- | ----------------------------------------------------- |
+| `Tab`   | Reveals the skip link when it receives focus          |
 | `Enter` | Activates the skip link and moves focus to the target |
 
 ---
@@ -13320,25 +13306,25 @@ import { IressSlideout } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content to be displayed within the slideout. |
-| closeText | `string` | `Close` | Screenreader text for close button. |
-| container | `[FloatingUIContainer](../../dist/types.d.ts)` | — | The container element to render the slideout into. By default, the slideout will render at the end of the document body. |
-| defaultShow | `boolean` | `false` | When set to `true` the slideout will be visible. Use for uncontrolled slideouts. |
-| eleToPush | `string , HTMLElement , MutableRefObject<HTMLElement | null>` | — | The element that needs to be pushed relative to the slideout. This can be a string selector to match an existing element in the DOM, a html element, or a React reference. Will be ignored if `mode` is not set to `push` or if element does not exist. |
-| footer | `ReactNode` | — | Panel to place slideout controls. |
-| heading | `ReactElement>, string ` | — | Sets the heading for the slideout. If passed an element, it will render the element with an id, to ensure its connection to the slideout. |
-| id | `string` | — | Unique ID for the slideout. Use if you would like to open this slideout from anywhere in your app using the `useSlideout` hook. |
-| mode | `overlay`, `push`  | `overlay` | Sets how the Slideout interacts with the content of the page. `overlay` overlays the page content, obscuring the content below. `push` will push the element (specified by `eleToPush`) across the page. `push` will revert back to `overlay` if `eleToPush` is not specified or if the screen size < 1200px. |
-| onShowChange | `((show: boolean, reason?: OpenChangeReason) => void)` | — | Emitted when the slideout has opened or closed internally. Use for controlled slideouts. |
-| onStatus | ((status: `close` , `initial` , `open` , `unmounted`) => void) | — | Emitted when the slideout has mounted, unmounted, opened or closed. Open and close occur before animation begins. |
-| onEntered | `(() => void)` | — | Emitted when the slideout has opened. |
-| onExited | `(() => void)` | — | Emitted when the slideout has closed. |
-| position | `left` , `right` | `right` | Position of the slideout relative to the page. `left` or `right`. |
-| show | `boolean` | — | When set to `true` the slideout will be visible. Use for controlled slideouts. |
-| size | `md`, `sm`  | `sm` | Accepts a single `SlideoutSize`. Slideouts will display at 100% for mobile screens (<576px). |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop         | Type                                                           | Default   | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------ | -------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children     | `ReactNode`                                                    | —         | Content to be displayed within the slideout.                                                                                                                                                                                                                                                                                                                                                       |
+| closeText    | `string`                                                       | `Close`   | Screenreader text for close button.                                                                                                                                                                                                                                                                                                                                                                |
+| container    | `[FloatingUIContainer](../../dist/types.d.ts)`                 | —         | The container element to render the slideout into. By default, the slideout will render at the end of the document body.                                                                                                                                                                                                                                                                           |
+| defaultShow  | `boolean`                                                      | `false`   | When set to `true` the slideout will be visible. Use for uncontrolled slideouts.                                                                                                                                                                                                                                                                                                                   |
+| eleToPush    | `string , HTMLElement , MutableRefObject<HTMLElement           | null>`    | —                                                                                                                                                                                                                                                                                                                                                                                                  | The element that needs to be pushed relative to the slideout. This can be a string selector to match an existing element in the DOM, a html element, or a React reference. Will be ignored if `mode` is not set to `push` or if element does not exist. |
+| footer       | `ReactNode`                                                    | —         | Panel to place slideout controls.                                                                                                                                                                                                                                                                                                                                                                  |
+| heading      | `ReactElement>, string `                                       | —         | Sets the heading for the slideout. If passed an element, it will render the element with an id, to ensure its connection to the slideout.                                                                                                                                                                                                                                                          |
+| id           | `string`                                                       | —         | Unique ID for the slideout. Use if you would like to open this slideout from anywhere in your app using the `useSlideout` hook.                                                                                                                                                                                                                                                                    |
+| mode         | `overlay`, `push`                                              | `overlay` | Sets how the Slideout interacts with the content of the page. `overlay` overlays the page content, obscuring the content below. `push` will push the element (specified by `eleToPush`) across the page. `push` will revert back to `overlay` if `eleToPush` is not specified or if the screen size < 1200px.                                                                                      |
+| onShowChange | `((show: boolean, reason?: OpenChangeReason) => void)`         | —         | Emitted when the slideout has opened or closed internally. Use for controlled slideouts.                                                                                                                                                                                                                                                                                                           |
+| onStatus     | ((status: `close` , `initial` , `open` , `unmounted`) => void) | —         | Emitted when the slideout has mounted, unmounted, opened or closed. Open and close occur before animation begins.                                                                                                                                                                                                                                                                                  |
+| onEntered    | `(() => void)`                                                 | —         | Emitted when the slideout has opened.                                                                                                                                                                                                                                                                                                                                                              |
+| onExited     | `(() => void)`                                                 | —         | Emitted when the slideout has closed.                                                                                                                                                                                                                                                                                                                                                              |
+| position     | `left` , `right`                                               | `right`   | Position of the slideout relative to the page. `left` or `right`.                                                                                                                                                                                                                                                                                                                                  |
+| show         | `boolean`                                                      | —         | When set to `true` the slideout will be visible. Use for controlled slideouts.                                                                                                                                                                                                                                                                                                                     |
+| size         | `md`, `sm`                                                     | `sm`      | Accepts a single `SlideoutSize`. Slideouts will display at 100% for mobile screens (<576px).                                                                                                                                                                                                                                                                                                       |
+| data-testid  | `string`                                                       | —         | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Slideout/Slideout.d.ts)
 
@@ -13396,12 +13382,12 @@ export function SlideoutUsingState() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use overlay mode when space is at a premium | Use slideouts for brief confirmations |
-| Use push mode when users need to see page content alongside | Nest multiple slideouts |
-| Provide a clear heading describing the slideout's purpose | Open a slideout from within another slideout |
-| Include a close button and/or cancel action in the footer | Use slideouts for content that should be a separate page |
+| ✅ Do                                                       | ❌ Don't                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------- |
+| Use overlay mode when space is at a premium                 | Use slideouts for brief confirmations                    |
+| Use push mode when users need to see page content alongside | Nest multiple slideouts                                  |
+| Provide a clear heading describing the slideout's purpose   | Open a slideout from within another slideout             |
+| Include a close button and/or cancel action in the footer   | Use slideouts for content that should be a separate page |
 
 ### Content guidelines
 
@@ -13767,16 +13753,15 @@ await waitForElementToBeRemoved(slideout);
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the slideout | `findByRole('dialog')` by default, or `findByRole('complementary')` if role is set to "complementary" | `slideout` |
-| heading | The slideout heading | `getByRole('heading', { name: '...' })` | `slideout__heading` |
-| close button | The close button | `findByRole('button', { name: 'Close' })` | `slideout__close-button__button` |
-| content | The slideout content area | — | `slideout__content` |
-| footer | The slideout footer | `getByText('...')` | `slideout__footer` |
+| Part         | Description                      | Recommended Query                                                                                     | Test ID                          |
+| ------------ | -------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------- |
+| main         | The root element of the slideout | `findByRole('dialog')` by default, or `findByRole('complementary')` if role is set to "complementary" | `slideout`                       |
+| heading      | The slideout heading             | `getByRole('heading', { name: '...' })`                                                               | `slideout__heading`              |
+| close button | The close button                 | `findByRole('button', { name: 'Close' })`                                                             | `slideout__close-button__button` |
+| content      | The slideout content area        | —                                                                                                     | `slideout__content`              |
+| footer       | The slideout footer              | `getByText('...')`                                                                                    | `slideout__footer`               |
 
 ---
 
@@ -13790,13 +13775,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Slideout is hidden until `show` is `true` or opened via `useSlideout` |
-| Overlay mode | Slides over page content with a backdrop |
-| Push mode | Pushes page content aside, all content remains visible |
-| Dismissed | Clicking close button, pressing Escape, or clicking backdrop closes it |
-| Absolute position | Positioned relative to nearest relative container instead of viewport |
+| State             | Behaviour                                                              |
+| ----------------- | ---------------------------------------------------------------------- |
+| Default           | Slideout is hidden until `show` is `true` or opened via `useSlideout`  |
+| Overlay mode      | Slides over page content with a backdrop                               |
+| Push mode         | Pushes page content aside, all content remains visible                 |
+| Dismissed         | Clicking close button, pressing Escape, or clicking backdrop closes it |
+| Absolute position | Positioned relative to nearest relative container instead of viewport  |
 
 ### Accessibility
 
@@ -13808,19 +13793,19 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Slideout container | `dialog` | Identifies the slideout as a dialog |
-| Heading | referenced via `aria-labelledby` | Provides accessible name |
+| Element            | Role                             | Description                         |
+| ------------------ | -------------------------------- | ----------------------------------- |
+| Slideout container | `dialog`                         | Identifies the slideout as a dialog |
+| Heading            | referenced via `aria-labelledby` | Provides accessible name            |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Escape` | Closes the slideout |
-| `Tab` | Moves focus to next focusable element within the slideout |
-| `Shift+Tab` | Moves focus to previous focusable element within the slideout |
-| `Enter` / `Space` | Activates focused button |
+| Key               | Action                                                        |
+| ----------------- | ------------------------------------------------------------- |
+| `Escape`          | Closes the slideout                                           |
+| `Tab`             | Moves focus to next focusable element within the slideout     |
+| `Shift+Tab`       | Moves focus to previous focusable element within the slideout |
+| `Enter` / `Space` | Activates focused button                                      |
 
 ### Edge cases
 
@@ -14219,7 +14204,6 @@ export function SlideoutMicrofrontend() {
 }
 ```
 
-
 ---
 
 # Slider
@@ -14241,20 +14225,20 @@ import { IressSlider } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| defaultValue | `number` | — | Initial value of the slider. Used for uncontrolled sliders. |
-| formatValue | `((value: number, tick?: SliderTickLabelValue, readOnly?: [FormControlReadOnly](../../dist/types.d.ts)) => ReactNode) | undefined` | — | Format the changed value. |
-| hiddenValueTooltip | `boolean` | — | If `true`, the value tooltip will be hidden. |
-| max | `number` | `10` | Set the maximum value for the slider. |
-| min | `number` | `0` | Sets minimum value for the slider. |
-| name | `string` | — | The name of the control, which is submitted with the form data. |
-| onChange | `((e: ChangeEvent<HTMLInputElement, Element>, value?: number) => void)` | — | Emitted when the slider value changes. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | If `true`, the user cannot modify the value. |
-| step | `number` | `1` | Sets the step value of the slider. |
-| tickLabels | `boolean , SliderTickLabel[]` | — | List of labels to be displayed. |
-| value | `number` | — | Value of the slider. Used for controlled sliders. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop               | Type                                                                                                                  | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| defaultValue       | `number`                                                                                                              | —          | Initial value of the slider. Used for uncontrolled sliders.                                                                                                                                                                                                                                                                                                                                        |
+| formatValue        | `((value: number, tick?: SliderTickLabelValue, readOnly?: [FormControlReadOnly](../../dist/types.d.ts)) => ReactNode) | undefined` | —                                                                                                                                                                                                                                                                                                                                                                                                  | Format the changed value. |
+| hiddenValueTooltip | `boolean`                                                                                                             | —          | If `true`, the value tooltip will be hidden.                                                                                                                                                                                                                                                                                                                                                       |
+| max                | `number`                                                                                                              | `10`       | Set the maximum value for the slider.                                                                                                                                                                                                                                                                                                                                                              |
+| min                | `number`                                                                                                              | `0`        | Sets minimum value for the slider.                                                                                                                                                                                                                                                                                                                                                                 |
+| name               | `string`                                                                                                              | —          | The name of the control, which is submitted with the form data.                                                                                                                                                                                                                                                                                                                                    |
+| onChange           | `((e: ChangeEvent<HTMLInputElement, Element>, value?: number) => void)`                                               | —          | Emitted when the slider value changes.                                                                                                                                                                                                                                                                                                                                                             |
+| readOnly           | `[FormControlReadOnly](../../dist/types.d.ts)`                                                                        | —          | If `true`, the user cannot modify the value.                                                                                                                                                                                                                                                                                                                                                       |
+| step               | `number`                                                                                                              | `1`        | Sets the step value of the slider.                                                                                                                                                                                                                                                                                                                                                                 |
+| tickLabels         | `boolean , SliderTickLabel[]`                                                                                         | —          | List of labels to be displayed.                                                                                                                                                                                                                                                                                                                                                                    |
+| value              | `number`                                                                                                              | —          | Value of the slider. Used for controlled sliders.                                                                                                                                                                                                                                                                                                                                                  |
+| data-testid        | `string`                                                                                                              | —          | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Slider/Slider.d.ts)
 
@@ -14263,7 +14247,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Sliders provide a visual indication of adjustable content, where the user can select a value from a range usually represented on a horizontal track.
 
 ```tsx
-<IressSlider defaultValue={3} />;
+<IressSlider defaultValue={3} />
 ```
 
 ## Design
@@ -14282,12 +14266,12 @@ Sliders provide a visual indication of adjustable content, where the user can se
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use tick labels for key values | Use a slider without any indication of the range |
+| ✅ Do                                   | ❌ Don't                                                         |
+| --------------------------------------- | ---------------------------------------------------------------- |
+| Use tick labels for key values          | Use a slider without any indication of the range                 |
 | Set meaningful `min`, `max`, and `step` | Use very large step counts that make precise selection difficult |
-| Provide a label via `IressField` | Use a slider without an accessible label |
-| Use `formatValue` for custom display | Rely solely on the tooltip for value communication |
+| Provide a label via `IressField`        | Use a slider without an accessible label                         |
+| Use `formatValue` for custom display    | Rely solely on the tooltip for value communication               |
 
 ### Content guidelines
 
@@ -14318,7 +14302,7 @@ import { IressSlider } from '@iress-oss/ids-components';
 Set the initial value with `defaultValue`. Use `value` + `onChange` for controlled state.
 
 ```tsx
-<IressSlider defaultValue={3} />;
+<IressSlider defaultValue={3} />
 ```
 
 #### Min, max and step
@@ -14326,7 +14310,7 @@ Set the initial value with `defaultValue`. Use `value` + `onChange` for controll
 Configure the selectable range and increment size.
 
 ```tsx
-<IressSlider min={10} max={100} step={10} />;
+<IressSlider min={10} max={100} step={10} />
 ```
 
 #### Ticks and labels
@@ -14351,7 +14335,7 @@ Use `tickLabels` to display value markers along the track. Pass an array of numb
     { value: 180 },
     { value: 200, label: 'All' },
   ]}
-/>;
+/>
 ```
 
 #### Flexible ticks and labels
@@ -14394,7 +14378,7 @@ Use `tickLabels` to display value markers along the track. Pass an array of numb
       ),
     },
   ]}
-/>;
+/>
 ```
 
 #### Hidden labels
@@ -14419,7 +14403,7 @@ Use the `srOnly` property in `TickLabel` objects to hide labels on specific brea
     { value: 180, srOnly: { base: true, xl: false } },
     { value: 200, label: 'All' },
   ]}
-/>;
+/>
 ```
 
 #### Read only
@@ -14437,7 +14421,7 @@ Use the `readOnly` prop to render the slider as read-only with a displayed value
     { value: 0, label: 'Zero' },
     { value: 200, label: 'All' },
   ]}
-/>;
+/>
 ```
 
 ### Testing
@@ -14457,15 +14441,14 @@ fireEvent.change(screen.getByRole('slider'), { target: { value: '5' } });
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slider--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the slider | — | `slider` |
-| slider | The range input element | `getByRole('slider')` | `slider__slider` |
-| datalist | The tick marks datalist | — | `slider__datalist` |
-| option | An individual tick mark option | — | `slider__datalist__option` |
+| Part     | Description                    | Recommended Query     | Test ID                    |
+| -------- | ------------------------------ | --------------------- | -------------------------- |
+| main     | The root element of the slider | —                     | `slider`                   |
+| slider   | The range input element        | `getByRole('slider')` | `slider__slider`           |
+| datalist | The tick marks datalist        | —                     | `slider__datalist`         |
+| option   | An individual tick mark option | —                     | `slider__datalist__option` |
 
 ---
 
@@ -14477,13 +14460,13 @@ fireEvent.change(screen.getByRole('slider'), { target: { value: '5' } });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Slider shows at `defaultValue` or `min` position |
-| Dragging | Thumb follows pointer; value updates in real time |
-| Controlled | Value driven by `value` prop and `onChange` |
-| Read only | Renders value as plain text; slider role removed |
-| Step constraint | Thumb snaps to nearest valid step value |
+| State           | Behaviour                                         |
+| --------------- | ------------------------------------------------- |
+| Default         | Slider shows at `defaultValue` or `min` position  |
+| Dragging        | Thumb follows pointer; value updates in real time |
+| Controlled      | Value driven by `value` prop and `onChange`       |
+| Read only       | Renders value as plain text; slider role removed  |
+| Step constraint | Thumb snaps to nearest valid step value           |
 
 ### Accessibility
 
@@ -14495,14 +14478,14 @@ fireEvent.change(screen.getByRole('slider'), { target: { value: '5' } });
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Right` / `Arrow Up` | Increase value by one step |
-| `Arrow Left` / `Arrow Down` | Decrease value by one step |
-| `Home` | Set to minimum value |
-| `End` | Set to maximum value |
-| `Page Up` | Increase by a larger step (10× step or 10% of range) |
-| `Page Down` | Decrease by a larger step |
+| Key                         | Action                                               |
+| --------------------------- | ---------------------------------------------------- |
+| `Arrow Right` / `Arrow Up`  | Increase value by one step                           |
+| `Arrow Left` / `Arrow Down` | Decrease value by one step                           |
+| `Home`                      | Set to minimum value                                 |
+| `End`                       | Set to maximum value                                 |
+| `Page Up`                   | Increase by a larger step (10× step or 10% of range) |
+| `Page Down`                 | Decrease by a larger step                            |
 
 ### Edge cases
 
@@ -14531,18 +14514,18 @@ import { IressSpinner } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| flip | `both` , `horizontal` , `vertical` | — | Flip the icon horizontally, vertically or both axes. |
-| type | `material` | — | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
-| set | `undefined` | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols. |
-| screenreaderText | `string` | — | Adds screen reader text if the icon needs to be visible to screen reader users Screen reader text for the chatty spinner. |
-| rotate | 180 , `270`, 90  | — | Amount of degrees to rotate the icon. |
-| spin | `half`, 1 , 2 , 3  | `half` | Accepts a numeric value for speed for one rotation. Spin speed of spinner. |
-| filled | `boolean` | `false` | Filled variant for Material Symbols When true, icon uses filled style (fill=1) Useful for active/selected states |
-| fixedWidth | `undefined` | — | Adds fixed width class for Font Awesome icons - fa-fw @deprecated Font Awesome specific. Material Symbols inherit text size automatically. |
-| variant | `chatty`, `default`  | — | Variant of spinner. - 'default': Standard rotating spinner Variant of spinner. - 'chatty': Animated dots for chatting/typing indicator |
+| Prop             | Type                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------- | ---------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid      | `string`                           | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| flip             | `both` , `horizontal` , `vertical` | —       | Flip the icon horizontally, vertically or both axes.                                                                                                                                                                                                                                                                                                                                               |
+| type             | `material`                         | —       | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                                                                                                     |
+| set              | `undefined`                        | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                   |
+| screenreaderText | `string`                           | —       | Adds screen reader text if the icon needs to be visible to screen reader users Screen reader text for the chatty spinner.                                                                                                                                                                                                                                                                          |
+| rotate           | 180 , `270`, 90                    | —       | Amount of degrees to rotate the icon.                                                                                                                                                                                                                                                                                                                                                              |
+| spin             | `half`, 1 , 2 , 3                  | `half`  | Accepts a numeric value for speed for one rotation. Spin speed of spinner.                                                                                                                                                                                                                                                                                                                         |
+| filled           | `boolean`                          | `false` | Filled variant for Material Symbols When true, icon uses filled style (fill=1) Useful for active/selected states                                                                                                                                                                                                                                                                                   |
+| fixedWidth       | `undefined`                        | —       | Adds fixed width class for Font Awesome icons - fa-fw @deprecated Font Awesome specific. Material Symbols inherit text size automatically.                                                                                                                                                                                                                                                         |
+| variant          | `chatty`, `default`                | —       | Variant of spinner. - 'default': Standard rotating spinner Variant of spinner. - 'chatty': Animated dots for chatting/typing indicator                                                                                                                                                                                                                                                             |
 
 📄 [Full type definition](../../dist/components/Spinner/Spinner.d.ts)
 
@@ -14551,7 +14534,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Spinners notify the user that a task is being processed. They indicate that the app is busy, and should be used when the user has to wait for more than a few seconds.
 
 ```tsx
-<IressSpinner screenreaderText="Making magic happen..." />;
+<IressSpinner screenreaderText="Making magic happen..." />
 ```
 
 ## Design
@@ -14572,10 +14555,10 @@ Spinners notify the user that a task is being processed. They indicate that the 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Provide `screenreaderText` or a visible `message` | Use a spinner without any accessible label |
-| Use for indeterminate waits (unknown duration) | Use a spinner when you can show a progress bar |
+| ✅ Do                                             | ❌ Don't                                               |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| Provide `screenreaderText` or a visible `message` | Use a spinner without any accessible label             |
+| Use for indeterminate waits (unknown duration)    | Use a spinner when you can show a progress bar         |
 | Keep messages concise ("Loading...", "Saving...") | Display spinners indefinitely without timeout handling |
 
 ### Related patterns
@@ -14601,7 +14584,7 @@ import { IressSpinner } from '@iress-oss/ids-components';
 When using the spinner on its own, you can define the `screenreaderText` prop to provide context to screen readers.
 
 ```tsx
-<IressSpinner screenreaderText="Making magic happen..." />;
+<IressSpinner screenreaderText="Making magic happen..." />
 ```
 
 ### Chatty variant
@@ -14609,7 +14592,7 @@ When using the spinner on its own, you can define the `screenreaderText` prop to
 The chatty variant displays an animated "typing" indicator with three dots. This is commonly used in chat interfaces to show that another user or system is currently typing a message.
 
 ```tsx
-<IressSpinner variant="chatty" screenreaderText="User is typing..." />;
+<IressSpinner variant="chatty" screenreaderText="User is typing..." />
 ```
 
 ### Message
@@ -14620,7 +14603,7 @@ You can display a message alongside the spinner. In this case, you do not need t
 <IressInline gap="sm" verticalAlign="middle">
   <IressSpinner color="colour.neutral.70" />
   <IressText color="colour.neutral.70">Making magic happen...</IressText>
-</IressInline>;
+</IressInline>
 ```
 
 ### Testing
@@ -14640,11 +14623,10 @@ const spinner = screen.getByTestId('my-spinner');
 const spinner = screen.getByRole('status');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
+| Part | Description                                                                                                    | Recommended Query                                                                                | Test ID   |
+| ---- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------- |
 | main | The root element of the spinner. Default variant is decorative (aria-hidden); chatty variant has role="status" | `getByRole('status')` for the chatty variant, or `getByTestId('...')` for the decorative default | `spinner` |
 
 ---
@@ -14659,11 +14641,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders an animated spinning indicator |
-| Chatty | Renders three animated dots for typing indication |
-| With message | Displays visible text alongside the spinner |
+| State        | Behaviour                                         |
+| ------------ | ------------------------------------------------- |
+| Default      | Renders an animated spinning indicator            |
+| Chatty       | Renders three animated dots for typing indication |
+| With message | Displays visible text alongside the spinner       |
 
 ### Accessibility
 
@@ -14710,13 +14692,13 @@ import { IressStack } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| element | `keyof IntrinsicElements` | `'div'` | The HTML element that should be rendered. |
-| gap | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | — | Sets the gap between direct children. @see https://developer.mozilla.org/docs/Web/CSS/gap |
-| horizontalAlign | `any` | — | Sets the horizontal alignment of the stack content. |
-| verticalAlign | `any` | — | Sets the vertical alignment of the stack content. |
+| Prop            | Type                                                                                     | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid     | `string`                                                                                 | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| element         | `keyof IntrinsicElements`                                                                | `'div'` | The HTML element that should be rendered.                                                                                                                                                                                                                                                                                                                                                          |
+| gap             | `[ResponsiveProp](../../dist/types.d.ts)<[PositiveSpacingToken](../../dist/types.d.ts)>` | —       | Sets the gap between direct children. @see https://developer.mozilla.org/docs/Web/CSS/gap                                                                                                                                                                                                                                                                                                          |
+| horizontalAlign | `any`                                                                                    | —       | Sets the horizontal alignment of the stack content.                                                                                                                                                                                                                                                                                                                                                |
+| verticalAlign   | `any`                                                                                    | —       | Sets the vertical alignment of the stack content.                                                                                                                                                                                                                                                                                                                                                  |
 
 📄 [Full type definition](../../dist/components/Stack/Stack.d.ts)
 
@@ -14729,7 +14711,7 @@ Use IressStack to control vertical spacing between content with consistent prese
   <IressPlaceholder height="50" />
   <IressPlaceholder height="50" />
   <IressPlaceholder height="50" />
-</IressStack>;
+</IressStack>
 ```
 
 ## Design
@@ -14795,7 +14777,7 @@ The previous `gutter` prop has been replaced by `gap`, which uses the latest set
     <IressPlaceholder height="50" />
     <IressPlaceholder height="50" />
   </IressStack>
-</IressStack>;
+</IressStack>
 ```
 
 #### Responsive gap
@@ -14813,7 +14795,7 @@ The `gap` prop can take an object that takes five key/value pairs that correlate
   <IressPlaceholder height="50" />
   <IressPlaceholder height="50" />
   <IressPlaceholder height="50" />
-</IressStack>;
+</IressStack>
 ```
 
 #### Inline children
@@ -14827,7 +14809,7 @@ In the example below: `IressButton` are inline because of wrapped by `IressInlin
   <IressPanel bg="alt">Panel 1 (block)</IressPanel>
   <span>I am a block span with the same margin</span>
   <IressPanel bg="alt">Panel 2 (block)</IressPanel>
-</IressStack>;
+</IressStack>
 ```
 
 #### Lists
@@ -14839,7 +14821,7 @@ In the example below: `IressButton` are inline because of wrapped by `IressInlin
   <li>List item 1</li>
   <li>List item 2</li>
   <li>List item 3</li>
-</IressStack>;
+</IressStack>
 ```
 
 #### Vertical alignment
@@ -14855,7 +14837,7 @@ Use `top`, `middle`, or `bottom` to align items within the available space, and 
     <IressPlaceholder height="50" />
     <IressPlaceholder height="50" />
   </IressStack>
-</IressPanel>;
+</IressPanel>
 ```
 
 ### Testing
@@ -14867,12 +14849,11 @@ directly or use a `data-testid`:
 const stack = screen.getByTestId('my-stack');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the stack | — | `stack` |
+| Part | Description                   | Recommended Query | Test ID |
+| ---- | ----------------------------- | ----------------- | ------- |
+| main | The root element of the stack | —                 | `stack` |
 
 ---
 
@@ -14907,11 +14888,11 @@ import { IressStyled } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Content to be styled. |
-| element | `ElementType` | — | The HTML element or custom component to render. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop        | Type          | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children    | `ReactNode`   | —       | Content to be styled.                                                                                                                                                                                                                                                                                                                                                                              |
+| element     | `ElementType` | —       | The HTML element or custom component to render.                                                                                                                                                                                                                                                                                                                                                    |
+| data-testid | `string`      | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Styled/Styled.d.ts)
 
@@ -14941,7 +14922,7 @@ The IressStyled component is a utility for applying design tokens to any element
   >
     <IressText>With margin (spacing.4)</IressText>
   </IressStyled>
-</IressStack>;
+</IressStack>
 ```
 
 ## Design
@@ -15023,7 +15004,7 @@ This allows you to maintain proper semantic HTML structure while applying custom
     <IressText element="h3">Nav Element</IressText>
     <IressText>This is rendered as a nav element.</IressText>
   </IressStyled>
-</IressStack>;
+</IressStack>
 ```
 
 #### Styling props
@@ -15058,7 +15039,7 @@ Use spacing tokens to control padding and margin. The spacing system provides co
   >
     <IressText>With margin (spacing.4)</IressText>
   </IressStyled>
-</IressStack>;
+</IressStack>
 ```
 
 ##### Colors
@@ -15102,7 +15083,7 @@ Apply design system color tokens to set background colors, text colors, and bord
   >
     <IressText>Danger color scheme</IressText>
   </IressStyled>
-</IressStack>;
+</IressStack>
 ```
 
 ##### Complex compositions
@@ -15140,7 +15121,7 @@ Combine multiple styling properties to create rich, semantic HTML structures. Th
       a rich, semantic HTML structure with custom styling.
     </IressText>
   </IressStyled>
-</IressStyled>;
+</IressStyled>
 ```
 
 ---
@@ -15177,18 +15158,18 @@ import { IressTabSet } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| append | `ReactNode` | — | Content rendered alongside the tablist in the tab bar row, but outside the tablist itself. Useful for placing action buttons (e.g. "Add tab") at the end of the tab bar. |
-| children | `ReactNode` | — | Content to be displayed inside the IressTabs, usually multiple `IressTab`. |
-| defaultSelected | `[FormControlValue](../../dist/types.d.ts)` | — | Set the selected tab for uncontrolled tabs. If the `IressTab` does not have a `value` prop, it will match by index. |
-| layout | `top-center` , `top-left` , `top-right` , `top-stretch` | `top-left` | Layout options for the positioning of tabs. |
-| onChange | `((event: [IressTabSetChangedEventDetail](../../dist/components/TabSet/TabSet.d.ts)) => void)` | — | Emitted when a tab changes. |
-| panelStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)` | — | Custom style for the panel (the area that contains the tab content). |
-| selected | `[FormControlValue](../../dist/types.d.ts)` | — | Set the selected tab for controlled tabs. If the `IressTab` does not have a `value` prop, it will match by index. |
-| tabHolderStyle | `[IressCustomiseSlot](../../dist/interfaces.d.ts)` | — | Custom style for the tab holder (the area that contains the tabs). |
-| type | `primary` , `secondary` | `'primary'` | The type of the tabs, which determines their styling. - `primary`: The default tab style, which is more prominent and suitable for main navigation. - `secondary`: A more subdued tab style, suitable for secondary level of tabs (within expanders) |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop            | Type                                                                                           | Default     | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| append          | `ReactNode`                                                                                    | —           | Content rendered alongside the tablist in the tab bar row, but outside the tablist itself. Useful for placing action buttons (e.g. "Add tab") at the end of the tab bar.                                                                                                                                                                                                                           |
+| children        | `ReactNode`                                                                                    | —           | Content to be displayed inside the IressTabs, usually multiple `IressTab`.                                                                                                                                                                                                                                                                                                                         |
+| defaultSelected | `[FormControlValue](../../dist/types.d.ts)`                                                    | —           | Set the selected tab for uncontrolled tabs. If the `IressTab` does not have a `value` prop, it will match by index.                                                                                                                                                                                                                                                                                |
+| layout          | `top-center` , `top-left` , `top-right` , `top-stretch`                                        | `top-left`  | Layout options for the positioning of tabs.                                                                                                                                                                                                                                                                                                                                                        |
+| onChange        | `((event: [IressTabSetChangedEventDetail](../../dist/components/TabSet/TabSet.d.ts)) => void)` | —           | Emitted when a tab changes.                                                                                                                                                                                                                                                                                                                                                                        |
+| panelStyle      | `[IressCustomiseSlot](../../dist/interfaces.d.ts)`                                             | —           | Custom style for the panel (the area that contains the tab content).                                                                                                                                                                                                                                                                                                                               |
+| selected        | `[FormControlValue](../../dist/types.d.ts)`                                                    | —           | Set the selected tab for controlled tabs. If the `IressTab` does not have a `value` prop, it will match by index.                                                                                                                                                                                                                                                                                  |
+| tabHolderStyle  | `[IressCustomiseSlot](../../dist/interfaces.d.ts)`                                             | —           | Custom style for the tab holder (the area that contains the tabs).                                                                                                                                                                                                                                                                                                                                 |
+| type            | `primary` , `secondary`                                                                        | `'primary'` | The type of the tabs, which determines their styling. - `primary`: The default tab style, which is more prominent and suitable for main navigation. - `secondary`: A more subdued tab style, suitable for secondary level of tabs (within expanders)                                                                                                                                               |
+| data-testid     | `string`                                                                                       | —           | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/TabSet/TabSet.d.ts)
 
@@ -15196,13 +15177,13 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 
 ### IressTab Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| active | `boolean` | — | Sets the active styling of the tab. |
-| href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered.  **Note:** This prop should be avoided when using `children`. |
-| **label** | `ReactNode` | — | The label of this tab. |
-| value | `[FormControlValue](../../dist/types.d.ts)` | — | You can provide your own value to allow you to control its active state when used in `IressTabSet`. |
+| Prop        | Type                                        | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid | `string`                                    | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| active      | `boolean`                                   | —       | Sets the active styling of the tab.                                                                                                                                                                                                                                                                                                                                                                |
+| href        | `string`                                    | —       | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered. **Note:** This prop should be avoided when using `children`.                                                                                                                                                                                                               |
+| **label**   | `ReactNode`                                 | —       | The label of this tab.                                                                                                                                                                                                                                                                                                                                                                             |
+| value       | `[FormControlValue](../../dist/types.d.ts)` | —       | You can provide your own value to allow you to control its active state when used in `IressTabSet`.                                                                                                                                                                                                                                                                                                |
 
 📄 [Full type definition](../../dist/components/Tab/Tab.d.ts)
 
@@ -15212,7 +15193,7 @@ Tabs are used to display modular pieces of related data that do not need to be c
 <IressTabSet>
   <IressTab label="Iress" href="https://iress.com" />
   <IressTab label="Google" href="https://google.com" />
-</IressTabSet>;
+</IressTabSet>
 ```
 
 ## Design
@@ -15231,12 +15212,12 @@ Tabs are used to display modular pieces of related data that do not need to be c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tab labels short (1–2 words) | Use long sentences as tab labels |
-| Use tabs for content at the same level of hierarchy | Nest tabs within tabs |
-| Ensure the default tab is the most relevant | Hide critical information in non-default tabs |
-| Provide keyboard navigation between tabs | Rely solely on mouse interaction |
+| ✅ Do                                               | ❌ Don't                                      |
+| --------------------------------------------------- | --------------------------------------------- |
+| Keep tab labels short (1–2 words)                   | Use long sentences as tab labels              |
+| Use tabs for content at the same level of hierarchy | Nest tabs within tabs                         |
+| Ensure the default tab is the most relevant         | Hide critical information in non-default tabs |
+| Provide keyboard navigation between tabs            | Rely solely on mouse interaction              |
 
 ### Content guidelines
 
@@ -15276,7 +15257,7 @@ You can use `IressTabSet` to create tab navigation to control an area of the pag
 <IressTabSet>
   <IressTab label="Iress" href="https://iress.com" />
   <IressTab label="Google" href="https://google.com" />
-</IressTabSet>;
+</IressTabSet>
 ```
 
 #### With children prop
@@ -15288,7 +15269,7 @@ Using the `children` prop will automatically inject the content as a tab panel w
   <IressTab label="Address">Address information goes here</IressTab>
   <IressTab label="Employment">Employment information goes here</IressTab>
   <IressTab label="History">Medical history goes here</IressTab>
-</IressTabSet>;
+</IressTabSet>
 ```
 
 #### Default selected
@@ -15299,7 +15280,7 @@ Set a tab by default using the `defaultSelected` prop.
 <IressTabSet defaultSelected={1}>
   <IressTab label="Iress" href="https://iress.com" />
   <IressTab label="Google" href="https://google.com" />
-</IressTabSet>;
+</IressTabSet>
 ```
 
 #### Controlled
@@ -15419,7 +15400,7 @@ Use the `type` prop to control visual emphasis:
   <IressExpander activator="Secondary">
     <IressTabSet defaultSelected={1} type="secondary" mt="-md" />
   </IressExpander>
-</IressStack>;
+</IressStack>
 ```
 
 #### Lazy Loading
@@ -15486,7 +15467,7 @@ Add rich content into the `label` of `IressTab` to customise tabs with badges or
     Employment information goes here
   </IressTab>
   <IressTab label="History">Medical history goes here</IressTab>
-</IressTabSet>;
+</IressTabSet>
 ```
 
 ### Testing
@@ -15501,15 +15482,14 @@ const panel = screen.getByRole('tabpanel');
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root wrapper element (tablist is a nested child) | — | `tabset` |
-| tablist | The tab list container (nested inside root) | `getByRole('tablist')` | `—` |
-| tab | An individual tab item (rendered by IressTab, receives its own data-testid) | `getByRole('tab', { name: '...' })` | `<tab-testid>` |
-| panel | The active tab panel | `getByRole('tabpanel')` | `tabset__panel` |
+| Part    | Description                                                                 | Recommended Query                   | Test ID         |
+| ------- | --------------------------------------------------------------------------- | ----------------------------------- | --------------- |
+| main    | The root wrapper element (tablist is a nested child)                        | —                                   | `tabset`        |
+| tablist | The tab list container (nested inside root)                                 | `getByRole('tablist')`              | `—`             |
+| tab     | An individual tab item (rendered by IressTab, receives its own data-testid) | `getByRole('tab', { name: '...' })` | `<tab-testid>`  |
+| panel   | The active tab panel                                                        | `getByRole('tabpanel')`             | `tabset__panel` |
 
 ---
 
@@ -15521,12 +15501,12 @@ const panel = screen.getByRole('tabpanel');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | First tab is active unless `defaultSelected` is set |
-| Active | Selected tab is visually highlighted, its panel is rendered |
-| Controlled | Active tab is driven by external state via `selected` prop |
-| Lazy loaded | Tabs are rendered dynamically as needed |
+| State       | Behaviour                                                   |
+| ----------- | ----------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set         |
+| Active      | Selected tab is visually highlighted, its panel is rendered |
+| Controlled  | Active tab is driven by external state via `selected` prop  |
+| Lazy loaded | Tabs are rendered dynamically as needed                     |
 
 ### Accessibility
 
@@ -15538,13 +15518,13 @@ const panel = screen.getByRole('tabpanel');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Left` / `Arrow Right` | Move focus between tabs |
-| `Enter` / `Space` | Activate the focused tab |
-| `Home` | Move focus to first tab |
-| `End` | Move focus to last tab |
-| `Tab` | Move focus into the active panel |
+| Key                          | Action                           |
+| ---------------------------- | -------------------------------- |
+| `Arrow Left` / `Arrow Right` | Move focus between tabs          |
+| `Enter` / `Space`            | Activate the focused tab         |
+| `Home`                       | Move focus to first tab          |
+| `End`                        | Move focus to last tab           |
+| `Tab`                        | Move focus into the active panel |
 
 ### Edge cases
 
@@ -15574,22 +15554,22 @@ import { IressTable } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| alternate | `boolean` | `false` | If set to true, the table will have alternating row colors. This is useful for improving readability in tables with many rows. |
-| **caption** | `ReactNode` | — | Caption that describes the data in the table, required for accessibility. |
-| columns | `[IressTableColumn](../../dist/components/Table/Table.d.ts)<TRow, TVal>[]` | — | A mapping of columns to be displayed in the table. If not provided, it will be automatically regenerated from the row data. |
-| compact | `boolean` | `false` | Compact view of the table, used for tables with a lot of data. |
-| empty | `ReactNode` | — | Content to be show when there is no rowData (columns must also be provided). |
-| hiddenCaption | `boolean` | — | When set to true, the table caption will be visually hidden. |
-| hiddenHeader | `boolean` | — | When set to true, the table header (`<thead></thead>`) will be not be rendered. Only use with very simple tables. |
-| hover | `boolean` | — | When set to true, hovering over a row will trigger a UI change. |
-| removeRowBorders | `boolean` | `false` | If set to true, the table will not have borders between rows. This is useful for simpler tables where the row borders are not needed. |
-| rowProps | `[IressStyledProps](../../dist/components/Styled/Styled.d.ts)<"tr"> , ((row: Row<TRow>) => [IressStyledProps](../../dist/components/Styled/Styled.d.ts)<"tr">)` | — | Add additional props to the row element. Can be a props map or a function that returns an props map. The function is called with the row data. |
-| rows | `TRow[]` | `[]` | Each object in the array contains the data for a row. |
-| scope | `col`, `row`  | `'row'` | Defaults to 'row' - the first cell in the row is a `<th>`, otherwise it's a `<td>`. |
-| virtualise | `boolean , TableVirtualiseOptions` | — | Enable row virtualisation for large datasets. Only visible rows (plus overscan) are rendered to the DOM. Requires a fixed height on the table container. Pass `true` for defaults, or an options object to configure. |
+| Prop             | Type                                                                                                                                                            | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid      | `string`                                                                                                                                                        | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| alternate        | `boolean`                                                                                                                                                       | `false` | If set to true, the table will have alternating row colors. This is useful for improving readability in tables with many rows.                                                                                                                                                                                                                                                                     |
+| **caption**      | `ReactNode`                                                                                                                                                     | —       | Caption that describes the data in the table, required for accessibility.                                                                                                                                                                                                                                                                                                                          |
+| columns          | `[IressTableColumn](../../dist/components/Table/Table.d.ts)<TRow, TVal>[]`                                                                                      | —       | A mapping of columns to be displayed in the table. If not provided, it will be automatically regenerated from the row data.                                                                                                                                                                                                                                                                        |
+| compact          | `boolean`                                                                                                                                                       | `false` | Compact view of the table, used for tables with a lot of data.                                                                                                                                                                                                                                                                                                                                     |
+| empty            | `ReactNode`                                                                                                                                                     | —       | Content to be show when there is no rowData (columns must also be provided).                                                                                                                                                                                                                                                                                                                       |
+| hiddenCaption    | `boolean`                                                                                                                                                       | —       | When set to true, the table caption will be visually hidden.                                                                                                                                                                                                                                                                                                                                       |
+| hiddenHeader     | `boolean`                                                                                                                                                       | —       | When set to true, the table header (`<thead></thead>`) will be not be rendered. Only use with very simple tables.                                                                                                                                                                                                                                                                                  |
+| hover            | `boolean`                                                                                                                                                       | —       | When set to true, hovering over a row will trigger a UI change.                                                                                                                                                                                                                                                                                                                                    |
+| removeRowBorders | `boolean`                                                                                                                                                       | `false` | If set to true, the table will not have borders between rows. This is useful for simpler tables where the row borders are not needed.                                                                                                                                                                                                                                                              |
+| rowProps         | `[IressStyledProps](../../dist/components/Styled/Styled.d.ts)<"tr"> , ((row: Row<TRow>) => [IressStyledProps](../../dist/components/Styled/Styled.d.ts)<"tr">)` | —       | Add additional props to the row element. Can be a props map or a function that returns an props map. The function is called with the row data.                                                                                                                                                                                                                                                     |
+| rows             | `TRow[]`                                                                                                                                                        | `[]`    | Each object in the array contains the data for a row.                                                                                                                                                                                                                                                                                                                                              |
+| scope            | `col`, `row`                                                                                                                                                    | `'row'` | Defaults to 'row' - the first cell in the row is a `<th>`, otherwise it's a `<td>`.                                                                                                                                                                                                                                                                                                                |
+| virtualise       | `boolean , TableVirtualiseOptions`                                                                                                                              | —       | Enable row virtualisation for large datasets. Only visible rows (plus overscan) are rendered to the DOM. Requires a fixed height on the table container. Pass `true` for defaults, or an options object to configure.                                                                                                                                                                              |
 
 📄 [Full type definition](../../dist/components/Table/Table.d.ts)
 
@@ -15620,7 +15600,7 @@ Data driven component for displaying tabular data.
       totalPercentage: 26.2,
     },
   ]}
-/>;
+/>
 ```
 
 ## Design
@@ -15640,11 +15620,11 @@ Data driven component for displaying tabular data.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide a `caption` for accessibility | Omit captions — screen readers need them |
-| Use appropriate column formats (currency, date, etc.) | Display raw unformatted data |
-| Enable sorting on columns where comparison matters | Enable sorting on every column by default |
+| ✅ Do                                                  | ❌ Don't                                        |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| Always provide a `caption` for accessibility           | Omit captions — screen readers need them        |
+| Use appropriate column formats (currency, date, etc.)  | Display raw unformatted data                    |
+| Enable sorting on columns where comparison matters     | Enable sorting on every column by default       |
 | Use virtualisation for large datasets (hundreds+ rows) | Render thousands of rows without virtualisation |
 
 ### Content guidelines
@@ -15700,7 +15680,7 @@ Only `caption` and `rows` are required. Columns are derived from the keys of the
       totalPercentage: 26.2,
     },
   ]}
-/>;
+/>
 ```
 
 #### Custom columns
@@ -16289,7 +16269,7 @@ Control column width via the `width` property. Horizontal scrollbar appears when
     { key: 'investmentDate', label: 'Investment date', width: '220px' },
     { key: 'totalPercentage', label: 'Share', format: 'percent' },
   ]}
-/>;
+/>
 ```
 
 #### Alignment
@@ -16344,7 +16324,7 @@ Columns can be aligned `left`, `right`, or `center`. Currency/number formats aut
       format: 'percent',
     },
   ]}
-/>;
+/>
 ```
 
 #### Dividers
@@ -16396,7 +16376,7 @@ Set `divider: true` on a column to add a vertical border after it.
       format: 'currency',
     },
   ]}
-/>;
+/>
 ```
 
 #### Highlight on hover
@@ -16427,7 +16407,7 @@ Enable row highlighting on hover with the `hover` prop.
     },
   ]}
   hover
-/>;
+/>
 ```
 
 #### Hidden header
@@ -16458,7 +16438,7 @@ Use `hiddenHeader` to visually hide the table header for simple data.
     },
   ]}
   hiddenHeader
-/>;
+/>
 ```
 
 #### Rich rows (JSX)
@@ -16488,7 +16468,7 @@ Use ReactNodes as cell values for links, buttons, or icons.
       totalPercentage: <IressPill mode="40">26.2%</IressPill>,
     },
   ]}
-/>;
+/>
 ```
 
 #### Empty state
@@ -16522,7 +16502,7 @@ Use the `empty` prop to display content when there is no row data. Requires `col
   ]}
   empty="This table has no data"
   rows={[]}
-/>;
+/>
 ```
 
 #### Static table
@@ -16559,7 +16539,7 @@ Use `children` for a styled table without data-driven features. Only `caption`, 
       <td>26.2%</td>
     </tr>
   </tbody>
-</IressTable>;
+</IressTable>
 ```
 
 #### Row props
@@ -16595,7 +16575,7 @@ Customise rows with `rowProps` — pass an object or a function receiving the ro
         ? 'colour.neutral.10'
         : 'colour.system.success.surface',
   })}
-/>;
+/>
 ```
 
 #### Compact
@@ -16967,20 +16947,19 @@ const table = screen.getByRole('table', { name: 'Users' });
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the table | — | `table` |
-| table | The table element | `getByRole('table', { name: '...' })` | `table__table` |
-| caption | The table caption | `getByText('...')` | `table__caption` |
-| thead | The table header section | — | `table__thead` |
-| tbody | The table body section | — | `table__tbody` |
-| header row | A header row (uses dash separator) | `getByRole('row')` | `table__thead-row` |
-| body row | A body row | `getByRole('row')` | `table__row` |
-| cell | A table body cell | `getByRole('cell')` | `table__cell__row_*__col_*` |
-| header | A column header cell | `getByRole('columnheader')` | `table__header__*` |
+| Part       | Description                        | Recommended Query                     | Test ID                     |
+| ---------- | ---------------------------------- | ------------------------------------- | --------------------------- |
+| main       | The root element of the table      | —                                     | `table`                     |
+| table      | The table element                  | `getByRole('table', { name: '...' })` | `table__table`              |
+| caption    | The table caption                  | `getByText('...')`                    | `table__caption`            |
+| thead      | The table header section           | —                                     | `table__thead`              |
+| tbody      | The table body section             | —                                     | `table__tbody`              |
+| header row | A header row (uses dash separator) | `getByRole('row')`                    | `table__thead-row`          |
+| body row   | A body row                         | `getByRole('row')`                    | `table__row`                |
+| cell       | A table body cell                  | `getByRole('cell')`                   | `table__cell__row_*__col_*` |
+| header     | A column header cell               | `getByRole('columnheader')`           | `table__header__*`          |
 
 ---
 
@@ -16994,14 +16973,14 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders table with auto-generated or custom columns |
-| Sorted | Column sorted ascending or descending, indicated visually and to screen readers |
-| Filtered | Rows filtered by selected column values via popover checkboxes |
-| Virtualised | Only visible rows rendered to DOM; scrolling loads more |
-| Empty | Displays empty state content when no rows match |
-| Compact | Reduced padding and font size for dense layouts |
+| State       | Behaviour                                                                       |
+| ----------- | ------------------------------------------------------------------------------- |
+| Default     | Renders table with auto-generated or custom columns                             |
+| Sorted      | Column sorted ascending or descending, indicated visually and to screen readers |
+| Filtered    | Rows filtered by selected column values via popover checkboxes                  |
+| Virtualised | Only visible rows rendered to DOM; scrolling loads more                         |
+| Empty       | Displays empty state content when no rows match                                 |
+| Compact     | Reduced padding and font size for dense layouts                                 |
 
 ### Accessibility
 
@@ -17013,20 +16992,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA attributes:**
 
-| Element | Attribute | Description |
-|---------|-----------|-------------|
-| Table | `aria-rowcount` | Total row count (virtualised tables) |
-| Row | `aria-rowindex` | Row position (virtualised tables) |
-| Sort header | `aria-sort` | Current sort direction |
-| Column header | `scope="col"` or `scope="row"` | Identifies header scope |
+| Element       | Attribute                      | Description                          |
+| ------------- | ------------------------------ | ------------------------------------ |
+| Table         | `aria-rowcount`                | Total row count (virtualised tables) |
+| Row           | `aria-rowindex`                | Row position (virtualised tables)    |
+| Sort header   | `aria-sort`                    | Current sort direction               |
+| Column header | `scope="col"` or `scope="row"` | Identifies header scope              |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Activates sort button or filter button in column header |
-| `Tab` | Moves focus between interactive elements (sort/filter buttons) |
-| `Escape` | Closes filter popover |
+| Key               | Action                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `Enter` / `Space` | Activates sort button or filter button in column header        |
+| `Tab`             | Moves focus between interactive elements (sort/filter buttons) |
+| `Escape`          | Closes filter popover                                          |
 
 ### Edge cases
 
@@ -17189,7 +17168,6 @@ export function TableFilteringServerSide() {
 }
 ```
 
-
 ---
 
 # TagInput
@@ -17211,29 +17189,29 @@ import { IressTagInput } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| defaultValue | `string[]` | — | Tags to display (uncontrolled) |
-| onChange | `((e?: SyntheticEvent<HTMLInputElement, Event>, value?: string[]) => void) | undefined` | — | Emitted when the value changes. |
-| onExistingTag | `((tag: string) => void)` | — | Emitted when the user attempts to add a tag that already exists. |
-| onTagDelete | `((children: string, e: SyntheticEvent<HTMLButtonElement, Event>) => void)` | — | Emitted when a tag is deleted |
-| onTagDeleteAll | `((children: string, e: SyntheticEvent<HTMLButtonElement, Event>) => void)` | — | Emitted when the combined tag delete button is clicked |
-| onTagDeleteButtonBlur | `((e: FocusEvent<HTMLButtonElement, Element>) => void)` | — | Emitted when a tag's delete button is blurred |
-| selectedOptionsTagText | `string` | `selected` | Text displayed next to tag count in tag when tag limit is exceeded |
-| tagLimit | `number` | `5` | Limit of tags to display before shortening to `selectedOptionsTagText` |
-| value | `string[]` | — | Tags to display (controlled) |
-| actions | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | — | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead. |
-| width | `any` | `100%` | The width of the input. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| variant | `search` | — | The variant of the input, which will apply different styles to the input. The `search` variant is designed for search inputs and will have a different style for the clear button and loading spinner. |
-| inline | `boolean` | — | Make prepend/append element closer to the input content. |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions. |
-| append | `ReactNode` | — | Content to append to the input field, usually a button or icon. |
-| loading | `boolean, string ` | — | The loading states of the input field. If provided a string, will use that text as the loading message. |
-| alignRight | `boolean` | `false` | Set input content align to right, useful for numeric inputs. |
-| formatter | `((value?: string) => string | number)` | — | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
-| onClear | `((e: ChangeEvent<HTMLInputElement, Element>) => void)` | — | Emitted when the input is manually cleared. |
-| clearable | `boolean` | `false` | If `true`, then user can clear the value of the input. |
+| Prop                   | Type                                                                         | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| defaultValue           | `string[]`                                                                   | —          | Tags to display (uncontrolled)                                                                                                                                                                                                                                                                                                                                                                     |
+| onChange               | `((e?: SyntheticEvent<HTMLInputElement, Event>, value?: string[]) => void)   | undefined` | —                                                                                                                                                                                                                                                                                                                                                                                                  | Emitted when the value changes.                                                                                                                                                                                                             |
+| onExistingTag          | `((tag: string) => void)`                                                    | —          | Emitted when the user attempts to add a tag that already exists.                                                                                                                                                                                                                                                                                                                                   |
+| onTagDelete            | `((children: string, e: SyntheticEvent<HTMLButtonElement, Event>) => void)`  | —          | Emitted when a tag is deleted                                                                                                                                                                                                                                                                                                                                                                      |
+| onTagDeleteAll         | `((children: string, e: SyntheticEvent<HTMLButtonElement, Event>) => void)`  | —          | Emitted when the combined tag delete button is clicked                                                                                                                                                                                                                                                                                                                                             |
+| onTagDeleteButtonBlur  | `((e: FocusEvent<HTMLButtonElement, Element>) => void)`                      | —          | Emitted when a tag's delete button is blurred                                                                                                                                                                                                                                                                                                                                                      |
+| selectedOptionsTagText | `string`                                                                     | `selected` | Text displayed next to tag count in tag when tag limit is exceeded                                                                                                                                                                                                                                                                                                                                 |
+| tagLimit               | `number`                                                                     | `5`        | Limit of tags to display before shortening to `selectedOptionsTagText`                                                                                                                                                                                                                                                                                                                             |
+| value                  | `string[]`                                                                   | —          | Tags to display (controlled)                                                                                                                                                                                                                                                                                                                                                                       |
+| actions                | `Omit<[IressButtonProps](../../dist/components/Button/Button.d.ts), "status" | "mode">[]` | —                                                                                                                                                                                                                                                                                                                                                                                                  | Actions to display in the input field, rendered inside the input on the right. These will be rendered with opinionated styling. If you want to use custom buttons or controls, use the `append` prop instead.                               |
+| width                  | `any`                                                                        | `100%`     | The width of the input.                                                                                                                                                                                                                                                                                                                                                                            |
+| data-testid            | `string`                                                                     | —          | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| variant                | `search`                                                                     | —          | The variant of the input, which will apply different styles to the input. The `search` variant is designed for search inputs and will have a different style for the clear button and loading spinner.                                                                                                                                                                                             |
+| inline                 | `boolean`                                                                    | —          | Make prepend/append element closer to the input content.                                                                                                                                                                                                                                                                                                                                           |
+| readOnly               | `[FormControlReadOnly](../../dist/types.d.ts)`                               | —          | Renders the input as read-only. Use `'locked'` when the value is read-only because of permissions.                                                                                                                                                                                                                                                                                                 |
+| append                 | `ReactNode`                                                                  | —          | Content to append to the input field, usually a button or icon.                                                                                                                                                                                                                                                                                                                                    |
+| loading                | `boolean, string `                                                           | —          | The loading states of the input field. If provided a string, will use that text as the loading message.                                                                                                                                                                                                                                                                                            |
+| alignRight             | `boolean`                                                                    | `false`    | Set input content align to right, useful for numeric inputs.                                                                                                                                                                                                                                                                                                                                       |
+| formatter              | `((value?: string) => string                                                 | number)`   | —                                                                                                                                                                                                                                                                                                                                                                                                  | Bring your own formatter that will be used to format the value when the input is not focused, allowing you to display the value in a different format. e.g. User type in value="dsf 987kkk123" => result after formatter: $987,123 (string) |
+| onClear                | `((e: ChangeEvent<HTMLInputElement, Element>) => void)`                      | —          | Emitted when the input is manually cleared.                                                                                                                                                                                                                                                                                                                                                        |
+| clearable              | `boolean`                                                                    | `false`    | If `true`, then user can clear the value of the input.                                                                                                                                                                                                                                                                                                                                             |
 
 📄 [Full type definition](../../dist/components/TagInput/TagInput.d.ts)
 
@@ -17246,7 +17224,7 @@ A form control that allows users to enter and manage a collection of tags via ke
   defaultValue={['Tag']}
   placeholder="Type and hit enter to add a tag"
   tagLimit={999}
-/>;
+/>
 ```
 
 ## Design
@@ -17265,12 +17243,12 @@ A form control that allows users to enter and manage a collection of tags via ke
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-| --- | --- |
-| Provide a clear placeholder indicating expected input | Leave the input without guidance |
-| Set a reasonable `tagLimit` when appropriate | Allow unlimited tags if the backend has constraints |
-| Use within a [Field](../components/field.md) for label and validation | Use without a visible label |
-| Validate tag content before adding (e.g. email format) | Accept any input without validation |
+| ✅ Do                                                                 | ❌ Don't                                            |
+| --------------------------------------------------------------------- | --------------------------------------------------- |
+| Provide a clear placeholder indicating expected input                 | Leave the input without guidance                    |
+| Set a reasonable `tagLimit` when appropriate                          | Allow unlimited tags if the backend has constraints |
+| Use within a [Field](../components/field.md) for label and validation | Use without a visible label                         |
+| Validate tag content before adding (e.g. email format)                | Accept any input without validation                 |
 
 ### Content guidelines
 
@@ -17317,7 +17295,7 @@ Wrap in a Field for label, hint, and validation:
 ```tsx
 <IressField label="Keywords" hint="Press Enter after each keyword">
   <IressTagInput placeholder="Add keyword" />
-</IressField>;
+</IressField>
 ```
 
 ### Tag limit
@@ -17325,18 +17303,18 @@ Wrap in a Field for label, hint, and validation:
 Restrict the number of tags a user can add:
 
 ```tsx
-<IressTagInput tagLimit={5} placeholder="Max 5 tags" />;
+<IressTagInput tagLimit={5} placeholder="Max 5 tags" />
 ```
 
 ## Specifications
 
 ### Keyboard interaction
 
-| Key | Action |
-| --- | --- |
-| Enter | Adds the current input text as a tag |
+| Key       | Action                                   |
+| --------- | ---------------------------------------- |
+| Enter     | Adds the current input text as a tag     |
 | Backspace | Removes the last tag when input is empty |
-| Tab | Moves focus out of the component |
+| Tab       | Moves focus out of the component         |
 
 ### Accessibility
 
@@ -17366,18 +17344,18 @@ import { IressTag } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | `ReactNode` | — | Contents of the tag. |
-| compact | `boolean` | — | If true, reduces the padding and height of the tag. Useful when used inside an input component. |
-| deleteButton | `ReactNode` | — | You can completely replace the delete button to provide your own functionality. When this is provided, `deleteButtonText` will not be used and `onDelete` and `onDeleteButtonBlur` will not be called. |
-| deleteButtonText | `string` | `Delete` | Screen reader text for delete button |
-| element | `ElementType` | `'span'` | Element type to render the Tag as. |
-| mode | `10` , `20` , `30` , `40` , `50` , `60` , `70` , `80` , `90`, `danger` , `info` , `success` , `warning` , 10 , 20 , 30 , 40 , 50 , 60 , 70 , 80 , 90  | — | Style of the tag, based on the data colour palette (10-90) or system status colours (danger, info, success, warning). Can be a number (10-90), a string ('10'-'90'), or a system status ('danger', 'info', 'success', 'warning'). |
-| bordered | `boolean` | `false` | When true, renders the tag with a visible border instead of a filled background. |
-| onDelete | `((children: string, e: SyntheticEvent<HTMLButtonElement, Event>) => void)` | — | Callback triggered when the tag is deleted |
-| onDeleteButtonBlur | `((e: FocusEvent<HTMLButtonElement, Element>) => void)` | — | Callback triggered when the close button is blurred |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop               | Type                                                                                                                                                 | Default  | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children           | `ReactNode`                                                                                                                                          | —        | Contents of the tag.                                                                                                                                                                                                                                                                                                                                                                               |
+| compact            | `boolean`                                                                                                                                            | —        | If true, reduces the padding and height of the tag. Useful when used inside an input component.                                                                                                                                                                                                                                                                                                    |
+| deleteButton       | `ReactNode`                                                                                                                                          | —        | You can completely replace the delete button to provide your own functionality. When this is provided, `deleteButtonText` will not be used and `onDelete` and `onDeleteButtonBlur` will not be called.                                                                                                                                                                                             |
+| deleteButtonText   | `string`                                                                                                                                             | `Delete` | Screen reader text for delete button                                                                                                                                                                                                                                                                                                                                                               |
+| element            | `ElementType`                                                                                                                                        | `'span'` | Element type to render the Tag as.                                                                                                                                                                                                                                                                                                                                                                 |
+| mode               | `10` , `20` , `30` , `40` , `50` , `60` , `70` , `80` , `90`, `danger` , `info` , `success` , `warning` , 10 , 20 , 30 , 40 , 50 , 60 , 70 , 80 , 90 | —        | Style of the tag, based on the data colour palette (10-90) or system status colours (danger, info, success, warning). Can be a number (10-90), a string ('10'-'90'), or a system status ('danger', 'info', 'success', 'warning').                                                                                                                                                                  |
+| bordered           | `boolean`                                                                                                                                            | `false`  | When true, renders the tag with a visible border instead of a filled background.                                                                                                                                                                                                                                                                                                                   |
+| onDelete           | `((children: string, e: SyntheticEvent<HTMLButtonElement, Event>) => void)`                                                                          | —        | Callback triggered when the tag is deleted                                                                                                                                                                                                                                                                                                                                                         |
+| onDeleteButtonBlur | `((e: FocusEvent<HTMLButtonElement, Element>) => void)`                                                                                              | —        | Callback triggered when the close button is blurred                                                                                                                                                                                                                                                                                                                                                |
+| data-testid        | `string`                                                                                                                                             | —        | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Tag/Tag.d.ts)
 
@@ -17424,12 +17402,12 @@ Tags are **interactive** — they can be clicked and deleted by users.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `element="button"` explicitly for clickable tags | Rely on `onClick` alone to make tags interactive |
+| ✅ Do                                                          | ❌ Don't                                                                      |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Use `element="button"` explicitly for clickable tags           | Rely on `onClick` alone to make tags interactive                              |
 | Use semantic status modes (`danger`, `info`) for system states | Use status colours for decorative categorisation (use data palette `10`–`90`) |
-| Use `compact` in dense layouts (e.g. inside inputs) | Mix compact and regular tags in the same context |
-| Provide `deleteButtonText` for accessible delete labels | Use generic "Delete" text when context is needed |
+| Use `compact` in dense layouts (e.g. inside inputs)            | Mix compact and regular tags in the same context                              |
+| Provide `deleteButtonText` for accessible delete labels        | Use generic "Delete" text when context is needed                              |
 
 ### Content guidelines
 
@@ -17569,7 +17547,7 @@ Use `element="a"` to render the tag as a link.
   }}
 >
   Tag
-</IressTag>;
+</IressTag>
 ```
 
 ### Compact tags
@@ -17584,7 +17562,7 @@ Set `compact` to render a smaller tag. This is useful in dense layouts, such as 
   }}
 >
   Label
-</IressTag>;
+</IressTag>
 ```
 
 ### Deleting tags
@@ -17655,7 +17633,7 @@ You can completely override the delete button by passing a custom component to t
   }
 >
   Label
-</IressTag>;
+</IressTag>
 ```
 
 ### Testing
@@ -17688,17 +17666,16 @@ const deleteButton = screen.getByRole('button', { name: 'Delete Category' });
 
 When you pass a `data-testid` to `IressTag`, the following nested test IDs are generated automatically:
 
-| Suffix | Example | Description |
-| --- | --- | --- |
+| Suffix                  | Example                         | Description           |
+| ----------------------- | ------------------------------- | --------------------- |
 | `delete-button__button` | `my-tag__delete-button__button` | The tag delete button |
-
 
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the tag | `getByRole('button', { name: '...' })` when interactive, or `getByRole('link', { name: '...' })` when rendered as a link | `tag` |
-| delete button | The tag delete button | `getByRole('button', { name: 'Remove item' })` | `tag__delete-button__button` |
+| Part          | Description                 | Recommended Query                                                                                                        | Test ID                      |
+| ------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| main          | The root element of the tag | `getByRole('button', { name: '...' })` when interactive, or `getByRole('link', { name: '...' })` when rendered as a link | `tag`                        |
+| delete button | The tag delete button       | `getByRole('button', { name: 'Remove item' })`                                                                           | `tag__delete-button__button` |
 
 ---
 
@@ -17712,13 +17689,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as a static `<span>` with label text |
-| Clickable (`element="button"`) | Renders as a `<button>` with hover/active styles |
-| Deletable | Shows a delete button that triggers `onDelete` callback |
-| Compact | Renders at smaller size for dense layouts |
-| Bordered | Adds a visible border using the tag's colour |
+| State                          | Behaviour                                               |
+| ------------------------------ | ------------------------------------------------------- |
+| Default                        | Renders as a static `<span>` with label text            |
+| Clickable (`element="button"`) | Renders as a `<button>` with hover/active styles        |
+| Deletable                      | Shows a delete button that triggers `onDelete` callback |
+| Compact                        | Renders at smaller size for dense layouts               |
+| Bordered                       | Adds a visible border using the tag's colour            |
 
 ### Accessibility
 
@@ -17730,10 +17707,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the tag (if clickable) or delete button |
-| `Enter` / `Space` | Activates the tag click or delete action |
+| Key               | Action                                                 |
+| ----------------- | ------------------------------------------------------ |
+| `Tab`             | Moves focus to the tag (if clickable) or delete button |
+| `Enter` / `Space` | Activates the tag click or delete action               |
 
 ### Edge cases
 
@@ -17770,10 +17747,10 @@ import { IressText } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| element | `[IressTextElements](../../dist/components/Text/Text.d.ts)` | — | The HTML element that should be rendered. |
+| Prop        | Type                                                        | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------- | ----------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data-testid | `string`                                                    | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| element     | `[IressTextElements](../../dist/components/Text/Text.d.ts)` | —       | The HTML element that should be rendered.                                                                                                                                                                                                                                                                                                                                                          |
 
 📄 [Full type definition](../../dist/components/Text/Text.d.ts)
 
@@ -17827,12 +17804,12 @@ export function TextElement() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `element` to set the correct semantic element | Rely solely on `textStyle` for document structure |
+| ✅ Do                                                             | ❌ Don't                                                                                                        |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Use `element` to set the correct semantic element                 | Rely solely on `textStyle` for document structure                                                               |
 | Only add `textStyle` when overriding the default visual treatment | Add redundant `textStyle` matching the element's default (e.g. `element="h1" textStyle="typography.heading.1"`) |
-| Use `color` for semantic text colouring | Use inline styles for text colour |
-| Maintain heading hierarchy in the document | Skip heading levels for visual reasons without using `textStyle` |
+| Use `color` for semantic text colouring                           | Use inline styles for text colour                                                                               |
+| Maintain heading hierarchy in the document                        | Skip heading levels for visual reasons without using `textStyle`                                                |
 
 ### Content guidelines
 
@@ -18019,7 +17996,7 @@ If you just need to style a block of typography content, you can just wrap the e
     and invest in new technologies.
   </p>
   <pre>Some code in here</pre>
-</IressText>;
+</IressText>
 ```
 
 ### Testing
@@ -18031,12 +18008,11 @@ const heading = screen.getByRole('heading', { name: 'Page title' });
 const paragraph = screen.getByText('Some content');
 ```
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the text | `getByText('...')` | `text` |
+| Part | Description                  | Recommended Query  | Test ID |
+| ---- | ---------------------------- | ------------------ | ------- |
+| main | The root element of the text | `getByText('...')` | `text`  |
 
 ---
 
@@ -18050,12 +18026,12 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as `<div>` with inherited typography styles |
-| With `element` | Renders as the specified semantic HTML element |
-| With `textStyle` | Overrides the element's default visual styling |
-| With `color` | Applies the specified semantic colour token |
+| State            | Behaviour                                           |
+| ---------------- | --------------------------------------------------- |
+| Default          | Renders as `<div>` with inherited typography styles |
+| With `element`   | Renders as the specified semantic HTML element      |
+| With `textStyle` | Overrides the element's default visual styling      |
+| With `color`     | Applies the specified semantic colour token         |
 
 ### Accessibility
 
@@ -18148,12 +18124,12 @@ For a full comparison of feedback components, see the [Feedback pattern](../patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for transient confirmations of completed actions | Use toasts for persistent information that must remain visible |
-| Keep toast messages concise (under 60 characters) | Include complex actions or forms inside toasts |
-| Use consistent positioning throughout the application | Change toast position based on context |
-| Use appropriate status for the severity | Stack multiple toasts for the same action |
+| ✅ Do                                                 | ❌ Don't                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------------- |
+| Use for transient confirmations of completed actions  | Use toasts for persistent information that must remain visible |
+| Keep toast messages concise (under 60 characters)     | Include complex actions or forms inside toasts                 |
+| Use consistent positioning throughout the application | Change toast position based on context                         |
+| Use appropriate status for the severity               | Stack multiple toasts for the same action                      |
 
 ### Content guidelines
 
@@ -18500,11 +18476,13 @@ expect(toast).toBeInTheDocument();
 - **Dismissing toasts**: After clicking the dismiss button, use `waitForElementToBeRemoved` to wait for the exit animation:
 
   ```tsx
-const toast = await screen.findByText('Changes saved');
-const dismiss = screen.getByRole('button', { name: 'Dismiss' });
-await user.click(dismiss);
-await waitForElementToBeRemoved(toast);
-```
+  const toast = await screen.findByText('Changes saved');
+  const dismiss = screen.getByRole('button', { name: 'Dismiss' });
+  await user.click(dismiss);
+  await waitForElementToBeRemoved(toast);
+  ```
+
+````
 
 - **Toast status icons**: Each toast has a status label accessible via `getByLabelText('success:')` (or `danger:`, `info:`, etc.).
 
@@ -18576,7 +18554,7 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ```tsx
 import { IressToggle } from '@iress-oss/ids-components';
-```
+````
 
 - [Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs)
 - [Source](https://github.com/iress/design-system/tree/main/packages/components/src/components/Toggle)
@@ -18587,16 +18565,16 @@ import { IressToggle } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| checked | `boolean` | — | If true, the toggle on. Please use this when are rendering the toggle in controlled mode, meaning it will not change unless you explicitly set the value using `onChange` and `checked`. |
-| **children** | `ReactNode` | — | Provides the label for the Toggle. |
-| defaultChecked | `boolean` | — | If true, the toggle will be initially rendered as off. Please use this when are rendering the toggle in uncontrolled mode, meaning the value will change automatically when the user interacts with the toggle. |
-| disabled | `boolean` | — | If true, the toggle is disabled and cannot be interacted with. |
-| hiddenLabel | `boolean` | — | Hides the label if true (label will still be read out by screen readers). |
-| layout | `inline-between` , `inline-reverse`, `inline` , `stack`  | `inline` | Determines the layout of the label with respect to the control. |
-| onChange | `((checked: boolean, event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Emitted when the checked state changes. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop           | Type                                                                             | Default  | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| checked        | `boolean`                                                                        | —        | If true, the toggle on. Please use this when are rendering the toggle in controlled mode, meaning it will not change unless you explicitly set the value using `onChange` and `checked`.                                                                                                                                                                                                           |
+| **children**   | `ReactNode`                                                                      | —        | Provides the label for the Toggle.                                                                                                                                                                                                                                                                                                                                                                 |
+| defaultChecked | `boolean`                                                                        | —        | If true, the toggle will be initially rendered as off. Please use this when are rendering the toggle in uncontrolled mode, meaning the value will change automatically when the user interacts with the toggle.                                                                                                                                                                                    |
+| disabled       | `boolean`                                                                        | —        | If true, the toggle is disabled and cannot be interacted with.                                                                                                                                                                                                                                                                                                                                     |
+| hiddenLabel    | `boolean`                                                                        | —        | Hides the label if true (label will still be read out by screen readers).                                                                                                                                                                                                                                                                                                                          |
+| layout         | `inline-between` , `inline-reverse`, `inline` , `stack`                          | `inline` | Determines the layout of the label with respect to the control.                                                                                                                                                                                                                                                                                                                                    |
+| onChange       | `((checked: boolean, event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | —        | Emitted when the checked state changes.                                                                                                                                                                                                                                                                                                                                                            |
+| data-testid    | `string`                                                                         | —        | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Toggle/Toggle.d.ts)
 
@@ -18605,7 +18583,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Toggles allow users to turn things on or off. When toggled, the associated change happens straight away.
 
 ```tsx
-<IressToggle layout="inline">Toggle</IressToggle>;
+<IressToggle layout="inline">Toggle</IressToggle>
 ```
 
 ## Design
@@ -18624,10 +18602,10 @@ Toggles allow users to turn things on or off. When toggled, the associated chang
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for immediate on/off changes | Use toggles inside forms that need submission |
-| Always provide a label (visible or hidden) | Use a toggle without any label |
+| ✅ Do                                       | ❌ Don't                                         |
+| ------------------------------------------- | ------------------------------------------------ |
+| Use for immediate on/off changes            | Use toggles inside forms that need submission    |
+| Always provide a label (visible or hidden)  | Use a toggle without any label                   |
 | Use `defaultChecked` for uncontrolled usage | Use toggles for actions that require a save step |
 
 ### Content guidelines
@@ -18659,7 +18637,7 @@ import { IressToggle } from '@iress-oss/ids-components';
 Toggles should always have a label, set via `children`.
 
 ```tsx
-<IressToggle layout="inline">Toggle</IressToggle>;
+<IressToggle layout="inline">Toggle</IressToggle>
 ```
 
 #### Hidden labels
@@ -18669,7 +18647,7 @@ Use `hiddenLabel` to visually hide the label while keeping it accessible to scre
 ```tsx
 <IressToggle hiddenLabel layout="inline">
   Toggle
-</IressToggle>;
+</IressToggle>
 ```
 
 #### Checked
@@ -18756,14 +18734,13 @@ expect(toggle).toBeChecked();
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the toggle | `getByRole('switch', { name: '...' })` | `toggle` |
-| label | The toggle label element | `getByText('...')` | `toggle__label` |
-| button | The toggle switch button | — | `toggle__button__button` |
+| Part   | Description                    | Recommended Query                      | Test ID                  |
+| ------ | ------------------------------ | -------------------------------------- | ------------------------ |
+| main   | The root element of the toggle | `getByRole('switch', { name: '...' })` | `toggle`                 |
+| label  | The toggle label element       | `getByText('...')`                     | `toggle__label`          |
+| button | The toggle switch button       | —                                      | `toggle__button__button` |
 
 ---
 
@@ -18775,11 +18752,11 @@ expect(toggle).toBeChecked();
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Unchecked | Toggle is in the off position |
-| Checked | Toggle is in the on position; change takes effect immediately |
-| Controlled | State driven by `checked` prop and `onChange` handler |
+| State        | Behaviour                                                        |
+| ------------ | ---------------------------------------------------------------- |
+| Unchecked    | Toggle is in the off position                                    |
+| Checked      | Toggle is in the on position; change takes effect immediately    |
+| Controlled   | State driven by `checked` prop and `onChange` handler            |
 | Uncontrolled | Initial state set by `defaultChecked`; internal state management |
 
 ### Accessibility
@@ -18792,11 +18769,11 @@ expect(toggle).toBeChecked();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggle the switch on/off |
-| `Enter` | Toggle the switch on/off |
-| `Tab` | Move focus to/from the toggle |
+| Key     | Action                        |
+| ------- | ----------------------------- |
+| `Space` | Toggle the switch on/off      |
+| `Enter` | Toggle the switch on/off      |
+| `Tab`   | Move focus to/from the toggle |
 
 ### Edge cases
 
@@ -18825,16 +18802,16 @@ import { IressTooltip } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| align | `[FloatingUIAligns](../../dist/types.d.ts)` | `top` | Sets the alignment of the popover relative to the activator element. |
-| **children** | `ReactNode` | — | The element to add a tooltip to. |
-| container | `[FloatingUIContainer](../../dist/types.d.ts)` | — | The container element to render the tooltip into. Overrides the container set by `IressTooltipProvider`. |
-| delay | `number` | `500` | Sets the tooltip display delay in milliseconds. |
-| open | `boolean` | `false` | Only used for internal testing. |
-| **tooltipText** | `string , string[]` | — | Sets the tooltip text. Can accept a string or an array of strings - if given an array, will output each string on a new line. |
-| variant | `rich` | — | Visual variant of the tooltip. - When not set (default): renders plain text, with arrays shown as multiple lines separated by line breaks. - `rich`: Displays structured content with the first line as a prominent name and subsequent lines as muted metadata. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| Prop            | Type                                           | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| align           | `[FloatingUIAligns](../../dist/types.d.ts)`    | `top`   | Sets the alignment of the popover relative to the activator element.                                                                                                                                                                                                                                                                                                                               |
+| **children**    | `ReactNode`                                    | —       | The element to add a tooltip to.                                                                                                                                                                                                                                                                                                                                                                   |
+| container       | `[FloatingUIContainer](../../dist/types.d.ts)` | —       | The container element to render the tooltip into. Overrides the container set by `IressTooltipProvider`.                                                                                                                                                                                                                                                                                           |
+| delay           | `number`                                       | `500`   | Sets the tooltip display delay in milliseconds.                                                                                                                                                                                                                                                                                                                                                    |
+| open            | `boolean`                                      | `false` | Only used for internal testing.                                                                                                                                                                                                                                                                                                                                                                    |
+| **tooltipText** | `string , string[]`                            | —       | Sets the tooltip text. Can accept a string or an array of strings - if given an array, will output each string on a new line.                                                                                                                                                                                                                                                                      |
+| variant         | `rich`                                         | —       | Visual variant of the tooltip. - When not set (default): renders plain text, with arrays shown as multiple lines separated by line breaks. - `rich`: Displays structured content with the first line as a prominent name and subsequent lines as muted metadata.                                                                                                                                   |
+| data-testid     | `string`                                       | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Tooltip/Tooltip.d.ts)
 
@@ -18852,7 +18829,7 @@ A component that shows concise, informative text about an element when focussed 
       <IressButton>Multi line</IressButton>
     </IressTooltip>
   </IressInline>
-</IressStyled>;
+</IressStyled>
 ```
 
 ## Design
@@ -18871,12 +18848,12 @@ A component that shows concise, informative text about an element when focussed 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tooltip text concise (a few words) | Put paragraph-length content in a tooltip |
-| Only attach tooltips to focusable elements | Attach tooltips to non-focusable elements |
+| ✅ Do                                         | ❌ Don't                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------- |
+| Keep tooltip text concise (a few words)       | Put paragraph-length content in a tooltip                            |
+| Only attach tooltips to focusable elements    | Attach tooltips to non-focusable elements                            |
 | Remove any `title` attribute from the trigger | Leave `title` attributes that duplicate or conflict with the tooltip |
-| Use `align` to avoid obscuring content | Let tooltips cover interactive elements |
+| Use `align` to avoid obscuring content        | Let tooltips cover interactive elements                              |
 
 ### Content guidelines
 
@@ -18919,7 +18896,7 @@ The `tooltipText` prop sets the content. Pass a string or an array of strings fo
       <IressButton>Multi line</IressButton>
     </IressTooltip>
   </IressInline>
-</IressStyled>;
+</IressStyled>
 ```
 
 #### Align
@@ -18988,7 +18965,7 @@ The tooltip can be aligned in 12 positions relative to the activator. Position c
       </IressTooltip>
     </IressInline>
   </IressStack>
-</div>;
+</div>
 ```
 
 #### Delay
@@ -19009,7 +18986,7 @@ The `delay` prop sets milliseconds before the tooltip appears after `mouseEnter`
       <IressButton>2000ms</IressButton>
     </IressTooltip>
   </IressInline>
-</IressStyled>;
+</IressStyled>
 ```
 
 #### Rich variant
@@ -19021,7 +18998,7 @@ explaining avatar badges and indicators.
 ```tsx
 <IressTooltip tooltipText={['John Doe', 'New · Group']} variant="rich">
   <IressButton>Hover for details</IressButton>
-</IressTooltip>;
+</IressTooltip>
 ```
 
 ### Testing
@@ -19036,14 +19013,13 @@ expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root wrapper element (contains activator and tooltip) | — | `tooltip` |
-| activator | The tooltip trigger element | — | `tooltip__activator` |
-| tooltip text | The floating tooltip content (visible on hover/focus) | `getByRole('tooltip')` | `tooltip__tooltip-text` |
+| Part         | Description                                               | Recommended Query      | Test ID                 |
+| ------------ | --------------------------------------------------------- | ---------------------- | ----------------------- |
+| main         | The root wrapper element (contains activator and tooltip) | —                      | `tooltip`               |
+| activator    | The tooltip trigger element                               | —                      | `tooltip__activator`    |
+| tooltip text | The floating tooltip content (visible on hover/focus)     | `getByRole('tooltip')` | `tooltip__tooltip-text` |
 
 ---
 
@@ -19055,13 +19031,13 @@ expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Hidden | Tooltip is not rendered in the DOM |
-| Visible (hover) | Shows on `mouseEnter`, hides 500ms after `mouseLeave` |
-| Visible (focus) | Shows on focus, hides immediately on blur |
-| Visible (touch) | Shows on long press, hides on tap elsewhere |
-| Pointer on tooltip | Tooltip remains visible while pointer is over it |
+| State              | Behaviour                                             |
+| ------------------ | ----------------------------------------------------- |
+| Hidden             | Tooltip is not rendered in the DOM                    |
+| Visible (hover)    | Shows on `mouseEnter`, hides 500ms after `mouseLeave` |
+| Visible (focus)    | Shows on focus, hides immediately on blur             |
+| Visible (touch)    | Shows on long press, hides on tap elsewhere           |
+| Pointer on tooltip | Tooltip remains visible while pointer is over it      |
 
 ### Accessibility
 
@@ -19072,11 +19048,11 @@ expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Focus the activator, showing the tooltip |
-| `Escape` | Dismiss the tooltip while it is visible |
-| `Tab` (away) | Blur the activator, hiding the tooltip |
+| Key          | Action                                   |
+| ------------ | ---------------------------------------- |
+| `Tab`        | Focus the activator, showing the tooltip |
+| `Escape`     | Dismiss the tooltip while it is visible  |
+| `Tab` (away) | Blur the activator, hiding the tooltip   |
 
 ### Edge cases
 
@@ -19106,14 +19082,14 @@ import { IressValidationMessage } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| element | `a`, `div`  | — | The HTML element that should be rendered. |
-| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| linkToTarget | `string` | — | ID of element the message is describing. If nothing is supplied a link will not render. |
-| prefix | `ReactNode` | — | Prefix to the validation message. Will be `status` prop if nothing is provided. |
-| status | `danger` , `info` , `success`, `warning`  | `danger` | Whether message is danger, warning, success or info. **Note**: danger is translated to Error when used as the prefix. |
-| visiblePrefix | `boolean` | `false` | If set to true, the prefix will be visually displayed (default is only available to screen readers) |
+| Prop          | Type                                     | Default  | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------- | ---------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| element       | `a`, `div`                               | —        | The HTML element that should be rendered.                                                                                                                                                                                                                                                                                                                                                          |
+| data-testid   | `string`                                 | —        | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| linkToTarget  | `string`                                 | —        | ID of element the message is describing. If nothing is supplied a link will not render.                                                                                                                                                                                                                                                                                                            |
+| prefix        | `ReactNode`                              | —        | Prefix to the validation message. Will be `status` prop if nothing is provided.                                                                                                                                                                                                                                                                                                                    |
+| status        | `danger` , `info` , `success`, `warning` | `danger` | Whether message is danger, warning, success or info. **Note**: danger is translated to Error when used as the prefix.                                                                                                                                                                                                                                                                              |
+| visiblePrefix | `boolean`                                | `false`  | If set to true, the prefix will be visually displayed (default is only available to screen readers)                                                                                                                                                                                                                                                                                                |
 
 📄 [Full type definition](../../dist/components/ValidationMessage/ValidationMessage.d.ts)
 
@@ -19135,7 +19111,7 @@ A validation message is used to inform the user of the status of a form input. I
   <IressValidationMessage status="success">
     Something went right.
   </IressValidationMessage>
-</IressStack>;
+</IressStack>
 ```
 
 ## Design
@@ -19195,7 +19171,7 @@ Validation status is controlled by the status prop. It defaults to `error`.
   <IressValidationMessage status="success">
     Something went right.
   </IressValidationMessage>
-</IressStack>;
+</IressStack>
 ```
 
 #### Prefix
@@ -19218,7 +19194,7 @@ It is hidden by default, but can be shown by setting the `visiblePrefix` prop to
   <IressValidationMessage prefix="Prefix: " visiblePrefix status="success">
     Something went right.
   </IressValidationMessage>
-</IressStack>;
+</IressStack>
 ```
 
 #### Link to target
@@ -19259,7 +19235,7 @@ You can use the `linkToTarget` prop to link the message to a specific target in 
   </IressStack>
   <IressDivider />
   <IressInput id="input" />
-</IressStack>;
+</IressStack>
 ```
 
 #### ValidationSummary
@@ -19286,7 +19262,7 @@ Messages can be passed programmatically as a `ValidationMessageObj[]` using the 
       status: 'success',
     },
   ]}
-/>;
+/>
 ```
 
 ### Testing
@@ -19299,13 +19275,12 @@ const error = screen.getByText('This field is required');
 
 [View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs#testing)
 
-
 #### Test selectors
 
-| Part | Description | Recommended Query | Test ID |
-|------|-------------|-------------------|---------|
-| main | The root element of the validation message | `getByText('...')` | `validationmessage` |
-| error | An individual error message | `getByRole('link')` | `validationmessage__error` |
+| Part  | Description                                | Recommended Query   | Test ID                    |
+| ----- | ------------------------------------------ | ------------------- | -------------------------- |
+| main  | The root element of the validation message | `getByText('...')`  | `validationmessage`        |
+| error | An individual error message                | `getByRole('link')` | `validationmessage__error` |
 
 ---
 
@@ -19317,12 +19292,12 @@ const error = screen.getByText('This field is required');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Error (default) | Displays error styling with danger colour |
-| Warning | Displays warning styling |
-| Success | Displays success styling |
-| Link to target | Message becomes a clickable link to the target element |
+| State           | Behaviour                                              |
+| --------------- | ------------------------------------------------------ |
+| Error (default) | Displays error styling with danger colour              |
+| Warning         | Displays warning styling                               |
+| Success         | Displays success styling                               |
+| Link to target  | Message becomes a clickable link to the target element |
 
 ### Accessibility
 
