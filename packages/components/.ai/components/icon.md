@@ -17,18 +17,18 @@ import { IressIcon } from '@iress-oss/ids-components';
 
 > Required props are **bold**.
 
-| Prop             | Type                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
-| ---------------- | -------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| data-testid      | `string`                                                                   | —       | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements. Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| filled           | `boolean`                                                                  | `false` | Filled variant for Material Symbols When true, icon uses filled style (fill=1) Useful for active/selected states                                                                                                                                                                                                                                                                                   |
-| fixedWidth       | `boolean`                                                                  | —       | Adds fixed width class for Font Awesome icons - fa-fw @deprecated Font Awesome specific. Material Symbols inherit text size automatically.                                                                                                                                                                                                                                                         |
-| **name**         | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | —       | The name of the icon. Note: Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                                                                                                        |
-| screenreaderText | `string`                                                                   | —       | Adds screen reader text if the icon needs to be visible to screen reader users                                                                                                                                                                                                                                                                                                                     |
-| rotate           | 180 , `270`, 90                                                            | —       | Amount of degrees to rotate the icon.                                                                                                                                                                                                                                                                                                                                                              |
-| flip             | `both` , `horizontal` , `vertical`                                         | —       | Flip the icon horizontally, vertically or both axes.                                                                                                                                                                                                                                                                                                                                               |
-| set              | `fab`, `fal`                                                               | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                   |
-| spin             | `half`, 1 , 2 , 3                                                          | —       | Accepts a numeric value for speed for one rotation.                                                                                                                                                                                                                                                                                                                                                |
-| type             | `IconType`                                                                 | —       | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols.                                                                                                                                                                                                                                                                                                     |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| filled | `boolean` | `false` | Filled variant for Material Symbols When true, icon uses filled style (fill=1) Useful for active/selected states |
+| fixedWidth | `boolean` | — | Adds fixed width class for Font Awesome icons - fa-fw @deprecated Font Awesome specific. Material Symbols inherit text size automatically. |
+| **name** | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | — | The name of the icon. Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
+| screenreaderText | `string` | — | Adds screen reader text if the icon needs to be visible to screen reader users |
+| rotate | 180 , `270`, 90  | — | Amount of degrees to rotate the icon. |
+| flip | `both` , `horizontal` , `vertical` | — | Flip the icon horizontally, vertically or both axes. |
+| set | `fab`, `fal`  | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols. |
+| spin | `half`, 1 , 2 , 3  | — | Accepts a numeric value for speed for one rotation. |
+| type | `IconType` | — | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
 
 📄 [Full type definition](../../dist/components/Icon/Icon.d.ts)
 
@@ -37,7 +37,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Icons enhance experiences by visually communicating meaning, actions, status, and feedback.
 
 ```tsx
-<IressIcon name="home" screenreaderText="Home" />
+<IressIcon name="home" screenreaderText="Home" />;
 ```
 
 ## Design
@@ -100,7 +100,12 @@ import { IressIcon } from '@iress-oss/ids-components';
 <IressIcon name="home" />;
 ```
 
-[View all props](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props)
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Installation
 
@@ -223,7 +228,7 @@ import { IressIconProvider } from '@iress-oss/ids-components';
 By default icons are hidden from screen readers. The `screenreaderText` prop makes icons visible to screen readers users, providing a description of the icon.
 
 ```tsx
-<IressIcon name="home" screenreaderText="Home" />
+<IressIcon name="home" screenreaderText="Home" />;
 ```
 
 ### Filled
@@ -376,7 +381,7 @@ Icons now inherit the size of the parent component. This means you can use them 
   }
 >
   Go to this link
-</IressLink>
+</IressLink>;
 ```
 
 ### Reference
@@ -401,42 +406,42 @@ To help with migrating, we have mapped some common Font Awesome icons to their M
 
 As of version 6, these names will automatically be mapped when using the `IressIcon` component with the default `type` of `material`. However, we strongly recommend you change them to the material equivalent as soon as possible as the automatic mapping will be removed in a future release.
 
-| Font Awesome           | Material Symbol              |
-| ---------------------- | ---------------------------- |
-| `times-circle`         | `cancel`                     |
-| `lock-alt`             | `lock`                       |
-| `chevron-down`         | `keyboard_arrow_down`        |
-| `chevron-up`           | `keyboard_arrow_up`          |
-| `chevron-left`         | `keyboard_arrow_left`        |
-| `chevron-right`        | `keyboard_arrow_right`       |
-| `chevron-double-down`  | `keyboard_double_arrow_down` |
-| `chevron-double-up`    | `keyboard_double_arrow_up`   |
-| `chevron-circle-down`  | `expand_circle_down`         |
-| `arrow-left`           | `arrow_back`                 |
-| `arrow-right`          | `arrow_forward`              |
-| `arrow-up`             | `arrow_upward`               |
-| `arrow-down`           | `arrow_downward`             |
-| `user-circle`          | `account_circle`             |
-| `power-off`            | `power_settings_new`         |
-| `ellipsis-v`           | `more_vert`                  |
-| `ellipsis-h`           | `more_horiz`                 |
-| `file-image`           | `image`                      |
-| `file-pdf`             | `picture_as_pdf`             |
-| `file-spreadsheet`     | `table_chart`                |
-| `file-word`            | `description`                |
-| `folder-open`          | `folder_open`                |
-| `info-circle`          | `info`                       |
-| `question-circle`      | `help`                       |
-| `exclamation-triangle` | `warning`                    |
-| `external-link`        | `open_in_new`                |
-| `info-square`          | `info`                       |
-| `align-left`           | `format_align_left`          |
-| `align-center`         | `format_align_center`        |
-| `align-right`          | `format_align_right`         |
-| `align-justify`        | `format_align_justify`       |
-| `spinner-third`        | `progress_activity`          |
-| `file-alt`             | `draft`                      |
-| `plus-circle`          | `add_circle`                 |
+| Font Awesome | Material Symbol |
+|-------------|-----------------|
+| `times-circle` | `cancel` |
+| `lock-alt` | `lock` |
+| `chevron-down` | `keyboard_arrow_down` |
+| `chevron-up` | `keyboard_arrow_up` |
+| `chevron-left` | `keyboard_arrow_left` |
+| `chevron-right` | `keyboard_arrow_right` |
+| `chevron-double-down` | `keyboard_double_arrow_down` |
+| `chevron-double-up` | `keyboard_double_arrow_up` |
+| `chevron-circle-down` | `expand_circle_down` |
+| `arrow-left` | `arrow_back` |
+| `arrow-right` | `arrow_forward` |
+| `arrow-up` | `arrow_upward` |
+| `arrow-down` | `arrow_downward` |
+| `user-circle` | `account_circle` |
+| `power-off` | `power_settings_new` |
+| `ellipsis-v` | `more_vert` |
+| `ellipsis-h` | `more_horiz` |
+| `file-image` | `image` |
+| `file-pdf` | `picture_as_pdf` |
+| `file-spreadsheet` | `table_chart` |
+| `file-word` | `description` |
+| `folder-open` | `folder_open` |
+| `info-circle` | `info` |
+| `question-circle` | `help` |
+| `exclamation-triangle` | `warning` |
+| `external-link` | `open_in_new` |
+| `info-square` | `info` |
+| `align-left` | `format_align_left` |
+| `align-center` | `format_align_center` |
+| `align-right` | `format_align_right` |
+| `align-justify` | `format_align_justify` |
+| `spinner-third` | `progress_activity` |
+| `file-alt` | `draft` |
+| `plus-circle` | `add_circle` |
 
 ### Testing
 
@@ -448,11 +453,12 @@ const icon = screen.getByRole('img', { name: 'Close' });
 
 Decorative icons (without `screenreaderText`) are hidden from the accessibility tree and should not be queried directly.
 
+
 #### Test selectors
 
-| Part | Description                  | Recommended Query                                                                                            | Test ID |
-| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ | ------- |
-| main | The root element of the icon | `getByRole('img', { name: '...' })` when a label is provided, otherwise `getByRole('img', { hidden: true })` | `icon`  |
+| Part | Description | Recommended Query | Test ID |
+|------|-------------|-------------------|---------|
+| main | The root element of the icon | `getByRole('img', { name: '...' })` when a label is provided, otherwise `getByRole('img', { hidden: true })` | `icon` |
 
 ---
 
@@ -460,7 +466,12 @@ Decorative icons (without `screenreaderText`) are hidden from the accessibility 
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
@@ -497,4 +508,9 @@ Icons are not interactive on their own. When used inside buttons or links, the p
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
+>
+  View in Storybook
+</IressButton>
