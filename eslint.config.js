@@ -12,6 +12,8 @@ export default [
       '**/storybook-static/**',
       'apps/**', // Let project configs handle their own linting
       'packages/**', // Let project configs handle their own linting
+      'e2e/**', // Separate projects (e2e/cross-browser has its own package.json)
+      'docs/**', // Built guidelines site (output of the guidelines build)
       'output/**',
       'scripts/**',
       'ci/**',
