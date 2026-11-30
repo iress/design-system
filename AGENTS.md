@@ -36,6 +36,7 @@ yarn build           # builds all packages (topological order) then runs transla
 ```
 
 The `yarn translate` command runs the unified `scripts/translate.ts` pipeline which generates all `.ai/` documentation:
+
 - `--tokens` — generates token reference from schema
 - `--components` — translates all `apps/guidelines/content/` MDX to `.ai/` markdown (components, patterns, foundations, tokens, styling-props, etc.)
 - `--skills` — copies skills to package `.ai/skills/` directories
