@@ -184,7 +184,7 @@ Cross-browser Playwright checks run separately in `.github/workflows/cross-brows
 ## Additional context
 
 - `.github/instructions/` — domain-specific instructions for component creation, bug fixing, PR review, file organization, ESLint usage, testing, and **story patterns**
-- `.agents/skills/` — agent skills for Figma-to-IDS translation, token usage, UI auditing, UI translation, and version migration
+- `.agents/skills/` — agent skills for Figma-to-IDS translation, token usage, UI auditing, UI translation, version migration, screen prototypes (`prototype-screen`) and design reviews (`design-review`)
 - `packages/components/.ai/` and `packages/tokens/.ai/` — package-level AI context
 
 ## Story patterns

@@ -95,7 +95,9 @@ This repository provides **agent skills** that give AI coding assistants context
 
 | Skill               | Description                                                            |
 | ------------------- | ---------------------------------------------------------------------- |
+| `design-review`     | Review a design against IDS like a design crit, from Figma or images   |
 | `figma-to-ids`      | Translate Figma design properties into IDS component implementations   |
+| `prototype-screen`  | Build a screen prototype with IDS components as a Storybook story      |
 | `repo-maintenance`  | Guide for maintaining the IDS monorepo (components, tokens, CI, PRs)   |
 | `token-usage`       | Guide on correctly using IDS design tokens in React components and CSS |
 | `ui-doctor`         | Audit and validate IDS component usage and compliance                  |
