@@ -1,6 +1,5 @@
 import {
   IressButton,
-  IressCard,
   IressCheckbox,
   IressInline,
   IressInput,
@@ -47,7 +46,7 @@ const InfoTooltip = ({
   label: string;
   tooltipText: string;
 }) => (
-  <IressTooltip tooltipText={tooltipText} align="top">
+  <IressTooltip tooltipText={tooltipText} align="top" container={document.body}>
     <IressButton icon="info" mode="muted" compact>
       {label}
     </IressButton>
@@ -181,15 +180,14 @@ export const ChildrenTooltips = () => {
 
   return (
     <IressStack gap="spacing.6" pt="spacing.10">
-      <IressCard p="none">
-        <IressTable
-          caption="Children"
-          hiddenCaption
-          columns={columns}
-          rows={children}
-          empty="No children added."
-        />
-      </IressCard>
+      <IressTable
+        caption="Children"
+        hiddenCaption
+        compact
+        columns={columns}
+        rows={children}
+        empty="No children added."
+      />
       <WithInfo
         label="About Multiple Birth Allowance"
         tooltipText={MULTIPLE_BIRTH_TOOLTIP}
