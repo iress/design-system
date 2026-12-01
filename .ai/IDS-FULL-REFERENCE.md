@@ -1,6 +1,6 @@
 # IDS Full Reference
 
-> Auto-generated from 98 docs. Do not edit manually.
+> Auto-generated from 121 docs. Do not edit manually.
 
 ## Figma Design Links
 
@@ -20874,6 +20874,4432 @@ Version 6 is the latest release and recommended for all new development.
 - [Migrating from v5 to v6](../migration/from-v5-to-v6.md)
 - [Migrating from v4 to v5](../migration/migration-from-v4-to-v5.md)
 - [Migrating from OneUI to v6](../migration/from-oui-to-v6.md)
+
+---
+
+<!-- guides/foundations-accessibility.md -->
+
+# Accessibility
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Accessibility in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-accessibility--docs)
+
+Accessibility is everyone's responsibility. It ensures that all users, regardless of their abilities or disabilities, can access and interact with our components effectively. This document outlines the key practices for building accessible components we follow within IDS.
+
+Please note: The default behaviour of our components is to be accessible, but it is the responsibility of the product to ensure that they are used correctly in accessibile context, or any modifications made to them do not compromise accessibility.
+
+## Interaction Patterns
+
+### Keyboard Navigation
+
+- Support standard keyboard shortcuts (Tab, Arrow keys, Enter, Space, Escape)
+- Implement proper focus order and visual focus indicators
+- Provide keyboard alternatives for mouse-only interactions
+- Follow established ARIA patterns for complex widgets
+
+### Touch Interactions
+
+- Provide adequate touch target sizes
+- Implement touch-friendly spacing between interactive elements
+- Support gesture-based interactions where appropriate
+- Ensure consistent behaviour across device types
+
+### Loading and Feedback
+
+- Use appropriate loading patterns based on context:
+  - **Page**: Full page loading states
+  - **Component**: Local loading within sections
+  - **Button**: Inline loading for form submissions
+  - **Validate**: Server-side validation feedback
+- Provide clear success and error feedback
+- Use progressive enhancement for better perceived performance
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-accessibility--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-accessibility--docs)*
+
+
+---
+
+<!-- guides/foundations-common-mistakes.md -->
+
+# Common mistakes
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Common mistakes in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-common-mistakes--docs)
+
+Patterns we see trip people up when building with IDS. Each section shows what goes wrong, why, and the fix.
+
+## Using `slot` attributes (legacy v4 pattern)
+
+In IDS v4 and earlier, child elements used `slot` attributes to position content (e.g. `<IressIcon slot="prepend" />`). This is **no longer supported**. Use the equivalent React props instead.
+
+### Button
+
+```tsx
+// ❌ slot attribute — ignored in v5+
+<IressButton>
+  <IressIcon slot="start" name="search" />
+  Search
+</IressButton>
+
+// ✅ Use prepend/append props
+<IressButton prepend={<IressIcon name="search" />}>
+  Search
+</IressButton>
+
+// ✅ Icon-only button
+<IressButton icon="edit" mode="muted">
+  Edit
+</IressButton>
+```
+
+### Input
+
+```tsx
+// ❌
+<IressInput>
+  <IressIcon slot="prepend" name="search" />
+</IressInput>
+
+// ✅
+<IressInput prepend={<IressIcon name="search" />} />
+```
+
+### Modal
+
+```tsx
+// ❌
+<IressModal show={show}>
+  Content
+  <div slot="footer">
+    <IressButton>Close</IressButton>
+  </div>
+</IressModal>
+
+// ✅ Use footer prop
+<IressModal show={show} footer={<IressButton>Close</IressButton>}>
+  Content
+</IressModal>
+
+// ✅ Or actions prop for status modals
+<IressModal
+  status="danger"
+  heading="Delete record?"
+  actions={[
+    { children: 'Cancel', mode: 'tertiary' },
+    { children: 'Delete' },
+  ]}
+  show={show}
+  onShowChange={setShow}
+>
+  This action cannot be undone.
+</IressModal>
+```
+
+### Quick reference
+
+| Legacy v4 pattern                 | Modern prop           |
+| --------------------------------- | --------------------- |
+| `<Child slot="prepend" />`        | `prepend={<Child />}` |
+| `<Child slot="append" />`         | `append={<Child />}`  |
+| `<Child slot="start" />`          | `prepend={<Child />}` |
+| `<Child slot="end" />`            | `append={<Child />}`  |
+| `<Child slot="icon-only" />`      | `icon="iconName"`     |
+| `<div slot="footer">...</div>`    | `footer={...}`        |
+| `<div slot="activator">...</div>` | `activator={...}`     |
+
+## Misunderstanding `IressShadow`
+
+`IressShadow` is a **CSS isolation wrapper** — it attaches a shadow root to a `<div>` so IDS styles don't leak into or get affected by your host application's CSS. It's useful in microfrontend setups.
+
+It does **not** mean your app uses Web Components or custom elements. Children inside `IressShadow` are standard React components — use normal React props, not `slot` attributes.
+
+```tsx
+// ❌
+<IressShadow>
+  <IressButton>
+    <IressIcon slot="start" name="search" />
+    Search
+  </IressButton>
+</IressShadow>
+
+// ✅
+<IressShadow>
+  <IressButton prepend={<IressIcon name="search" />}>
+    Search
+  </IressButton>
+</IressShadow>
+```
+
+`IressShadow` is an alternative to `IressProvider` — choose one as your app's root wrapper depending on whether you need style isolation.
+
+## Using raw HTML instead of IDS components
+
+IDS components include built-in accessibility, theming, and consistent styling. Raw HTML elements bypass all of that.
+
+```tsx
+// ❌
+<button onClick={handleClick}>Submit</button>
+<input type="text" placeholder="Name" />
+<h2>Section Title</h2>
+
+// ✅
+<IressButton mode="primary" onClick={handleClick}>Submit</IressButton>
+<IressField label="Name" htmlFor="name">
+  <IressInput id="name" placeholder="Name" />
+</IressField>
+<IressText element="h2">Section Title</IressText>
+```
+
+## Hardcoded styling values
+
+Don't hardcode colours, spacing, font sizes, or border radii. Use design tokens via styling props so your UI stays consistent across themes.
+
+```tsx
+// ❌
+<div style={{ padding: '16px', background: '#F5F6F8', borderRadius: '12px' }}>
+
+// ✅
+<IressStack p="spacing.4" bg="colour.neutral.20" borderRadius="radius.3">
+```
+
+## Custom CSS for basic layout
+
+Use IDS layout components instead of writing your own flexbox or grid CSS.
+
+```tsx
+// ❌
+<div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+</div>
+
+// ✅
+<IressStack gap="spacing.4">
+  <IressText>Item 1</IressText>
+  <IressText>Item 2</IressText>
+</IressStack>
+```
+
+## Missing form field wrappers
+
+Always wrap inputs in `IressField` (or `IressFormField` inside an `IressForm`) for proper labels, validation messages, and accessibility.
+
+```tsx
+// ❌ Input without a field wrapper — no label, no a11y
+<IressInput placeholder="Email" />
+
+// ✅
+<IressField label="Email" htmlFor="email" required>
+  <IressInput id="email" type="email" placeholder="Enter your email" />
+</IressField>
+```
+
+## Using `disabled` on IressButton
+
+IDS discourages using the `disabled` pattern on `IressButton`. When set,
+`disabled` applies `aria-disabled="true"` rather than the native `disabled`
+attribute. The default button remains keyboard-focusable and assistive
+technologies can announce the state, but it still does not explain why the
+action is unavailable or how to proceed. Activation and `onClick` are blocked,
+so a disabled button cannot trigger an explanatory toast.
+
+Default to enabled, especially for primary submit buttons on long or complex
+forms. Validate on submit and help users locate errors instead of hiding the
+blocking condition behind a disabled action. Use `loading` for in-flight work.
+
+If disabling is unavoidable, show persistent text adjacent to the button
+explaining why and what to do next, associated using `aria-describedby`. Do not
+rely on a tooltip alone or hover to reveal essential guidance.
+
+| Use case | Anti-pattern | IDS alternative |
+| --- | --- | --- |
+| Form is incomplete | `disabled={!isValid}` | Use `IressForm` with `rules` validation — validates on submit with inline errors |
+| Action in progress | `disabled={isSubmitting}` | Use `loading={isSubmitting}` — shows spinner, announces to screen readers, prevents clicks |
+| User lacks permission | `disabled={!canEdit}` | Hide the button (`{canEdit && <IressButton>…</IressButton>}`), or show adjacent text explaining the restriction and next step |
+| Prerequisite not met | `disabled={!hasSelection}` | Show adjacent guidance (e.g. "Select an item first"); keep enabled if clicking should provide feedback |
+
+```tsx
+// ❌ disabled is an anti-pattern
+<IressButton disabled={!isValid}>Submit</IressButton>
+
+// ✅ Form validation — let IressForm handle it
+<IressForm onSubmit={handleSubmit}>
+  <IressFormField name="email" label="Email" rules={{ required: 'Email is required' }}
+    render={(props) => <IressInput {...props} type="email" />} />
+  <IressButton mode="primary" type="submit">Submit</IressButton>
+</IressForm>
+
+// ✅ In-progress — use loading
+<IressButton loading={isSubmitting} mode="primary" type="submit">Submit</IressButton>
+
+// ✅ Permission — hide or explain
+{canEdit && <IressButton onClick={handleEdit}>Edit</IressButton>}
+```
+
+See [Button usage guidance](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-button--docs#avoid-using-disabled)
+for an adjacent explanation example and disabled-state visual review criteria.
+
+## Redundant `textStyle` on IressText
+
+When `element` is set on `IressText`, the component already applies the correct typography. Adding a matching `textStyle` is redundant. Only use `textStyle` to intentionally override the visual treatment (e.g. making an h2 look like an h4).
+
+| Element | Default textStyle (redundant if matched) |
+| ------- | ---------------------------------------- |
+| `h1`    | `typography.heading.1`                   |
+| `h2`    | `typography.heading.2`                   |
+| `h3`    | `typography.heading.3`                   |
+| `h4`    | `typography.heading.4`                   |
+| `h5`    | `typography.heading.5`                   |
+| `p`     | `typography.body.md`                     |
+
+```tsx
+// ❌ Redundant — h1 already renders as typography.heading.1
+<IressText element="h1" textStyle="typography.heading.1">Page Title</IressText>
+
+// ✅ Element alone is sufficient
+<IressText element="h1">Page Title</IressText>
+
+// ✅ Intentional override for visual hierarchy
+<IressText element="h2" textStyle="typography.heading.4">Section Title</IressText>
+```
+
+## Further reading
+
+When in doubt, check the component docs in [Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com) — each component page includes props, examples, and usage guidelines.
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-common-mistakes--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-common-mistakes--docs)*
+
+
+---
+
+<!-- guides/foundations-consistency.md -->
+
+# Using components consistently
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Using components consistently in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-using-components-consistently--docs)
+
+## Buttons
+
+- **Primary**: Limit to one per view for main call-to-action
+- **Secondary**: Use for secondary actions
+- **Tertiary**: Extra affordance between secondary actions
+- **Link**: Button styled as link (avoid with icon-only content)
+- **Danger**: Destructive actions requiring extra confirmation
+- **Positive/Negative**: Financial transactions (buy/sell)
+
+## Forms
+
+- Always use `IressField` wrapper for proper label, hint, and error placement
+- Provide clear validation feedback with appropriate error messages
+- Use consistent input sizing based on expected content length
+- Implement proper form state management and accessibility
+
+## Navigation
+
+- Use semantic HTML5 navigation elements
+- Provide skip links for keyboard users
+- Implement proper ARIA labelling for navigation sections
+- Ensure consistent navigation patterns across applications
+
+## Data Display
+
+- Use semantic table structures with proper headers
+- Provide clear visual hierarchy in data presentations
+- Implement consistent sorting and filtering patterns
+- Use appropriate loading states for data-heavy components
+
+## Modals and Overlays
+
+- Reserve modals for critical tasks requiring full attention
+- Provide multiple dismissal methods (backdrop, escape key, close button)
+- Implement proper focus management and restoration
+- Use slideouts for supplementary tasks where underlying content needs visibility
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-using-components-consistently--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-using-components-consistently--docs)*
+
+
+---
+
+<!-- guides/foundations-content.md -->
+
+# Content
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Content in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-content--docs)
+
+## Microcopy Guidelines
+
+- Use clear, concise language that matches user mental models
+- Provide helpful error messages with actionable guidance
+- Implement consistent tone of voice across all interface text
+- Use progressive disclosure for complex information
+
+## Iconography
+
+- Use icons consistently with established meanings
+- Provide screen reader text for meaningful icons
+- Avoid using icons as the sole means of communication
+- Maintain consistent icon sizing and alignment
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-content--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-content--docs)*
+
+
+---
+
+<!-- guides/foundations-iconography.md -->
+
+# Iconography
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Iconography in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-iconography--docs)
+
+Icons are a key part of the Iress Design System, providing visual cues and enhancing user experience. This section outlines the principles and guidelines for using icons effectively within our products.
+
+## Principles
+
+1. **Clarity**: Icons should be easily recognizable and convey their intended meaning without ambiguity.
+2. **Consistency**: Use a consistent style and size for icons across the application to maintain visual harmony.
+3. **Simplicity**: Avoid overly complex icons; simplicity aids in quick recognition.
+4. **Accessibility**: Ensure icons are accessible to all users, including those using screen readers. Provide appropriate alternative text.
+
+## Usage Guidelines
+
+- Use icons to complement text, not replace it. Always provide a text label alongside an icon when its meaning may not be immediately clear.
+- Maintain adequate spacing around icons to prevent visual clutter.
+- Use icons sparingly to avoid overwhelming users. Only include icons that add value to the user experience.
+- Follow the established colour tokens for icons to ensure they align with the overall design aesthetic.
+- Do not use utility icons for decorative purposes; they should always serve a functional role. For decorative icons, consider using an illustration instead.
+
+## Icon Library
+
+### Material Symbols
+
+The chosen icon library for the Iress Design System is Material Symbols. This library offers a wide range of icons that are versatile and adaptable to various use cases.
+
+The settings we use for Material Symbols are.
+
+- Style: Rounded
+- Weight: (see Storybook)
+- Fill: 0 (1 for active icons)
+- Grade: (see Storybook)
+- Optical Size: (see Storybook)
+
+If you need to explore the available icons, you can visit the Material Symbols library here:
+
+- [Material Symbols](https://fonts.google.com/icons?icon.style=Rounded&icon.set=Material+Symbols)
+
+### Figma plugin
+
+If you are using Figma, we recommend the [Material Symbols plugin](https://www.figma.com/community/plugin/1088610476491668236/material-symbols) with the below settings:
+
+- Style: Rounded
+- Weight: (see Storybook)
+- Fill: Off (On for active icons)
+- Grade: (see Storybook)
+- Optical Size: (see Storybook)
+
+### `IressIcon` Component
+
+The `IressIcon` component is used to render icons from the Material Symbols library based on the guidelines outlined above.
+
+[View <code>IressIcon</code> documentation](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)
+
+```tsx
+<IressIconography name="home" />
+```
+
+[View "Default" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-iconography--default)
+
+### Migrating from Font Awesome
+
+To help with migrating, we have mapped some common Font Awesome icons to their Material Symbols equivalents.
+
+Please refer to the table below for guidance.
+
+```tsx
+<IressTable
+{...(args as object)}
+caption="Font Awesome to Material Symbols Migration Reference"
+columns={[
+{
+key: 'fontAwesome',
+label: 'Font Awesome',
+format: (icon: never) => (
+<IressText>
+<IressIcon type="fontawesome" name={icon} /> ({icon})
+</IressText>
+),
+},
+{
+key: 'materialSymbols',
+label: 'Material Symbols',
+format: (icon: never) => (
+<IressText>
+<IressIcon name={icon} /> ({icon})
+</IressText>
+),
+},
+]}
+rows={Object.entries(FA_TO_MATERIAL_MAP).map(
+([fontAwesome, materialSymbols]) => ({
+fontAwesome,
+materialSymbols,
+}),
+)}
+scope="col"
+/>
+```
+
+[View "FontAwesomeToMaterialMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-iconography--font-awesome-to-material-migration)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-iconography--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-iconography--docs)*
+
+
+---
+
+<!-- guides/foundations-principles.md -->
+
+# Core Design Principles
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Core Design Principles in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-principles--docs)
+
+## Consistency
+
+- Maintain brand consistency across all applications and experiences
+- Use standardised component naming conventions (all components start with `Iress` prefix)
+- Leverage shared design tokens for spacing, colours, typography, and interactive states
+- Ensure consistent behaviour patterns across similar components
+
+## Accessibility First
+
+- Meet or exceed WCAG 2.1 Level AA Accessibility Guidelines
+- Provide proper colour contrast ratios (minimum 4.5:1 for AA, 7:1 for AAA)
+- Implement comprehensive keyboard navigation support
+- Include screen reader compatibility with appropriate ARIA attributes
+- Support focus management and skip navigation patterns
+- Document accessibility considerations and requirements
+
+## Clarity and Usability
+
+- Prioritise clear visual hierarchy through typography scales and spacing systems
+- Use progressive disclosure to manage complexity
+- Provide immediate feedback for user actions (loading states, validation, etc.)
+- Design for touch-friendly interfaces with adequate target sizes
+
+## Developer Experience
+
+- Maintain clean component APIs with predictable prop patterns
+- Provide comprehensive documentation with usage examples
+- Include common patterns and anti-patterns
+- Support both controlled and uncontrolled component patterns
+- Enable efficient testing strategies with semantic roles and accessible queries
+- Maintain up-to-date prop documentation and type definitions
+
+## Quality assurance
+
+- Test components across supported browsers and devices
+- Validate accessibility compliance with automated and manual testing
+- Ensure proper keyboard navigation functionality
+- Test with assistive technologies (screen readers, voice control)
+
+### Code Standards
+
+- Follow consistent naming conventions for CSS classes and component props
+- Use semantic HTML elements where appropriate
+- Implement proper TypeScript typing for better developer experience
+- Maintain clean separation between presentation and logic
+
+### Performance Considerations
+
+- Optimise component rendering and re-rendering
+- Implement appropriate code splitting strategies
+- Use efficient animation and transition patterns
+- Consider bundle size impact of component dependencies
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-principles--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-principles--docs)*
+
+
+---
+
+<!-- guides/foundations-responsive.md -->
+
+# Responsive layout
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Responsive layout in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-responsive-layout--docs)
+
+The Iress Design System (IDS) is built with responsive design principles in mind. This means that our components are designed to adapt to different screen sizes and orientations, ensuring a consistent user experience across devices.
+
+## Breakpoints
+
+- Implement mobile-first responsive design
+- Use consistent breakpoint values across all components
+- Provide appropriate component variants for different screen sizes
+- Consider content priority and progressive disclosure on smaller screens
+
+  [View "Breakpoints" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--breakpoints)
+
+### Extra-small screens (`xs`)
+
+```tsx
+<IressStack gap="lg">
+<IressInline gap="md" verticalAlign="bottom">
+<IressStack gap="xs" maxWidth="input.16">
+<Suspense>
+<BreakpointXs />
+</Suspense>
+<IressText>
+<strong>{caption}</strong>
+<br />
+The mobile breakpoint is used for small mobile devices.
+</IressText>
+</IressStack>
+<IressStack gap="xs">
+<IressInline gap="sm">
+<IressText element="strong">Min screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.xs.minScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Max screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.xs.maxScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Active viewport</IressText>
+<IressText>{BREAKPOINT_DETAILS.xs.containerMaxWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Margin</IressText>
+<MarginToken token={BREAKPOINT_DETAILS.xs.margin} />
+</IressInline>
+</IressStack>
+</IressInline>
+<IressDivider />
+<IressText>
+<h2>Grid example</h2>
+<p>
+To ensure the best usability and accessibility, please do not use
+grids with more than 4 columns maximum on extra small screens. For
+developers, this means the minimum span on mobile devices is 3.
+</p>
+<IressPanel bg="alt">
+<CurrentBreakpoint renderLabel="viewing" />
+</IressPanel>
+</IressText>
+<IressContainer
+style={{ maxWidth: `${BREAKPOINT_DETAILS.xs.viewportWidth}px` }}
+>
+<IressRow gutter="md">
+<IressCol span={12}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={6}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={6}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={3}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={3}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={3}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={3}>
+<IressPlaceholder height="5em" />
+</IressCol>
+</IressRow>
+</IressContainer>
+</IressStack>
+```
+
+[View "Xs" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--xs)
+
+### Small screens (`sm`)
+
+```tsx
+<IressStack gap="lg">
+<IressInline gap="md" verticalAlign="bottom">
+<IressStack gap="xs" maxWidth="input.16">
+<Suspense>
+<BreakpointSm />
+</Suspense>
+<IressText>
+<strong>{caption}</strong>
+<br />
+Small breakpoint, for larger mobile devices and tablet portrait.
+</IressText>
+</IressStack>
+<IressStack gap="xs">
+<IressInline gap="sm">
+<IressText element="strong">Min screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.sm.minScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Max screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.sm.maxScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Active viewport</IressText>
+<IressText>{BREAKPOINT_DETAILS.sm.containerMaxWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Margin</IressText>
+<MarginToken token={BREAKPOINT_DETAILS.sm.margin} />
+</IressInline>
+</IressStack>
+</IressInline>
+<IressDivider />
+<IressText>
+<h2>Grid example</h2>
+<p>
+To ensure the best usability and accessibility, please do not use
+grids with more than 4 columns maximum on small screens. For
+developers, this means the minimum span on mobile devices is 3.
+</p>
+<IressPanel bg="alt">
+<CurrentBreakpoint renderLabel="viewing" />
+</IressPanel>
+</IressText>
+<IressContainer
+style={{ maxWidth: `${BREAKPOINT_DETAILS.sm.viewportWidth}px` }}
+>
+<IressRow gutter="md">
+<IressCol span={{ base: 12, sm: 12 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, sm: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, sm: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, sm: 3 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, sm: 3 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, sm: 3 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, sm: 3 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+</IressRow>
+</IressContainer>
+</IressStack>
+```
+
+[View "Sm" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--sm)
+
+### Medium screens (`md`)
+
+```tsx
+<IressStack gap="lg">
+<IressInline gap="md" verticalAlign="bottom">
+<IressStack gap="xs" maxWidth="input.16">
+<Suspense>
+<BreakpointMd />
+</Suspense>
+<IressText>
+<strong>{caption}</strong>
+<br />
+Medium breakpoint for tablets and small laptops such as Chromebooks.
+</IressText>
+</IressStack>
+<IressStack gap="xs">
+<IressInline gap="sm">
+<IressText element="strong">Min screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.md.minScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Max screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.md.maxScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Active viewport</IressText>
+<IressText>{BREAKPOINT_DETAILS.md.containerMaxWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Margin</IressText>
+<MarginToken token={BREAKPOINT_DETAILS.md.margin} />
+</IressInline>
+</IressStack>
+</IressInline>
+<IressDivider />
+<IressText>
+<h2>Grid example</h2>
+<p>
+To ensure the best usability and accessibility, please do not use
+grids with more than 6 columns maximum on medium screens. For
+developers, this means the minimum span on medium screems is 2.
+</p>
+<IressPanel bg="alt">
+<CurrentBreakpoint renderLabel="viewing" />
+</IressPanel>
+</IressText>
+<IressContainer
+style={{ maxWidth: `${BREAKPOINT_DETAILS.md.viewportWidth}px` }}
+>
+<IressRow gutter="md">
+<IressCol span={{ base: 12, md: 12 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, md: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+</IressRow>
+</IressContainer>
+</IressStack>
+```
+
+[View "Md" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--md)
+
+### Large screens (`lg`)
+
+```tsx
+<IressStack gap="lg">
+<IressInline gap="md" verticalAlign="bottom">
+<IressStack gap="xs" maxWidth="input.16">
+<Suspense>
+<BreakpointLg />
+</Suspense>
+<IressText>
+<strong>{caption}</strong>
+<br />
+Large breakpoint for desktops and laptops, such as 13inch MacBooks.
+</IressText>
+</IressStack>
+<IressStack gap="xs">
+<IressInline gap="sm">
+<IressText element="strong">Min screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.lg.minScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Max screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.lg.maxScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Active viewport</IressText>
+<IressText>{BREAKPOINT_DETAILS.lg.containerMaxWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Margin</IressText>
+<MarginToken token={BREAKPOINT_DETAILS.lg.margin} />
+</IressInline>
+</IressStack>
+</IressInline>
+<IressDivider />
+<IressText>
+<h2>Grid example</h2>
+<p>
+From large screens onwards, all 12 columns of the grid can be used.
+For developers, this means the minimum span on large screens is 1.
+</p>
+<IressPanel bg="alt">
+<CurrentBreakpoint renderLabel="viewing" />
+</IressPanel>
+</IressText>
+<IressContainer
+style={{ maxWidth: `${BREAKPOINT_DETAILS.lg.viewportWidth}px` }}
+>
+<IressRow gutter="md">
+<IressCol span={{ base: 12, lg: 12 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, lg: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+</IressRow>
+</IressContainer>
+</IressStack>
+```
+
+[View "Lg" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--lg)
+
+### Extra-large screens (`xl`)
+
+```tsx
+<IressStack gap="lg">
+<IressInline gap="md" verticalAlign="bottom">
+<IressStack gap="xs" maxWidth="input.16">
+<Suspense>
+<BreakpointXl />
+</Suspense>
+<IressText>
+<strong>{caption}</strong>
+<br />
+Large breakpoint for desktops and laptops, such as 15inch laptops
+and monitors.
+</IressText>
+</IressStack>
+<IressStack gap="xs">
+<IressInline gap="sm">
+<IressText element="strong">Min screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.xl.minScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Max screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.xl.maxScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Active viewport</IressText>
+<IressText>{BREAKPOINT_DETAILS.xl.containerMaxWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Margin</IressText>
+<MarginToken token={BREAKPOINT_DETAILS.xl.margin} />
+</IressInline>
+</IressStack>
+</IressInline>
+<IressDivider />
+<IressText>
+<h2>Grid example</h2>
+<p>
+From large screens onwards, all 12 columns of the grid can be used.
+For developers, this means the minimum span on extra large screens is
+1. At this screen the container max width is applied, but can be opted
+out by using the <code>fluid</code> prop. It is recommended to keep
+the max width in most scenarios to ensure optimal readability.
+</p>
+<IressPanel bg="alt">
+<CurrentBreakpoint renderLabel="viewing" />
+</IressPanel>
+</IressText>
+<IressContainer>
+<IressRow gutter="md">
+<IressCol span={{ base: 12, xl: 12 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+</IressRow>
+</IressContainer>
+</IressStack>
+```
+
+[View "Xl" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--xl)
+
+### Extremely large screens (`xxl`)
+
+```tsx
+<IressStack gap="lg">
+<IressInline gap="md" verticalAlign="bottom">
+<IressStack gap="xs" maxWidth="input.16">
+<Suspense>
+<BreakpointXl />
+</Suspense>
+<IressText>
+<strong>{caption}</strong>
+<br />
+Extra-large breakpoint for modern desktop monitors and large laptops
+(17inch+).
+</IressText>
+</IressStack>
+<IressStack gap="xs">
+<IressInline gap="sm">
+<IressText element="strong">Min screen width</IressText>
+<IressText>{BREAKPOINT_DETAILS.xxl.minScreenWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Max screen width</IressText>
+<IressText>N/A</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Active viewport</IressText>
+<IressText>{BREAKPOINT_DETAILS.xxl.containerMaxWidth}</IressText>
+</IressInline>
+<IressInline gap="sm">
+<IressText element="strong">Margin</IressText>
+<MarginToken token={BREAKPOINT_DETAILS.xxl.margin} />
+</IressInline>
+</IressStack>
+</IressInline>
+<IressDivider />
+<IressText>
+<h2>Grid example</h2>
+<p>
+From large screens onwards, all 12 columns of the grid can be used.
+For developers, this means the minimum span on extra large screens is
+1. At this screen the container max width is applied, but can be opted
+out by using the <code>fluid</code> prop. It is recommended to keep
+the max width in most scenarios to ensure optimal readability.
+</p>
+<IressPanel bg="alt">
+<CurrentBreakpoint renderLabel="viewing" />
+</IressPanel>
+</IressText>
+<IressContainer>
+<IressRow gutter="md">
+<IressCol span={{ base: 12, xxl: 12 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 6 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 4 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 2 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+<IressCol span={{ base: 12, xxl: 1 }}>
+<IressPlaceholder height="5em" />
+</IressCol>
+</IressRow>
+</IressContainer>
+</IressStack>
+```
+
+[View "Xxl" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--xxl)
+
+---
+
+## For designers
+
+When designing for responsive layouts, consider how your designs will adapt to different screen sizes. Use the breakpoints defined in the design system to guide your layout decisions and ensure that your designs are flexible and adaptable.
+
+### Tips
+
+1. Use the example viewport sizes provided in the breakpoints table to show your designs at different screen widths.
+2. Prioritise content based on screen size — identify the primary task on each page and ensure the mobile layout focuses on it.
+3. Relocate secondary content (filters, sidebars, metadata panels) into a slideout or collapsible section on mobile rather than simply stacking everything vertically.
+4. Reduce option counts on mobile devices where appropriate.
+5. Implement responsive navigation patterns.
+6. Adjust spacing and sizing for different contexts.
+7. Maintain usability across all supported devices — all functionality should remain accessible on mobile, just reorganised into appropriate containers.
+
+---
+
+## For developers
+
+If you are using the IDS components, the breakpoints have already been mapped out to their respective props. You can use props such as `gap` to change the visual properties of the component at certain breakpoints.
+
+```jsx
+import { IressStack } from '@iress-oss/ids-components';
+
+<IressStack gap={{ xs: 'spacing.1', md: 'spacing.2' }} />;
+```
+
+### Hooks
+
+#### `useBreakpoint`
+
+We also provide a `useBreakpoint` hook that allows you to access the current breakpoint in your components. This can be useful for conditionally rendering components based on the current screen size.
+
+**Note:** It is best to use media queries for responsive styling. Most props that require responsive values already support breakpoints which map to CSS values. Only use the `useBreakpoint` hook when there is no other way to achieve the desired responsive behavior.
+
+```jsx
+import { useBreakpoint } from '@iress-oss/ids-components';
+
+const MyComponent = () => {
+  const { breakpoint } = useBreakpoint();
+
+  return (
+    <div>
+      {breakpoint === 'xs' && <p>This is extra small screen</p>}
+      {breakpoint === 'md' && <p>This is medium screen</p>}
+    </div>
+  );
+};
+```
+
+#### `useResponsiveProps`
+
+Another hook is `useResponsiveProps`, which allows you to define responsive properties that change based on the current breakpoint. This is particularly useful for completely changing components at various screen sizes.
+
+**Note:** It is best to use media queries for responsive styling. Most props that require responsive values already support breakpoints which map to CSS values. Only use the `useResponsiveProps` hook when there is no other way to achieve the desired responsive behavior.
+
+```tsx
+<ResponsiveTableColumns />
+```
+
+[View "ResponsiveProps" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-responsive--responsive-props)
+
+### Constant
+
+You can also use the breakpoints directly in your CSS or styled components. The breakpoints are defined in the `@iress-oss/ids-components` package.
+
+```jsx
+import { BREAKPOINT_DETAILS } from '@iress-oss/ids-components';
+
+const css = `
+  @media (${BREAKPOINT_DETAILS.md.mediaQuery}}) {
+    .my-class {
+      padding: 20px;
+    }
+  }
+`;
+
+<style>{css}</style>;
+```
+
+The base grid size is exported as `GRID_SIZE` from the `@iress-oss/ids-components` package, in case you need to reference it in your own code.
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-responsive-layout--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-responsive-layout--docs)*
+
+
+---
+
+<!-- guides/foundations-user-experience.md -->
+
+# User experience
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [User experience in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-user-experience--docs)
+
+We use heuristic guidelines to assess the usability and user-centred design quality of all Iress products.
+
+## System Feedback
+
+- Always show users where they are, what just happened, and what’s possible next.
+- Provide immediate visual and textual feedback for all actions and states.
+- Ensure feedback is clear, contextual, and proportionate to the importance of the action.
+
+## Language and Mental Models
+
+- Use user-centred language and avoid technical jargon.
+- Follow cultural and industry conventions for colour, iconography, terminology, and layout.
+- Align interaction patterns with real-world analogues wherever feasible.
+
+## Control and Forgiveness
+
+- Make actions reversible and provide undo where errors may occur.
+- Let users easily backtrack, edit inputs, or abandon flows.
+- Provide escape hatches from any process without penalty.
+
+## Standards and Consistency
+
+- Use consistent layout, labelling, iconography, and grammar.
+- Reinforce expectations by placing similar elements in predictable positions.
+- Apply colour, spacing, and visual patterns consistently across all screens.
+
+## Error Prevention and Recovery
+
+- Prevent errors by anticipating misuse and validating early.
+- Phrase error messages with clarity, empathy, and constructive suggestions.
+- Where errors occur, explain why and how they can be resolved.
+
+## Recognition Over Recall
+
+- Display necessary information at the point of decision.
+- Use visual grouping, spacing, and affordance to reveal hierarchy.
+- Prioritise visual clarity over novelty.
+
+## Simplicity and Minimalism
+
+- Remove unnecessary detail—every word, element, or feature should earn its place.
+- Design for clarity of purpose with visually distinct, semantically meaningful UI components.
+- Use whitespace, clean alignment, and simplified flows to reduce cognitive load.
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-user-experience--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-user-experience--docs)*
+
+
+---
+
+<!-- guides/foundations-visual-design.md -->
+
+# Visual Design Standards
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Visual Design Standards in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-visual-design-standards--docs)
+
+## Typography
+
+- Use systematic font sizing with heading scales (H1-H6)
+- Implement consistent line heights and font weights
+- Provide text colour hierarchies (primary, muted, success, warning, danger)
+- Support responsive typography scaling
+
+## Colour System
+
+- Maintain semantic colour meanings:
+  - **Primary**: Main call-to-action colour with high contrast
+  - **Success**: Positive outcomes and confirmations
+  - **Warning**: Caution and important notices
+  - **Danger**: Errors and destructive actions
+  - **Info**: Neutral information and guidance
+  - **Positive/Negative**: Financial context (buy/sell actions)
+- Ensure all colour combinations meet accessibility contrast requirements
+- Provide consistent hover and active state colours
+
+## Spacing and Layout
+
+- Use systematic spacing scale (xs, sm, md, lg, xl)
+- Apply consistent gutter systems for layout components
+- Implement responsive breakpoints for adaptive layouts
+- Maintain proper margin and padding relationships
+
+## Interactive States
+
+- Provide clear hover, focus, active, and disabled states
+- Use consistent transition timing and easing
+- Implement proper focus indicators for keyboard navigation
+- Show loading states for asynchronous operations
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-visual-design-standards--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-visual-design-standards--docs)*
+
+
+---
+
+<!-- guides/foundations-zindex.md -->
+
+# Z-index (stacking)
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Z-index (stacking) in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-z-index-stacking--docs)
+
+The z-index determines the stacking order of elements. Elements with a higher z-index always sit in front of elements with a lower z-index. Each index has been mapped to the appropriate elevation(s).
+
+## Reference
+
+[View "Reference" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_foundations-zindex--reference)
+
+---
+
+## For developers
+
+If you are using the IDS components, the z-indexes have already been mapped out to their respective components based on the usage above. They are hardcoded into the components, so you don't need to worry about them.
+
+The mapping is exported as `Z_INDEX` from the `@iress-oss/ids-components` package, in case you need to reference it in your own code.
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-z-index-stacking--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-z-index-stacking--docs)*
+
+
+---
+
+<!-- guides/get-started-content-security-policy.md -->
+
+# Content Security Policy (CSP)
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Content Security Policy (CSP) in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_get-started-content-security-policy--docs)
+
+IDS loads external stylesheets and fonts at runtime. If your application enforces a Content Security Policy, you need to allowlist the origins IDS loads from.
+
+## External Origins
+
+IDS components load resources from these domains:
+
+| Origin                 | Resource                                                | Loaded By                                            |
+| ---------------------- | ------------------------------------------------------- | ---------------------------------------------------- |
+| `fonts.googleapis.com` | Material Symbols icon font CSS, Inter & Ubuntu font CSS | `IressProvider`, `IressIconProvider`                 |
+| `fonts.gstatic.com`    | Font binary files (served by Google Fonts CSS)          | Google Fonts `@font-face` rules                      |
+| `cdn.iress.com`        | Font Awesome CSS (legacy v5 icon set), theme CSS        | `IressIconProvider` (fontawesome type), `IressTheme` |
+
+## Required CSP Directives
+
+Add the following origins to your Content Security Policy:
+
+```
+style-src 'self' https://fonts.googleapis.com https://cdn.iress.com;
+font-src  'self' https://fonts.gstatic.com https://cdn.iress.com;
+```
+
+If you use `IressThemeImport` (bundled themes, no CDN) instead of `IressTheme`, you can omit `cdn.iress.com` from `style-src`.
+
+---
+
+## Optional: Nonce Support for `IressShadow`
+
+`IressShadow` injects inline `<style>` tags into its Shadow DOM. If your CSP blocks inline styles, IDS supports nonce-based injection for this component. This is **optional** — most applications only need the origin allowlisting above.
+
+IDS reads a CSP nonce from a `<meta>` tag and applies it to `<style>` elements injected by `IressShadow`:
+
+```html
+<head>
+  <meta name="csp-nonce" content="<SERVER_GENERATED_NONCE>" />
+</head>
+```
+
+Your server must:
+
+1. Generate a unique nonce per request.
+2. Set it in both the `<meta>` tag and the CSP header.
+3. Ensure the nonce value matches exactly.
+
+### Example with Nonce
+
+```
+Content-Security-Policy: style-src 'self' 'nonce-abc123' https://fonts.googleapis.com https://cdn.iress.com; font-src 'self' https://fonts.gstatic.com https://cdn.iress.com;
+```
+
+```html
+<meta name="csp-nonce" content="abc123" />
+```
+
+---
+
+## How It Works
+
+- **`IressProvider`** injects `<link rel="stylesheet">` tags for default fonts (Inter, Ubuntu) from `fonts.googleapis.com`.
+- **`IressIconProvider`** injects `<link>` tags for Material Symbols from `fonts.googleapis.com` (with dynamic subsetting), or `<link>` tags for Font Awesome from `cdn.iress.com`.
+- **`IressShadow`** injects inline `<style>` tags into its Shadow DOM — this is the only component that requires a nonce when inline styles are blocked.
+
+All components use `<link>` tags for external stylesheets, which are covered by origin allowlisting alone. Only `IressShadow` calls `getNonce()` to apply a nonce to its inline `<style>` elements.
+
+---
+
+## Troubleshooting
+
+| Symptom                                        | Cause                                                 | Fix                                                                          |
+| ---------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Icons render as text (e.g. "search")           | `fonts.googleapis.com` or `fonts.gstatic.com` blocked | Add both to `style-src` and `font-src` respectively                          |
+| Console error: "Refused to load stylesheet"    | Missing origin in `style-src`                         | Add the blocked origin to `style-src`                                        |
+| Console error: "Refused to apply inline style" | Inline styles blocked and no nonce configured         | Add `<meta name="csp-nonce">` tag, or allow `'unsafe-inline'` in `style-src` |
+| Fonts load in dev but not production           | CSP only enforced in production                       | Test with CSP headers in all environments                                    |
+| Theme not applying                             | `cdn.iress.com` blocked in `style-src`                | Add `cdn.iress.com` to `style-src`, or use `IressThemeImport`                |
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_get-started-content-security-policy--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_get-started-content-security-policy--docs)*
+
+
+---
+
+<!-- guides/get-started-develop.md -->
+
+# Develop
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Develop in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_get-started-develop--docs)
+
+Set up your environment to use the latest version of the Iress Design System (IDS). You can use this library to build React applications that align to IDS, and ensure a consistent and modern look and feel across all Iress products.
+
+## Requirements
+
+- [React 17 or later](https://reactjs.org/)
+
+## Set up
+
+1. Install using the command line:
+   ```sh
+   yarn add @iress-oss/ids-components
+   ```
+2. Import the styles:
+   ```tsx
+   import '@iress-oss/ids-components/dist/style.css';
+   ```
+3. Import the components. The provider is optional, but recommended for most applications. It sets up the design system and provides a consistent container for components like modals, slideouts, and toasts. If you are using `IressProvider`, you do not need to add `IressModalProvider`, `IressSlideoutProvider`, `IressToasterProvider`, or `IressIconProvider` separately — they are all included. The same applies when using `IressShadow`, which includes `IressProvider` internally.
+   ```tsx
+   import { IressProvider, IressButton } from '@iress-oss/ids-components';
+   ```
+4. Use the components:
+
+   ```tsx
+   const App = () => {
+     const { success } = useToaster();
+
+     return (
+       <IressButton onClick={() => success({ children: 'Toast triggered' })}>
+         Trigger toast
+       </IressButton>
+     );
+   };
+
+   ReactDOM.createRoot(document.getElementById('root')!).render(
+     <IressProvider>
+       <App />
+     </IressProvider>,
+   );
+   ```
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_get-started-develop--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_get-started-develop--docs)*
+
+
+---
+
+<!-- guides/migration-guides-oui.md -->
+
+# Migrating from OUI to IDS v6
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Migrating from OUI to IDS v6 in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-oui-to-v6--docs)
+
+This guide covers migrating from the legacy OUI component library (`@iress/oui`) to the Iress Design System v6 (`@iress-oss/ids-components`). It also covers upgrading existing IDS v4 (`@iress/components-react`) components, replacing Formik with IDS v6's React Hook Form integration, and updating your test infrastructure.
+
+> **If you are migrating from IDS v5**, see [Migrating from v5](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-v5-to-v6--docs) instead — that guide focuses on v5-to-v6 breaking changes only.
+
+---
+
+## Overview
+
+### Why migrate?
+
+| Benefit             | Details                                                            |
+| ------------------- | ------------------------------------------------------------------ |
+| **Consistency**     | A single component library aligned with IDS v6 standards           |
+| **Accessibility**   | Improved WCAG compliance built into every component                |
+| **Maintainability** | OUI and IDS v4 are legacy — IDS v6 is actively maintained          |
+| **TypeScript**      | Full type-safety for components, styling props, and forms          |
+| **Performance**     | React Hook Form is lighter than Formik; IDS v6 ships optimised CSS |
+| **Bundle size**     | Removing OUI, Formik, and Yup can save 200–300 KB                  |
+
+### Migration scope
+
+The migration covers three main areas:
+
+1. **OUI → IDS v6** — Replace all `@iress/oui` components with `@iress-oss/ids-components` equivalents
+2. **IDS v4 → IDS v6** — Update all `@iress/components-react` imports and adapt to v6 API changes
+3. **Formik → React Hook Form** — Replace Formik forms with IDS v6's built-in form architecture
+
+---
+
+## 1. Dependencies
+
+### Update `package.json`
+
+Remove legacy packages and add IDS v6:
+
+[View "UpdateDependencies" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--update-dependencies)
+
+> `react-hook-form` is a peer dependency of `IressForm` in v6. You must add it to your own dependencies.
+
+### Update imports
+
+[View "UpdateImports" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--update-imports)
+
+### Add the stylesheet
+
+IDS v6 no longer injects CSS into the DOM. Add this **once** in your app entry point:
+
+```tsx
+import '@iress-oss/ids-components/dist/style.css';
+```
+
+---
+
+## 2. OUI component mapping
+
+### Direct mappings (low complexity)
+
+These OUI components map directly to an IDS v6 equivalent with minimal prop changes.
+
+#### Button → IressButton
+
+[View "ButtonMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--button-migration)
+
+| OUI prop   | IDS v6 prop | Notes                                           |
+| ---------- | ----------- | ----------------------------------------------- |
+| `variant`  | `mode`      | Same values: `primary`, `secondary`, `tertiary` |
+| `loading`  | `loading`   | Unchanged                                       |
+| `disabled` | `disabled`  | Unchanged                                       |
+| `type`     | `type`      | Unchanged                                       |
+
+> **New in v6:** `element` prop to render as a routing `Link`, `icon` prop for icon-only buttons, and `status` prop for `danger`/`success` states.
+
+#### ProgressBar → IressProgress
+
+[View "ProgressBarMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--progress-bar-migration)
+
+Props are unchanged.
+
+#### Badge → IressPill
+
+[View "BadgeMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--badge-migration)
+
+| OUI prop  | IDS v6 prop |
+| --------- | ----------- |
+| `variant` | `mode`      |
+
+> In IDS v6, `IressBadge` has been renamed to `IressPill`. Use `IressPill` for static indicators and `IressTag` for interactive elements.
+
+### Medium complexity
+
+#### Modal → IressModal
+
+[View "ModalMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--modal-migration)
+
+| OUI prop  | IDS v6 prop    |
+| --------- | -------------- |
+| `isOpen`  | `show`         |
+| `title`   | `heading`      |
+| `onClose` | `onShowChange` |
+
+#### DropdownButton → IressDropdownMenu / IressSelect / IressPopover
+
+OUI's `DropdownButton` can be replaced by several IDS v6 components depending on the use case:
+
+| Use case                | IDS v6 component    | When to use                                                                    |
+| ----------------------- | ------------------- | ------------------------------------------------------------------------------ |
+| Menu of actions         | `IressDropdownMenu` | Selecting from a list of options with built-in search and multi-select support |
+| Form select             | `IressSelect`       | Selecting a value within a form                                                |
+| Custom dropdown content | `IressPopover`      | Full control over the dropdown content                                         |
+
+**IressDropdownMenu example:**
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "DropdownMenuMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--dropdown-menu-migration)
+
+**IressSelect example (in a form):**
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "DropdownSelectMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--dropdown-select-migration)
+
+### Using styling props
+
+#### Scrollable
+
+OUI's `Scrollable` component is replaced by the `scrollable` styling prop, available on any IDS v6 component. It sets `overflow: auto` with design-system-styled scrollbars.
+
+| Value  | Behaviour              |
+| ------ | ---------------------- |
+| `true` | Scroll on both axes    |
+| `"x"`  | Horizontal scroll only |
+| `"y"`  | Vertical scroll only   |
+
+[View "ScrollableMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--scrollable-migration)
+
+You can also use `scrollable` on any element — it is not limited to `IressPanel`:
+
+```tsx
+<IressStack scrollable="y" style={{ maxHeight: '400px' }}>
+  <LongContent />
+</IressStack>
+```
+
+---
+
+## 3. Form migration (Formik → IDS v6)
+
+This is the most significant architectural change. IDS v6 forms use **React Hook Form** under the hood via `IressForm` and `IressFormField`.
+
+### Key differences
+
+| Formik                                | IDS v6                                         |
+| ------------------------------------- | ---------------------------------------------- |
+| `<Formik>` wrapper with render props  | `<IressForm>` with declarative children        |
+| `<Field>` with `as` prop              | `<IressFormField>` with `render` prop          |
+| Yup validation schemas                | Per-field `rules` prop (React Hook Form rules) |
+| `<ErrorMessage>` component            | Automatic error display by `IressFormField`    |
+| Standalone `<Label>` + `<Input>`      | Integrated `IressFormField` with `label` prop  |
+| `<FormGroup>` / `<Fieldset>` wrappers | `IressFormField` or `IressFieldGroup`          |
+
+### Basic form migration
+
+**Before (Formik + OUI):**
+
+```tsx
+import { Formik, Form, Field } from 'formik';
+import * as Yup from 'yup';
+import { Input, Label, FormGroup, Button } from '@iress/oui';
+
+const schema = Yup.object({
+  email: Yup.string().email('Invalid email').required('Email is required'),
+  password: Yup.string()
+    .min(8, 'Min 8 characters')
+    .required('Password is required'),
+});
+
+function LoginForm() {
+  return (
+    <Formik
+      initialValues={{ email: '', password: '' }}
+      validationSchema={schema}
+      onSubmit={handleSubmit}
+    >
+      {({ errors, touched }) => (
+        <Form>
+          <FormGroup>
+            <Label htmlFor="email">Email</Label>
+            <Field name="email" as={Input} type="email" />
+            {errors.email && touched.email && <span>{errors.email}</span>}
+          </FormGroup>
+
+          <FormGroup>
+            <Label htmlFor="password">Password</Label>
+            <Field name="password" as={Input} type="password" />
+            {errors.password && touched.password && (
+              <span>{errors.password}</span>
+            )}
+          </FormGroup>
+
+          <Button type="submit" variant="primary">
+            Login
+          </Button>
+        </Form>
+      )}
+    </Formik>
+  );
+}
+```
+
+**After (IDS v6):**
+
+```tsx
+import {
+  IressForm,
+  IressFormField,
+  IressInput,
+  IressButton,
+} from '@iress-oss/ids-components';
+
+function LoginForm() {
+  return (
+    <IressForm
+      defaultValues={{ email: '', password: '' }}
+      onSubmit={handleSubmit}
+    >
+      <IressFormField
+        name="email"
+        label="Email"
+        render={(props) => <IressInput {...props} type="email" />}
+        rules={{
+          required: 'Email is required',
+          pattern: {
+            value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+            message: 'Invalid email',
+          },
+        }}
+      />
+
+      <IressFormField
+        name="password"
+        label="Password"
+        render={(props) => <IressInput {...props} type="password" />}
+        rules={{
+          required: 'Password is required',
+          minLength: { value: 8, message: 'Min 8 characters' },
+        }}
+      />
+
+      <IressButton type="submit" mode="primary">
+        Login
+      </IressButton>
+    </IressForm>
+  );
+}
+```
+
+### Validation migration (Yup → rules)
+
+| Yup                      | React Hook Form `rules`                                                |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `.required('msg')`       | `required: 'msg'`                                                      |
+| `.min(n, 'msg')`         | `minLength: { value: n, message: 'msg' }`                              |
+| `.max(n, 'msg')`         | `maxLength: { value: n, message: 'msg' }`                              |
+| `.email('msg')`          | `pattern: { value: /…/, message: 'msg' }`                              |
+| `.matches(regex, 'msg')` | `pattern: { value: regex, message: 'msg' }`                            |
+| `.positive('msg')`       | `validate: { positive: (v) => v > 0 \|\| 'msg' }`                      |
+| `.integer('msg')`        | `validate: { integer: (v) => Number.isInteger(Number(v)) \|\| 'msg' }` |
+| `.url('msg')`            | `pattern: { value: /^https?:\/\/.+/, message: 'msg' }`                 |
+
+### Form component mapping
+
+#### Input → IressFormField + IressInput
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "InputMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--input-migration)
+
+#### TextArea → IressFormField + IressInput (with rows)
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "TextAreaMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--text-area-migration)
+
+#### Label → IressFormField (label prop)
+
+Labels are now integrated into `IressFormField` — no separate component needed:
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "LabelMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--label-migration)
+
+#### FormGroup / Fieldset → IressFormField or IressFieldGroup
+
+`FormGroup` functionality is built into `IressFormField`. For `Fieldset` grouping, use `IressFieldGroup` which provides a semantic `<fieldset>` with a legend:
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "FieldsetMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--fieldset-migration)
+
+#### RadioGroup → IressFormField + IressRadioGroup
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "RadioGroupMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--radio-group-migration)
+
+#### Checkbox → IressFormField + IressCheckbox
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "CheckboxMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--checkbox-migration)
+
+---
+
+## 4. IDS v4 → v6 component changes
+
+If your project also uses IDS v4 (`@iress/components-react`), these components need updating alongside the OUI migration.
+
+### Package import
+
+All imports change from `@iress/components-react` to `@iress-oss/ids-components`. Component names stay the same.
+
+### Breaking changes
+
+| Component                       | Change                                                             | Migration                                              |
+| ------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |
+| `IressButton`                   | `variant` → `mode`                                                 | Find and replace                                       |
+| `IressAlert`                    | `variant` → `status`; `error` → `danger`                           | Find and replace                                       |
+| `IressModal`                    | `isOpen` → `show`, `title` → `heading`, `onClose` → `onShowChange` | Find and replace                                       |
+| `IressForm`                     | Complete React Hook Form architecture                              | See [Form migration](#3-form-migration-formik--ids-v6) |
+| `IressField` → `IressFormField` | Renamed; uses `render` prop pattern                                | See [Form migration](#3-form-migration-formik--ids-v6) |
+| `IressText`                     | `variant` → `textStyle`, `mode` → `color`, `align` → `textAlign`   | Find and replace                                       |
+| `IressStack`                    | `gutter` → `gap`                                                   | Find and replace                                       |
+| `IressDivider`                  | `gutter` removed                                                   | Use `my` / `mx` styling props                          |
+| `IressBadge` → `IressPill`      | Renamed                                                            | Find and replace                                       |
+
+### Low-risk components (unchanged API)
+
+These components only need an import path update:
+
+- `IressPanel`
+- `IressInline`
+- `IressIcon`
+- `IressSkeleton`
+- `IressSpinner`
+- `IressProgress`
+
+> For a comprehensive list of all v5-to-v6 component changes, see [Migrating from v5](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-v5-to-v6--docs).
+
+---
+
+## 5. Testing migration
+
+### Remove IDS v4 test utilities
+
+IDS v6 uses standard React Testing Library — no special test utilities needed.
+
+[View "RemoveTestUtils" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--remove-test-utils)
+
+### Update test patterns
+
+| IDS v4 pattern                       | IDS v6 pattern                                       |
+| ------------------------------------ | ---------------------------------------------------- |
+| `idsFireEvent.click(el)`             | `fireEvent.click(el)` or `await userEvent.click(el)` |
+| `await findByTestId('x__button')`    | `getByRole('button', { name: 'X' })`                 |
+| `mockLazyLoadedComponents()`         | Remove — components load synchronously               |
+| Async `findBy*` for component render | Synchronous `getBy*` in most cases                   |
+
+### Prefer accessibility queries
+
+[View "AccessibilityQueries" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--accessibility-queries)
+
+### Update Jest / Vitest configuration
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "JestVitestConfig" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--jest-vitest-config)
+
+### Form test migration
+
+```tsx
+<IressOUI allowModeChange />
+```
+
+[View "FormTestMigration" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-oui--form-test-migration)
+
+---
+
+## 6. Styling migration
+
+### CSS class changes
+
+OUI and IDS v4 used different class naming conventions that no longer exist in v6:
+
+```css
+/* ❌ OUI classes — no longer exist */
+.oui-button {
+}
+
+/* ❌ IDS v4 Stencil classes — no longer exist */
+.sc-iress-button-h {
+}
+
+/* ✅ IDS v6 — use styling props or design tokens */
+```
+
+### Use styling props instead of custom CSS
+
+IDS v6 exposes global styling props on every component:
+
+```tsx
+// Spacing
+<IressPanel p="lg" m="xl" />
+
+// Responsive
+<IressPanel p={{ base: 'sm', xl: 'lg' }} />
+
+// Colour
+<IressPanel bg="alt" />
+```
+
+### Use design tokens for custom styles
+
+```css
+/* ✅ Preferred — design tokens */
+.custom-element {
+  color: var(--iress-color-text-primary);
+  padding: var(--iress-spacing-md);
+}
+```
+
+### Cascade layers
+
+All IDS v6 CSS lives in cascade layers. If your own un-layered CSS is being overridden, declare layer order:
+
+```css
+@layer reset, base, tokens, recipes, utilities;
+```
+
+---
+
+## 7. Common patterns
+
+### Pattern 1: Simple form field
+
+```tsx
+<IressFormField
+  name="fieldName"
+  label="Field Label"
+  render={(props) => <IressInput {...props} />}
+  rules={{ required: 'Required' }}
+/>
+```
+
+### Pattern 2: Complete form
+
+```tsx
+<IressForm onSubmit={handleSubmit} defaultValues={{ field1: '', field2: '' }}>
+  <IressFormField
+    name="field1"
+    label="First field"
+    render={(props) => <IressInput {...props} />}
+  />
+  <IressFormField
+    name="field2"
+    label="Second field"
+    render={(props) => <IressInput {...props} />}
+  />
+  <IressButton type="submit" mode="primary">
+    Submit
+  </IressButton>
+</IressForm>
+```
+
+### Pattern 3: Modal with form
+
+```tsx
+<IressModal show={isOpen} onShowChange={setIsOpen} heading="Edit item">
+  <IressForm onSubmit={handleSubmit}>
+    <IressFormField
+      name="name"
+      label="Name"
+      render={(props) => <IressInput {...props} />}
+    />
+    <IressButton type="submit" mode="primary">
+      Save
+    </IressButton>
+  </IressForm>
+</IressModal>
+```
+
+### Pattern 4: Contextual menu
+
+```tsx
+<IressContextualMenu
+  items={[
+    { key: 'edit', label: 'Edit', onClick: handleEdit },
+    { key: 'delete', label: 'Delete', onClick: handleDelete },
+  ]}
+/>
+```
+
+---
+
+## 8. Common gotchas
+
+| Problem                              | Cause                                            | Solution                                                                  |
+| ------------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------- |
+| Components have no styles            | Missing CSS import                               | Add `import '@iress-oss/ids-components/dist/style.css'` to your app entry |
+| Form validation not working          | Using HTML5 attributes (`required`, `maxLength`) | Move all validation to the `rules` prop on `IressFormField`               |
+| Modal won't close                    | Using `isOpen` prop                              | Rename to `show`                                                          |
+| Button variant not applying          | Using `variant` prop                             | Rename to `mode`                                                          |
+| Tests fail with "Cannot find module" | Jest can't transform IDS v6                      | Update `transformIgnorePatterns` in your test config                      |
+| `idsFireEvent` not found             | Using removed IDS v4 test utils                  | Replace with standard `fireEvent` from React Testing Library              |
+| Form fields render without labels    | Using standalone `<Label>`                       | Move the label text into the `label` prop on `IressFormField`             |
+| Custom CSS overriding components     | Cascade layer ordering                           | Declare `@layer` order in your stylesheet                                 |
+
+---
+
+## 9. Full component reference
+
+| OUI component    | IDS v6 equivalent                                    | Complexity | Notes                                  |
+| ---------------- | ---------------------------------------------------- | ---------- | -------------------------------------- |
+| `Button`         | `IressButton`                                        | Low        | `variant` → `mode`                     |
+| `Input`          | `IressFormField` + `IressInput`                      | High       | Requires form context                  |
+| `TextArea`       | `IressFormField` + `IressInput`                      | High       | Use `rows` prop                        |
+| `Label`          | `IressFormField` `label` prop                        | Medium     | No separate component                  |
+| `FormGroup`      | `IressFormField`                                     | High       | Built-in to FormField                  |
+| `Fieldset`       | `IressFieldGroup`                                    | Low        | Use `label` prop                       |
+| `RadioGroup`     | `IressFormField` + `IressRadioGroup`                 | High       | Requires form context                  |
+| `Radio`          | `IressRadio`                                         | Medium     | Must be in `IressRadioGroup`           |
+| `Checkbox`       | `IressFormField` + `IressCheckbox`                   | Medium     | —                                      |
+| `Modal`          | `IressModal`                                         | Medium     | `isOpen` → `show`, `title` → `heading` |
+| `DropdownButton` | `IressDropdownMenu` / `IressSelect` / `IressPopover` | Medium     | Depends on use case — see above        |
+| `ProgressBar`    | `IressProgress`                                      | Low        | Props unchanged                        |
+| `Badge`          | `IressPill`                                          | Low        | `variant` → `mode`                     |
+| `Scrollable`     | `scrollable` styling prop                            | Low        | Available on any component             |
+
+| IDS v4 component           | IDS v6 change                             | Complexity |
+| -------------------------- | ----------------------------------------- | ---------- |
+| `IressButton`              | `variant` → `mode`                        | Low        |
+| `IressAlert`               | `variant` → `status`; `error` → `danger`  | Low        |
+| `IressText`                | `variant` → `textStyle`, `mode` → `color` | Low        |
+| `IressStack`               | `gutter` → `gap`                          | Low        |
+| `IressModal`               | `isOpen` → `show`, `title` → `heading`    | Medium     |
+| `IressForm` / `IressField` | React Hook Form architecture              | High       |
+| `IressBadge`               | Renamed to `IressPill`                    | Low        |
+| `IressPanel`               | Import path only                          | Low        |
+| `IressInline`              | Import path only                          | Low        |
+| `IressDivider`             | `gutter` removed; use `my`/`mx`           | Low        |
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-oui-to-v6--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-oui-to-v6--docs)*
+
+
+---
+
+<!-- guides/migration-guides-v5.md -->
+
+# Migration from v4 to v5
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Migration from v4 to v5 in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-migration-from-v4-to-v5--docs)
+
+This is a step-by-step guide for upgrading your application from IDS v4 to v5.
+
+## Updating your dependencies
+
+### Upgrade IDS and themes
+
+Update your dependencies in your `package.json` file to the following:
+
+```json
+"dependencies": {
+  "@iress-oss/ids-components": "^5.0.0",
+  "@iress/themes": "^5.0.0"
+}
+```
+
+or run:
+
+```
+yarn add @iress-oss/ids-components@^5.0.0 @iress/themes@^5.0.0
+```
+
+### Upgrade React
+
+The minimum required version of React is 17. If you are using an older version of React, you will need to update it.
+
+## Updating imports
+
+### Changing components
+
+Update your imports to the new package name:
+
+[View "ComponentsImport" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--components-import)
+
+You can run both packages together, so you can migrate components one by one.
+
+[View "MigrateComponentsOneByOne" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--migrate-components-one-by-one)
+
+### Importing component styles
+
+IDS v5 no longer injects CSS into the DOM. You will need to import the stylesheet directly into your application.
+
+```ts
+import '@iress-oss/ids-components/dist/style.css';
+```
+
+## Update Jest configuration
+
+If you are using Jest, you will need to update your Jest configuration to add the new IDS package to your `transformIgnorePatterns`.
+
+**Note:** If you are using version 4 and version 5 in parallel, you will need to keep the old IDS packages in your `transformIgnorePatterns` until you have completely migrated over your components.
+
+```json
+"transformIgnorePatterns": [
+  "/node_modules/(?!@iress-oss/ids-components)"
+]
+```
+
+If you are mocking CSS files for your tests, you'll also need to make sure the new stylesheet is matched by your `moduleNameMapper`:
+
+[View "JestModuleNameMapper" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--jest-module-name-mapper)
+
+## Handling breaking changes
+
+### Components
+
+Since the move to React, the majority of the components have been simplified to improve developer experience. We have listed the changes in this google doc by component, so you can attend to each component separately.
+
+[{`Google doc`}](https://docs.google.com/document/d/1H3-zFDftCHDjwaFkwFxVo1uziPsOj8qJn7p3NFG3aUg/edit)
+
+### Testing
+
+Components are no longer loaded asynchronously, so you can test them as you would any other React component. The testing utilities have been removed from the package, so you will need to update your tests to use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) or another testing library.
+
+Below is an example of a changed test using React Testing Library.
+
+```tsx
+<Iressv5 allowModeChange />
+```
+
+[View "TestDiff" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--test-diff)
+
+#### Component specific testing
+
+Some components have additional testing requirements. The changed testing requirements will be listed on each component's docs page.
+
+These include:
+
+- [Form](/docs/components-form--docs#testing)
+- [Modal](/docs/components-modal--docs#testing)
+- [Slideout](/docs/components-slideout--docs#testing)
+
+### Styling
+
+The original CSS framework used for IDS was based on the Stencil library. It was lightly scoped (no shadow DOM) using CSS classes like: `sc-iress-radio-h sc-iress-radio-s`.
+
+These classes have been removed from version 5. If you are targeting components using these classes, it will be good for you review if you should adapt the CSS in a different way (ie. using design tokens/CSS variables instead, which should work no matter the class name, or adding custom classes to the IDS components). If targeting elements is still required, the new classes will be formatted as: `.ids-radio-${ids-version}`, and nested elements will use a modified BEM naming convention: `.ids-radio--label-${ids-version}`. The version number will be exposed; you can import it via Javascript, SASS and CSS module values to make future upgrades easier.
+
+#### Option 1: Use design tokens and custom classes
+
+This is the recommended approach. You can use design tokens and custom classes to style the components.
+
+```css
+.custom-radio {
+  --iress-text-color: red;
+  align-self: center;
+}
+```
+
+```tsx
+<IressRadio className="custom-radio" />
+```
+
+#### Option 2: Target the new classes
+
+This option is **not recommended** and should be used as a last resort, as the class names can change in future, in which case your stylesheet will no longer have any effect. It is recommended to use design tokens or custom classes instead.
+
+```scss
+@use '@iress-oss/ids-components/dist/constants/index.scss' as *;
+
+.ids-radio-#{$ids-version} {
+  align-self: center;
+}
+
+.ids-radio--label-#{$ids-version} {
+  color: red;
+}
+```
+
+### Theme tokens
+
+There are a few token changes that have changed (though this has been relatively minor). The version 5 themes have been updated to use the new design tokens, however if you are using version 4 in parallel with version 5, you may notice that the version 4 styles can no longer find the removed/changed tokens.
+
+To fix this issue, please backfill the tokens in your application until you have finished your migration.
+
+```scss
+/* TODO: Will be removed once we have moved to IDS version 5 */
+/* Change to the name(s) of the themes you want to back fill. */
+.iress-theme-light {
+  --iress-alert-error-text-color: var(--iress-alert-danger-text-color);
+  --iress-alert-error-background-color: var(
+    --iress-alert-danger-background-color
+  );
+  --iress-alert-error-border-color: var(--iress-alert-danger-border-color);
+  --iress-alert-error-heading-icon-text-color: var(
+    --iress-alert-danger-heading-icon-text-color
+  );
+
+  --iress-button-margin-right: var(--iress-g-spacing-xs);
+
+  --iress-combobox-option-meta-font-weight: var(
+    --iress-a-muted-font-weight,
+    var(--iress-g-font-weight, normal)
+  );
+  --iress-combobox-option-meta-text-color: var(
+    --iress-g-muted-text-color,
+    var(--iress-default-text-color--light)
+  );
+
+  --iress-filter-option-meta-font-weight: var(
+    --iress-a-muted-font-weight,
+    var(--iress-g-font-weight, normal)
+  );
+  --iress-filter-option-meta-text-color: var(
+    --iress-g-muted-text-color,
+    var(--iress-default-text-color--light)
+  );
+
+  --iress-form-field-margin-bottom: var(
+    --iress-a-vertical-spacing-lg,
+    var(--iress-g-spacing-lg)
+  );
+
+  --iress-table-cell-buy-text-color: var(
+    --iress-table-cell-positive-text-color
+  );
+  --iress-table-cell-sell-text-color: var(
+    --iress-table-cell-negative-text-color
+  );
+  --iress-table-cell-selected-buy-text-color: var(
+    --iress-table-cell-selected-positive-text-color
+  );
+  --iress-table-cell-selected-sell-text-color: var(
+    --iress-table-cell-selected-negative-text-color
+  );
+
+  --iress-validation-message-error-text-color: var(
+    --iress-validation-message-danger-text-color
+  );
+}
+```
+
+## AG grid theme
+
+As of version 5, we only support the lite AG grid theme, which is used in conjunction with the default alpine theme. In version 5, its imports have changed slightly.
+
+Run the following command to install the AG grid lite theme:
+
+```
+yarn add @iress/ag-grid-theme@^5.0.0
+```
+
+Then you can import the AG Grid theme CSS, import the relevant IDS theme, and hook up the styles by setting a class of ag-theme-alpine ag-theme-iress-lite on your grid wrapper.
+
+```tsx
+<Iressv5 allowModeChange />
+```
+
+[View "AgGridTheme" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--ag-grid-theme)
+
+## Removing version 4
+
+Version 5 and version 4 can be run in parallel, but it is recommended to remove version 4 to avoid any conflicts once you have completely migrated over your components.
+
+Run the following to remove version 4 and its related packages:
+
+```
+yarn remove @iress/components @iress/components-react @iress/components-react-custom-elements @iress/ids-react-test-utils
+```
+
+### Remove `global.css`
+
+The `global.css` file has been removed, it is now recommended to include the Roboto font directly using Google Fonts.
+
+[View "RemoveGlobalCss" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--remove-global-css)
+
+### Remove from Jest configuration
+
+If you are using Jest, you will need to update your Jest configuration to remove the old IDS packages from your `transformIgnorePatterns`.
+
+[View "RemoveFromJestTransforms" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--remove-from-jest-transforms)
+
+You can also remove the `mockLazyLoadedComponents` function from your Jest setup.
+
+[View "RemoveFromJestSetup" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--remove-from-jest-setup)
+
+You should also be able to remove the style mocks from your Jest configuration's `moduleNameMapper`, unless you are using CSS-in-JS, as IDS no longer injects CSS into the DOM.
+
+[View "RemoveFromJestModuleMapper" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_resources-migration-guides-v5--remove-from-jest-module-mapper)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-migration-from-v4-to-v5--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-migration-from-v4-to-v5--docs)*
+
+
+---
+
+<!-- guides/migration-guides-v6.md -->
+
+# Migrating from v5 to v6
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Migrating from v5 to v6 in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-v5-to-v6--docs)
+
+This guide covers all breaking changes, deprecations, and new features introduced in version 6 of the Iress Design System. While the list is extensive, most changes relate to look-and-feel rather than code.
+
+---
+
+## Overview
+
+### Optimised token system
+
+The design token count has been reduced from **940 to 88**, focusing on the essentials required to rebrand an application from a client style guide — similar to the original global tokens in previous IDS versions.
+
+The new token system enables closer brand parity, including:
+
+- Custom **remote font stylesheets** attached to a theme
+- An **accent colour** to further emphasise a client's brand
+- **Radius tokens** controlled at group level (badge, button, form, layout)
+
+**What this means in practice:**
+
+- Border widths and styles are no longer customisable via tokens. Inputs will always have a `1px` border; tabs always look the same except for colours and radius.
+- Animations and transitions have been removed from theme customisation.
+- Old themes have been translated to the new tokens as closely as possible, but minor visual inconsistencies may appear where tokens are now hard-coded.
+
+### Default theme
+
+Version 6 ships with a **fully styled Iress-branded default theme**. Loading a theme is now **optional** — only required for theme switching (e.g. multi-client applications) or backwards compatibility with older IDS versions.
+
+### Styling props
+
+Utility classes (e.g. `iress-hide--sm`) and internal component tokens (e.g. `--iress-text-color`) have been replaced with **global styling props** available on every component.
+
+```tsx
+// Padding and margin via props
+<IressPanel p="lg" m="xl" bg="alt" />
+
+// Responsive values
+<IressPanel p={{ base: 'sm', xl: 'lg' }} bg="alt" />
+```
+
+Utility classes for components have been changed to functions:
+
+```tsx
+// Apply Panel styling to a native div
+<div className={panel()} />
+```
+
+> **Note:** Styling props only accept design token values. For custom values, use standard CSS. Not every internal component token has a matching styling prop — only those needed for rebranding.
+
+### Cascade layers
+
+All component CSS now lives in its own cascade layer, making overrides straightforward. However, un-layered CSS now takes priority over component styles by default.
+
+To control priority, declare your own layer order:
+
+```css
+@layer reset, base, tokens, recipes, utilities;
+```
+
+### Panda CSS (for contributors)
+
+SASS modules have been replaced with [Panda CSS](https://panda-css.com/) for type-safe styles and styling props. See the updated contributing guidelines for details.
+
+---
+
+## Component changes
+
+### Alert
+
+| Change                 | Details                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| Removed `headingLevel` | Use a native heading tag inside the `heading` prop                              |
+| Removed `headingText`  | Use the `heading` prop                                                          |
+| Deprecated `footer`    | Use `actions` or `children` instead                                             |
+| New `actions`          | Styled buttons based on alert status. Accepts `IressButtonProps[]`              |
+| New `icon`             | Change or remove the icon                                                       |
+| New `variant`          | Change alert style depending on context                                         |
+| New `onDismiss`        | Add dismiss functionality                                                       |
+| New `multiLine`        | Display on multiple lines for longer content (single row after `md` by default) |
+
+### Autocomplete
+
+| Change                   | Details                                              |
+| ------------------------ | ---------------------------------------------------- |
+| Removed `watermark`      | No longer supported                                  |
+| Hook: `options` required | `options` is now required in `useAutocompleteSearch` |
+| Hook: `displayResults`   | Removed from hook return                             |
+
+### Badge → Pill (renamed)
+
+`IressBadge` has been renamed to `IressPill`. Use the new component.
+
+### Button
+
+| Change                             | Details                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| Removed `attrs`                    | Pass attributes directly to the component                                      |
+| Removed `link` mode                | Use other button modes for actions, or the new `IressLink` for paragraph links |
+| Removed `danger` mode              | Use `status="danger"`                                                          |
+| Removed `positive` mode            | Use `status="success"`                                                         |
+| Removed `negative` mode            | Use `status="danger"`                                                          |
+| New `quaternary` and `muted` modes | —                                                                              |
+| New `element` prop                 | Render as a custom component (e.g. React Router `Link`, Next.js `Link`)        |
+| New `icon` prop                    | Render an icon-only button with even padding. `children` becomes the tooltip   |
+
+### ButtonGroup
+
+| Change                            | Details                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| Removed `options`                 | Use `IressButton` children instead                                                      |
+| `onChange` simplified             | Returns the selected value directly (no longer `{ selected }`)                          |
+| `defaultValue`/`onChange`/`value` | Now type-aware based on `multiple` prop — arrays when `true`, single value when `false` |
+
+### Card
+
+| Change                        | Details                                                                          |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| Removed `composeIDSCardSlots` | Use the `card` styling function                                                  |
+| Removed `composeIDSCard`      | Use the `card` styling function                                                  |
+| New `element` prop            | Render as button or link. Alternatively use `IressButtonCard` or `IressLinkCard` |
+| Layout change                 | Now stretches to container width by default                                      |
+
+### Checkbox
+
+| Change                              | Details                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| `readonly` → `readOnly`             | —                                                                              |
+| Removed `mapCheckboxGroupOptions`   | Map arrays directly to `IressCheckboxGroup`                                    |
+| Removed `hiddenControl` and `touch` | Use the new `variant` prop (`"card"` or `"touch"`)                             |
+| New `variant` prop                  | `"card"` — checkbox on top right with heading. `"touch"` — larger touch target |
+| Updated `ref`                       | Now exposes `blur()`, `focus()`, and `input` (underlying DOM element)          |
+| Removed ref methods                 | `check()` and `reset()` removed from ref                                       |
+
+### CheckboxGroup
+
+| Change                              | Details                                            |
+| ----------------------------------- | -------------------------------------------------- |
+| `readonly` → `readOnly`             | —                                                  |
+| Removed `full` layout               | Use `stack` or `block`                             |
+| Removed `hiddenControl` and `touch` | Use the new `variant` prop (`"card"` or `"touch"`) |
+
+### CheckboxMark
+
+No longer has a `ref` prop. Wrap the element in a `<div ref={elementRef} />` and query from there.
+
+### Col
+
+No changes.
+
+### Combobox (removed)
+
+`IressCombobox` and `IressMultiCombobox` have been removed. Use:
+
+- `IressSelect` for restricted selection from options
+- `IressAutocomplete` for free-text input with suggestions
+
+### Container
+
+No changes.
+
+### Divider
+
+| Change            | Details                                                                 |
+| ----------------- | ----------------------------------------------------------------------- |
+| Removed `gutter`  | Use `my` (or `mx` if vertical) styling prop                             |
+| No default margin | Works correctly inside `IressStack` and `IressInline` without overrides |
+
+### Editor
+
+| Change                                   | Details                                                                                               |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Removed second `onChange` parameter      | Use the new `onUpdate` handler to react to Tiptap update events                                       |
+| New `IressEditor.SimpleToolbar` children | Children are appended to the toolbar                                                                  |
+| SSR/Next.js change                       | Styles are no longer injected into the DOM. Include `@iress/ids-editor/dist/style.css` in your bundle |
+
+### Expander
+
+| Change                    | Details                                                |
+| ------------------------- | ------------------------------------------------------ |
+| Removed `mode="heading"`  | Use `mode="section"` or custom styles                  |
+| `onChange` simplified     | Returns the open state directly (no longer `{ open }`) |
+| New `activatorStyle` prop | Customise the activator button directly                |
+
+### Field
+
+| Change                                      | Details                                                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Removed `optional`                          | Use `required` instead                                                                          |
+| New `supplementary` / `renderSupplementary` | Shown below the field; hidden when `error` or `errorMessages` is set                            |
+| Errors now below field                      | Errors animate in below the field                                                               |
+| Built-in bottom margin                      | Fields have bottom margin for error/supplementary area — **do not wrap fields in `IressStack`** |
+| New `horizontal`                            | Inline label/input layout                                                                       |
+| New `labelWidth`                            | Control label container width                                                                   |
+| New `removeErrorMargin`                     | Removes error space reservation                                                                 |
+
+### FieldGroup
+
+| Change                 | Details                                                              |
+| ---------------------- | -------------------------------------------------------------------- |
+| Removed `optional`     | Use `required` instead                                               |
+| New `supplementary`    | Shown below the group; hidden when `error` or `errorMessages` is set |
+| Errors below group     | Shown with a border to distinguish from child field errors           |
+| Built-in bottom margin | Same as `Field` — **do not wrap in `IressStack`**                    |
+
+### Filter → DropdownMenu (renamed)
+
+`IressFilter` has been renamed and moved to the `DropdownMenu` pattern component.
+
+### Hide (deprecated)
+
+Use the `srOnly` or `hide` styling props available on any component.
+
+### Icon
+
+| Change                  | Details                                                                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Removed `mode`          | Use `color` instead                                                                                                                                 |
+| `name` is now type-safe | IDE autocompletion available                                                                                                                        |
+| Removed `size`          | Inherits font size from parent. Use custom CSS for specific sizes; use `IressImage` for large icons                                                 |
+| New `IressIconProvider` | Required for optimal Material Symbols usage with font subsetting. Already included in `IressProvider` and `IressShadow` — no need to add separately |
+| New `type` prop         | Select icon provider (`'fontawesome'` \| `'material'`)                                                                                              |
+| New `filled` prop       | Material Symbols filled variant                                                                                                                     |
+
+### Image
+
+New component for displaying responsive images.
+
+### Inline
+
+| Change           | Details                                   |
+| ---------------- | ----------------------------------------- |
+| `gutter` → `gap` | Accepts the larger spacing token spectrum |
+| New `rowGap`     | Set top/bottom gap when content wraps     |
+
+### Input
+
+| Change                     | Details                                                      |
+| -------------------------- | ------------------------------------------------------------ |
+| Removed `watermark`        | —                                                            |
+| Clearing `clearable` input | Now triggers `onChange`                                      |
+| New `variant` prop         | Change the look of the input for certain contexts            |
+| New `actions` prop         | Add buttons with opinionated styling to the end of the input |
+| New hover and focus states | `prepend` and `append` change colour when focused            |
+
+### InputCurrency
+
+No code changes (inherits Input styling changes).
+
+### Label
+
+Removed `optional` prop. Use `required` instead.
+
+### Link
+
+New component for anchor links in text paragraphs. Accepts the same props as `IressButton` except `mode` and `status`.
+
+### Menu
+
+| Change                            | Details                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| `defaultValue`/`onChange`/`value` | Type-aware based on `multiSelect` — arrays when `true`, single value when `false`       |
+| Removed `MenuSelected` interface  | Menu is now generic extending `FormControlValue`                                        |
+| Removed `mapMenuItems`            | Map `IressMenuItem` using arrays directly                                               |
+| Removed `role="nav"`              | Nav styling removed. For navigation menus, use `IressSideNav` pattern or custom styling |
+| New `radio` variant               | Radio prepend to show selection                                                         |
+| New `subdraw` variant             | Menu groups as popovers                                                                 |
+| New `side` variant                | Side menu with collapsible groups                                                       |
+| New `rail` variant                | Blue background, best with icons                                                        |
+
+### MenuItem
+
+| Change                            | Details                                                |
+| --------------------------------- | ------------------------------------------------------ |
+| `defaultValue`/`onChange`/`value` | Same `multiSelect` typing changes as Menu              |
+| Removed `MenuSelected` interface  | —                                                      |
+| Removed `attrs`                   | Add props directly                                     |
+| Removed custom menu item hooks    | Use the new `element` prop to wrap a routing component |
+| New `icon` prop                   | Shows an icon; children becomes a tooltip              |
+
+### MenuGroup
+
+New component for grouping menu items, headings, and text. Renders differently based on the menu variant.
+
+### MenuHeading
+
+Removed `level`. Use `element` instead.
+
+### MenuText
+
+No changes.
+
+### Modal
+
+| Change                       | Details                                                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `padding` → `p` styling prop | Default padding changed from `'md'` to `'lg'`                                                                                        |
+| Removed `fullpage`           | Modal no longer covers the entire screen on small devices                                                                            |
+| Custom heading node          | `id` is no longer automatically added. Set the `id` prop on your custom node to connect to the modal. String headings work as before |
+| No shadow                    | Slight blur on the background instead                                                                                                |
+
+### Navbar (removed)
+
+This component has been removed. Since IDS serves multiple parent applications with different navbars, this is best kept in individual applications (built with IDS components for consistency).
+
+### Panel
+
+| Change                       | Details                                                         |
+| ---------------------------- | --------------------------------------------------------------- |
+| Removed `background`         | Use the `bg` prop (e.g. `bg="alt"` or `bg="colour.neutral.20"`) |
+| Removed `bg="page"`          | —                                                               |
+| `padding` → `p` styling prop | —                                                               |
+| Responsive padding           | Set each edge individually per breakpoint                       |
+
+**Before:**
+
+```tsx
+<IressPanel
+  padding={{
+    xs: { b: 'sm', t: 'lg', r: 'sm', l: 'lg' },
+    xl: { b: 'none', t: 'sm', r: 'lg', l: 'sm' },
+  }}
+/>
+```
+
+**After:**
+
+```tsx
+<IressPanel pb={{ xs: 'sm', xl: 'none' }} pt={{ xs: 'lg', xl: 'sm' }} />
+```
+
+### Pill
+
+New component supporting the data colour spectrum with automatic rounded corners. For static content only (status indicators, counters). For interactive use, see `IressTag`.
+
+### Placeholder
+
+| Change                | Details                              |
+| --------------------- | ------------------------------------ |
+| Removed `transparent` | Use `bg="transparent"`               |
+| New colour scheme     | Uses `data.50` for better visibility |
+
+### Popover
+
+| Change                        | Details                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Removed `disabledAutoToggle`  | Use `show`, `onActivated`, and `onDeactivated` for controlled popovers. `ref` is reserved for uncontrolled                                             |
+| Removed `width`               | Use `contentStyle` prop with custom CSS                                                                                                                |
+| Deprecated `contentClassName` | Use `contentStyle.className`                                                                                                                           |
+| New `contentStyle`            | Customise `className`, `style`, and styling props on the popover content                                                                               |
+| New `fluid`                   | Full container width                                                                                                                                   |
+| New `offset`                  | Number or object for popover positioning offset (default: 5)                                                                                           |
+| New `nested`                  | Nested navigation behaviour                                                                                                                            |
+| Z-index                       | Now uses z-index for consistent layering                                                                                                               |
+| Default padding               | ⚠️ Content now has `padding: spacing.4` by default. If you were adding your own inner padding, override with `contentStyle={{ padding: 'spacing.0' }}` |
+
+### Progress
+
+| Change                            | Details                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| Renders `<meter>` or `<progress>` | `<meter>` when `min` is set; `<progress>` otherwise                                  |
+| Single element                    | No more `__progressbar` test id                                                      |
+| Simplified ARIA                   | Only `aria-label` is rendered. If testing by attribute (not role), update your tests |
+
+### Provider
+
+| Change                     | Details                                                                |
+| -------------------------- | ---------------------------------------------------------------------- |
+| Removed `noIcons`          | Use `noDefaultFont` instead                                            |
+| Removed `injectPushStyles` | No longer available                                                    |
+| New `noSubsetting`         | Controls automatic font subsetting via Google Fonts CDN for icons      |
+| New `noDefaultFont`        | Controls loading of default Iress font from CDN                        |
+| Icon handling              | Now uses `IressIconProvider` with Material Symbols instead of icon CSS |
+
+> **Note:** `IressProvider` already includes `IressModalProvider`, `IressSlideoutProvider`, `IressToasterProvider`, and `IressIconProvider`. You do not need to add these separately. `IressShadow` includes `IressProvider` internally, so no additional providers are needed when using `IressShadow` either.
+
+### Radio
+
+| Change                              | Details                                            |
+| ----------------------------------- | -------------------------------------------------- |
+| Removed `mapRadioGroupOptions`      | Map arrays directly to `IressRadioGroup`           |
+| Removed `hiddenControl` and `touch` | Use the new `variant` prop (`"card"` or `"touch"`) |
+
+### RadioGroup
+
+| Change                              | Details                                            |
+| ----------------------------------- | -------------------------------------------------- |
+| `readonly` → `readOnly`             | —                                                  |
+| Removed `hiddenControl` and `touch` | Use the new `variant` prop (`"card"` or `"touch"`) |
+
+### RadioMark
+
+New component for rendering a standalone radio mark indicator (similar to `IressCheckboxMark`).
+
+### Readonly
+
+| Change               | Details                                                                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Styled to match      | Styled to match other input text sizes. Use the new `textStyle` prop for larger text (e.g. statistics)                                                               |
+| New `actions` prop   | Array of button props rendered alongside the readonly value (e.g. edit/save toggles). Actions passed to `IressInput` in `readOnly` mode are also forwarded           |
+| DOM structure change | ⚠️ Inner content is now wrapped in an additional `wrapper` div inside `root`. CSS selectors targeting direct children of the readonly root element may need updating |
+
+### RichSelect → Select (renamed)
+
+`IressRichSelect` has been renamed to `IressSelect`. See the **Select** section below for full details.
+
+### Row
+
+| Change              | Details                                                         |
+| ------------------- | --------------------------------------------------------------- |
+| New `rowGap` prop   | Set a different gap between rows vs `gutter`                    |
+| Removed `useColGap` | Use `IressInline` to add gaps between non-`IressCol` components |
+
+### Select
+
+| Change                                 | Details                                                                                                                     |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Renamed from `IressRichSelect`         | Now uses `LabelValueMeta` via `options`                                                                                     |
+| `readonly` → `readOnly`                | —                                                                                                                           |
+| `defaultValue`/`onChange`/`value`      | Type-aware based on `multiSelect` — arrays when `true`, single value when `false`                                           |
+| `value`/`defaultValue` accepts strings | Now also accepts a plain string or `FormControlValue` that resolves to the matching option automatically                    |
+| New `multiSelectLimit` prop            | Limits visible selected tags before collapsing to "+N more" summary (default `5`). Display only — does not limit selections |
+| New `native` prop                      | Renders a browser-native select (replaces the old `IressSelect`)                                                             |
+| `onChange` signature                   | `onChange(event, value, labelValue)` — `value` is the primitive (`FormControlValue`), `labelValue` is the full `LabelValueMeta` |
+| Grouped items                          | Now supported                                                                                                               |
+| New hover and focus states             | —                                                                                                                           |
+
+The v5 native `IressSelect` with `children` (option elements) is replaced by `IressSelect` with the `native` prop:
+
+**Before (v5):**
+
+```tsx
+<IressSelect>
+  <IressSelectOption value="1">Option 1</IressSelectOption>
+</IressSelect>
+```
+
+**After (v6):**
+
+```tsx
+<IressSelect native options={[{ label: 'Option 1', value: '1' }]} />
+```
+
+### SelectOption (removed)
+
+Use the `options` prop on `IressSelect` instead.
+
+### Skeleton
+
+`textVariant` changed to `textStyle`.
+
+### SkipLink
+
+| Change                     | Details                     |
+| -------------------------- | --------------------------- |
+| Removed `targetId`         | Use `href` instead          |
+| Styled as secondary button | No more custom skip link UI |
+
+### Slider
+
+| Change                  | Details                          |
+| ----------------------- | -------------------------------- |
+| `readonly` → `readOnly` | —                                |
+| `hiddenOn` → `srOnly`   | Consistent with other components |
+
+### Slideout
+
+| Change                       | Details                                                     |
+| ---------------------------- | ----------------------------------------------------------- |
+| Removed `backdrop`           | Use `IressModal` instead                                    |
+| Removed `size="lg"`          | Use a separate page for large content                       |
+| `padding` → `p` styling prop | —                                                           |
+| Single slideout only         | Only one open at a time                                     |
+| Removed `injectPushStyles`   | Styles are applied via the `style` attribute on `eleToPush` |
+| Custom heading node          | Same `id` handling change as Modal                          |
+
+### Spinner
+
+Removed `name` prop. All spinners are now consistent across Iress products.
+
+### Stack
+
+| Change                  | Details                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `gutter` → `gap`        | Accepts the larger spacing token spectrum                                                                                                        |
+| No longer uses `margin` | Uses flexbox. Use `horizontalAlign` or wrap children with `IressInline` for inline display. Use `alignSelf` on children for individual alignment |
+| New `element` prop      | Render as a different HTML element (e.g. `<ul>` for lists)                                                                                       |
+| New `horizontalAlign`   | Set horizontal alignment of stack content                                                                                                        |
+| New `verticalAlign`     | Set vertical alignment with additional options (`'between'`, `'around'`, `'evenly'`)                                                             |
+
+### Styled
+
+New component for applying IDS styling props to any element or component without using the styled-system JSX components directly.
+
+### Table
+
+| Change                            | Details                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------- |
+| `IressTableFormattedValue`        | No more `currencyCode` prop. Use `currencyFormatOptions={{ withSymbol: true/false }}` |
+| Columns must be an array          | Object format removed                                                                 |
+| New `rowProps`                    | Set styling props for the entire row                                                  |
+| New `alternate` prop              | Control row striping                                                                  |
+| New `removeRowBorders` prop       | —                                                                                     |
+| `TableColumn.align` → `textAlign` | Consistent with styling props                                                         |
+| `TableColumn` styling props       | `bg`, `color`, `noGutter`, `srOnly`, `textAlign`, `textStyle` applied to the column   |
+| Removed `IressTable.useTable()`   | Import `useTable` directly                                                            |
+| Updated default styling           | More display-friendly, print-friendly. `compact` version has a stylised heading       |
+
+### TabSet
+
+| Change               | Details                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Removed `mapTabs`    | Use `Array.map` to map objects to `IressTab`                                                                                               |
+| Selected tabs        | Now have a highlighted background                                                                                                          |
+| New `panelStyle`     | Custom style for panel area                                                                                                                |
+| New `tabHolderStyle` | Custom style for tab holder area                                                                                                           |
+| New `type`           | Tab styling type (`'primary'` \| `'secondary'`)                                                                                            |
+| Active indicator     | Now uses `ResizeObserver` and `getBoundingClientRect()` for positioning — correctly updates when tab content changes size or layout shifts |
+
+### Tag
+
+| Change               | Details                                            |
+| -------------------- | -------------------------------------------------- |
+| Data colour spectrum | Now supported                                      |
+| New compact version  | For placing inside inputs (e.g. `TagInput`)        |
+| Delete hover         | Red hover on the delete button to warn of deletion |
+
+### TagInput
+
+| Change                         | Details                                   |
+| ------------------------------ | ----------------------------------------- |
+| Removed `testid__input__input` | Use `testid__input` instead               |
+| Removed `testid__items`        | —                                         |
+| `onTagDelete` signature        | Now includes event: `(label, e) => void`  |
+| `onTagDeleteAll` signature     | Now includes event: `(label, e) => void`  |
+| New `tagLimit`                 | Limit tags before shortening (default: 5) |
+| New `selectedOptionsTagText`   | Text for tag count display                |
+
+### Text
+
+| Change                       | Details                                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| Removed `display` variations | Use `textStyle` with `typography.body.lg`, `typography.heading.4`, or `typography.heading.5` |
+| `variant` → `textStyle`      | —                                                                                            |
+| `mode` → `color`             | —                                                                                            |
+| `align` → `textAlign`        | —                                                                                            |
+| Nested elements              | Now styles nested `<table>` and `<pre>` tags                                                 |
+| Icons in headings            | No longer have automatic padding. Use `ml`/`mr` on `IressIcon` or wrap with `IressInline`    |
+
+### Toast
+
+`IressToast` is no longer directly available. Use `IressToasterProvider` and `useToaster` to create toasts. For static toasts, use `IressAlert`.
+
+> **Note:** `IressToasterProvider` is already included in `IressProvider` and `IressShadow` — you do not need to add it separately if you are using either of these.
+
+### Toaster
+
+| Change                      | Details                                                   |
+| --------------------------- | --------------------------------------------------------- |
+| `IressToaster` removed      | Use `IressToasterProvider` and `useToaster`               |
+| Multiple providers          | Use different `id` props for different positions/contexts |
+| `children` → `content`      | In `useToaster`                                           |
+| `headingLevel` → `heading`  | —                                                         |
+| `headingText` → `heading`   | —                                                         |
+| No `position` at hook level | Set `position` on `IressToasterProvider`                  |
+| Simple string toasts        | Pass a string directly for a simple message               |
+| `status` value change       | `'error'` is now `'danger'` (Alert-based)                 |
+
+### Toggle
+
+| Change                  | Details                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| Controlled/uncontrolled | Now uses `checked`/`defaultChecked` like checkbox. Explicitly set whether controlled |
+| Removed forwarded `ref` | Wrap in a `<div>` and use query selectors if needed                                  |
+| New `defaultChecked`    | For uncontrolled mode                                                                |
+| New `disabled`          | Disable the toggle                                                                   |
+
+### Tooltip
+
+| Change                       | Details                                                  |
+| ---------------------------- | -------------------------------------------------------- |
+| `align` prop simplified      | Removed deprecated enum option, now uses string literals |
+| Removed `IressTooltip.Align` | Use string values directly                               |
+
+### ValidationLink
+
+No changes.
+
+### ValidationMessage
+
+No changes.
+
+### ValidationSummary
+
+New `itemStyle` prop for customising each item's `className`, `style`, and styling props.
+
+---
+
+## New pattern components
+
+### Breadcrumbs
+
+Display a list of links as breadcrumbs showing navigation hierarchy.
+
+### Contextual Menu
+
+Show a context or "more actions" menu.
+
+### Dropdown Menu
+
+Show a filtering/navigation menu in a dropdown (replaces `IressFilter`).
+
+### Form (refactored to pattern)
+
+| Change              | Details                                                                                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Now a pattern       | Accepts `short` and `long` patterns for form template and validation                                                                                            |
+| Removed `form` prop | Use `IressHookForm` to pass a custom `react-hook-form` instance                                                                                                 |
+| Validation summary  | No longer shown by default. Use `IressFormValidationSummary` via the `alert` prop                                                                               |
+| Peer dependency     | `react-hook-form` is now a peer dependency — add it to your project. IDS wrappers (e.g. `IressForm.useWatch`) are removed; use `react-hook-form` hooks directly |
+
+### Loading
+
+No changes.
+
+### Shadow
+
+Render IDS inside a **shadow DOM** for micro-frontends. Styles are automatically imported and encapsulated. Supports custom style injection and wraps `IressProvider` automatically.
+
+### Side Nav
+
+Combines the `rail` and `side` menu variants into a side navigation component for large applications.
+
+---
+
+## Theme changes
+
+| Change                        | Details                                                                                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Removed `theme` export        | Use `cssVars` from `@iress-oss/ids-tokens`                                                                                                                        |
+| Removed `designTokens` export | Use `designTokens` from `@iress-oss/ids-tokens`                                                                                                                   |
+| Removed view modes            | For touch mode, use the touch sub-theme (e.g. `iress-beta-theme-light--touch`). Compact has been removed; use component-level `compact` variants or styling props |
+
+### AG Grid
+
+| Change                         | Details                                                    |
+| ------------------------------ | ---------------------------------------------------------- |
+| Removed `IressAgGridContainer` | Import `getAgGridThemeProps` and spread onto `AgGridReact` |
+| AG Grid &lt; 33 dropped        | Minimum version is now 33                                  |
+| Removed utility classes        | Use custom CSS classes for cell styling                    |
+
+**Before:**
+
+```tsx
+<IressAgGridContainer>
+  <AgGridReact {...gridProps} />
+</IressAgGridContainer>
+```
+
+**After:**
+
+```tsx
+<AgGridReact {...getAgGridThemeProps()} {...gridProps} />
+```
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-v5-to-v6--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_resources-migration-guides-from-v5-to-v6--docs)*
+
+
+---
+
+<!-- guides/styling-props-accessibility.md -->
+
+# Accessibility
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Accessibility in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-accessibility--docs)
+
+These are all styling props related to screen readers and accessibility. They allow you to hide content from visual users while still providing context for screen reader users, ensuring an inclusive experience for all users.
+
+## `focusable`
+
+The `focusable` prop allows you to set the focus state of a component. This is useful for components that need to be interactive via keyboard, but are not necessarily a button or input.
+
+It accepts the following values:
+
+| Value                  | Description                                                    |
+| ---------------------- | -------------------------------------------------------------- |
+| `'true'`               | Standard focus-visible ring on the element itself              |
+| `'within'`             | Focus ring when the element or any of its children are focused |
+| `'inset'`              | Inset focus ring inside the element                            |
+| `'has-button'`         | Focus ring delegated from a child button                       |
+| `'has-input'`          | Focus ring delegated from a child input, textarea, or select   |
+| `'has-switch'`         | Focus ring delegated from a child switch                       |
+| `'label-after'`        | Focus ring applied to the adjacent label                       |
+| `'expander-activator'` | Focus ring for expander/activator elements                     |
+| `'select-activator'`   | Focus ring for select activator elements                       |
+| `'slider'`             | Focus ring for range slider thumbs                             |
+| `'group'`              | Focus ring triggered by a parent `.group` container            |
+| `'within:inset'`       | Inset focus ring when a child element is focused               |
+
+```tsx
+<IressAccessibility focusable tabIndex={0}>
+  This element will have focus styles applied when it is focused. This is useful for accessibility and keyboard navigation.
+</IressAccessibility>
+```
+
+[View "focusable" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-accessibility--focusable)
+
+### Inset focus ring
+
+```tsx
+<IressAccessibility focusable="inset" tabIndex={0} p="spacing.4" bg="colour.neutral.20">
+  This element uses an inset focus ring, which renders inside the element boundary.
+</IressAccessibility>
+```
+
+[View "focusableInset" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-accessibility--focusable-inset)
+
+## `srOnly`
+
+The `srOnly` prop allows you to set a component to be only visible on screen readers. It is used to ensure the screen reader has context of the screen to help the user understand the tasks required of them.
+
+```tsx
+<IressAccessibility srOnly>
+  Hello screen readers
+</IressAccessibility>
+```
+
+[View "srOnly" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-accessibility--sr-only)
+
+### Responsive
+
+The `srOnly` prop is responsive, allowing you to show content on larger screens and hiding them on smaller ones, enabling screen readers to have the same context as larger screens as they are not limited by device size.
+
+```tsx
+<IressAccessibility>
+  This content is visible on large screens and screen readers
+</IressAccessibility>
+```
+
+[View "srOnlyResponsive" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-accessibility--sr-only-responsive)
+
+---
+
+## See also
+
+- [Accessibility foundations](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_foundations-accessibility--docs) — Key practices and principles for building accessible components in IDS
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-accessibility--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-accessibility--docs)*
+
+
+---
+
+<!-- guides/styling-props-colour.md -->
+
+# Colour
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Colour in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-colour--docs)
+
+These are all styling props related to changing the foreground and background
+colours of a component.
+
+## Background (`bg`)
+
+The `bg` prop allows you to change the background of any component to the value of a colour token. It should be used sparingly, and usually alongside the `color` prop to ensure accessibility.
+
+Below is an example of a component using `bg` and `color` to create a featured panel that changes colour depending on the theme.
+
+```tsx
+<IressColour bg="colour.primary.fill" color="colour.primary.onFill" />
+```
+
+[View "bg" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-colour--bg)
+
+## Foreground (`color`)
+
+The `color` prop allows you to change the foreground of any component to the value of a colour token. It should be used sparingly, and usually alongside the `bg` prop to ensure accessibility.
+
+Below is an example of using the `color` prop to highlight text throughout a component.
+
+[View "color" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-colour--color)
+
+---
+
+## Best Practices
+
+When applying colors to components, always use design tokens instead of hardcoded values. This ensures theme compatibility, accessibility, and consistency across your application.
+
+### ✅ DO: Use semantic color tokens
+
+Semantic color tokens like `colour.primary.text`, `colour.primary.fill`, and `colour.system.success.text` automatically adapt to theme changes and maintain proper contrast ratios.
+
+```tsx
+// ✅ CORRECT - Semantic color tokens
+<IressText color="colour.primary.text">Primary text</IressText>
+<IressPanel bg="colour.primary.fill" color="colour.primary.onFill">
+  Featured content
+</IressPanel>
+<IressText color="colour.system.success.text">Success message</IressText>
+```
+
+### ✅ DO: Use the special "alt" value for alternate backgrounds
+
+The special value `"alt"` provides an alternate background color that adapts to the current theme context.
+
+```tsx
+// ✅ CORRECT - Using "alt" for alternate backgrounds
+<IressPanel bg="alt">Content with alternate background</IressPanel>
+```
+
+### ✅ DO: Pair `bg` and `color` props together for accessibility
+
+When setting a background color, always pair it with an appropriate foreground color to ensure proper contrast and accessibility.
+
+```tsx
+// ✅ CORRECT - Paired bg and color for accessibility
+<IressPanel bg="colour.primary.fill" color="colour.primary.onFill">
+  Accessible content with proper contrast
+</IressPanel>
+
+<IressPanel bg="colour.system.success.fill" color="colour.system.success.onFill">
+  Success message with guaranteed contrast
+</IressPanel>
+```
+
+### ❌ DON'T: Use hardcoded hex values
+
+Hardcoded hex values don't respond to theme changes and may violate accessibility standards.
+
+```tsx
+// ❌ INCORRECT - Hardcoded hex values
+<IressText style={{ color: '#000000' }}>Text</IressText>
+<IressPanel style={{ backgroundColor: '#13213F', color: '#FFFFFF' }}>
+  Content
+</IressPanel>
+
+// ✅ CORRECT - Semantic tokens
+<IressText color="colour.primary.text">Text</IressText>
+<IressPanel bg="colour.primary.fill" color="colour.primary.onFill">
+  Content
+</IressPanel>
+```
+
+### ✅ DO: Use `cssVars` for CSS-in-JS
+
+If you're using a CSS-in-JS library, use `cssVars` from `@iress-oss/ids-tokens` to reference color tokens.
+
+```tsx
+import { cssVars } from '@iress-oss/ids-tokens';
+import styled from 'styled-components';
+
+// ✅ CORRECT - Using cssVars for colors in CSS-in-JS
+const StyledPanel = styled.div`
+  background-color: ${cssVars.colour.primary.fill};
+  color: ${cssVars.colour.primary.onFill};
+`;
+
+const SuccessText = styled.span`
+  color: ${cssVars.colour.system.success.text};
+`;
+```
+
+### ❌ DON'T: Use inline styles for colors
+
+Inline styles bypass the design system and prevent theme adaptation.
+
+```tsx
+// ❌ INCORRECT - Inline styles
+<IressPanel style={{ backgroundColor: '#F5F5F5', color: '#333333' }}>
+  Content
+</IressPanel>
+
+// ✅ CORRECT - Styling props
+<IressPanel bg="colour.neutral.10" color="colour.neutral.80">
+  Content
+</IressPanel>
+```
+
+## Token Reference
+
+For a complete reference of all available color tokens, including WCAG contrast ratios and allowed foreground/background combinations, see the tokens documentation.
+
+**Most commonly used color tokens:**
+
+- `colour.primary.fill`, `colour.primary.onFill` - Primary brand colors with guaranteed contrast
+- `colour.primary.text`, `colour.primary.surface` - Primary text and surface colors
+- `colour.neutral.10`, `colour.neutral.20`, `colour.neutral.80` - Neutral grays for backgrounds and text
+- `colour.system.success.text`, `colour.system.danger.text`, `colour.system.warning.text` - System status colors
+- `"alt"` - Special value for alternate backgrounds
+
+[View Full Colour Token Reference](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/tokens_colour--docs)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-colour--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-colour--docs)*
+
+
+---
+
+<!-- guides/styling-props-layout.md -->
+
+# Layout
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Layout in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-layout--docs)
+
+These are all styling props related to modifying layout.
+
+## `alignSelf`
+
+The `alignSelf` prop allows you to override the alignItems value set by a parent flex container for individual components. This is useful when you want to adjust the alignment of a single item without affecting the entire container.
+
+```tsx
+<IressStack gap="md" horizontalAlign="center">
+<IressPanel bg="alt">First panel (no alignSelf)</IressPanel>
+<IressPanel bg="colour.primary.surface" alignSelf={alignSelf}>
+Panel with alignSelf prop
+</IressPanel>
+<IressPanel bg="alt">Third panel (no alignSelf)</IressPanel>
+</IressStack>
+```
+
+[View "alignSelf" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-layout--align-self)
+
+## `flex="1"`
+
+The `flex="1"` prop is used to make a component grow and fill available space in a flex container. Setting `flex` to `1` allows the component to take up one unit of available space, ensuring consistent behavior across components.
+
+Note: We only allow `1` as a value to maintain design consistency.
+
+```tsx
+<IressStack gap="md" horizontalAlign="center" style={{ height: 400 }}>
+<IressPanel bg="alt">First panel (no flex)</IressPanel>
+<IressPanel>
+{children ?? (
+<>
+{args.flex
+? 'Panel with flex set to 1, so it will fill the available space.'
+: 'This panel is not set to flex, so it will only take up the space it needs.'}
+</>
+)}
+</IressPanel>
+<IressPanel bg="alt">Third panel (no flex)</IressPanel>
+</IressStack>
+```
+
+[View "flex1" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-layout--flex1)
+
+## `hideFrom` and `hideBelow`
+
+The `hideFrom` and `hideBelow` props allow you to hide content from both visual users and screen readers at different breakpoints. This is useful when certain content is not relevant on smaller screens, and you want to ensure that screen reader users have the same experience as visual users.
+
+```tsx
+<IressLayout hideFrom="lg">
+  Only on mobile screens
+</IressLayout>
+```
+
+[View "hideFrom" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-layout--hide-from)
+```tsx
+<IressLayout hideBelow="lg">
+  Only on large screens
+</IressLayout>
+```
+
+[View "hideBelow" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-layout--hide-below)
+
+## `scrollable`
+
+The scrollable prop enables scrolling behavior for an element when its content
+overflows its bounds. It sets the `overflow` CSS property to `auto`, allowing
+scrollbars to appear as needed. The scrollbar has been styled to match the
+design system.
+
+You can set the value to `true` to enable scrolling on both axes, or specify `'x'` or `'y'` to restrict scrolling to a single axis.
+
+```tsx
+<IressCard px="sm">
+<IressPanel>
+<h1>History of Iress</h1>
+
+<p>
+<strong>Iress Limited</strong> (originally “Iress Market Technology”)
+is an Australian-based software company that provides technology
+solutions to the financial services industry. Its clients span sectors
+including wealth management, financial advice, trading, investment
+management, mortgages, and superannuation.
+</p>
+
+<section>
+<h2>Early Years (1993 – 2000)</h2>
+<p>
+Iress was founded in <strong>1993</strong> in Melbourne, Australia.
+The company's initial product offerings focused on market data and
+trading software for financial institutions and professionals
+needing live pricing and analytics tools.
+</p>
+<p>
+In <strong>2000</strong>, Iress listed on the{' '}
+<strong>Australian Stock Exchange (ASX)</strong> under the ticker{' '}
+<strong>IRE</strong>, signaling its growth beyond market data
+services.
+</p>
+</section>
+</IressPanel>
+</IressCard>
+),
+};
+
+export const stretch: Story = {
+...alignSelf,
+args: {
+stretch: true,
+},
+render: ({ children, ...args }) => (
+<IressContainer bg="alt" py="xl" px="xl" borderRadius="none" fluid>
+<IressRow gutter="xl" verticalAlign="stretch">
+<IressCol>
+<IressPanel>
+{children ?? (
+<>
+{args.stretch
+? 'Panel is set to stretch, so it will fill the available space.'
+: 'This panel is not set to stretch, so it will only take up the space it needs.'}
+</>
+)}
+</IressPanel>
+</IressCol>
+<IressCol>
+<IressPanel>
+<h1>History of Iress</h1>
+
+<p>
+<strong>Iress Limited</strong> (originally “Iress Market
+Technology”) is an Australian-based software company that provides
+technology solutions to the financial services industry. Its
+clients span sectors including wealth management, financial
+advice, trading, investment management, mortgages, and
+superannuation.
+</p>
+
+<section>
+<h2>Early Years (1993 – 2000)</h2>
+<p>
+Iress was founded in <strong>1993</strong> in Melbourne,
+Australia. The company's initial product offerings focused on
+market data and trading software for financial institutions and
+professionals needing live pricing and analytics tools.
+</p>
+<p>
+In <strong>2000</strong>, Iress listed on the{' '}
+<strong>Australian Stock Exchange (ASX)</strong> under the
+ticker <strong>IRE</strong>, signaling its growth beyond market
+data services.
+</p>
+</section>
+</IressPanel>
+</IressCol>
+</IressRow>
+</IressContainer>
+```
+
+[View "scrollable" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-layout--scrollable)
+
+## `stretch`
+
+The `stretch` prop is used to stretch a component to fill the available space. It is used in components such as `IressPanel` to ensure each column in a layout takes up the same amount of space.
+
+[View "stretch" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-layout--stretch)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-layout--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-layout--docs)*
+
+
+---
+
+<!-- guides/styling-props-radius.md -->
+
+# Radius
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Radius in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-radius--docs)
+
+These are all styling props related to changing the radius of a component
+affects the visual softness and perceived friendliness of the interface,
+influencing the overall user experience.
+
+## `borderRadius`
+
+The `borderRadius` prop allows you to change the border radius of any component. It should be used sparingly, and often used when creating custom components that are not part of the design system, however you still want to retain the look and feel of the rest of the system.
+
+```tsx
+<IressInput
+borderRadius={borderRadius}
+px="spacing.4"
+py="spacing.2"
+placeholder="Search everything"
+/>
+```
+
+[View "borderRadius" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-radius--border-radius)
+
+### Removing border radius
+
+In some cases you may need to remove the border-radius to achieve design requirements. This can be done using `radius.000` or `none`.
+
+```tsx
+<IressPanel borderRadius={borderRadius} bg="alt">
+No radius here
+</IressPanel>
+```
+
+[View "noBorderRadius" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-radius--no-border-radius)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-radius--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-radius--docs)*
+
+
+---
+
+<!-- guides/styling-props-reference.md -->
+
+# Styling props
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Styling props in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-styling-props--docs)
+
+This page lists all the custom styling properties available in our components,
+which design tokens they are mapped to and which CSS properties they affect.
+
+Styling properties are the recommended way of customising components for your needs, as they ensure your styles are compatible when any theme is applied to your application. If you need further customisation, you can use regular CSS and reference the tokens directly.
+
+These replace the utility classes and internal component tokens provided by previous versions of the design system.
+
+## Reference
+
+| JSX Prop | CSS Property | Token Mapping | Responsive |
+| --- | --- | --- | --- |
+| `alignSelf` | align-self | N/A |  |
+| `bg` | background | Colour |  |
+| `borderRadius` | border-radius | Radius |  |
+| `color` | color | Colour |  |
+| `flex` | flex | N/A |  |
+| `focusable` | border and box-shadow | Colour |  |
+| `hideBelow` | display | N/A |  |
+| `hideFrom` | display | N/A |  |
+| `maxWidth` | max-width | N/A |  |
+| `m` | margin | Spacing | ✓ |
+| `mx` | margin-inline | Spacing | ✓ |
+| `my` | margin-block | Spacing | ✓ |
+| `mb` | margin-bottom | Spacing | ✓ |
+| `ml` | margin-left | Spacing | ✓ |
+| `mr` | margin-right | Spacing | ✓ |
+| `mt` | margin-top | Spacing | ✓ |
+| `noGutter` | margin-block-end | N/A |  |
+| `p` | padding | Spacing | ✓ |
+| `px` | padding-inline | Spacing | ✓ |
+| `py` | padding-block | Spacing | ✓ |
+| `pb` | padding-bottom | Spacing | ✓ |
+| `pl` | padding-left | Spacing | ✓ |
+| `pr` | padding-right | Spacing | ✓ |
+| `pt` | padding-top | Spacing | ✓ |
+| `scrollable` | Multiple properties | N/A |  |
+| `srOnly` | Multiple properties | N/A | ✓ |
+| `stretch` | align-self, height and flex | N/A |  |
+| `textAlign` | text-align | N/A |  |
+| `textStyle` | font | Typography |  |
+| `width` | width | N/A | ✓ |
+
+[View "Reference" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-reference--reference)
+
+---
+
+## Responsive
+
+Props marked responsive can accept either a single value that affects all breakpoints, or a responsive object map that sets a different value based on breakpoint.
+
+```tsx
+<IressPanel p="xs" /> // applies extra small padding to all breakpoints
+<IressPanel p={{ base: 'lg', md: 'sm' }} /> // applies large padding by default, and changes to small padding once on medium sized screens.
+```
+
+## `iressCss`
+
+In some cases you may need to apply styling props to a non-IDS component. You can do this by using the `iressCss` prop, which accepts an object of styling props and returns a string of class names that can be applied to any element.
+
+This will also work without JSX, allowing you to apply styling props to any element in your application.
+
+```tsx
+<div className={iressCss({ p: 'xs', bg: 'colour.primary.surface' })}>
+  This div has extra small padding and a primary background colour.
+</div>
+```
+
+## `IressStyled`
+
+The `IressStyled` component is a flexible wrapper that gives you direct access to all styling props. Use it when you need custom styling without creating a dedicated component or writing custom CSS.
+
+```tsx
+<IressStyled p="xs" bg="colour.primary.surface">
+  This div has extra small padding and a primary background colour.
+</IressStyled>
+```
+
+## Migrating from version 5
+
+### Utility classes
+
+If you have been using the utility classes from previous versions of IDS (eg. `iress-p--xs`), you will need to replace them with the new styling props. The utility classes are no longer supported in version 6.
+
+```tsx
+<DiffViewer oldValue={`<IressPanel className="iress-m--sm" />`}
+newValue={`<IressPanel m="sm" />`}
+/>
+```
+
+[View "MigratingFromUtilities" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-reference--migrating-from-utilities)
+
+---
+
+### Internal component tokens
+
+If you have been using the internal component tokens (eg. `--iress-background-color`), you will need to replace them with the new styling props. The internal component tokens are no longer supported in version 6.
+
+#### Note
+
+- Not every single internal component token has a direct mapping to a styling prop. For example, things like border width are no longer customisable. This helps ensure a consistent and accessible experience for all applications no matter the theme that is applied to them.
+- Styling props only allow token values, not custom values (eg. `colour.system.status.danger` is allowed but not `red`). This is to ensure that the styling props are theme agnostic and can be used with any theme. If you need to use a custom value, you can use custom CSS or inline styles.
+
+```tsx
+<DiffViewer oldValue={`<IressPanel style={{ '--iress-background-color': 'var(--iress-g-success-color)' }} />`}
+newValue={`<IressPanel bg="colour.system.success.fill" />`}
+/>
+```
+
+[View "MigratingFromInternalTokens" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-reference--migrating-from-internal-tokens)
+
+---
+
+## Best Practices
+
+### When to use styling props
+
+Styling props should be your **first choice** for customizing components in most cases. They provide:
+
+- **Theme compatibility**: Automatically work with any theme
+- **Type safety**: TypeScript ensures you use valid tokens
+- **Consistency**: Design tokens enforce the design system's visual language
+- **Accessibility**: Semantic color tokens maintain proper contrast ratios
+- **Maintainability**: Changes to design tokens automatically update all usages
+
+**✅ Use styling props when:**
+
+- Customizing IDS components (`IressPanel`, `IressButton`, `IressText`, etc.)
+- Applying spacing, colors, or typography that exist in the design system
+- Building new features that should follow the design system
+- Creating reusable layouts and patterns
+
+### When to use `iressCss()`
+
+The `iressCss()` function is useful for applying styling props to **non-IDS components** or when you need to combine styling props programmatically.
+
+**✅ Use `iressCss()` when:**
+
+- Styling third-party library components that don't accept styling props
+- Applying styling props to native HTML elements (`<div>`, `<section>`, etc.)
+- Building complex, reusable style combinations
+- Working outside of JSX (e.g., in vanilla JavaScript)
+
+```tsx
+// ✅ CORRECT - Using iressCss for non-IDS component
+<ThirdPartyComponent
+  className={iressCss({ p: 'md', bg: 'colour.primary.surface' })}
+>
+  Content
+</ThirdPartyComponent>
+
+// ✅ CORRECT - Using iressCss with native HTML
+<div className={iressCss({ display: 'flex', gap: 'sm' })}>
+  Flexbox layout with design system spacing
+</div>
+```
+
+### When to use CSS-in-JS
+
+If you're using a CSS-in-JS library (like styled-components, emotion, or vanilla-extract), use the **`cssVars` object from `@iress-oss/ids-tokens`** to reference design tokens.
+
+**✅ Use CSS-in-JS with `cssVars` when:**
+
+- Building custom components with a CSS-in-JS library
+- Creating complex styling logic that needs JavaScript
+- Working with third-party CSS-in-JS frameworks
+- Need programmatic access to token values
+
+```tsx
+import { cssVars } from '@iress-oss/ids-tokens';
+import styled from 'styled-components';
+
+// ✅ CORRECT - Using cssVars in CSS-in-JS
+const StyledComponent = styled.div`
+  padding: ${cssVars.spacing[400]}; /* md spacing */
+  background-color: ${cssVars.colour.primary.fill};
+  color: ${cssVars.colour.primary.onFill};
+  font-family: ${cssVars.typography.fontFamily.body};
+`;
+
+// ❌ INCORRECT - Hardcoded values in CSS-in-JS
+const BadComponent = styled.div`
+  padding: 16px;
+  background-color: #13213f;
+  color: #ffffff;
+`;
+```
+
+### When to use custom CSS
+
+Custom CSS should be **reserved for edge cases** where styling props and `iressCss()` don't meet your needs.
+
+**✅ Use custom CSS when:**
+
+- Implementing complex selectors (`:hover:not(.disabled)`, `> * + *`)
+- Working with pseudo-elements (`::before`, `::after`)
+- Creating animations and transitions
+- Styling custom components with unique design requirements
+- Using CSS features not available in styling props (e.g., `grid-template-areas`)
+
+**Important**: Even in custom CSS, prefer referencing design tokens via CSS variables:
+
+```css
+.custom-component {
+  /* ✅ CORRECT - Reference tokens in custom CSS */
+  padding: var(--spacing-4); /* md spacing */
+  background-color: var(--colour-primary-fill);
+
+  /* ❌ INCORRECT - Hardcoded values */
+  padding: 16px;
+  background-color: #13213f;
+}
+```
+
+### Decision guide
+
+Use this flowchart to choose the right approach:
+
+1. **Is it an IDS component?**
+   - Yes → Use styling props (``)
+   - No → Go to step 2
+
+2. **Does it need design system styling?**
+   - Yes → Use `iressCss()` (`className={iressCss({ p: 'md' })}`)
+   - No → Go to step 3
+
+3. **Are you using a CSS-in-JS library?**
+   - Yes → Use `cssVars` from `@iress-oss/ids-tokens`
+   - No → Go to step 4
+
+4. **Does it need complex selectors or CSS features?**
+   - Yes → Use custom CSS with CSS variable references
+   - No → Reconsider if styling props or `iressCss()` can work
+
+## Common Anti-Patterns
+
+Avoid these common mistakes when styling components:
+
+### ❌ Using inline styles instead of styling props
+
+**Problem**: Inline styles bypass the design system, making code non-themeable and inconsistent.
+
+```tsx
+// ❌ INCORRECT - Inline styles with hardcoded values
+<IressPanel style={{ padding: '16px', backgroundColor: '#F5F5F5' }}>
+  Content
+</IressPanel>
+
+// ✅ CORRECT - Styling props with tokens
+<IressPanel p="md" bg="colour.neutral.10">
+  Content
+</IressPanel>
+```
+
+**Why this matters**: Inline styles won't respond to theme changes, breaking the visual consistency of your application.
+
+### ❌ Hardcoded colors instead of semantic tokens
+
+**Problem**: Hardcoded color values don't adapt to different themes and may fail accessibility standards.
+
+```tsx
+// ❌ INCORRECT - Hardcoded hex colors
+<IressText style={{ color: '#000000' }}>Primary text</IressText>
+<IressPanel style={{ backgroundColor: '#13213F', color: '#FFFFFF' }}>
+  Featured content
+</IressPanel>
+
+// ✅ CORRECT - Semantic color tokens
+<IressText color="colour.primary.text">Primary text</IressText>
+<IressPanel bg="colour.primary.fill" color="colour.primary.onFill">
+  Featured content
+</IressPanel>
+```
+
+**Why this matters**: Semantic tokens like `colour.primary.fill` and `colour.primary.onFill` are guaranteed to have proper contrast and automatically adapt to theme changes.
+
+### ❌ Using className for basic styling
+
+**Problem**: Adding custom classes for basic spacing/colors adds unnecessary CSS and bypasses the design system.
+
+```tsx
+// ❌ INCORRECT - Custom class for basic styling
+<IressPanel className="my-custom-padding">
+  Content
+</IressPanel>
+
+// CSS file:
+.my-custom-padding {
+  padding: 24px;
+}
+
+// ✅ CORRECT - Styling prop with token
+<IressPanel p="lg">
+  Content
+</IressPanel>
+```
+
+**Why this matters**: Styling props are more maintainable, type-safe, and ensure consistency. Custom classes should only be used for complex styling needs.
+
+### ❌ Arbitrary spacing values
+
+**Problem**: Using spacing values outside the design system's scale creates inconsistency.
+
+```tsx
+// ❌ INCORRECT - Arbitrary spacing value
+<IressPanel style={{ padding: '17px' }}>
+  Content
+</IressPanel>
+
+// ✅ CORRECT - Design system spacing scale
+<IressPanel p="md"> {/* 16px */}
+  Content
+</IressPanel>
+
+// ✅ ALSO CORRECT - If you need more, use the next step
+<IressPanel p="lg"> {/* 24px */}
+  Content
+</IressPanel>
+```
+
+**Why this matters**: The spacing scale (`xs`, `sm`, `md`, `lg`, `xl`) creates visual rhythm and consistency. Stick to the scale unless you have a very specific edge case.
+
+### When hardcoded values ARE acceptable
+
+There are rare cases where hardcoded values are acceptable:
+
+- **One-off edge cases** that don't fit the design system (after discussion with design team)
+- **Third-party library constraints** where styling props can't be applied
+- **Gradual migration** from legacy code (with a plan to refactor)
+- **Prototyping** (with the expectation to use tokens in production)
+
+Even in these cases, document why the exception exists and plan to revisit it.
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-styling-props--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-styling-props--docs)*
+
+
+---
+
+<!-- guides/styling-props-sizing.md -->
+
+# Sizing
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Sizing in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-sizing--docs)
+
+These are all styling props related to changing the size of a component,
+refining the users expectation of the content and making screens easier to
+scan.
+
+## Overview
+
+The sizing props are a collection of widths that are used throughout the design system. Although they are not part of the design tokens (which is more related to theming), we have exposed them to you to allow you to build consistent user experiences where you may need to deviate from the default props of a component.
+
+The sizes here can be used in the `maxWidth` or `width` prop of any component, but they have been documented here according to their designated component.
+
+## Input widths
+
+Input widths are sizes that suit a specific number of characters. This sets an expectation of what data a user has to enter. The following list is the widths we have created for inputs, and have been designed to be used with `IressInput` but can be used with any component.
+
+- `input.2`: Two character width, usually used for accessor codes
+- `input.4`: Four character width, usually used for CVC, one-time passwords and pin numbers
+- `input.6`: Six character width, usually used for one-time passwords and pin numbers
+- `input.8`: Eight character width
+- `input.10`: Ten character width, usually used for dates
+- `input.12`: Twelve character width
+- `input.16`: Sixteen character width, usually used for credit cards
+
+For variable data entry, you can use grid tokens. These are usually used inside `IressFieldGroup`, and denote a connection between fields with different widths (eg. First name and Last name under Name). In most cases where there is no relationship but you would like to compact the layout to make it easier to scan, and you should use `IressRow` and `IressCol` instead with the `span` prop.
+
+- `3/12`: 25% width of parent container
+- `6/12`: 50% width of parent container
+- `9/12`: 75% width of parent container
+- `12/12`: 100% width of parent container
+
+```tsx
+<IressSizing bg="alt" width="input.16">
+  Credit card number wide panel
+</IressSizing>
+```
+
+[View "inputWidths" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-sizing--input-widths)
+
+## Container widths
+
+Container widths are sizes that define the maximum width where content is considered easy to read on specific screen ranges. They are used by `IressContainer` to help ensure content is readable no matter the screen size.
+
+In some cases however, you may want to restrain the width even further (for example, single column content is usually easiest to read when it is confined to the centre of the screen). The container widths have been exposed so they can be used in the `maxWidth` prop of your own components.
+
+- `container.xs`: 100% of the screen's width
+- `container.sm`: 520px
+- `container.md`: 740px
+- `container.lg`: 960px
+- `container.xl`: 1160px
+- `container.xxl`: 1160px
+
+```tsx
+<IressContainer bg="alt" fluid maxWidth={maxWidth} width={width} p="xl">
+This container is extra readable cause its maxWidth is set to:{' '}
+<code>
+{typeof maxWidth === 'object'
+? stringifyStorybookArgs(maxWidth)
+: maxWidth}
+</code>
+.
+</IressContainer>
+```
+
+[View "containerWidths" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-sizing--container-widths)
+
+## Overlay widths
+
+Overlay widths are sizes that define the width of overlay components such as Modals and Slideouts.
+
+- `overlay.sm`: 368px
+- `overlay.md`: 628px
+- `overlay.lg`: 800px
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-sizing--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-sizing--docs)*
+
+
+---
+
+<!-- guides/styling-props-spacing.md -->
+
+# Spacing
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Spacing in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-spacing--docs)
+
+These are all styling props related to changing the spacing of a component.
+
+## Padding
+
+There are seven props you can use to customise the padding of any component. It accepts the entire spacing token spectrum.
+
+- `p`: Change the padding on all axes
+- `px`: Change the padding on the left and right of a component
+- `py`: Change the padding on the top and bottom of a component
+- `pl`: Change the padding on the left of a component
+- `pr`: Change the padding on the right of a component
+- `pt`: Change the padding on the top of a component
+- `pb`: Change the padding on the bottom of a component
+
+```tsx
+<IressSpacing bg="alt" p="xl">
+  A panel that has extra large padding on all sides.
+</IressSpacing>
+```
+
+[View "padding" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--padding)
+
+```tsx
+<IressButton px={px} mode="primary">
+Submit
+</IressButton>
+```
+
+[View "button" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--button)
+
+```tsx
+<IressSpacing bg="alt" pb="xl" pt="spacing.1" pl="md" pr="spacing.6">
+  A panel that has different padding on each side.
+</IressSpacing>
+```
+
+[View "variablePadding" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--variable-padding)
+
+### Responsive padding
+
+All padding props are responsive and can be changed according to different screen sizes.
+
+```tsx
+<IressSpacing bg="alt">
+  A panel that has extra large padding on small screens and no padding on large screens.
+</IressSpacing>
+```
+
+[View "responsivePadding" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--responsive-padding)
+
+```tsx
+<IressSpacing bg="alt">
+  A panel that has responsive padding on the vertical and horizontal axes.
+</IressSpacing>
+```
+
+[View "responsiveVariablePadding" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--responsive-variable-padding)
+
+### Migrating from version 5
+
+Responsive padding worked differently in version 5. The `p` prop no longer accepts a nested object of axes to change the padding, you must change every prop based on the breakpoint.
+
+```tsx
+<DiffViewer
+oldValue={`<IressPanel p={{ t: 'xl', b: 'xl' }} />`}
+newValue={`<IressPanel pt="xl" pb="xl" />`}
+/>
+```
+
+[View "MigratingPadding" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--migrating-padding)
+
+## Margin
+
+There are seven props you can use to customise the margin of any component. It accepts the entire spacing token spectrum, `auto` and negative values of the spacing token spectrum.
+
+- `m`: Change the margin on all axes
+- `mx`: Change the margin on the left and right of a component
+- `my`: Change the margin on the top and bottom of a component
+- `ml`: Change the margin on the left of a component
+- `mr`: Change the margin on the right of a component
+- `mt`: Change the margin on the top of a component
+- `mb`: Change the margin on the bottom of a component
+
+```tsx
+<IressSpacing bg="alt" m="xl">
+  A panel that has the same margin on all sides.
+</IressSpacing>
+```
+
+[View "margin" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--margin)
+
+```tsx
+<IressSpacing bg="alt" mb="xl" mt="spacing.1" ml="md" mr="spacing.6">
+  A panel that has different margin on each side.
+</IressSpacing>
+```
+
+[View "variableMargin" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--variable-margin)
+
+### Responsive margin
+
+All margin props are responsive and can be changed according to different screen sizes.
+
+```tsx
+<IressSpacing bg="alt">
+  A panel that has extra large margin on small screens and no margin on large screens.
+</IressSpacing>
+```
+
+[View "responsiveMargin" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--responsive-margin)
+
+```tsx
+<IressSpacing bg="alt">
+  A panel that has responsive margin on the vertical and horizontal axes.
+</IressSpacing>
+```
+
+[View "responsiveVariableMargin" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--responsive-variable-margin)
+
+### Negative margin
+
+Negative margin is supported in the same way as positive margin. You can use the same props to set negative margin.
+
+```tsx
+<IressPanel bg="colour.primary.surface" maxWidth="container.sm" mx="auto">
+<IressPanel />
+</IressPanel>
+```
+
+[View "negativeMargin" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--negative-margin)
+
+## `noGutter`
+
+The `noGutter` prop removes the bottom margin of the last direct child of a component. This is useful when you have nested content inside a component with padding, such as `IressPanel` or `IressCard`, to remove unnecessary spacing in your layout.
+
+```tsx
+<IressPanel>
+{children ?? (
+<ul>
+<li>
+{args.noGutter ? (
+<>
+Margin is removed due to <code>noGutter</code>
+</>
+) : (
+'Since lists have bottom margin, you can see there is extra white-space.'
+)}
+</li>
+</ul>
+)}
+</IressPanel>
+```
+
+[View "noGutter" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-spacing--no-gutter)
+
+---
+
+## Best Practices
+
+Always use spacing tokens from the design system scale instead of hardcoded pixel values. This ensures visual consistency and rhythm across your application.
+
+### ✅ DO: Use spacing token aliases
+
+The spacing scale provides convenient aliases (`xs`, `sm`, `md`, `lg`, `xl`) that map to specific pixel values.
+
+```tsx
+// ✅ CORRECT - Using aliases
+<IressPanel p="xl">Extra large padding (48px)</IressPanel>
+<IressStack spacing="md">Medium gap between items (16px)</IressStack>
+```
+
+### ✅ DO: Use full token names
+
+You can also use the full token names (e.g., `spacing.4`) for the same effect as aliases.
+
+```tsx
+// ✅ CORRECT - Using full token names
+<IressPanel p="spacing.10">Same as xl (48px)</IressPanel>
+<IressStack spacing="spacing.4">Same as md (16px)</IressStack>
+```
+
+### ✅ DO: Use directional props for precise control
+
+Use directional spacing props (`px`, `py`, `pl`, `pr`, `pt`, `pb`) when you need different spacing on different axes.
+
+```tsx
+// ✅ CORRECT - Directional spacing with tokens
+<IressPanel px="lg" py="sm">
+  Horizontal padding: large (24px), Vertical padding: small (8px)
+</IressPanel>
+```
+
+### ❌ DON'T: Use hardcoded pixel values
+
+Hardcoded pixel values break the design system's visual rhythm and don't adapt to spacing scale changes.
+
+```tsx
+// ❌ INCORRECT - Hardcoded pixel values
+<IressPanel style={{ padding: '24px' }}>Content</IressPanel>
+
+// ✅ CORRECT - Spacing token
+<IressPanel p="lg">Content</IressPanel>
+```
+
+### ❌ DON'T: Use inline styles for spacing
+
+Inline styles bypass the design system and make code non-themeable.
+
+```tsx
+// ❌ INCORRECT - Inline styles
+<IressPanel style={{ margin: '16px 0', padding: '8px 24px' }}>
+  Content
+</IressPanel>
+
+// ✅ CORRECT - Styling props with tokens
+<IressPanel my="md" px="lg" py="sm">
+  Content
+</IressPanel>
+```
+
+### ✅ DO: Use `cssVars` for CSS-in-JS
+
+If you're using a CSS-in-JS library, use `cssVars` from `@iress-oss/ids-tokens` to reference spacing tokens.
+
+```tsx
+import { cssVars } from '@iress-oss/ids-tokens';
+import styled from 'styled-components';
+
+// ✅ CORRECT - Using cssVars for spacing in CSS-in-JS
+const StyledPanel = styled.div`
+  padding: ${cssVars.spacing[10]}; /* xl - 40px */
+  margin: ${cssVars.spacing[4]} 0; /* md - 16px vertical */
+  gap: ${cssVars.spacing[2]}; /* sm - 8px */
+`;
+
+// ✅ CORRECT - Directional spacing
+const StyledBox = styled.div`
+  padding-left: ${cssVars.spacing[6]}; /* lg - 24px */
+  padding-right: ${cssVars.spacing[6]};
+  padding-top: ${cssVars.spacing[2]}; /* sm - 8px */
+  padding-bottom: ${cssVars.spacing[2]};
+`;
+```
+
+### ❌ DON'T: Use arbitrary values - stick to the spacing scale
+
+The spacing scale is designed to create visual consistency. Avoid arbitrary values that don't fit the scale.
+
+```tsx
+// ❌ INCORRECT - Arbitrary spacing value
+<IressPanel style={{ padding: '17px' }}>Content</IressPanel>
+
+// ✅ CORRECT - Use the closest value from the scale
+<IressPanel p="md">Content (16px)</IressPanel>
+
+// ✅ ALSO CORRECT - If you need more, use the next step
+<IressPanel p="lg">Content (24px)</IressPanel>
+```
+
+## Token Reference
+
+For a complete reference of the full spacing scale with all available tokens (spacing.0 through spacing.10), visual examples, and pixel values, see the documentation.
+
+**Quick reference - Most commonly used spacing tokens:**
+
+- `spacing.1` / `xs`: 4px - Extra small spacing
+- `spacing.2` / `sm`: 8px - Small spacing
+- `spacing.4` / `md`: 16px - Medium spacing (default for many components)
+- `spacing.6` / `lg`: 24px - Large spacing
+- `spacing.10` / `xl`: 40px - Extra large spacing
+
+[View Full Spacing Token Reference](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/tokens_spacing--docs)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-spacing--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-spacing--docs)*
+
+
+---
+
+<!-- guides/styling-props-typography.md -->
+
+# Typography
+
+> **Guide:** `@iress-oss/ids-components`
+> **Storybook:** [Typography in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-typography--docs)
+
+These are all styling props related to changing the typography of a component.
+
+## `textStyle`
+
+The `textStyle` prop allows you to change the default text style of a component. For more control and nested element styling, it is recommended to use `IressText` instead.
+
+```tsx
+<IressTypography bg="alt" textStyle="typography.heading.5">
+  A panel with large text
+</IressTypography>
+```
+
+[View "textStyle" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-typography--text-style)
+
+## `textAlign`
+
+The `textAlign` prop allows you to change the alignment of text inside a component. For more control, it is recommended to use `IressText` instead.
+
+```tsx
+<IressTypography bg="alt" textAlign="center">
+  A panel with centered text
+</IressTypography>
+```
+
+[View "textAlign" example in Storybook →](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/story/components_styling-props-typography--text-align)
+
+---
+
+## Best Practices
+
+For typography, the **IressText component is the preferred approach** for most use cases. It provides semantic HTML elements, accessibility features, and proper text styling out of the box.
+
+### ✅ DO (PREFERRED): Use the `IressText` component
+
+The `IressText` component is the recommended way to render text content. It handles typography tokens automatically and provides semantic HTML elements.
+
+```tsx
+// ✅ CORRECT - Use IressText (recommended)
+<IressText>Default body text with proper styling</IressText>
+
+<IressText element="h1">Heading rendered as h1 element</IressText>
+```
+
+**Why use IressText:**
+
+- Provides semantic HTML elements (`h1`, `h2`, `p`, `span`, etc.)
+- Handles typography tokens automatically
+- Ensures accessibility with proper heading hierarchy
+- No need to manage font properties manually
+
+### ✅ DO (ALTERNATIVE): Use `textStyle` prop with typography tokens
+
+When you need to apply typography styling to components that aren't text-specific (like `IressPanel`), use the `textStyle` prop with typography tokens.
+
+```tsx
+// ✅ CORRECT - Using textStyle prop with tokens
+<IressPanel textStyle="typography.heading.1">
+  Panel with heading-sized text
+</IressPanel>
+```
+
+**Available typography tokens:**
+
+- `typography.body.sm`, `typography.body.md` - Body text variants
+- `typography.heading.1`, `typography.heading.2`, `typography.heading.3` - Heading text variants
+
+### ❌ DON'T: Use inline styles for typography
+
+Inline styles with hardcoded font properties bypass the design system and don't respond to typography token updates.
+
+```tsx
+// ❌ INCORRECT - Hardcoded typography
+<h1 style={{ fontSize: '24px', fontWeight: 'bold', lineHeight: '1.2' }}>
+  Heading
+</h1>
+
+<p style={{ fontSize: '16px', fontFamily: 'Arial' }}>
+  Body text
+</p>
+
+// ✅ CORRECT - Use IressText
+<IressText element="h1">Heading</IressText>
+
+<IressText>Body text</IressText>
+```
+
+### ✅ DO: Use `cssVars` for CSS-in-JS
+
+If you're using a CSS-in-JS library, use `cssVars` from `@iress-oss/ids-tokens` to reference typography tokens.
+
+```tsx
+import { cssVars } from '@iress-oss/ids-tokens';
+import styled from 'styled-components';
+
+// ✅ CORRECT - Using cssVars for typography in CSS-in-JS
+const Heading = styled.h1`
+  font: ${cssVars.typography.heading[1]};
+`;
+
+const BodyText = styled.p`
+  font: ${cssVars.typography.md.regular};
+`;
+```
+
+### ❌ DON'T: Use hardcoded font properties
+
+Hardcoded font sizes, weights, and families don't adapt to design system changes and break consistency.
+
+```tsx
+// ❌ INCORRECT - Hardcoded font properties
+<div style={{
+  fontSize: '16px',
+  fontWeight: '600',
+  fontFamily: 'Inter, sans-serif'
+}}>
+  Content
+</div>
+
+// ✅ CORRECT - Use textStyle prop with token
+<IressPanel textStyle="typography.body.md">
+  Content
+</IressPanel>
+```
+
+### When to use IressText vs textStyle prop
+
+**Use `IressText` when:**
+
+- Rendering text content (paragraphs, headings, labels)
+- You need semantic HTML elements
+- Building accessible content with proper heading hierarchy
+- Creating text-focused UI components
+
+**Use `textStyle` prop when:**
+
+- Applying typography styling to non-text components
+- You already have a component and just need text styling
+- Working with layout components like `IressPanel` or `IressStack`
+
+## Token Reference
+
+For a complete reference of all available typography tokens with font families, sizes, weights, and line heights, see the documentation.
+
+Typography tokens include font family, size, weight, and line height specifications
+
+[View Full Typography Token Reference](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/tokens_typography--docs)
+
+---
+
+*View in Storybook: [https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-typography--docs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_styling-props-typography--docs)*
+
 
 ---
 
