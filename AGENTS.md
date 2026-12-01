@@ -10,7 +10,7 @@ yarn
 yarn prepare        # installs husky hooks and builds all packages
 ```
 
-Node 22, Yarn 4 (Berry). The `packageManager` field in `package.json` pins the exact Yarn version; `corepack enable` is required to activate it.
+Node 22 (pinned in `.nvmrc`, matching CI), Yarn 4 (Berry). The `packageManager` field in `package.json` pins the exact Yarn version; `corepack enable` is required to activate it.
 
 ## ⚠️ Long-running commands
 
