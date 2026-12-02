@@ -15346,6 +15346,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 | href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered.  **Note:** This prop should be avoided when using `children`. |
 | **label** | `ReactNode` | — | The label of this tab. |
 | pill | `ReactNode` | — | A short count or status shown in a compact pill after the label, such as the number of items in the tab. The tab styles the pill for each state, so it stays readable when the tab is hovered or active.  Keep it short: a number or a fraction such as `3/6`. |
+| pillMode | `danger` , `info` , `neutral`, `success` , `warning`  | `'neutral'` | The colour of the pill. Use a status colour when the count needs attention, for example `danger` for overdue items. Make sure the label also says why, as colour alone is not enough. |
 | value | `[FormControlValue](../../dist/types.d.ts)` | — | You can provide your own value to allow you to control its active state when used in `IressTabSet`. |
 
 📄 [Full type definition](../../dist/components/Tab/Tab.d.ts)
@@ -15659,6 +15660,54 @@ export function TabsWithPills() {
 }
 ```
 
+Use `pillMode` to give the pill a status colour (`danger`, `warning`,
+`success` or `info`) when the count needs attention, such as overdue items.
+Status pills keep their colour on the active tab. Use them sparingly, and make
+sure the label also says why, as colour alone is not enough.
+
+```tsx
+import {
+  IressStack,
+  IressTab,
+  IressTabSet,
+  IressText,
+} from '@iress-oss/ids-components';
+
+export function TabsWithStatusPills() {
+  const tabs = [
+    { label: 'Overdue', pill: 3, pillMode: 'danger' },
+    { label: 'Due soon', pill: 5, pillMode: 'warning' },
+    { label: 'Completed', pill: 12, pillMode: 'success' },
+    { label: 'Updates', pill: 2, pillMode: 'info' },
+    { label: 'All tasks', pill: 22, pillMode: 'neutral' },
+  ] as const;
+
+  return (
+    <IressStack gap="lg">
+      {(['secondary', 'primary'] as const).map((type) => (
+        <IressStack gap="xs" key={type}>
+          <IressText element="h2" textStyle="typography.heading.4">
+            {type === 'secondary' ? 'Secondary tabs' : 'Primary tabs'}
+          </IressText>
+          <IressTabSet type={type} defaultSelected={0}>
+            {tabs.map((tab) => (
+              <IressTab
+                key={tab.label}
+                label={tab.label}
+                pill={tab.pill}
+                pillMode={tab.pillMode}
+              >
+                {tab.label} goes here
+              </IressTab>
+            ))}
+          </IressTabSet>
+        </IressStack>
+      ))}
+    </IressStack>
+  );
+}
+```
+
 #### Badges and icons
 
 Add rich content into the `label` of `IressTab` to customise tabs with badges or icons.
@@ -15726,13 +15775,13 @@ const panel = screen.getByRole('tabpanel');
 
 ### Behaviour
 
-| State       | Behaviour                                                                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Default     | First tab is active unless `defaultSelected` is set                                                                                              |
-| Active      | Selected tab is visually highlighted, its panel is rendered                                                                                      |
-| Controlled  | Active tab is driven by external state via `selected` prop                                                                                       |
-| Lazy loaded | Tabs are rendered dynamically as needed                                                                                                          |
-| Pill        | A compact neutral pill follows the label. On the active primary tab it turns white (`colour.neutral.10`) to stand out from the active background |
+| State       | Behaviour                                                                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set                                                                                                                                           |
+| Active      | Selected tab is visually highlighted, its panel is rendered                                                                                                                                   |
+| Controlled  | Active tab is driven by external state via `selected` prop                                                                                                                                    |
+| Lazy loaded | Tabs are rendered dynamically as needed                                                                                                                                                       |
+| Pill        | A compact neutral pill follows the label. On the active primary tab it turns white (`colour.neutral.10`) to stand out from the active background. Status pills (`pillMode`) keep their colour |
 
 ### Accessibility
 
@@ -33293,7 +33342,7 @@ When mapping Figma components to IDS, read references/component-mapping.md for t
 | Modal / Success         | `IressModal status="success"`                | actions, size sm/md only                                                                                                                                                                                                                                                                |
 | Modal / Warning         | `IressModal status="warning"`                | actions, size sm/md only                                                                                                                                                                                                                                                                |
 | Slideout / Drawer       | `IressSlideout`                              |                                                                                                                                                                                                                                                                                         |
-| Tabs                    | `IressTabSet` + `IressTab`                   | A count pill after a tab label is the `pill` prop of `IressTab`, not a nested `IressPill`                                                                                                                                                                                               |
+| Tabs                    | `IressTabSet` + `IressTab`                   | A count pill after a tab label is the `pill` prop of `IressTab`, not a nested `IressPill`; a red, amber, green or blue pill is `pillMode`                                                                                                                                               |
 | Table                   | `IressTable`                                 | Data-driven: `rows`, `columns`, `caption` props. Check the header row colour: a light blue header (`colour.primary.surface`) means `compact`, which also gives the rounded outline and tighter rows, so don't wrap it in a card to add a border. A white header means no `compact` prop |
 | Tag                     | `IressTag`                                   | `bordered` for visible border; `element="button"` for clickable, `element="a"` for link; `onClick` alone also auto-renders as button                                                                                                                                                    |
 | Pill                    | `IressPill`                                  |                                                                                                                                                                                                                                                                                         |
@@ -35982,6 +36031,7 @@ Translate natural language UI descriptions into IDS (Iress Design System) compon
 | Menu                                  | `IressMenu` + `IressMenuItem` | See Menu docs                                                             |
 | Tab navigation                        | `IressTabSet` + `IressTab`    | `<IressTabSet><IressTab label="Tab 1">Content 1</IressTab></IressTabSet>` |
 | Tab with a count                      | `IressTab` with `pill`        | `<IressTab label="Comments" pill={2}>…</IressTab>`                        |
+| Tab with a status count               | `IressTab` with `pillMode`    | `<IressTab label="Overdue" pill={3} pillMode="danger">…</IressTab>`       |
 | Skip link (a11y)                      | `IressSkipLink`               | `<IressSkipLink href="#main">Skip to content</IressSkipLink>`             |
 | Side navigation                       | `IressSideNav`                | See SideNav pattern docs                                                  |
 | Breadcrumbs                           | `IressBreadcrumbs`            | See Breadcrumbs pattern docs                                              |
@@ -36174,6 +36224,7 @@ When you need to find the right IDS component for a UI element, read references/
 | Menu                                  | `IressMenu` + `IressMenuItem` | See Menu docs                                                             |
 | Tab navigation                        | `IressTabSet` + `IressTab`    | `<IressTabSet><IressTab label="Tab 1">Content 1</IressTab></IressTabSet>` |
 | Tab with a count                      | `IressTab` with `pill`        | `<IressTab label="Comments" pill={2}>…</IressTab>`                        |
+| Tab with a status count               | `IressTab` with `pillMode`    | `<IressTab label="Overdue" pill={3} pillMode="danger">…</IressTab>`       |
 | Skip link (a11y)                      | `IressSkipLink`               | `<IressSkipLink href="#main">Skip to content</IressSkipLink>`             |
 | Side navigation                       | `IressSideNav`                | See SideNav pattern docs                                                  |
 | Breadcrumbs                           | `IressBreadcrumbs`            | See Breadcrumbs pattern docs                                              |

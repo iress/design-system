@@ -130,6 +130,13 @@ as a tab of its own.
 
 <StoryEmbed id="components-tabset--pills" />
 
+Use `pillMode` to give the pill a status colour (`danger`, `warning`,
+`success` or `info`) when the count needs attention, such as overdue items.
+Status pills keep their colour on the active tab. Use them sparingly, and make
+sure the label also says why, as colour alone is not enough.
+
+<StoryEmbed id="components-tabset--pill-status" />
+
 #### Badges and icons
 
 Add rich content into the `label` of `IressTab` to customise tabs with badges or icons.
@@ -165,13 +172,13 @@ const panel = screen.getByRole('tabpanel');
 
 ### Behaviour
 
-| State       | Behaviour                                                                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Default     | First tab is active unless `defaultSelected` is set                                                                                              |
-| Active      | Selected tab is visually highlighted, its panel is rendered                                                                                      |
-| Controlled  | Active tab is driven by external state via `selected` prop                                                                                       |
-| Lazy loaded | Tabs are rendered dynamically as needed                                                                                                          |
-| Pill        | A compact neutral pill follows the label. On the active primary tab it turns white (`colour.neutral.10`) to stand out from the active background |
+| State       | Behaviour                                                                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set                                                                                                                                           |
+| Active      | Selected tab is visually highlighted, its panel is rendered                                                                                                                                   |
+| Controlled  | Active tab is driven by external state via `selected` prop                                                                                                                                    |
+| Lazy loaded | Tabs are rendered dynamically as needed                                                                                                                                                       |
+| Pill        | A compact neutral pill follows the label. On the active primary tab it turns white (`colour.neutral.10`) to stand out from the active background. Status pills (`pillMode`) keep their colour |
 
 ### Accessibility
 

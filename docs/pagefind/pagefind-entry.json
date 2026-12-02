@@ -1,7 +1,7 @@
 {
   "version": "1.5.2",
   "languages": {
-    "en": { "hash": "en_a217a240ca", "wasm": "en", "page_count": 94 }
+    "en": { "hash": "en_d19af5939f", "wasm": "en", "page_count": 94 }
   },
   "include_characters": ["_", "‿", "⁀", "⁔", "︳", "︴", "﹍", "﹎", "﹏", "＿"]
 }

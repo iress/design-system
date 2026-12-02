@@ -74,6 +74,7 @@
 | Menu                                  | `IressMenu` + `IressMenuItem` | See Menu docs                                                             |
 | Tab navigation                        | `IressTabSet` + `IressTab`    | `<IressTabSet><IressTab label="Tab 1">Content 1</IressTab></IressTabSet>` |
 | Tab with a count                      | `IressTab` with `pill`        | `<IressTab label="Comments" pill={2}>…</IressTab>`                        |
+| Tab with a status count               | `IressTab` with `pillMode`    | `<IressTab label="Overdue" pill={3} pillMode="danger">…</IressTab>`       |
 | Skip link (a11y)                      | `IressSkipLink`               | `<IressSkipLink href="#main">Skip to content</IressSkipLink>`             |
 | Side navigation                       | `IressSideNav`                | See SideNav pattern docs                                                  |
 | Breadcrumbs                           | `IressBreadcrumbs`            | See Breadcrumbs pattern docs                                              |

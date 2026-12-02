@@ -79,6 +79,31 @@ describe('IressTab', () => {
       expect(button.querySelector('span')).not.toBeInTheDocument();
     });
 
+    it('uses the status colour from pillMode', () => {
+      const screen = renderComponent({
+        label: 'Overdue',
+        pill: 3,
+        pillMode: 'danger',
+      });
+
+      expect(screen.getByText('3')).toHaveClass(tabPill({ mode: 'danger' }));
+    });
+
+    it('keeps the status colour on an active primary tab', () => {
+      const screen = render(
+        <IressTabSet defaultSelected={0}>
+          <IressTab label="Overdue" pill={3} pillMode="danger" />
+        </IressTabSet>,
+      );
+
+      expect(screen.getByText('3')).toHaveClass(
+        tabPill({ active: true, mode: 'danger', tabSetType: 'primary' }),
+      );
+      expect(screen.getByText('3')).not.toHaveClass(
+        tabPill({ active: true, tabSetType: 'primary' }),
+      );
+    });
+
     it('uses the active styling on an active primary tab', () => {
       const screen = render(
         <IressTabSet defaultSelected={0}>

@@ -89,19 +89,41 @@ export const tabPill = cva({
       primary: {},
       secondary: {},
     },
+    mode: {
+      neutral: {},
+      danger: {
+        bg: 'colour.system.danger.fill',
+        color: 'colour.system.danger.onFill',
+      },
+      info: {
+        bg: 'colour.system.info.fill',
+        color: 'colour.system.info.onFill',
+      },
+      success: {
+        bg: 'colour.system.success.fill',
+        color: 'colour.system.success.onFill',
+      },
+      warning: {
+        bg: 'colour.system.warning.fill',
+        color: 'colour.system.warning.onFill',
+      },
+    },
   },
   compoundVariants: [
     {
-      // The active primary tab has a neutral.30 background, so the pill
-      // switches to neutral.10 to stay distinct from it.
+      // The active primary tab has a neutral.30 background, so the neutral
+      // pill switches to neutral.10 to stay distinct from it. Status pills
+      // keep their fill, which already contrasts with the active background.
       active: true,
       tabSetType: 'primary',
+      mode: 'neutral',
       css: {
         bg: 'colour.neutral.10',
       },
     },
   ],
   defaultVariants: {
+    mode: 'neutral',
     tabSetType: 'primary',
   },
 });

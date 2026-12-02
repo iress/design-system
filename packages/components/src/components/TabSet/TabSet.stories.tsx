@@ -16,6 +16,8 @@ import { TabsWithDynamicBadge } from './mocks/TabsWithDynamicBadge';
 import TabsWithDynamicBadgeSource from './mocks/TabsWithDynamicBadge.tsx?raw';
 import { TabsWithPills } from './mocks/TabsWithPills';
 import TabsWithPillsSource from './mocks/TabsWithPills.tsx?raw';
+import { TabsWithStatusPills } from './mocks/TabsWithStatusPills';
+import TabsWithStatusPillsSource from './mocks/TabsWithStatusPills.tsx?raw';
 import { TabSetLayout } from './mocks/TabSetLayout';
 import TabSetLayoutSource from './mocks/TabSetLayout.tsx?raw';
 import { TabSetDynamicLabels } from './mocks/TabSetDynamicLabels';
@@ -161,6 +163,23 @@ export const Pills: Story = {
   parameters: {
     controls: { disable: true },
     ...withSource(TabsWithPillsSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
+  },
+};
+
+/**
+ * Use `pillMode` to give the pill a status colour when the count needs
+ * attention, such as `danger` for overdue items. Status pills keep their colour
+ * on the active tab. Make sure the label also says why, as colour alone is not
+ * enough.
+ */
+export const PillStatus: Story = {
+  render: (args) => <TabsWithStatusPills {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(TabsWithStatusPillsSource, {
       stripImports: true,
       stripExportFunction: true,
     }),

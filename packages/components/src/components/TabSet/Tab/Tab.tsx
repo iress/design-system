@@ -68,6 +68,14 @@ export type IressTabProps<THref extends string | undefined = undefined> = Omit<
   pill?: ReactNode;
 
   /**
+   * The colour of the pill. Use a status colour when the count needs
+   * attention, for example `danger` for overdue items. Make sure the label
+   * also says why, as colour alone is not enough.
+   * @default 'neutral'
+   */
+  pillMode?: 'neutral' | 'danger' | 'info' | 'success' | 'warning';
+
+  /**
    * You can provide your own value to allow you to control its active state when used in `IressTabSet`.
    */
   value?: FormControlValue;
@@ -164,6 +172,7 @@ const Tab = <THref extends string | undefined = undefined>(
     href,
     label,
     pill,
+    pillMode,
     type = 'button',
     value,
     ...restProps
@@ -233,6 +242,7 @@ const Tab = <THref extends string | undefined = undefined>(
           <span
             className={tabPill({
               active: isActive,
+              mode: pillMode,
               tabSetType: tabSet?.type,
             })}
           >
