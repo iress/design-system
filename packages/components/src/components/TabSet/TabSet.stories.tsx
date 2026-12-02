@@ -14,6 +14,10 @@ import { TabsLazyLoading } from './mocks/TabsLazyLoading';
 import TabsLazyLoadingSource from './mocks/TabsLazyLoading.tsx?raw';
 import { TabsWithDynamicBadge } from './mocks/TabsWithDynamicBadge';
 import TabsWithDynamicBadgeSource from './mocks/TabsWithDynamicBadge.tsx?raw';
+import { TabsWithPills } from './mocks/TabsWithPills';
+import TabsWithPillsSource from './mocks/TabsWithPills.tsx?raw';
+import { TabsWithStatusPills } from './mocks/TabsWithStatusPills';
+import TabsWithStatusPillsSource from './mocks/TabsWithStatusPills.tsx?raw';
 import { TabSetLayout } from './mocks/TabSetLayout';
 import TabSetLayoutSource from './mocks/TabSetLayout.tsx?raw';
 import { TabSetDynamicLabels } from './mocks/TabSetDynamicLabels';
@@ -146,6 +150,39 @@ export const TabsWithBadges: Story = {
         Medical history goes here
       </IressTab>,
     ],
+  },
+};
+
+/**
+ * Use the `pill` prop of `IressTab` to show a short count after the label. The
+ * tab styles the pill for every state, so it stays readable on the active
+ * tab, and keeps it compact so it reads as part of the tab.
+ */
+export const Pills: Story = {
+  render: (args) => <TabsWithPills {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(TabsWithPillsSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
+  },
+};
+
+/**
+ * Use `pillMode` to give the pill a status colour when the count needs
+ * attention, such as `danger` for overdue items. Status pills keep their colour
+ * on the active tab. Make sure the label also says why, as colour alone is not
+ * enough.
+ */
+export const PillStatus: Story = {
+  render: (args) => <TabsWithStatusPills {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(TabsWithStatusPillsSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
 

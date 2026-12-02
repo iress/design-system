@@ -15240,6 +15240,8 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 | active | `boolean` | — | Sets the active styling of the tab. |
 | href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered.  **Note:** This prop should be avoided when using `children`. |
 | **label** | `ReactNode` | — | The label of this tab. |
+| pill | `ReactNode` | — | A short count or status shown in a compact pill after the label, such as the number of items in the tab. The tab styles the pill for each state, so it stays readable when the tab is hovered or active.  Keep it short: a number or a fraction such as `3/6`. |
+| pillMode | `danger` , `info` , `neutral`, `success` , `warning`  | `'neutral'` | The colour of the pill. Use a status colour when the count needs attention, for example `danger` for overdue items. Make sure the label also says why, as colour alone is not enough. |
 | value | `[FormControlValue](../../dist/types.d.ts)` | — | You can provide your own value to allow you to control its active state when used in `IressTabSet`. |
 
 📄 [Full type definition](../../dist/components/Tab/Tab.d.ts)
@@ -15269,12 +15271,13 @@ Tabs are used to display modular pieces of related data that do not need to be c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tab labels short (1–2 words) | Use long sentences as tab labels |
-| Use tabs for content at the same level of hierarchy | Nest tabs within tabs |
-| Ensure the default tab is the most relevant | Hide critical information in non-default tabs |
-| Provide keyboard navigation between tabs | Rely solely on mouse interaction |
+| ✅ Do                                               | ❌ Don't                                      |
+| --------------------------------------------------- | --------------------------------------------- |
+| Keep tab labels short (1–2 words)                   | Use long sentences as tab labels              |
+| Use tabs for content at the same level of hierarchy | Nest tabs within tabs                         |
+| Ensure the default tab is the most relevant         | Hide critical information in non-default tabs |
+| Provide keyboard navigation between tabs            | Rely solely on mouse interaction              |
+| Use the `pill` prop for a count in a tab            | Put an `IressPill` in the `label` for a count |
 
 ### Content guidelines
 
@@ -15302,7 +15305,12 @@ import { IressTabSet, IressTab } from '@iress-oss/ids-components';
 </IressTabSet>;
 ```
 
-[View all props](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#api-props)
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -15499,6 +15507,102 @@ export function TabsLazyLoading() {
 }
 ```
 
+#### Pills
+
+Use the `pill` prop of `IressTab` to show a short count after the label, such
+as the number of comments. Keep it to a number or a fraction such as `3/6`.
+
+The tab styles the pill itself, so it stays readable in every state, including
+on the active primary tab. The pill is compact (18px tall with the same 12px
+text) and sits 4px from the label, so it reads as part of the tab rather than
+as a tab of its own.
+
+```tsx
+import {
+  IressStack,
+  IressTab,
+  IressTabSet,
+  IressText,
+} from '@iress-oss/ids-components';
+
+export function TabsWithPills() {
+  const tabs = [
+    { label: 'Feed' },
+    { label: 'Comments', pill: 2 },
+    { label: 'Checklist', pill: '3/6' },
+    { label: 'Attachments', pill: 2 },
+    { label: 'Time taken', pill: 4 },
+  ];
+
+  return (
+    <IressStack gap="lg">
+      {(['secondary', 'primary'] as const).map((type) => (
+        <IressStack gap="xs" key={type}>
+          <IressText element="h2" textStyle="typography.heading.4">
+            {type === 'secondary' ? 'Secondary tabs' : 'Primary tabs'}
+          </IressText>
+          <IressTabSet type={type} defaultSelected={1}>
+            {tabs.map((tab) => (
+              <IressTab key={tab.label} label={tab.label} pill={tab.pill}>
+                {tab.label} goes here
+              </IressTab>
+            ))}
+          </IressTabSet>
+        </IressStack>
+      ))}
+    </IressStack>
+  );
+}
+```
+
+Use `pillMode` to give the pill a status colour (`danger`, `warning`,
+`success` or `info`) when the count needs attention, such as overdue items.
+Status pills keep their colour on the active tab. Use them sparingly, and make
+sure the label also says why, as colour alone is not enough.
+
+```tsx
+import {
+  IressStack,
+  IressTab,
+  IressTabSet,
+  IressText,
+} from '@iress-oss/ids-components';
+
+export function TabsWithStatusPills() {
+  const tabs = [
+    { label: 'Overdue', pill: 3, pillMode: 'danger' },
+    { label: 'Due soon', pill: 5, pillMode: 'warning' },
+    { label: 'Completed', pill: 12, pillMode: 'success' },
+    { label: 'Updates', pill: 2, pillMode: 'info' },
+    { label: 'All tasks', pill: 22, pillMode: 'neutral' },
+  ] as const;
+
+  return (
+    <IressStack gap="lg">
+      {(['secondary', 'primary'] as const).map((type) => (
+        <IressStack gap="xs" key={type}>
+          <IressText element="h2" textStyle="typography.heading.4">
+            {type === 'secondary' ? 'Secondary tabs' : 'Primary tabs'}
+          </IressText>
+          <IressTabSet type={type} defaultSelected={0}>
+            {tabs.map((tab) => (
+              <IressTab
+                key={tab.label}
+                label={tab.label}
+                pill={tab.pill}
+                pillMode={tab.pillMode}
+              >
+                {tab.label} goes here
+              </IressTab>
+            ))}
+          </IressTabSet>
+        </IressStack>
+      ))}
+    </IressStack>
+  );
+}
+```
+
 #### Badges and icons
 
 Add rich content into the `label` of `IressTab` to customise tabs with badges or icons.
@@ -15537,7 +15641,12 @@ await user.click(tab);
 const panel = screen.getByRole('tabpanel');
 ```
 
-[View test IDs](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#testing)
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 
 #### Test selectors
@@ -15553,18 +15662,21 @@ const panel = screen.getByRole('tabpanel');
 
 ### Storybook
 
-[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs)
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | First tab is active unless `defaultSelected` is set |
-| Active | Selected tab is visually highlighted, its panel is rendered |
-| Controlled | Active tab is driven by external state via `selected` prop |
-| Lazy loaded | Tabs are rendered dynamically as needed |
+| State       | Behaviour                                                                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set                                                                                                                                           |
+| Active      | Selected tab is visually highlighted, its panel is rendered                                                                                                                                   |
+| Controlled  | Active tab is driven by external state via `selected` prop                                                                                                                                    |
+| Lazy loaded | Tabs are rendered dynamically as needed                                                                                                                                                       |
+| Pill        | A compact neutral pill follows the label. On the active primary tab it turns white (`colour.neutral.10`) to stand out from the active background. Status pills (`pillMode`) keep their colour |
 
 ### Accessibility
 
@@ -15576,18 +15688,19 @@ const panel = screen.getByRole('tabpanel');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Left` / `Arrow Right` | Move focus between tabs |
-| `Enter` / `Space` | Activate the focused tab |
-| `Home` | Move focus to first tab |
-| `End` | Move focus to last tab |
-| `Tab` | Move focus into the active panel |
+| Key                          | Action                           |
+| ---------------------------- | -------------------------------- |
+| `Arrow Left` / `Arrow Right` | Move focus between tabs          |
+| `Enter` / `Space`            | Activate the focused tab         |
+| `Home`                       | Move focus to first tab          |
+| `End`                        | Move focus to last tab           |
+| `Tab`                        | Move focus into the active panel |
 
 ### Edge cases
 
 - **Single tab**: Renders without tab navigation controls
 - **Dynamic tabs**: Adding/removing tabs updates the tablist; if the active tab is removed, the first remaining tab becomes active
+- **Empty pill**: A `pill` of `''`, `null` or `undefined` renders no pill. A count of `0` is shown
 - **Overflow**: When tabs exceed container width, they may scroll or wrap depending on container constraints
 
 ---
