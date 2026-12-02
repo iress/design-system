@@ -59,3 +59,49 @@ export const tab = cva({
     tabSetType: 'primary',
   },
 });
+
+/**
+ * The compact count pill shown after a tab label. It keeps the 12px pill text
+ * and shrinks the container to 18px, sitting 4px from the label so it reads as
+ * part of the tab rather than as its own tab.
+ */
+export const tabPill = cva({
+  base: {
+    display: 'inline-block',
+    flexShrink: '[0]',
+    ml: 'spacing.1',
+    px: 'spacing.1',
+    minWidth: 'pill.minWidth',
+    borderRadius: 'radius.system.pill',
+    textStyle: 'typography.body.sm',
+    lineHeight: 1.5,
+    textAlign: 'center',
+    whiteSpace: 'nowrap',
+    bg: 'colour.neutral.30',
+    color: 'colour.neutral.80',
+    transition: 'all',
+  },
+  variants: {
+    active: {
+      true: {},
+    },
+    tabSetType: {
+      primary: {},
+      secondary: {},
+    },
+  },
+  compoundVariants: [
+    {
+      // The active primary tab has a neutral.30 background, so the pill
+      // switches to neutral.10 to stay distinct from it.
+      active: true,
+      tabSetType: 'primary',
+      css: {
+        bg: 'colour.neutral.10',
+      },
+    },
+  ],
+  defaultVariants: {
+    tabSetType: 'primary',
+  },
+});

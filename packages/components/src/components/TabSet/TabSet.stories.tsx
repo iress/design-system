@@ -14,6 +14,8 @@ import { TabsLazyLoading } from './mocks/TabsLazyLoading';
 import TabsLazyLoadingSource from './mocks/TabsLazyLoading.tsx?raw';
 import { TabsWithDynamicBadge } from './mocks/TabsWithDynamicBadge';
 import TabsWithDynamicBadgeSource from './mocks/TabsWithDynamicBadge.tsx?raw';
+import { TabsWithPills } from './mocks/TabsWithPills';
+import TabsWithPillsSource from './mocks/TabsWithPills.tsx?raw';
 import { TabSetLayout } from './mocks/TabSetLayout';
 import TabSetLayoutSource from './mocks/TabSetLayout.tsx?raw';
 import { TabSetDynamicLabels } from './mocks/TabSetDynamicLabels';
@@ -146,6 +148,22 @@ export const TabsWithBadges: Story = {
         Medical history goes here
       </IressTab>,
     ],
+  },
+};
+
+/**
+ * Use the `pill` prop of `IressTab` to show a short count after the label. The
+ * tab styles the pill for every state, so it stays readable on the active
+ * tab, and keeps it compact so it reads as part of the tab.
+ */
+export const Pills: Story = {
+  render: (args) => <TabsWithPills {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(TabsWithPillsSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
 

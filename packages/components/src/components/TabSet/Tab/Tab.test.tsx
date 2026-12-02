@@ -2,7 +2,7 @@ import { RenderResult, render } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { vi } from 'vitest';
 import { IressTab, IressTabProps, IressTabSet } from '..';
-import { tab } from './Tab.styles';
+import { tab, tabPill } from './Tab.styles';
 import { GlobalCSSClass } from '@/enums';
 import userEvent from '@testing-library/user-event';
 
@@ -51,6 +51,48 @@ describe('IressTab', () => {
         const button = screen.getByRole('button');
         expect(button).toHaveClass(tab({ active: true }));
       });
+    });
+  });
+
+  describe('pill', () => {
+    it('renders the pill after the label and includes it in the name', () => {
+      const screen = renderComponent({ label: 'Comments', pill: 2 });
+
+      const button = screen.getByRole('button', { name: 'Comments 2' });
+      const pill = screen.getByText('2');
+
+      expect(button).toContainElement(pill);
+      expect(pill).toHaveClass(tabPill());
+    });
+
+    it('renders a zero count', () => {
+      const screen = renderComponent({ label: 'Comments', pill: 0 });
+
+      expect(screen.getByText('0')).toHaveClass(tabPill());
+    });
+
+    it('does not render a pill when it is empty', () => {
+      const screen = renderComponent({ label: 'Comments', pill: '' });
+
+      const button = screen.getByRole('button', { name: 'Comments' });
+
+      expect(button.querySelector('span')).not.toBeInTheDocument();
+    });
+
+    it('uses the active styling on an active primary tab', () => {
+      const screen = render(
+        <IressTabSet defaultSelected={0}>
+          <IressTab label="Comments" pill={2} />
+          <IressTab label="Checklist" pill="3/6" />
+        </IressTabSet>,
+      );
+
+      expect(screen.getByText('2')).toHaveClass(
+        tabPill({ active: true, tabSetType: 'primary' }),
+      );
+      expect(screen.getByText('3/6')).toHaveClass(
+        tabPill({ active: false, tabSetType: 'primary' }),
+      );
     });
   });
 
