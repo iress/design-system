@@ -22,7 +22,7 @@ import {
   type IressUnstyledProps,
 } from '@/types';
 import { styled } from '@/styled-system/jsx';
-import { tab } from './Tab.styles';
+import { tab, tabPill } from './Tab.styles';
 import { cx } from '@/styled-system/css';
 import { CompositeItem } from '@floating-ui/react';
 import { focusableElements } from '@/helpers/dom/focusableElements';
@@ -57,6 +57,23 @@ export type IressTabProps<THref extends string | undefined = undefined> = Omit<
    * The label of this tab.
    */
   label: ReactNode;
+
+  /**
+   * A short count or status shown in a compact pill after the label, such as
+   * the number of items in the tab. The tab styles the pill for each state, so
+   * it stays readable when the tab is hovered or active.
+   *
+   * Keep it short: a number or a fraction such as `3/6`.
+   */
+  pill?: ReactNode;
+
+  /**
+   * The colour of the pill. Use a status colour when the count needs
+   * attention, for example `danger` for overdue items. Make sure the label
+   * also says why, as colour alone is not enough.
+   * @default 'neutral'
+   */
+  pillMode?: 'neutral' | 'danger' | 'info' | 'success' | 'warning';
 
   /**
    * You can provide your own value to allow you to control its active state when used in `IressTabSet`.
@@ -154,6 +171,8 @@ const Tab = <THref extends string | undefined = undefined>(
     'data-testid': dataTestId,
     href,
     label,
+    pill,
+    pillMode,
     type = 'button',
     value,
     ...restProps
@@ -202,6 +221,27 @@ const Tab = <THref extends string | undefined = undefined>(
     classNameProp,
     tab({ active: isActive, insideTabSet: !!tabSet, tabSetType: tabSet?.type }),
     GlobalCSSClass.Tab,
+  );
+
+  const content = (
+    <>
+      {label}
+      {pill !== undefined && pill !== null && pill !== '' && (
+        <>
+          {/* Keeps "Comments 2" readable as the tab's name. A flex item that
+              is only a space doesn't render, so it adds no visual gap. */}{' '}
+          <span
+            className={tabPill({
+              active: isActive,
+              mode: pillMode,
+              tabSetType: tabSet?.type,
+            })}
+          >
+            {pill}
+          </span>
+        </>
+      )}
+    </>
   );
 
   const handleMouseEnter = useCallback(
@@ -267,7 +307,7 @@ const Tab = <THref extends string | undefined = undefined>(
             ref={element}
             type={type}
           >
-            {label}
+            {content}
           </Component>
         </TabInsideTabSet>
         {tabSet.panel &&
@@ -308,7 +348,7 @@ const Tab = <THref extends string | undefined = undefined>(
       ref={element}
       type={type}
     >
-      {label}
+      {content}
     </Component>
   );
 };
