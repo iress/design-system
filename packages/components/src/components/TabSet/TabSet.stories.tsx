@@ -168,10 +168,9 @@ export const Pills: Story = {
   render: (args) => <TabsWithPills {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabsWithPillsSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withTransformedRawSource(TabsWithPillsSource, 'IressTabSetProps', [
+      'children',
+    ]),
   },
 };
 
@@ -185,10 +184,9 @@ export const PillStatus: Story = {
   render: (args) => <TabsWithStatusPills {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabsWithStatusPillsSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withTransformedRawSource(TabsWithStatusPillsSource, 'IressTabSetProps', [
+      'children',
+    ]),
   },
 };
 
