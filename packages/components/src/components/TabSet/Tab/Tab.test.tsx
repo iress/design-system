@@ -79,20 +79,51 @@ describe('IressTab', () => {
       expect(button.querySelector('span')).not.toBeInTheDocument();
     });
 
-    it('uses the status colour from pillMode', () => {
+    it('uses the status colour from the pill mode', () => {
       const screen = renderComponent({
         label: 'Overdue',
-        pill: 3,
-        pillMode: 'danger',
+        pill: { children: 3, mode: 'danger' },
       });
 
       expect(screen.getByText('3')).toHaveClass(tabPill({ mode: 'danger' }));
     });
 
+    it('uses the neutral colour when the pill object has no mode', () => {
+      const screen = renderComponent({
+        label: 'Comments',
+        pill: { children: 2 },
+      });
+
+      expect(screen.getByText('2')).toHaveClass(tabPill());
+    });
+
+    it('does not render a pill when the pill object content is empty', () => {
+      const screen = renderComponent({
+        label: 'Comments',
+        pill: { children: '', mode: 'danger' },
+      });
+
+      const button = screen.getByRole('button', { name: 'Comments' });
+
+      expect(button.querySelector('span')).not.toBeInTheDocument();
+    });
+
+    it('renders a React element as the pill content, not as props', () => {
+      const screen = renderComponent({
+        label: 'Comments',
+        pill: <strong>New</strong>,
+      });
+
+      const pill = screen.getByText('New');
+
+      expect(pill.tagName).toBe('STRONG');
+      expect(pill.parentElement).toHaveClass(tabPill());
+    });
+
     it('keeps the status colour on an active primary tab', () => {
       const screen = render(
         <IressTabSet defaultSelected={0}>
-          <IressTab label="Overdue" pill={3} pillMode="danger" />
+          <IressTab label="Overdue" pill={{ children: 3, mode: 'danger' }} />
         </IressTabSet>,
       );
 

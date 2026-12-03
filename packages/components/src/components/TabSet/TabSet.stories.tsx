@@ -175,7 +175,7 @@ export const Pills: Story = {
 };
 
 /**
- * Use `pillMode` to give the pill a status colour when the count needs
+ * Pass an object to `pill` with a `mode` to give the pill a status colour when the count needs
  * attention, such as `danger` for overdue items. Status pills keep their colour
  * on the active tab. Make sure the label also says why, as colour alone is not
  * enough.

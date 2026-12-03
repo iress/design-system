@@ -1,6 +1,7 @@
 import {
   forwardRef,
   type ForwardRefExoticComponent,
+  isValidElement,
   type ReactNode,
   type Ref,
   type RefAttributes,
@@ -30,6 +31,35 @@ import { GlobalCSSClass } from '@/enums';
 import { type ButtonElement } from '@/components/Button';
 import { idsLogger } from '@/helpers/utility/idsLogger';
 import { TabSetContext } from '../TabSetProvider';
+
+export interface IressTabPillProps {
+  /**
+   * The short count or text shown in the pill, such as `2` or `3/6`.
+   */
+  children: ReactNode;
+
+  /**
+   * The colour of the pill. Use a status colour when the count needs
+   * attention, for example `danger` for overdue items. Make sure the label
+   * also says why, as colour alone is not enough.
+   * @default 'neutral'
+   */
+  mode?: 'neutral' | 'danger' | 'info' | 'success' | 'warning';
+}
+
+/**
+ * `pill` accepts a `ReactNode` or an `IressTabPillProps` object. React elements,
+ * arrays and portals are also objects, so they are ruled out first.
+ */
+const isPillProps = (
+  pill: ReactNode | IressTabPillProps,
+): pill is IressTabPillProps =>
+  typeof pill === 'object' &&
+  pill !== null &&
+  !Array.isArray(pill) &&
+  !isValidElement(pill) &&
+  !('$$typeof' in pill) &&
+  'children' in pill;
 
 export type IressTabProps<THref extends string | undefined = undefined> = Omit<
   IressStyledProps<ButtonElement<undefined, THref>>,
@@ -63,17 +93,12 @@ export type IressTabProps<THref extends string | undefined = undefined> = Omit<
    * the number of items in the tab. The tab styles the pill for each state, so
    * it stays readable when the tab is hovered or active.
    *
+   * Pass a number or string for a neutral pill, or an object to configure the
+   * pill, for example `{ children: 3, mode: 'danger' }`.
+   *
    * Keep it short: a number or a fraction such as `3/6`.
    */
-  pill?: ReactNode;
-
-  /**
-   * The colour of the pill. Use a status colour when the count needs
-   * attention, for example `danger` for overdue items. Make sure the label
-   * also says why, as colour alone is not enough.
-   * @default 'neutral'
-   */
-  pillMode?: 'neutral' | 'danger' | 'info' | 'success' | 'warning';
+  pill?: ReactNode | IressTabPillProps;
 
   /**
    * You can provide your own value to allow you to control its active state when used in `IressTabSet`.
@@ -172,7 +197,6 @@ const Tab = <THref extends string | undefined = undefined>(
     href,
     label,
     pill,
-    pillMode,
     type = 'button',
     value,
     ...restProps
@@ -223,24 +247,30 @@ const Tab = <THref extends string | undefined = undefined>(
     GlobalCSSClass.Tab,
   );
 
+  const { children: pillContent, mode: pillMode } = isPillProps(pill)
+    ? pill
+    : { children: pill, mode: undefined };
+
   const content = (
     <>
       {label}
-      {pill !== undefined && pill !== null && pill !== '' && (
-        <>
-          {/* Keeps "Comments 2" readable as the tab's name. A flex item that
+      {pillContent !== undefined &&
+        pillContent !== null &&
+        pillContent !== '' && (
+          <>
+            {/* Keeps "Comments 2" readable as the tab's name. A flex item that
               is only a space doesn't render, so it adds no visual gap. */}{' '}
-          <span
-            className={tabPill({
-              active: isActive,
-              mode: pillMode,
-              tabSetType: tabSet?.type,
-            })}
-          >
-            {pill}
-          </span>
-        </>
-      )}
+            <span
+              className={tabPill({
+                active: isActive,
+                mode: pillMode,
+                tabSetType: tabSet?.type,
+              })}
+            >
+              {pillContent}
+            </span>
+          </>
+        )}
     </>
   );
 

@@ -2,11 +2,11 @@ import { IressStack, IressTab, IressTabSet, IressText } from '@/main';
 
 export function TabsWithStatusPills() {
   const tabs = [
-    { label: 'Overdue', pill: 3, pillMode: 'danger' },
-    { label: 'Due soon', pill: 5, pillMode: 'warning' },
-    { label: 'Completed', pill: 12, pillMode: 'success' },
-    { label: 'Updates', pill: 2, pillMode: 'info' },
-    { label: 'All tasks', pill: 22, pillMode: 'neutral' },
+    { label: 'Overdue', pill: { children: 3, mode: 'danger' } },
+    { label: 'Due soon', pill: { children: 5, mode: 'warning' } },
+    { label: 'Completed', pill: { children: 12, mode: 'success' } },
+    { label: 'Updates', pill: { children: 2, mode: 'info' } },
+    { label: 'All tasks', pill: { children: 22, mode: 'neutral' } },
   ] as const;
 
   return (
@@ -18,12 +18,7 @@ export function TabsWithStatusPills() {
           </IressText>
           <IressTabSet type={type} defaultSelected={0}>
             {tabs.map((tab) => (
-              <IressTab
-                key={tab.label}
-                label={tab.label}
-                pill={tab.pill}
-                pillMode={tab.pillMode}
-              >
+              <IressTab key={tab.label} label={tab.label} pill={tab.pill}>
                 {tab.label} goes here
               </IressTab>
             ))}
