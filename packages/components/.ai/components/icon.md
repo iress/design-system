@@ -100,12 +100,7 @@ import { IressIcon } from '@iress-oss/ids-components';
 <IressIcon name="home" />;
 ```
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props"
->
-  View all props
-</IressButton>
+[View all props](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props)
 
 ### Installation
 
@@ -466,12 +461,7 @@ Decorative icons (without `screenreaderText`) are hidden from the accessibility 
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
->
-  View in Storybook
-</IressButton>
+[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)
 
 ## Specifications
 
@@ -508,9 +498,4 @@ Icons are not interactive on their own. When used inside buttons or links, the p
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
->
-  View in Storybook
-</IressButton>
+[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)

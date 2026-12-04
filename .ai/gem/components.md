@@ -5136,12 +5136,7 @@ import { IressIcon } from '@iress-oss/ids-components';
 <IressIcon name="home" />;
 ```
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props"
->
-  View all props
-</IressButton>
+[View all props](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs#api-props)
 
 ### Installation
 
@@ -5502,12 +5497,7 @@ Decorative icons (without `screenreaderText`) are hidden from the accessibility 
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
->
-  View in Storybook
-</IressButton>
+[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)
 
 ## Specifications
 
@@ -5544,12 +5534,7 @@ Icons are not interactive on their own. When used inside buttons or links, the p
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs"
->
-  View in Storybook
-</IressButton>
+[View in Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-icon--docs)
 
 ---
 
@@ -15270,12 +15255,12 @@ Tabs are used to display modular pieces of related data that do not need to be c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tab labels short (1–2 words) | Use long sentences as tab labels |
-| Use tabs for content at the same level of hierarchy | Nest tabs within tabs |
-| Ensure the default tab is the most relevant | Hide critical information in non-default tabs |
-| Provide keyboard navigation between tabs | Rely solely on mouse interaction |
+| ✅ Do                                               | ❌ Don't                                      |
+| --------------------------------------------------- | --------------------------------------------- |
+| Keep tab labels short (1–2 words)                   | Use long sentences as tab labels              |
+| Use tabs for content at the same level of hierarchy | Nest tabs within tabs                         |
+| Ensure the default tab is the most relevant         | Hide critical information in non-default tabs |
+| Provide keyboard navigation between tabs            | Rely solely on mouse interaction              |
 
 ### Content guidelines
 
@@ -15670,12 +15655,12 @@ const panel = screen.getByRole('tabpanel');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | First tab is active unless `defaultSelected` is set |
-| Active | Selected tab is visually highlighted, its panel is rendered |
-| Controlled | Active tab is driven by external state via `selected` prop |
-| Lazy loaded | Tabs are rendered dynamically as needed |
+| State       | Behaviour                                                   |
+| ----------- | ----------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set         |
+| Active      | Selected tab is visually highlighted, its panel is rendered |
+| Controlled  | Active tab is driven by external state via `selected` prop  |
+| Lazy loaded | Tabs are rendered dynamically as needed                     |
 
 ### Accessibility
 
@@ -15687,13 +15672,13 @@ const panel = screen.getByRole('tabpanel');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Left` / `Arrow Right` | Move focus between tabs |
-| `Enter` / `Space` | Activate the focused tab |
-| `Home` | Move focus to first tab |
-| `End` | Move focus to last tab |
-| `Tab` | Move focus into the active panel |
+| Key                          | Action                           |
+| ---------------------------- | -------------------------------- |
+| `Arrow Left` / `Arrow Right` | Move focus between tabs          |
+| `Enter` / `Space`            | Activate the focused tab         |
+| `Home`                       | Move focus to first tab          |
+| `End`                        | Move focus to last tab           |
+| `Tab`                        | Move focus into the active panel |
 
 ### Edge cases
 

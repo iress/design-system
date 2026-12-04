@@ -73,12 +73,12 @@ Tabs are used to display modular pieces of related data that do not need to be c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tab labels short (1–2 words) | Use long sentences as tab labels |
-| Use tabs for content at the same level of hierarchy | Nest tabs within tabs |
-| Ensure the default tab is the most relevant | Hide critical information in non-default tabs |
-| Provide keyboard navigation between tabs | Rely solely on mouse interaction |
+| ✅ Do                                               | ❌ Don't                                      |
+| --------------------------------------------------- | --------------------------------------------- |
+| Keep tab labels short (1–2 words)                   | Use long sentences as tab labels              |
+| Use tabs for content at the same level of hierarchy | Nest tabs within tabs                         |
+| Ensure the default tab is the most relevant         | Hide critical information in non-default tabs |
+| Provide keyboard navigation between tabs            | Rely solely on mouse interaction              |
 
 ### Content guidelines
 
@@ -473,12 +473,12 @@ const panel = screen.getByRole('tabpanel');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | First tab is active unless `defaultSelected` is set |
-| Active | Selected tab is visually highlighted, its panel is rendered |
-| Controlled | Active tab is driven by external state via `selected` prop |
-| Lazy loaded | Tabs are rendered dynamically as needed |
+| State       | Behaviour                                                   |
+| ----------- | ----------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set         |
+| Active      | Selected tab is visually highlighted, its panel is rendered |
+| Controlled  | Active tab is driven by external state via `selected` prop  |
+| Lazy loaded | Tabs are rendered dynamically as needed                     |
 
 ### Accessibility
 
@@ -490,13 +490,13 @@ const panel = screen.getByRole('tabpanel');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Left` / `Arrow Right` | Move focus between tabs |
-| `Enter` / `Space` | Activate the focused tab |
-| `Home` | Move focus to first tab |
-| `End` | Move focus to last tab |
-| `Tab` | Move focus into the active panel |
+| Key                          | Action                           |
+| ---------------------------- | -------------------------------- |
+| `Arrow Left` / `Arrow Right` | Move focus between tabs          |
+| `Enter` / `Space`            | Activate the focused tab         |
+| `Home`                       | Move focus to first tab          |
+| `End`                        | Move focus to last tab           |
+| `Tab`                        | Move focus into the active panel |
 
 ### Edge cases
 

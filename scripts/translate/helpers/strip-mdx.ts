@@ -17,7 +17,13 @@ export function stripMdx(source: string, keepStoryEmbeds = false): string {
     // Process line by line to preserve table rows and inline code
     const cleaned = part
       // Remove multi-line export const meta blocks first
-      .replace(/export\s+const\s+meta\s*=\s*\{[\s\S]*?\};\n*/g, '');
+      .replace(/export\s+const\s+meta\s*=\s*\{[\s\S]*?\};\n*/g, '')
+      // Join IressButton links that Prettier wrapped over several lines, so
+      // the line-based conversion to a markdown link below still matches
+      .replace(
+        /<IressButton\b[^>]*\bhref="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/IressButton>/g,
+        '<IressButton href="$1">$2</IressButton>',
+      );
 
     const lines = cleaned.split('\n');
     const result = lines
@@ -26,7 +32,8 @@ export function stripMdx(source: string, keepStoryEmbeds = false): string {
         if (line.trim().startsWith('|') && line.includes('|')) return line;
 
         // Skip lines that are only inline code
-        if (line.trim().startsWith('`') && line.trim().endsWith('`')) return line;
+        if (line.trim().startsWith('`') && line.trim().endsWith('`'))
+          return line;
 
         // Remove import statements
         if (/^import\s+/.test(line)) return '';
@@ -70,11 +77,13 @@ export function stripMdx(source: string, keepStoryEmbeds = false): string {
     return result;
   });
 
-  return processed
-    .join('')
-    // Transform internal links: (/any/path) -> (../any/path.md), (/any/path#hash) -> (../any/path.md#hash)
-    .replace(/\]\(\/([^)#\s]+)(#[^)]*)?\)/g, '](../$1.md$2)')
-    // Collapse 3+ newlines to 2
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+  return (
+    processed
+      .join('')
+      // Transform internal links: (/any/path) -> (../any/path.md), (/any/path#hash) -> (../any/path.md#hash)
+      .replace(/\]\(\/([^)#\s]+)(#[^)]*)?\)/g, '](../$1.md$2)')
+      // Collapse 3+ newlines to 2
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+  );
 }
