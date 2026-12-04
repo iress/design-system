@@ -36,3 +36,31 @@ A tab can have a unique value set to it, used to determine its active state in a
 A tab can set its `children` when used inside an `IressTabSet` component, and it will render as its panel. If the tab is not used inside an `IressTabSet` component, `children` will not render.
 
 <ComponentExample of={ComponentStories.Panel} />
+
+### Pill
+
+Use the `pill` prop to show a short count after the label. Pass a number or string for a neutral pill, or an `IressTabPillProps` object to set a status `mode` (`neutral`, `danger`, `warning`, `success` or `info`).
+
+```tsx
+<IressTab label="Comments" pill={2} />
+<IressTab label="Overdue" pill={{ children: 3, mode: 'danger' }} />
+```
+
+The tab styles the pill for every state, so it stays readable when the tab is hovered or active. A count of `0` is shown, while an empty pill (`''`, `null`, `undefined` or `false`) shows nothing.
+
+See [count pills in Tab Set](?path=/docs/components-tabset--docs#count-pills) for examples.
+
+#### Without React
+
+The pill styles are exported as the `tabPill` class variance authority (cva) function, alongside `tab` for the tab itself. Use them to style your own markup when you are not using React. The returned class names need the design system CSS to be loaded.
+
+```ts
+import { tab, tabPill } from '@iress-oss/ids-components';
+
+const tabClass = tab({ active: true, tabSetType: 'primary' });
+const pillClass = tabPill({
+  active: true,
+  tabSetType: 'primary',
+  mode: 'danger',
+});
+```
