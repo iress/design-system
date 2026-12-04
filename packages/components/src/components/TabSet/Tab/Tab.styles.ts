@@ -64,6 +64,21 @@ export const tab = cva({
  * The compact count pill shown after a tab label. It keeps the 12px pill text
  * and shrinks the container to 18px, sitting 4px from the label so it reads as
  * part of the tab rather than as its own tab.
+ *
+ * It is exported so you can style a pill without React. Add the returned class
+ * names to your own element, inside an element styled with `tab`. The classes
+ * need the design system CSS (`style.css` in `@iress-oss/ids-components`) to be
+ * loaded.
+ *
+ * Variants:
+ * - `mode`: `neutral` (default), `danger`, `warning`, `success` or `info`.
+ * - `active`: set when the tab is active, so the pill stays readable.
+ * - `tabSetType`: `primary` or `secondary`, to match the tab set it is in.
+ *
+ * @example
+ * <button class="${tab({ active: true, tabSetType: 'primary' })}">
+ *   Comments <span class="${tabPill({ active: true, tabSetType: 'primary' })}">2</span>
+ * </button>
  */
 export const tabPill = cva({
   base: {
