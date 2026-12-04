@@ -18,6 +18,19 @@ function getCurrentBranch() {
   }
 }
 
+/**
+ * Turns a branch name into the Chromatic branch slug used for story embeds.
+ * A detached HEAD (common in CI checkouts) reports the literal "HEAD", which
+ * has no Chromatic build, so it falls back to main.
+ */
+export function toStorybookBranch(branch: string) {
+  const name = branch.trim();
+  return (!name || name === 'HEAD' ? 'main' : name).replace(
+    /[^a-zA-Z0-9-]/g,
+    '-',
+  );
+}
+
 export default defineConfig({
   plugins: [
     tanstackRouter(),
@@ -31,9 +44,8 @@ export default defineConfig({
   base: '/design-system/',
   define: {
     __STORYBOOK_BRANCH__: JSON.stringify(
-      (process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch()).replace(
-        /[^a-zA-Z0-9-]/g,
-        '-',
+      toStorybookBranch(
+        process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch(),
       ),
     ),
   },

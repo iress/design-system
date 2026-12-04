@@ -27,3 +27,15 @@ describe('Storybook build branch', () => {
     },
   );
 });
+
+describe('toStorybookBranch', () => {
+  it.each([
+    ['HEAD', 'main'],
+    ['', 'main'],
+    ['main', 'main'],
+    ['feat/guidelines', 'feat-guidelines'],
+  ])('maps %j to %j', async (branch, expected) => {
+    const { toStorybookBranch } = await import('../vite.config');
+    expect(toStorybookBranch(branch)).toBe(expected);
+  });
+});
