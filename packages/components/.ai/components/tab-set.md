@@ -43,6 +43,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 | active | `boolean` | — | Sets the active styling of the tab. |
 | href | `string` | — | Contains a URL or a URL fragment that the hyperlink points to. If this property is set, an anchor tag will be rendered.  **Note:** This prop should be avoided when using `children`. |
 | **label** | `ReactNode` | — | The label of this tab. |
+| pill | `[IressTabPillProps](../../dist/components/Tab/Tab.d.ts), ReactNode ` | — | A short count or status shown in a compact pill after the label, such as the number of items in the tab. The tab styles the pill for each state, so it stays readable when the tab is hovered or active.  Pass a number or string for a neutral pill, or an object to configure the pill, for example `{ children: 3, mode: 'danger' }`.  Keep it short: a number or a fraction such as `3/6`. |
 | value | `[FormControlValue](../../dist/types.d.ts)` | — | You can provide your own value to allow you to control its active state when used in `IressTabSet`. |
 
 📄 [Full type definition](../../dist/components/Tab/Tab.d.ts)
@@ -304,7 +305,7 @@ export function TabsLazyLoading() {
 
 #### Badges and icons
 
-Add rich content into the `label` of `IressTab` to customise tabs with badges or icons.
+Add rich content into the `label` of `IressTab` to customise tabs with badges or icons. To show a count, use the [`pill` prop](#count-pills) instead.
 
 ```tsx
 <IressTabSet>
@@ -328,6 +329,131 @@ Add rich content into the `label` of `IressTab` to customise tabs with badges or
   </IressTab>
   <IressTab label="History">Medical history goes here</IressTab>
 </IressTabSet>;
+```
+
+#### Count pills
+
+Use the `pill` prop of `IressTab` to show a short count after the label, such as **Comments 2** or **Checklist 3/6**. The tab styles the pill for every state (default, hover and active), so it stays readable on both `primary` and `secondary` tabs. Avoid putting an `IressPill` inside the `label` for a count, as it is too large for a tab and its grey matches the active `primary` tab.
+
+```tsx
+<IressTabSet>
+  <IressTab label="Feed">…</IressTab>
+  <IressTab label="Comments" pill={2}>
+    …
+  </IressTab>
+  <IressTab label="Checklist" pill="3/6">
+    …
+  </IressTab>
+</IressTabSet>;
+```
+
+```tsx
+import {
+  IressStack,
+  IressTab,
+  IressTabSet,
+  IressText,
+} from '@iress-oss/ids-components';
+
+export function TabsWithPills() {
+  const tabs = [
+    { label: 'Feed' },
+    { label: 'Comments', pill: 2 },
+    { label: 'Checklist', pill: '3/6' },
+    { label: 'Attachments', pill: 2 },
+    { label: 'Time taken', pill: 4 },
+  ];
+
+  return (
+    <IressStack gap="lg">
+      {(['secondary', 'primary'] as const).map((type) => (
+        <IressStack gap="xs" key={type}>
+          <IressText element="h2" textStyle="typography.heading.4">
+            {type === 'secondary' ? 'Secondary tabs' : 'Primary tabs'}
+          </IressText>
+          <IressTabSet type={type} defaultSelected={1}>
+            {tabs.map((tab) => (
+              <IressTab key={tab.label} label={tab.label} pill={tab.pill}>
+                {tab.label} goes here
+              </IressTab>
+            ))}
+          </IressTabSet>
+        </IressStack>
+      ))}
+    </IressStack>
+  );
+}
+```
+
+Notes:
+
+- Keep the pill short, such as a number or a fraction like `3/6`.
+- A count of `0` is shown. An empty pill (`''`, `null`, `undefined` or `false`) shows nothing, so you can write `pill={hasUnread && count}`.
+- Screen readers announce the tab with its count, for example "Comments 2".
+
+#### Status colours
+
+Pass an object to `pill` with a `mode` to give the pill a status colour: `neutral` (default), `danger`, `warning`, `success` or `info`. Status pills keep their colour on the active tab.
+
+```tsx
+<IressTab label="Overdue" pill={{ children: 3, mode: 'danger' }}>
+  …
+</IressTab>;
+```
+
+Colour alone does not explain the status, so make sure the label says why, for example "Overdue".
+
+```tsx
+import {
+  IressStack,
+  IressTab,
+  IressTabSet,
+  IressText,
+} from '@iress-oss/ids-components';
+
+export function TabsWithStatusPills() {
+  const tabs = [
+    { label: 'Overdue', pill: { children: 3, mode: 'danger' } },
+    { label: 'Due soon', pill: { children: 5, mode: 'warning' } },
+    { label: 'Completed', pill: { children: 12, mode: 'success' } },
+    { label: 'Updates', pill: { children: 2, mode: 'info' } },
+    { label: 'All tasks', pill: { children: 22, mode: 'neutral' } },
+  ] as const;
+
+  return (
+    <IressStack gap="lg">
+      {(['secondary', 'primary'] as const).map((type) => (
+        <IressStack gap="xs" key={type}>
+          <IressText element="h2" textStyle="typography.heading.4">
+            {type === 'secondary' ? 'Secondary tabs' : 'Primary tabs'}
+          </IressText>
+          <IressTabSet type={type} defaultSelected={0}>
+            {tabs.map((tab) => (
+              <IressTab key={tab.label} label={tab.label} pill={tab.pill}>
+                {tab.label} goes here
+              </IressTab>
+            ))}
+          </IressTabSet>
+        </IressStack>
+      ))}
+    </IressStack>
+  );
+}
+```
+
+#### Without React
+
+The pill styles are exported as the `tabPill` class variance authority (cva) function, alongside `tab` for the tab itself. Use them to style your own markup when you are not using React. The returned class names need the design system CSS to be loaded.
+
+```ts
+import { tab, tabPill } from '@iress-oss/ids-components';
+
+const tabClass = tab({ active: true, tabSetType: 'primary' });
+const pillClass = tabPill({
+  active: true,
+  tabSetType: 'primary',
+  mode: 'danger',
+});
 ```
 
 ### Testing

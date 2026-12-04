@@ -114,9 +114,62 @@ Tabs can be lazy loaded via state, allowing you to add/remove tabs as needed.
 
 #### Badges and icons
 
-Add rich content into the `label` of `IressTab` to customise tabs with badges or icons.
+Add rich content into the `label` of `IressTab` to customise tabs with badges or icons. To show a count, use the [`pill` prop](#count-pills) instead.
 
 <StoryEmbed id="components-tabset--tabs-with-badges"/>
+
+#### Count pills
+
+Use the `pill` prop of `IressTab` to show a short count after the label, such as **Comments 2** or **Checklist 3/6**. The tab styles the pill for every state (default, hover and active), so it stays readable on both `primary` and `secondary` tabs. Avoid putting an `IressPill` inside the `label` for a count, as it is too large for a tab and its grey matches the active `primary` tab.
+
+```tsx
+<IressTabSet>
+  <IressTab label="Feed">…</IressTab>
+  <IressTab label="Comments" pill={2}>
+    …
+  </IressTab>
+  <IressTab label="Checklist" pill="3/6">
+    …
+  </IressTab>
+</IressTabSet>
+```
+
+<StoryEmbed id="components-tabset--pills"/>
+
+Notes:
+
+- Keep the pill short, such as a number or a fraction like `3/6`.
+- A count of `0` is shown. An empty pill (`''`, `null`, `undefined` or `false`) shows nothing, so you can write `pill={hasUnread && count}`.
+- Screen readers announce the tab with its count, for example "Comments 2".
+
+#### Status colours
+
+Pass an object to `pill` with a `mode` to give the pill a status colour: `neutral` (default), `danger`, `warning`, `success` or `info`. Status pills keep their colour on the active tab.
+
+```tsx
+<IressTab label="Overdue" pill={{ children: 3, mode: 'danger' }}>
+  …
+</IressTab>
+```
+
+Colour alone does not explain the status, so make sure the label says why, for example "Overdue".
+
+<StoryEmbed id="components-tabset--pill-status"/>
+
+#### Without React
+
+The pill styles are exported as the `tabPill` class variance authority (cva) function, alongside `tab` for the tab itself. Use them to style your own markup when you are not using React. The returned class names need the design system CSS to be loaded.
+
+```ts
+import { tab, tabPill } from '@iress-oss/ids-components';
+
+const tabClass = tab({ active: true, tabSetType: 'primary' });
+const pillClass = tabPill({
+  active: true,
+  tabSetType: 'primary',
+  mode: 'danger',
+});
+```
 
 ### Testing
 
