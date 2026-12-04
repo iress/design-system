@@ -7,7 +7,7 @@ Tabs are used to display modular pieces of related data that do not need to be c
 
 <Metadata meta={tabSetMeta} />
 
-<StoryEmbed id="components-tabset--tab-navigation"/>
+<StoryEmbed id="components-tabset--tab-navigation" />
 
 ## Design
 
@@ -25,12 +25,12 @@ Tabs are used to display modular pieces of related data that do not need to be c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tab labels short (1–2 words) | Use long sentences as tab labels |
-| Use tabs for content at the same level of hierarchy | Nest tabs within tabs |
-| Ensure the default tab is the most relevant | Hide critical information in non-default tabs |
-| Provide keyboard navigation between tabs | Rely solely on mouse interaction |
+| ✅ Do                                               | ❌ Don't                                      |
+| --------------------------------------------------- | --------------------------------------------- |
+| Keep tab labels short (1–2 words)                   | Use long sentences as tab labels              |
+| Use tabs for content at the same level of hierarchy | Nest tabs within tabs                         |
+| Ensure the default tab is the most relevant         | Hide critical information in non-default tabs |
+| Provide keyboard navigation between tabs            | Rely solely on mouse interaction              |
 
 ### Content guidelines
 
@@ -55,10 +55,15 @@ import { IressTabSet, IressTab } from '@iress-oss/ids-components';
 <IressTabSet>
   <IressTab label="First">Panel one</IressTab>
   <IressTab label="Second">Panel two</IressTab>
-</IressTabSet>
+</IressTabSet>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -66,25 +71,25 @@ import { IressTabSet, IressTab } from '@iress-oss/ids-components';
 
 You can use `IressTabSet` to create tab navigation to control an area of the page, or navigate between pages.
 
-<StoryEmbed id="components-tabset--tab-navigation"/>
+<StoryEmbed id="components-tabset--tab-navigation" />
 
 #### With children prop
 
 Using the `children` prop will automatically inject the content as a tab panel when active, along with appropriate attributes for accessibility.
 
-<StoryEmbed id="components-tabset--panels"/>
+<StoryEmbed id="components-tabset--panels" />
 
 #### Default selected
 
 Set a tab by default using the `defaultSelected` prop.
 
-<StoryEmbed id="components-tabset--default-selected"/>
+<StoryEmbed id="components-tabset--default-selected" />
 
 #### Controlled
 
 Use state to control the active tab by setting the `selected` property.
 
-<StoryEmbed id="components-tabset--controlled"/>
+<StoryEmbed id="components-tabset--controlled" />
 
 #### Layout
 
@@ -95,7 +100,7 @@ Use state to control the active tab by setting the `selected` property.
 - `top-right`: tabs align to the end.
 - `top-stretch`: tabs stretch equally to fill the full available width.
 
-<StoryEmbed id="components-tabset--layout"/>
+<StoryEmbed id="components-tabset--layout" />
 
 #### Type
 
@@ -104,19 +109,19 @@ Use the `type` prop to control visual emphasis:
 - `primary` (default): prominent active state with a raised indicator
 - `secondary`: subdued style for nested or secondary tab groups
 
-<StoryEmbed id="components-tabset--type"/>
+<StoryEmbed id="components-tabset--type" />
 
 #### Lazy Loading
 
 Tabs can be lazy loaded via state, allowing you to add/remove tabs as needed.
 
-<StoryEmbed id="components-tabset--lazy-loading"/>
+<StoryEmbed id="components-tabset--lazy-loading" />
 
 #### Badges and icons
 
 Add rich content into the `label` of `IressTab` to customise tabs with badges or icons. To show a count, use the [`pill` prop](#count-pills) instead.
 
-<StoryEmbed id="components-tabset--tabs-with-badges"/>
+<StoryEmbed id="components-tabset--tabs-with-badges" />
 
 #### Count pills
 
@@ -134,7 +139,7 @@ Use the `pill` prop of `IressTab` to show a short count after the label, such as
 </IressTabSet>
 ```
 
-<StoryEmbed id="components-tabset--pills"/>
+<StoryEmbed id="components-tabset--pills" />
 
 Notes:
 
@@ -154,22 +159,7 @@ Pass an object to `pill` with a `mode` to give the pill a status colour: `neutra
 
 Colour alone does not explain the status, so make sure the label says why, for example "Overdue".
 
-<StoryEmbed id="components-tabset--pill-status"/>
-
-#### Without React
-
-The pill styles are exported as the `tabPill` class variance authority (cva) function, alongside `tab` for the tab itself. Use them to style your own markup when you are not using React. The returned class names need the design system CSS to be loaded.
-
-```ts
-import { tab, tabPill } from '@iress-oss/ids-components';
-
-const tabClass = tab({ active: true, tabSetType: 'primary' });
-const pillClass = tabPill({
-  active: true,
-  tabSetType: 'primary',
-  mode: 'danger',
-});
-```
+<StoryEmbed id="components-tabset--pill-status" />
 
 ### Testing
 
@@ -181,24 +171,31 @@ await user.click(tab);
 const panel = screen.getByRole('tabpanel');
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tabset--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | First tab is active unless `defaultSelected` is set |
-| Active | Selected tab is visually highlighted, its panel is rendered |
-| Controlled | Active tab is driven by external state via `selected` prop |
-| Lazy loaded | Tabs are rendered dynamically as needed |
+| State       | Behaviour                                                   |
+| ----------- | ----------------------------------------------------------- |
+| Default     | First tab is active unless `defaultSelected` is set         |
+| Active      | Selected tab is visually highlighted, its panel is rendered |
+| Controlled  | Active tab is driven by external state via `selected` prop  |
+| Lazy loaded | Tabs are rendered dynamically as needed                     |
 
 ### Accessibility
 
@@ -210,13 +207,13 @@ const panel = screen.getByRole('tabpanel');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Left` / `Arrow Right` | Move focus between tabs |
-| `Enter` / `Space` | Activate the focused tab |
-| `Home` | Move focus to first tab |
-| `End` | Move focus to last tab |
-| `Tab` | Move focus into the active panel |
+| Key                          | Action                           |
+| ---------------------------- | -------------------------------- |
+| `Arrow Left` / `Arrow Right` | Move focus between tabs          |
+| `Enter` / `Space`            | Activate the focused tab         |
+| `Home`                       | Move focus to first tab          |
+| `End`                        | Move focus to last tab           |
+| `Tab`                        | Move focus into the active panel |
 
 ### Edge cases
 

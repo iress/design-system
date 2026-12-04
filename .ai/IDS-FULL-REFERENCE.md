@@ -15743,21 +15743,6 @@ export function TabsWithStatusPills() {
 }
 ```
 
-#### Without React
-
-The pill styles are exported as the `tabPill` class variance authority (cva) function, alongside `tab` for the tab itself. Use them to style your own markup when you are not using React. The returned class names need the design system CSS to be loaded.
-
-```ts
-import { tab, tabPill } from '@iress-oss/ids-components';
-
-const tabClass = tab({ active: true, tabSetType: 'primary' });
-const pillClass = tabPill({
-  active: true,
-  tabSetType: 'primary',
-  mode: 'danger',
-});
-```
-
 ### Testing
 
 Query tabs by their role. The tab's accessible name comes from the `label` prop:
