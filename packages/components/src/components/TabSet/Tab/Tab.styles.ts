@@ -92,7 +92,7 @@ export const tabPill = cva({
     lineHeight: 1.5,
     textAlign: 'center',
     whiteSpace: 'nowrap',
-    bg: 'colour.neutral.40',
+    bg: 'colour.neutral.30',
     color: 'colour.neutral.80',
     transition: 'all',
   },
