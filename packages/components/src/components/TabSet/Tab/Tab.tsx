@@ -256,6 +256,7 @@ const Tab = <THref extends string | undefined = undefined>(
       {label}
       {pillContent !== undefined &&
         pillContent !== null &&
+        pillContent !== false &&
         pillContent !== '' && (
           <>
             {/* Keeps "Comments 2" readable as the tab's name. A flex item that

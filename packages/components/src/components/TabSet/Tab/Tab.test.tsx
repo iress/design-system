@@ -79,6 +79,28 @@ describe('IressTab', () => {
       expect(button.querySelector('span')).not.toBeInTheDocument();
     });
 
+    it.each([false, null, undefined])(
+      'does not render a pill when it is %s',
+      (pill) => {
+        const screen = renderComponent({ label: 'Comments', pill });
+
+        const button = screen.getByRole('button', { name: 'Comments' });
+
+        expect(button.querySelector('span')).not.toBeInTheDocument();
+      },
+    );
+
+    it('does not render a pill when the pill object content is false', () => {
+      const screen = renderComponent({
+        label: 'Comments',
+        pill: { children: false, mode: 'danger' },
+      });
+
+      const button = screen.getByRole('button', { name: 'Comments' });
+
+      expect(button.querySelector('span')).not.toBeInTheDocument();
+    });
+
     it('uses the status colour from the pill mode', () => {
       const screen = renderComponent({
         label: 'Overdue',
