@@ -79,8 +79,8 @@ describe('IressTab', () => {
       expect(button.querySelector('span')).not.toBeInTheDocument();
     });
 
-    it.each([false, null, undefined])(
-      'does not render a pill when it is %s',
+    it.each([false, true, null, undefined, [], [null, false]])(
+      'does not render a pill when it is %j',
       (pill) => {
         const screen = renderComponent({ label: 'Comments', pill });
 

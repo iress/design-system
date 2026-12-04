@@ -1,4 +1,5 @@
 import {
+  Children,
   forwardRef,
   type ForwardRefExoticComponent,
   isValidElement,
@@ -46,6 +47,14 @@ export interface IressTabPillProps {
    */
   mode?: 'neutral' | 'danger' | 'info' | 'success' | 'warning';
 }
+
+/**
+ * `Children.toArray` drops everything React renders as nothing (`null`,
+ * `undefined`, booleans and empty arrays), but keeps an empty string. A `0`
+ * count is content, so it is kept.
+ */
+const hasPillContent = (content: ReactNode) =>
+  Children.toArray(content).some((child) => child !== '');
 
 /**
  * `pill` accepts a `ReactNode` or an `IressTabPillProps` object. React elements,
@@ -254,24 +263,21 @@ const Tab = <THref extends string | undefined = undefined>(
   const content = (
     <>
       {label}
-      {pillContent !== undefined &&
-        pillContent !== null &&
-        pillContent !== false &&
-        pillContent !== '' && (
-          <>
-            {/* Keeps "Comments 2" readable as the tab's name. A flex item that
+      {hasPillContent(pillContent) && (
+        <>
+          {/* Keeps "Comments 2" readable as the tab's name. A flex item that
               is only a space doesn't render, so it adds no visual gap. */}{' '}
-            <span
-              className={tabPill({
-                active: isActive,
-                mode: pillMode,
-                tabSetType: tabSet?.type,
-              })}
-            >
-              {pillContent}
-            </span>
-          </>
-        )}
+          <span
+            className={tabPill({
+              active: isActive,
+              mode: pillMode,
+              tabSetType: tabSet?.type,
+            })}
+          >
+            {pillContent}
+          </span>
+        </>
+      )}
     </>
   );
 
