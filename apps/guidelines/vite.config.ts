@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import { resolve } from 'node:path';
 import { execSync } from 'node:child_process';
+import { rehypeStorybookBranch } from './src/rehypeStorybookBranch';
 
 function getCurrentBranch() {
   try {
@@ -31,23 +32,27 @@ export function toStorybookBranch(branch: string) {
   );
 }
 
+const storybookBranch = toStorybookBranch(
+  process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch(),
+);
+
 export default defineConfig({
   plugins: [
     tanstackRouter(),
     mdx({
       remarkPlugins: [remarkGfm],
-      rehypePlugins: [rehypeSlug, [rehypePrism, { ignoreMissing: true }]],
+      rehypePlugins: [
+        rehypeSlug,
+        [rehypePrism, { ignoreMissing: true }],
+        [rehypeStorybookBranch, { branch: storybookBranch }],
+      ],
       providerImportSource: '@mdx-js/react',
     }),
     react(),
   ],
   base: '/design-system/',
   define: {
-    __STORYBOOK_BRANCH__: JSON.stringify(
-      toStorybookBranch(
-        process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch(),
-      ),
-    ),
+    __STORYBOOK_BRANCH__: JSON.stringify(storybookBranch),
   },
   resolve: {
     alias: {
