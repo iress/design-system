@@ -108,6 +108,19 @@ describe('Metadata', () => {
     expect(screen.getByText('Storybook')).toBeInTheDocument();
   });
 
+  it('points the storybook link at the build branch', () => {
+    const meta = {
+      ...baseMeta,
+      storybook:
+        'https://other--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/alert',
+    };
+    render(<Metadata meta={meta} />);
+    expect(screen.getByRole('link', { name: 'Storybook' })).toHaveAttribute(
+      'href',
+      'https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/alert',
+    );
+  });
+
   it('renders figma link when provided', () => {
     const meta = {
       ...baseMeta,

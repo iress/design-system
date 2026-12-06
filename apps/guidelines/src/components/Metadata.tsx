@@ -8,6 +8,7 @@ import {
   IressTooltip,
   IressStyled,
 } from '@iress-oss/ids-components';
+import { withStorybookBranch } from '../storybookUrl';
 
 interface MetadataProps {
   meta: ComponentMeta;
@@ -113,7 +114,7 @@ export function Metadata({ meta }: MetadataProps) {
           {meta.storybook && (
             <IressButton
               mode="muted"
-              href={meta.storybook}
+              href={withStorybookBranch(meta.storybook)}
               prepend={<IressIcon name="menu_book" />}
               target="_blank"
               rel="noopener noreferrer"
