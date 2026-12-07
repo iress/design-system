@@ -1,6 +1,7 @@
 export const meta = {
   title: 'Common mistakes',
-  description: 'Patterns we see trip people up when building with IDS. Each section shows what goes wrong, why, and the fix.',
+  description:
+    'Patterns we see trip people up when building with IDS. Each section shows what goes wrong, why, and the fix.',
 };
 
 # Common mistakes
@@ -187,12 +188,12 @@ Default to enabled, especially for primary submit buttons on long or complex for
 
 If disabling is unavoidable, show persistent text adjacent to the button explaining why and what to do next, associated using `aria-describedby`. Do not rely on a tooltip alone or hover to reveal essential guidance.
 
-| Use case | Anti-pattern | IDS alternative |
-| --- | --- | --- |
-| Form is incomplete | `disabled={!isValid}` | Use `IressForm` with `rules` validation — validates on submit with inline errors |
-| Action in progress | `disabled={isSubmitting}` | Use `loading={isSubmitting}` — shows spinner, announces to screen readers, prevents clicks |
-| User lacks permission | `disabled={!canEdit}` | Hide the button (`{canEdit && <IressButton>…</IressButton>}`), or show adjacent text explaining the restriction and next step |
-| Prerequisite not met | `disabled={!hasSelection}` | Show adjacent guidance (e.g. "Select an item first"); keep enabled if clicking should provide feedback |
+| Use case              | Anti-pattern               | IDS alternative                                                                                                               |
+| --------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Form is incomplete    | `disabled={!isValid}`      | Use `IressForm` with `rules` validation — validates on submit with inline errors                                              |
+| Action in progress    | `disabled={isSubmitting}`  | Use `loading={isSubmitting}` — shows spinner, announces to screen readers, prevents clicks                                    |
+| User lacks permission | `disabled={!canEdit}`      | Hide the button (`{canEdit && <IressButton>…</IressButton>}`), or show adjacent text explaining the restriction and next step |
+| Prerequisite not met  | `disabled={!hasSelection}` | Show adjacent guidance (e.g. "Select an item first"); keep enabled if clicking should provide feedback                        |
 
 ```tsx
 // ❌ disabled is an anti-pattern
@@ -212,7 +213,7 @@ If disabling is unavoidable, show persistent text adjacent to the button explain
 {canEdit && <IressButton onClick={handleEdit}>Edit</IressButton>}
 ```
 
-See [Button usage guidance](/components/button#avoid-using-disabled) for an adjacent explanation example and disabled-state visual review criteria.
+See [Button usage guidance](/components/button#avoid-using-disabled) for disabled-state visual review criteria, and the [adjacent explanation example](/components/button#adjacent-explanation).
 
 ## Redundant `textStyle` on IressText
 

@@ -61,59 +61,14 @@ validation. Show clear field errors and, where appropriate, a validation summary
 that helps users locate them. Do not disable the primary submit button merely
 because the form is incomplete or invalid.
 
-**User lacks permission**
-
-```tsx
-// ❌ Showing a disabled button the user can never enable
-<IressButton disabled={!canEdit}>Edit</IressButton>;
-
-// ✅ Option A — don't render the button at all
-{
-  canEdit && <IressButton onClick={handleEdit}>Edit</IressButton>;
-}
-
-// ✅ Option B — explain visibly, with further feedback on click
-<>
-  {!canEdit && (
-    <IressText>
-      Only licensee admins can edit. Ask your admin for help.
-    </IressText>
-  )}
-  <IressButton onClick={() => (canEdit ? handleEdit() : showPermissionError())}>
-    Edit
-  </IressButton>
-</>;
-```
-
-**Prerequisite step not completed**
-
-```tsx
-// ❌ Disabled with no explanation
-<IressButton disabled={!hasSelectedItem}>Delete</IressButton>
-
-// ✅ Explain what's needed before the user clicks
-<>
-  {!hasSelectedItem && <IressText>Select an item before deleting.</IressText>}
-  <IressButton onClick={() => !hasSelectedItem ? showAlert('Select an item first') : confirmDelete()}>
-    Delete
-  </IressButton>
-</>
-```
+See [Alternatives to disabled](#alternatives-to-disabled) in Develop for code
+examples of these alternatives.
 
 #### If disabling is unavoidable
 
 Provide a persistent, visible explanation adjacent to the button and associate it using `aria-describedby`. State both the reason and the next step. Do not rely on hover or a tooltip alone: touch users have no hover, and the explanation must also be available to keyboard and screen reader users.
 
-```tsx
-<IressStack gap="sm">
-  <IressButton disabled aria-describedby="edit-permission">
-    Edit
-  </IressButton>
-  <IressText id="edit-permission">
-    Only licensee admins can edit. Ask your admin to make this change.
-  </IressText>
-</IressStack>
-```
+See [Adjacent explanation](#adjacent-explanation) in Develop for an example.
 
 `IressButton disabled` suppresses `onClick`, so it cannot show an explanatory toast when clicked. If the action should respond with feedback, leave the button enabled and handle that response instead. Prefer persistent inline guidance to a transient toast for explaining an unavailable action.
 
@@ -188,6 +143,63 @@ The `type` property controls the behaviour of the button. It defaults to `button
 Disabled buttons are discouraged. This example shows the supported styling only, see [Avoid using `disabled`](#avoid-using-disabled) before using it.
 
 <StoryEmbed id="components-button--disabled" />
+
+##### Alternatives to disabled
+
+**User lacks permission**
+
+```tsx
+// ❌ Showing a disabled button the user can never enable
+<IressButton disabled={!canEdit}>Edit</IressButton>;
+
+// ✅ Option A — don't render the button at all
+{
+  canEdit && <IressButton onClick={handleEdit}>Edit</IressButton>;
+}
+
+// ✅ Option B — explain visibly, with further feedback on click
+<>
+  {!canEdit && (
+    <IressText>
+      Only licensee admins can edit. Ask your admin for help.
+    </IressText>
+  )}
+  <IressButton onClick={() => (canEdit ? handleEdit() : showPermissionError())}>
+    Edit
+  </IressButton>
+</>;
+```
+
+**Prerequisite step not completed**
+
+```tsx
+// ❌ Disabled with no explanation
+<IressButton disabled={!hasSelectedItem}>Delete</IressButton>
+
+// ✅ Explain what's needed before the user clicks
+<>
+  {!hasSelectedItem && <IressText>Select an item before deleting.</IressText>}
+  <IressButton onClick={() => !hasSelectedItem ? showAlert('Select an item first') : confirmDelete()}>
+    Delete
+  </IressButton>
+</>
+```
+
+##### Adjacent explanation
+
+If disabling is unavoidable, show the reason and next step beside the button and
+link them with `aria-describedby`.
+
+```tsx
+<IressStack gap="sm">
+  <IressButton disabled aria-describedby="edit-permission">
+    Edit
+  </IressButton>
+  <IressText id="edit-permission">
+    Only licensee admins can edit. Ask your admin to make this change.
+  </IressText>
+</IressStack>
+```
 
 #### Loading
 

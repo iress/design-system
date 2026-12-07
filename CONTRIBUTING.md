@@ -97,6 +97,9 @@ Content...
 - Imports at the top (component meta, IDS components)
 - Use absolute paths for links: `[Button](/components/button)`
 - `<IressTabSet>` / `<IressTab label="...">` for tabbed content (converts to headings in `.ai/`)
+- No code blocks in the `## Design` section: put code under `## Develop`
+- See `.github/instructions/guidelines-content.instructions.md` for what
+  breaks the `.ai/` translation
 - 80 character line length for prose
 - Fenced code blocks: ` ```tsx ` for React, ` ```css ` for CSS
 

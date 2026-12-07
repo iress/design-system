@@ -187,6 +187,10 @@ Cross-browser Playwright checks run separately in `.github/workflows/cross-brows
 - `.agents/skills/` — agent skills for Figma-to-IDS translation, token usage, UI auditing, UI translation, version migration, screen prototypes (`prototype-screen`) and design reviews (`design-review`)
 - `packages/components/.ai/` and `packages/tokens/.ai/` — package-level AI context
 
+## Guidelines content
+
+When creating or modifying `apps/guidelines/content/**/*.mdx`, follow `.github/instructions/guidelines-content.instructions.md`. Never put code blocks in a page's `## Design` section; code goes under `## Develop`. The file also lists the MDX patterns that break the `.ai/` translation.
+
 ## Story patterns
 
 When creating or modifying `.stories.tsx` files, follow `.github/instructions/story-patterns.instructions.md`. It defines the three allowed patterns (P1 args-only, P2 mock+withSource, P3 inline render), modifiers, and disallowed patterns. ESLint enforces the mechanical checks automatically.
