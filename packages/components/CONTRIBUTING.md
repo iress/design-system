@@ -21,3 +21,35 @@ Please refer to the [README.md](../../README.md) file in the root of this reposi
 - Testing and linting requirements
 - Creating pull requests
 - Publishing and release processes
+
+## 🤖 AI Documentation (`.ai/`)
+
+The `.ai/` docs are generated from the guidelines content
+(`apps/guidelines/content/`), stories and component meta by
+`scripts/translate.ts`. No AI tool is needed. See the root
+[CONTRIBUTING.md](../../CONTRIBUTING.md) for the full pipeline.
+
+### How It Works
+
+When you run `yarn dev`, `yarn dev:ai` (`scripts/dev-watcher.ts`) watches:
+
+- `apps/guidelines/content/` (guidelines content)
+- `packages/components/src/` (stories, meta and props)
+- `packages/tokens/src/` (token source)
+
+On change it runs `scripts/translate.ts --components` (or
+`--tokens --components` when token source changes) to regenerate `.ai/`.
+
+### Manual Usage
+
+```bash
+yarn translate                # regenerate everything
+yarn translate --components   # guidelines content to .ai/ markdown
+yarn translate --tokens       # token reference
+yarn translate --skills       # copy skills to package .ai/skills/
+yarn translate --llms-txt     # llms.txt discovery files
+```
+
+### Committing `.ai/` Changes
+
+The `packages/components/.ai/` folder is committed to git and ships with the npm package. After running the dev watcher or `yarn translate`, commit any `.ai/` changes with your PR. The pre-push hook and the CI `ai-docs-check` job fail if `.ai/` or `llms.txt` is stale.

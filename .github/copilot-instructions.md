@@ -27,7 +27,7 @@ A specialized agent for fixing bugs from the GitHub issue tracker. This agent:
 - Integrates with GitHub Issues for automatic context retrieval
 - Ensures bugs fixed on one branch are addressed on the other when applicable
 
-**Invocation**: Invoke the bug-fixing agent by mentioning it with an issue number or bug description. Always specify which branch(es) are affected. Maintainers can also add the `copilot-fix` label to an issue to have Copilot start work on it automatically (see `docs/COPILOT-AGENT-SETUP.md`). When started that way the agent runs in autonomous mode: it does not wait for confirmation, opens a draft PR and records its assumptions in the description.
+**Invocation**: Invoke the bug-fixing agent by mentioning it with an issue number or bug description. Always specify which branch(es) are affected. Maintainers can also add the `copilot-fix` label to an issue to have Copilot start work on it automatically (see `.github/docs/COPILOT-AGENT-SETUP.md`). When started that way the agent runs in autonomous mode: it does not wait for confirmation, opens a draft PR and records its assumptions in the description.
 
 **Location**: `.github/agents/bugFix.agent.md`
 
@@ -84,6 +84,16 @@ When assisting with this repository, GitHub Copilot should:
 - Always use workspace-relative paths in file references
 - Wait for command completion before analyzing output (especially tests)
 - Never create tests for pure interface/type files with no runtime behavior
+
+---
+
+## Code Examples Maintenance
+
+After modifying any file in `apps/guidelines/content/` or `packages/components/src/**/*.stories.tsx`:
+
+1. Run `yarn translate` to regenerate `.ai/` documentation after modifying guidelines content or stories
+
+This ensures `.ai/` stays in sync and code examples are correct before committing.
 
 ---
 

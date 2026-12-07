@@ -1,0 +1,8 @@
+.toc {
+  position: sticky;
+  top: 0;
+  /* Long pages (e.g. migration guides) scroll the list instead of running off
+     the bottom of the screen */
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}

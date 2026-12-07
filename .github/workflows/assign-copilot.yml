@@ -9,7 +9,7 @@ name: Assign Copilot to bug
 # then drive an agent that can open PRs.
 #
 # Assigning Copilot needs a user token (not GITHUB_TOKEN). See
-# docs/COPILOT-AGENT-SETUP.md for the one-time setup.
+# .github/docs/COPILOT-AGENT-SETUP.md for the one-time setup.
 on:
   issues:
     types: [labeled]
@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
 
           if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::error::Secret COPILOT_ASSIGN_TOKEN is not set. See docs/COPILOT-AGENT-SETUP.md."
+            echo "::error::Secret COPILOT_ASSIGN_TOKEN is not set. See .github/docs/COPILOT-AGENT-SETUP.md."
             exit 1
           fi
 

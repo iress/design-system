@@ -10,7 +10,7 @@ yarn
 yarn prepare        # installs husky hooks and builds all packages
 ```
 
-Node 22, Yarn 4 (Berry). The `packageManager` field in `package.json` pins the exact Yarn version; `corepack enable` is required to activate it.
+Node 22 (pinned in `.nvmrc`, matching CI), Yarn 4 (Berry). The `packageManager` field in `package.json` pins the exact Yarn version; `corepack enable` is required to activate it.
 
 ## ⚠️ Long-running commands
 
@@ -34,6 +34,13 @@ keeps running until it is stopped. Use them when someone wants a live preview, a
 ```bash
 yarn build           # builds all packages (topological order) then runs translate scripts
 ```
+
+The `yarn translate` command runs the unified `scripts/translate.ts` pipeline which generates all `.ai/` documentation:
+
+- `--tokens` — generates token reference from schema
+- `--components` — translates all `apps/guidelines/content/` MDX to `.ai/` markdown (components, patterns, foundations, tokens, styling-props, etc.)
+- `--skills` — copies skills to package `.ai/skills/` directories
+- `--llms-txt` — generates `llms.txt` discovery files
 
 The `yarn monorepo` alias runs `yarn workspaces foreach -Ai --topological-dev --exclude=@iress/design-system-monorepo`. Use it for cross-package commands.
 
@@ -86,6 +93,9 @@ yarn size:check              # same, but JSON output (useful for scripting)
 
 Budgets are defined in `.size-limit.json`. The `ci-cd.yml` workflow checks bundle sizes as part of the validation matrix on every push.
 
+The components JS budget is 420 kB gzipped, including documentation metadata and
+lazy thumbnails from the `/meta` export.
+
 ## Linting
 
 ```bash
@@ -118,7 +128,30 @@ Core packages (build order: tokens → theme-preset → components):
 - `packages/theme-preset/` — `@iress-oss/ids-theme-preset` — Panda CSS theme preset
 - `packages/components/` — `@iress-oss/ids-components` — React component library (Panda CSS)
 
+Apps:
+
+- `apps/guidelines/` — `@iress/ids-guidelines` — IDS documentation site (deployed to GitHub Pages)
+
 Supporting: `storybook-config/`, `storybook-okta/`, `storybook-sandbox/`, `storybook-toggle-stories/`, `storybook-version-badge/`
+
+## Documentation structure
+
+All narrative documentation lives in `apps/guidelines/content/`:
+
+- `components/*.mdx` — component documentation (Button, Alert, Modal, etc.)
+- `patterns/*.mdx` — pattern documentation (Form, Loading, etc.)
+- `tokens/*.mdx` — design token documentation (colour, spacing, typography, etc.)
+- `foundations/*.mdx` — design foundations (accessibility, responsive, consistency, etc.)
+- `get-started/*.mdx` — getting started guides (develop, design, etc.)
+- `styling-props/*.mdx` — styling prop documentation (spacing, sizing, layout, etc.)
+- `migration/*.mdx` — migration guides
+
+**Derived artifacts** (do not edit directly):
+
+- `packages/components/.ai/` — AI-optimized markdown derived from guidelines content, shipped in npm package
+- `packages/tokens/.ai/` — token reference and skills, shipped in npm package
+
+The guidelines build publishes `/llms.txt`, an index linking to the package `.ai/` files on GitHub (see `apps/guidelines/src/aiFiles.ts`). Instructions and setup for the Iris assistant (Glean agent, Copilot Space) are hand-written in `.github/ai-assistant/`.
 
 ## File organization
 
@@ -138,6 +171,9 @@ Supporting: `storybook-config/`, `storybook-okta/`, `storybook-sandbox/`, `story
 
 GitHub Actions workflow in `.github/workflows/ci-cd.yml`. Runs on all pushes and merge groups. Supports canary releases via workflow_dispatch.
 
+The guidelines freshness check compares the built site and search index with
+`docs/`, excluding Pagefind's platform-specific vendor WASM binaries.
+
 Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above).
 
 ## Security
@@ -147,6 +183,22 @@ Cross-browser Playwright checks run separately in `.github/workflows/cross-brows
 
 ## Additional context
 
-- `.github/instructions/` — domain-specific instructions for component creation, bug fixing, PR review, file organization, ESLint usage, and testing
-- `.agents/skills/` — agent skills for Figma-to-IDS translation, token usage, UI auditing, UI translation, and version migration
+- `.github/instructions/` — domain-specific instructions for component creation, bug fixing, PR review, file organization, ESLint usage, testing, and **story patterns**
+- `.agents/skills/` — agent skills for Figma-to-IDS translation, token usage, UI auditing, UI translation, version migration, screen prototypes (`prototype-screen`) and design reviews (`design-review`)
 - `packages/components/.ai/` and `packages/tokens/.ai/` — package-level AI context
+
+## Guidelines content
+
+When creating or modifying `apps/guidelines/content/**/*.mdx`, follow `.github/instructions/guidelines-content.instructions.md`. Never put code blocks in a page's `## Design` section; code goes under `## Develop`. The file also lists the MDX patterns that break the `.ai/` translation.
+
+## Story patterns
+
+When creating or modifying `.stories.tsx` files, follow `.github/instructions/story-patterns.instructions.md`. It defines the three allowed patterns (P1 args-only, P2 mock+withSource, P3 inline render), modifiers, and disallowed patterns. ESLint enforces the mechanical checks automatically.
+
+## UI work rules
+
+When writing or modifying React UI code that uses `@iress-oss/ids-components`:
+
+1. **Before writing**: Read `.agents/skills/ui-translation/SKILL.md` — it maps UI descriptions to correct IDS component usage, props, and patterns
+2. **After writing**: Validate with `.agents/skills/ui-doctor/SKILL.md` — it audits for correct prop usage, accessibility, and IDS compliance
+3. **Never guess props** — always verify against the component's TypeScript interface in `packages/components/src/components/`

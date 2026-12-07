@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react';
  * @param estimatedFinishTime - The estimated time in milliseconds for the loading to finish.
  * @param isLoaded - A boolean value that determines if the component waiting to be loaded has finished loading.
  * @param progress - If provided, will use this as the progress value. If not provided, will use the `estimatedFinishTime` to calculate the progress.
- * @param latestMessageTimecode - The latest timecode of the message list. It helps us determine if still in progress, particularly when its higher than the estimated finish time.
- * @returns A number value that represents the current progress of the loading component.
+ * @param latestMessageTimecode - The latest timecode of the message list. When it is later than `estimatedFinishTime`, the elapsed time keeps counting until this timecode, so messages scheduled after the estimate still finish and advance.
+ * @returns The elapsed time in milliseconds. It is not capped at `estimatedFinishTime`, so cap it yourself (for example `Math.min(value, estimatedFinishTime)`) when rendering a progress bar. Returns `estimatedFinishTime` once `isLoaded` is true, or `progress` when it is provided.
  */
 export const useEstimatedProgressValue = (
   estimatedFinishTime: number,
@@ -56,7 +56,7 @@ export const useEstimatedProgressValue = (
     return isLoaded ? estimatedFinishTime : progress;
   }
 
-  if (isLoaded || progressValue >= estimatedFinishTime) {
+  if (isLoaded) {
     return estimatedFinishTime;
   }
 

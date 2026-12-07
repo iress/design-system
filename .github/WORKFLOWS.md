@@ -385,7 +385,7 @@ The following packages can be published individually or all together:
 ## Other Workflows
 
 - `cross-browser.yml`: Playwright checks against the built Storybook on Windows, macOS and Linux. Runs on pull requests that touch component, theme or e2e code, nightly, and manually. Informational, not a required check.
-- `assign-copilot.yml`: assigns an issue to the Copilot coding agent (Bug-Fixing Agent) when the `copilot-fix` label is added. See `docs/COPILOT-AGENT-SETUP.md`.
+- `assign-copilot.yml`: assigns an issue to the Copilot coding agent (Bug-Fixing Agent) when the `copilot-fix` label is added. See `.github/docs/COPILOT-AGENT-SETUP.md`.
 - `copilot-setup-steps.yml`: environment setup used by the Copilot coding agent.
 
 ## Best Practices

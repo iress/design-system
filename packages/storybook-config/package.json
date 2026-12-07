@@ -1,6 +1,6 @@
 {
   "name": "@iress-oss/ids-storybook-config",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -44,13 +44,11 @@
   "dependencies": {
     "@iress-oss/ids-tokens": "^6.0.1",
     "radash": "12.1.1",
-    "react-diff-viewer": "^3.1.1",
-    "react-element-to-jsx-string": "^17.0.1",
-    "remark-gfm": "^4.0.1"
+    "react-element-to-jsx-string": "^17.0.1"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.2.1",
-    "@iress-oss/ids-components": "^6.6.0",
+    "@iress-oss/ids-components": "^6.7.0",
     "@iress-oss/ids-storybook-okta": "^0.1.2",
     "@iress-oss/ids-storybook-sandbox": "^0.2.2",
     "@iress-oss/ids-storybook-toggle-stories": "^0.1.0",
