@@ -187,6 +187,26 @@ describe('TabbedContent', () => {
     offsetHeight.mockRestore();
   });
 
+  it('hides the table of contents on the Specifications tab', () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/#/components/button?tab=design&section=behaviour',
+    );
+    render(
+      <TabbedContent>
+        <h2>Design</h2>
+        <h4 id="usage">Usage</h4>
+        <h2>Specifications</h2>
+        <h3 id="behaviour">Behaviour</h3>
+      </TabbedContent>,
+    );
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Design' }));
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
+  });
+
   it('does not show the table of contents on pages without tabs', () => {
     render(
       <TabbedContent>

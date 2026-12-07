@@ -18,8 +18,17 @@
     display: block;
   }
 
-  /* Make room for the table of contents next to the tab content only */
+  /*
+   * Make room for the table of contents next to the tab content only.
+   * max-width rather than margin, so elements with width: 100% (such as
+   * tables) shrink instead of running under the table of contents.
+   */
   .tabbed-content:has(.toc) [data-tab-section] {
-    margin-right: 264px;
+    max-width: calc(100% - 264px);
+  }
+
+  /* MDX tables set min-width: 100%, which would beat the max-width above */
+  .tabbed-content:has(.toc) table[data-tab-section] {
+    min-width: calc(100% - 264px);
   }
 }
