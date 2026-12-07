@@ -4,7 +4,7 @@ import type { ComponentMeta } from '@helpers/meta/types';
 export default {
   heading: 'Shadow',
   description:
-    'Applies an elevated shadow effect to visually separate content layers.',
+    'Wraps content in a shadow DOM to isolate its styles from the rest of the application.',
   tags: ['shadow', 'microfrontend'],
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressShadow } from '@iress-oss/ids-components';",

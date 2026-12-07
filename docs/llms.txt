@@ -91,7 +91,7 @@
 - [IressLoading](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/patterns/loading.md): Displays a loading state to indicate content is being fetched or processed.
 - [overview](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/patterns/overview.md)
 - [IressSearchSelection](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/patterns/search-selection.md): Decision guide for choosing between Autocomplete, Select, DropdownMenu, InputPopover, and Popover.
-- [IressShadow](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/patterns/shadow.md): Applies an elevated shadow effect to visually separate content layers.
+- [IressShadow](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/patterns/shadow.md): Wraps content in a shadow DOM to isolate its styles from the rest of the application.
 - [IressSideNav](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/patterns/side-nav.md): Provides a vertical navigation menu typically used in application sidebars.
 
 ## Styling props

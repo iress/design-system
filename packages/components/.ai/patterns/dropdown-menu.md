@@ -10,8 +10,8 @@ import { IressDropdownMenu } from '@iress-oss/ids-components';
 
 - [Storybook](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-dropdownmenu--docs)
 - [Source](https://github.com/iress/design-system/tree/main/packages/components/src/patterns/DropdownMenu)
-- [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=dropdown-menu&title=[Filter]+Bug:+)
-- [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=dropdown-menu,enhancement&title=[Filter]+Feature:+)
+- [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=dropdown-menu&title=[Dropdown+Menu]+Bug:+)
+- [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=dropdown-menu,enhancement&title=[Dropdown+Menu]+Feature:+)
 
 ## Props
 

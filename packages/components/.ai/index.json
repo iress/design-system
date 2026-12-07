@@ -600,7 +600,7 @@
     "slug": "shadow",
     "type": "patterns",
     "name": "IressShadow",
-    "description": "Applies an elevated shadow effect to visually separate content layers.",
+    "description": "Wraps content in a shadow DOM to isolate its styles from the rest of the application.",
     "import": "import { IressShadow } from '@iress-oss/ids-components';",
     "path": "patterns/shadow.md"
   },

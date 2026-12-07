@@ -17,11 +17,11 @@
 | [IressContainer](container.md) | The root element of the container |
 | [IressContextual Menu](../patterns/contextual-menu.md) | Displays a context-sensitive menu of actions triggered by user interaction. |
 | [IressDivider](divider.md) | The root element of the divider |
+| [IressDropdown Menu](../patterns/dropdown-menu.md) | Presents a list of actions or options revealed by a trigger button. |
 | [IressExpander](expander.md) | The root element of the expander |
 | [IressFeedback](../patterns/feedback.md) | Displays transient feedback messages to communicate the result of an action. |
 | [IressField](field.md) | The root wrapper element (a div with no role) |
 | [IressField Group](field-group.md) | Groups related form fields together with a shared legend, description, and validation message. |
-| [IressFilter](../patterns/dropdown-menu.md) | Presents a list of actions or options revealed by a trigger button. |
 | [IressForm](../patterns/form.md) | Manages form state, validation, and submission for a group of input fields. |
 | [IressHide](hide.md) | The root element of the hide |
 | [IressIcon](icon.md) | The root element of the icon |
@@ -46,7 +46,7 @@
 | [IressRow](row.md) | The root element of the row |
 | [IressSearch & Selection](../patterns/search-selection.md) | Decision guide for choosing between Autocomplete, Select, DropdownMenu, InputPopover, and Popover. |
 | [IressSelect](select.md) | The root element of the select |
-| [IressShadow](../patterns/shadow.md) | Applies an elevated shadow effect to visually separate content layers. |
+| [IressShadow](../patterns/shadow.md) | Wraps content in a shadow DOM to isolate its styles from the rest of the application. |
 | [IressSide Nav](../patterns/side-nav.md) | Provides a vertical navigation menu typically used in application sidebars. |
 | [IressSkeleton](skeleton.md) | The root element of the skeleton |
 | [IressSkipLink](skip-link.md) | The root element of the skip link |

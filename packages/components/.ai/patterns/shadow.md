@@ -1,6 +1,6 @@
 # Shadow
 
-> Applies an elevated shadow effect to visually separate content layers.
+> Wraps content in a shadow DOM to isolate its styles from the rest of the application.
 
 ## Import
 
