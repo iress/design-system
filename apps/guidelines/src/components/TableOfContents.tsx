@@ -20,7 +20,13 @@ interface TocEntry {
  * panel. Rendered by ContentWithToc next to the page content,
  * which hides it below the xl breakpoint.
  */
-export function TableOfContents() {
+export function TableOfContents({
+  levels = ['h2', 'h3'],
+}: {
+  /** Heading levels to list */
+  levels?: ('h2' | 'h3')[];
+}) {
+  const selector = levels.map((level) => `${level}[id]`).join(', ');
   const [headings, setHeadings] = useState<TocEntry[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -59,7 +65,7 @@ export function TableOfContents() {
     const main = document.getElementById('main-content');
     if (!main) return;
 
-    const elements = main.querySelectorAll('h2[id], h3[id]');
+    const elements = main.querySelectorAll(selector);
     const entries: TocEntry[] = [];
     elements.forEach((el) => {
       const htmlEl = el as HTMLElement;
@@ -82,7 +88,7 @@ export function TableOfContents() {
         ? prev
         : (entries[0]?.id ?? ''),
     );
-  }, []);
+  }, [selector]);
 
   // Extract headings after render, re-scan on tab change
   useEffect(() => {

@@ -37,9 +37,9 @@ describe('CopyPageButton', () => {
 
     expect(fetch).toHaveBeenCalledWith(BUTTON_URL);
     expect(writeText).toHaveBeenCalledWith('# Button');
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Page copied as Markdown',
-    );
+    expect(
+      await screen.findByRole('menuitem', { name: /Copied!/ }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('menuitem', { name: /View as Markdown/ }),
     ).toHaveAttribute('href', BUTTON_URL);
@@ -53,9 +53,7 @@ describe('CopyPageButton', () => {
     writeText.mockClear();
 
     await act(async () => {
-      fireEvent.click(
-        await screen.findByRole('menuitem', { name: /Copy page to clipboard/ }),
-      );
+      fireEvent.click(await screen.findByRole('menuitem', { name: /Copied!/ }));
     });
 
     expect(writeText).toHaveBeenCalledWith('# Button');
@@ -70,9 +68,9 @@ describe('CopyPageButton', () => {
     });
 
     expect(writeText).not.toHaveBeenCalled();
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      "Couldn't copy the page",
-    );
+    expect(
+      await screen.findByRole('menuitem', { name: /Couldn't copy/ }),
+    ).toBeInTheDocument();
   });
 
   it('renders nothing for pages without a markdown version', () => {

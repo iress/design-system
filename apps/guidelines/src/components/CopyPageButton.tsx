@@ -5,16 +5,16 @@ import {
   IressMenu,
   IressMenuItem,
   IressPopover,
-  IressText,
 } from '@iress-oss/ids-components';
 import aiPages from 'virtual:ai-pages';
 
-type CopyState = 'copying' | 'copied' | 'failed';
+type CopyState = 'idle' | 'copying' | 'copied' | 'failed';
 
-const STATUS: Record<CopyState, string> = {
-  copying: 'Copying page…',
-  copied: 'Page copied as Markdown',
-  failed: "Couldn't copy the page",
+const COPY_LABELS: Record<CopyState, string> = {
+  idle: 'Copy page to clipboard',
+  copying: 'Copy page to clipboard',
+  copied: 'Copied!',
+  failed: "Couldn't copy, try again",
 };
 
 /** URL of the markdown version of a guidelines page, if it has one */
@@ -27,11 +27,11 @@ export function getMarkdownUrl(page: string): string | undefined {
 /**
  * Copies the markdown version of a guidelines page (the same file the npm
  * packages ship in `.ai/`) so it can be pasted into an AI tool. Opening the
- * popover copies the page; the popover shows whether it worked, and lets
- * people copy again or open the file.
+ * menu copies the page, and its first item changes to "Copied!". People can
+ * copy again from that item, or open the file.
  */
 export function CopyPageButton({ page }: { page: string }) {
-  const [state, setState] = useState<CopyState>('copying');
+  const [state, setState] = useState<CopyState>('idle');
 
   const url = getMarkdownUrl(page);
   if (!url) return null;
@@ -55,28 +55,20 @@ export function CopyPageButton({ page }: { page: string }) {
       contentStyle={{ p: 'none' }}
       onActivated={() => void copy()}
       activator={
-        <IressButton mode="quaternary" aria-label="Copy page">
-          <IressIcon name="content_copy" />
+        <IressButton mode="quaternary" icon="content_copy">
+          Copy page
         </IressButton>
       }
     >
-      <IressText
-        element="p"
-        role="status"
-        px="md"
-        pt="sm"
-        color={
-          state === 'failed' ? 'colour.system.danger.text' : 'colour.neutral.70'
-        }
-      >
-        {STATUS[state]}
-      </IressText>
       <IressMenu role="menu">
         <IressMenuItem
-          prepend={<IressIcon name="content_copy" />}
+          prepend={
+            <IressIcon name={state === 'copied' ? 'check' : 'content_copy'} />
+          }
           onClick={() => void copy()}
+          aria-live="polite"
         >
-          Copy page to clipboard
+          {COPY_LABELS[state]}
         </IressMenuItem>
         <IressMenuItem
           href={url}
