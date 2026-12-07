@@ -15,7 +15,6 @@ import {
   IressSkipLink,
   IressAlert,
   IressTooltip,
-  IressPill,
 } from '@iress-oss/ids-components';
 import { Search } from '../components/Search';
 import { NAV_ITEMS, getActiveNavKey } from '../nav';
@@ -96,7 +95,9 @@ function RootLayout() {
               params={{ _splat: 'get-started/versions' }}
               aria-label={`Version ${__IDS_VERSION__}, see all versions`}
             >
-              <IressPill mode="10">v{__IDS_VERSION__}</IressPill>
+              <IressText element="span" color="colour.neutral.70">
+                {__IDS_VERSION__}
+              </IressText>
             </Link>
             <IressText element="h2" srOnly>
               Guidelines

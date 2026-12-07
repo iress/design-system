@@ -165,7 +165,7 @@ export function TableOfContents({
     <nav className="toc" ref={navRef}>
       <IressPanel px="none" py="sm">
         <IressMenuHeading>On this page</IressMenuHeading>
-        <IressMenu stretch>
+        <IressMenu width="12/12">
           {headings.map((heading) => (
             <IressMenuItem
               key={heading.id}
