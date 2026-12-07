@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AutoDocs } from './AutoDocs';
 import type { ParametersConfig } from '../types';
@@ -192,9 +198,11 @@ describe('autodocs templates', () => {
     expect(
       await screen.findByRole('tab', { name: 'Examples', selected: true }),
     ).toBeVisible();
-    expect(target.scrollIntoView).toHaveBeenCalledWith({
-      behavior: 'smooth',
-    });
+    await waitFor(() =>
+      expect(target.scrollIntoView).toHaveBeenCalledWith({
+        behavior: 'smooth',
+      }),
+    );
   });
 
   it('omits story tabs when no stories are available', () => {

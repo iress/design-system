@@ -36,6 +36,21 @@ export const scrollToStory = (storyId: string) => {
   document.getElementById(storyId)?.scrollIntoView({ behavior: 'smooth' });
 };
 
+const SCROLL_RETRY_DELAY = 200;
+const SCROLL_MAX_ATTEMPTS = 15;
+
+/**
+ * Scrolls to a story once it is in the document, retrying for up to 3 seconds.
+ * Used for deep links, where the story renders only after its tab is selected.
+ */
+export const scrollToStoryWhenReady = (storyId: string, attempt = 1) => {
+  setTimeout(() => {
+    if (document.getElementById(storyId)) scrollToStory(storyId);
+    else if (attempt < SCROLL_MAX_ATTEMPTS)
+      scrollToStoryWhenReady(storyId, attempt + 1);
+  }, SCROLL_RETRY_DELAY);
+};
+
 /**
  * Hook that listens for hash changes via postMessage and scrolls to the target story.
  * @param onNavigate Optional callback receiving the full hash string (e.g. "examples_story-id")
@@ -46,13 +61,13 @@ export function useHashNavigation(onNavigate?: (hash: string) => void) {
   onNavigateRef.current = onNavigate;
 
   useEffect(() => {
-    const navigate = (hash: string, delay?: number) => {
+    const navigate = (hash: string) => {
       onNavigateRef.current?.(hash);
       const storyId = hash.includes('_')
         ? hash.split('_').slice(1).join('_')
         : hash;
-      if (delay) setTimeout(() => scrollToStory(storyId), delay);
-      else scrollToStory(storyId);
+      // The target story may not exist until the tab switch has rendered
+      scrollToStoryWhenReady(storyId);
     };
 
     const handleHashMessage = (event: MessageEvent<BroadcastHashEvent>) => {
@@ -66,7 +81,7 @@ export function useHashNavigation(onNavigate?: (hash: string) => void) {
 
     try {
       const initialHash = window.parent.location.hash.substring(1);
-      if (initialHash) navigate(initialHash, 200);
+      if (initialHash) navigate(initialHash);
     } catch {
       // Cross-origin (e.g. a composed Storybook): the parent's hash cannot be
       // read directly, so ask the parent for it. This restores the selected

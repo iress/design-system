@@ -146,6 +146,29 @@ describe('story navigation', () => {
     expect(onNavigate).toHaveBeenCalledWith('examples');
   });
 
+  it('scrolls to a deep-linked story once its tab has rendered it', () => {
+    vi.useFakeTimers();
+    renderHook(() => useHashNavigation(vi.fn()));
+
+    fireEvent(
+      window,
+      new MessageEvent('message', {
+        data: { type: 'UPDATE_HASH', hash: 'examples_late_story' },
+      }),
+    );
+    vi.advanceTimersByTime(400);
+
+    const target = document.createElement('div');
+    target.id = 'late_story';
+    target.scrollIntoView = vi.fn();
+    document.body.appendChild(target);
+    vi.advanceTimersByTime(200);
+
+    expect(target.scrollIntoView).toHaveBeenCalledOnce();
+    target.remove();
+    vi.useRealTimers();
+  });
+
   it('only subscribes once when the callback changes between renders', () => {
     const addEventListener = vi.spyOn(window, 'addEventListener');
     const { rerender } = renderHook(
