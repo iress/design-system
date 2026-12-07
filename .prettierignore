@@ -5,3 +5,6 @@
 .ai/
 packages/*/.ai/
 packages/*/llms.txt
+
+# Built guidelines site; CI checks it matches the raw build output
+docs/
