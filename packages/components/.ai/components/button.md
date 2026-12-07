@@ -79,18 +79,18 @@ export function ButtonMode() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use one primary button per view | Use multiple primary buttons that compete for attention |
-| Keep button labels short and action-oriented | Use vague labels like "OK" or "Click here" |
-| Use `loading` state for async actions | Use `disabled` to prevent submission — validate on click instead |
-| Add confirmation for destructive actions | Allow irreversible actions without a confirmation step |
+| ✅ Do                                        | ❌ Don't                                                         |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| Use one primary button per view              | Use multiple primary buttons that compete for attention          |
+| Keep button labels short and action-oriented | Use vague labels like "OK" or "Click here"                       |
+| Use `loading` state for async actions        | Use `disabled` to prevent submission — validate on click instead |
+| Add confirmation for destructive actions     | Allow irreversible actions without a confirmation step           |
 
 #### Avoid using `disabled`
 
 > ⚠️ **Disabled styling is not a recommendation.** Before using the `disabled` prop, review the alternatives below. Prefer an enabled button with validation or clear feedback, and use `loading` while an action is in progress. If disabling is unavoidable, provide visible text adjacent to the button explaining why and what to do next, not just a tooltip.
 
-IDS discourages using `disabled` on `IressButton`. When used, it sets `aria-disabled="true"` instead of the native HTML `disabled` attribute. The default button remains keyboard-focusable and available to screen readers while activation is blocked. Custom `element` components must preserve keyboard access and accessible semantics.
+IDS discourages using `disabled` on `IressButton`. When used, it sets `aria-disabled="true"` instead of the native HTML `disabled` attribute. The default button remains keyboard-focusable and available to screen readers while activation is blocked. Native disabled buttons are normally skipped in the tab order; that limitation does not apply to the default IDS button. Custom `element` components must preserve keyboard access and accessible semantics.
 
 Disabling a button is still an anti-pattern that should be avoided because:
 
@@ -100,17 +100,28 @@ Disabling a button is still an anti-pattern that should be avoided because:
 
 See below for recommended alternatives to common disabled button scenarios.
 
-| Scenario | Alternative |
-|----------|-------------|
-| Form is incomplete | Keep submit enabled. Use `IressForm` with `rules` — shows inline errors on submit and prevents submission until the form is valid. Do not disable the primary submit button merely because the form is incomplete or invalid. |
-| Action is in progress | Use the `loading` prop. Shows spinner, announces to screen readers, prevents duplicate clicks. |
-| User lacks permission | Hide the button entirely, or provide visible adjacent text explaining the restriction and the next step. If clicking should provide further feedback, keep the button enabled. |
-| Prerequisite step not completed | Provide visible guidance beside the action instead of silently disabling. Keep the button enabled if clicking should provide further feedback. |
-| Destructive action needs confirmation | Use `IressModal` with `status="danger"` for a confirmation step. |
+| Scenario                              | Alternative                                                                                                                                                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form is incomplete                    | Keep submit enabled. Use `IressForm` with `rules` — shows inline errors on submit and prevents submission until the form is valid. Do not disable the primary submit button merely because the form is incomplete or invalid. |
+| Action is in progress                 | Use the `loading` prop. Shows spinner, announces to screen readers, prevents duplicate clicks.                                                                                                                                |
+| User lacks permission                 | Hide the button entirely, or provide visible adjacent text explaining the restriction and the next step. If clicking should provide further feedback, keep the button enabled.                                                |
+| Prerequisite step not completed       | Provide visible guidance beside the action instead of silently disabling. Keep the button enabled if clicking should provide further feedback.                                                                                |
+| Destructive action needs confirmation | Use `IressModal` with `status="danger"` for a confirmation step.                                                                                                                                                              |
+
+Keeping submit enabled is especially important for long or complex forms:
+the blocking field may be off-screen, conditional, or depend on server-side
+validation. Show clear field errors and, where appropriate, a validation summary
+that helps users locate them. Do not disable the primary submit button merely
+because the form is incomplete or invalid.
+
+See [Alternatives to disabled](#alternatives-to-disabled) in Develop for code
+examples of these alternatives.
 
 #### If disabling is unavoidable
 
 Provide a persistent, visible explanation adjacent to the button and associate it using `aria-describedby`. State both the reason and the next step. Do not rely on hover or a tooltip alone: touch users have no hover, and the explanation must also be available to keyboard and screen reader users.
+
+See [Adjacent explanation](#adjacent-explanation) in Develop for an example.
 
 `IressButton disabled` suppresses `onClick`, so it cannot show an explanatory toast when clicked. If the action should respond with feedback, leave the button enabled and handle that response instead. Prefer persistent inline guidance to a transient toast for explaining an unavailable action.
 
@@ -118,7 +129,7 @@ Provide a persistent, visible explanation adjacent to the button and associate i
 
 Disabled must not mean unreadable. Review label and icon legibility, background, border, and focus visibility across button modes, supported light and dark themes, and forced-colours/high-contrast mode. Document the tokens used for each state; do not assume that using tokens alone verifies contrast.
 
-[WCAG contrast minimum exempts text in inactive controls](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), but that is not a recommendation to make labels hard to read. Adjacent explanatory text must meet the applicable text contrast requirements.
+[WCAG contrast minimum exempts text in inactive controls](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), but that is not a recommendation to make labels hard to read. A proposed 3:1 disabled-text target would be a design decision, not a WCAG requirement for inactive controls or an already verified IDS guarantee. Adjacent explanatory text must meet the applicable text contrast requirements.
 
 ### Content guidelines
 
@@ -274,6 +285,63 @@ export function ButtonDisabled() {
 }
 ```
 
+##### Alternatives to disabled
+
+**User lacks permission**
+
+```tsx
+// ❌ Showing a disabled button the user can never enable
+<IressButton disabled={!canEdit}>Edit</IressButton>;
+
+// ✅ Option A — don't render the button at all
+{
+  canEdit && <IressButton onClick={handleEdit}>Edit</IressButton>;
+}
+
+// ✅ Option B — explain visibly, with further feedback on click
+<>
+  {!canEdit && (
+    <IressText>
+      Only licensee admins can edit. Ask your admin for help.
+    </IressText>
+  )}
+  <IressButton onClick={() => (canEdit ? handleEdit() : showPermissionError())}>
+    Edit
+  </IressButton>
+</>;
+```
+
+**Prerequisite step not completed**
+
+```tsx
+// ❌ Disabled with no explanation
+<IressButton disabled={!hasSelectedItem}>Delete</IressButton>
+
+// ✅ Explain what's needed before the user clicks
+<>
+  {!hasSelectedItem && <IressText>Select an item before deleting.</IressText>}
+  <IressButton onClick={() => !hasSelectedItem ? showAlert('Select an item first') : confirmDelete()}>
+    Delete
+  </IressButton>
+</>
+```
+
+##### Adjacent explanation
+
+If disabling is unavoidable, show the reason and next step beside the button and
+link them with `aria-describedby`.
+
+```tsx
+<IressStack gap="sm">
+  <IressButton disabled aria-describedby="edit-permission">
+    Edit
+  </IressButton>
+  <IressText id="edit-permission">
+    Only licensee admins can edit. Ask your admin to make this change.
+  </IressText>
+</IressStack>;
+```
+
 #### Loading
 
 Loading buttons give the user an indication something is happening (eg. a form submission or extra content being loaded) after they have been triggered.
@@ -327,7 +395,7 @@ You can also use the link specific props `target` and `rel`.
 > **Make sure that the user understands the consequences of clicking the button**
 >
 > You may want to add a confirmation step to prevent accidental data loss if the
->   action is irreversible.
+> action is irreversible.
 
 The confirmation step should be a modal with a simple message, as with the example below. Use a delete button for the modal's primary call to action, and use a secondary button for the cancel action.
 
@@ -532,13 +600,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Button is interactive and responds to click/keyboard activation |
-| Loading | Spinner shown, click events disabled, screen reader announces loading state |
-| Disabled | Activation blocked and `aria-disabled="true"` set; stays keyboard-focusable (anti-pattern) |
-| As link (`href`) | Renders as `<a>` element, supports `target` and `rel` attributes |
-| Fluid | Expands to 100% container width, or up to a breakpoint |
+| State            | Behaviour                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| Default          | Button is interactive and responds to click/keyboard activation                            |
+| Loading          | Spinner shown, click events disabled, screen reader announces loading state                |
+| Disabled         | Activation blocked and `aria-disabled="true"` set; stays keyboard-focusable (anti-pattern) |
+| As link (`href`) | Renders as `<a>` element, supports `target` and `rel` attributes                           |
+| Fluid            | Expands to 100% container width, or up to a breakpoint                                     |
 
 ### Accessibility
 
@@ -550,11 +618,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` | Activates the button |
-| `Space` | Activates the button |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Enter` | Activates the button                      |
+| `Space` | Activates the button                      |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 

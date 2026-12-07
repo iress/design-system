@@ -8,6 +8,7 @@
 
 - [IressAlert](.ai/components/alert.md) — Communicates important information inline with page content, such as validation errors, warnings, or status messages.
 - [IressAutocomplete](.ai/components/autocomplete.md) — Provides a text input with suggestions that filter as the user types.
+- [IressAvatar](.ai/components/avatar.md) — Avatars display user identity in a circular frame, with optional badge and type indicators.
 - [IressButtonGroup](.ai/components/button-group.md) — Groups related buttons together with consistent spacing and alignment.
 - [IressButton](.ai/components/button.md) — A clickable element used to perform an action.
 - [IressCard](.ai/components/card.md) — Groups related content and actions into a contained, visually distinct surface.

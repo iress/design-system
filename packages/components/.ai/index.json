@@ -16,6 +16,14 @@
     "path": "components/autocomplete.md"
   },
   {
+    "slug": "avatar",
+    "type": "components",
+    "name": "IressAvatar",
+    "description": "Avatars display user identity in a circular frame, with optional badge and type indicators.",
+    "import": "import { IressAvatar, IressAvatarGroup } from '@iress-oss/ids-components';",
+    "path": "components/avatar.md"
+  },
+  {
     "slug": "button-group",
     "type": "components",
     "name": "IressButtonGroup",
