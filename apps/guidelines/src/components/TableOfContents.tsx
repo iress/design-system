@@ -4,7 +4,7 @@ import {
   IressMenu,
   IressMenuItem,
   IressMenuHeading,
-  IressStack,
+  IressPanel,
 } from '@iress-oss/ids-components';
 import './TableOfContents.css';
 
@@ -16,8 +16,9 @@ interface TocEntry {
 
 /**
  * Reads h2/h3 headings from the main content area and renders a
- * table of contents using IressMenu. Only visible on xl+ screens
- * and only on tabbed pages (Design/Develop tabs).
+ * table of contents using IressMenu, styled like the Storybook "Jump to"
+ * panel. Rendered by TabbedContent next to the Design/Develop tab content,
+ * which hides it below the xl breakpoint.
  */
 export function TableOfContents() {
   const [headings, setHeadings] = useState<TocEntry[]>([]);
@@ -159,25 +160,21 @@ export function TableOfContents() {
   if (headings.length < 2) return null;
 
   return (
-    <IressStack
-      gap="xs"
-      py="md"
-      px="sm"
-      srOnly={{ base: true, xl: false }}
-      className="toc"
-    >
-      <IressMenuHeading>On this page</IressMenuHeading>
-      <IressMenu fluid>
-        {headings.map((heading) => (
-          <IressMenuItem
-            key={heading.id}
-            selected={activeId === heading.id}
-            onClick={() => scrollToHeading(heading.id)}
-          >
-            {heading.text}
-          </IressMenuItem>
-        ))}
-      </IressMenu>
-    </IressStack>
+    <nav className="toc">
+      <IressPanel px="none" py="sm">
+        <IressMenuHeading>On this page</IressMenuHeading>
+        <IressMenu variant="side" width="12/12">
+          {headings.map((heading) => (
+            <IressMenuItem
+              key={heading.id}
+              selected={activeId === heading.id}
+              onClick={() => scrollToHeading(heading.id)}
+            >
+              {heading.text}
+            </IressMenuItem>
+          ))}
+        </IressMenu>
+      </IressPanel>
+    </nav>
   );
 }

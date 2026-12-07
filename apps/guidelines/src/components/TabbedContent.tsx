@@ -11,6 +11,8 @@ import {
   getSectionFromUrl,
   scrollToSection,
 } from '../sectionLinks';
+import { TableOfContents } from './TableOfContents';
+import './TabbedContent.css';
 
 const TAB_HEADINGS = ['Design', 'Develop', 'Specifications'];
 
@@ -76,6 +78,8 @@ export function TabbedContent({ children }: { children: ReactNode }) {
   const [sectionRequest, setSectionRequest] = useState<
     { id: string } | undefined
   >(undefined);
+  // Where the table of contents starts: just below the tab bar
+  const [tocTop, setTocTop] = useState(0);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -156,6 +160,20 @@ export function TabbedContent({ children }: { children: ReactNode }) {
     }
   }, [selectedTab, tabs]);
 
+  // Keep the table of contents lined up with the bottom of the tab bar
+  useEffect(() => {
+    const container = containerRef.current;
+    const host = tabHostRef.current;
+    if (!container || !host || tabs.length === 0) return;
+    const update = () => setTocTop(host.offsetTop + host.offsetHeight);
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [tabs]);
+
   // Scroll to a requested section once its tab is visible
   useEffect(() => {
     if (!sectionRequest) return;
@@ -202,7 +220,14 @@ export function TabbedContent({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div ref={containerRef}>{children}</div>
+      <div className="tabbed-content">
+        <div ref={containerRef}>{children}</div>
+        {tabs.length > 0 && (
+          <aside className="tabbed-content__toc" style={{ top: tocTop }}>
+            <TableOfContents />
+          </aside>
+        )}
+      </div>
       {tabs.length > 0 &&
         tabHostRef.current &&
         createPortal(

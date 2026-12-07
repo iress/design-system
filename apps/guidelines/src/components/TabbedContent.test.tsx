@@ -9,6 +9,10 @@ vi.mock('../sectionLinks', async (importOriginal) => ({
   scrollToSection,
 }));
 
+vi.mock('./TableOfContents', () => ({
+  TableOfContents: () => <nav className="toc">On this page</nav>,
+}));
+
 vi.mock('@iress-oss/ids-components', () => ({
   IressTabSet: ({
     children,
@@ -166,5 +170,30 @@ describe('TabbedContent', () => {
     await flushFrames();
 
     expect(scrollToSection).toHaveBeenCalledWith('consistency');
+  });
+
+  it('shows the table of contents below the tab bar on tabbed pages', () => {
+    const offsetTop = vi
+      .spyOn(HTMLElement.prototype, 'offsetTop', 'get')
+      .mockReturnValue(100);
+    const offsetHeight = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockReturnValue(40);
+    render(<Page />);
+
+    const toc = screen.getByRole('navigation');
+    expect(toc.parentElement).toHaveStyle({ top: '140px' });
+    offsetTop.mockRestore();
+    offsetHeight.mockRestore();
+  });
+
+  it('does not show the table of contents on pages without tabs', () => {
+    render(
+      <TabbedContent>
+        <h2 id="consistency">Consistency</h2>
+      </TabbedContent>,
+    );
+
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 });

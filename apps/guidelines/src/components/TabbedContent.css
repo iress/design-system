@@ -1,0 +1,25 @@
+.tabbed-content {
+  position: relative;
+}
+
+/* Column for the table of contents, from the tab bar to the end of the page */
+.tabbed-content__toc {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 240px;
+  padding-top: 16px;
+}
+
+/* Matches the IDS xl breakpoint */
+@media (min-width: 1280px) {
+  .tabbed-content__toc {
+    display: block;
+  }
+
+  /* Make room for the table of contents next to the tab content only */
+  .tabbed-content:has(.toc) [data-tab-section] {
+    margin-right: 264px;
+  }
+}

@@ -17,7 +17,6 @@ import {
 } from '@iress-oss/ids-components';
 import { Search } from '../components/Search';
 import { AiPanel } from '../components/AiPanel';
-import { TableOfContents } from '../components/TableOfContents';
 import { NAV_ITEMS } from '../nav';
 import {
   Component,
@@ -148,7 +147,6 @@ function RootLayout() {
                 </ErrorBoundary>
               </IressText>
             </IressStyled>
-            <TableOfContents />
           </IressInline>
         </IressContainer>
       </IressInline>
