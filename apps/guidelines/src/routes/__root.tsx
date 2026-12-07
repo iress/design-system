@@ -25,6 +25,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import '../layout.css';
 
 export const Route = createRootRoute({
   component: RootLayout,
