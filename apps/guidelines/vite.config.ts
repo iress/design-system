@@ -36,6 +36,10 @@ export function toStorybookBranch(branch: string) {
   );
 }
 
+// `yarn build` sets VITE_STORYBOOK_BRANCH=main, because docs/ is committed and
+// published from main: a branch name baked in would break the docs-check job on
+// main and in the merge queue, and the links once the branch is deleted. `dev`
+// and `preview` use the current branch so local previews embed its stories.
 const buildBranch = process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch();
 const storybookBranch = toStorybookBranch(buildBranch);
 

@@ -58,12 +58,20 @@ else
 fi
 
 # Check .ai/ docs are up to date with source content
-# Only run if content, stories, meta, or token source changed
-AI_RELEVANT=$(echo "$CHANGED_FILES" | grep -E '(apps/guidelines/content/|\.stories\.tsx|/meta/index\.tsx|packages/tokens/src/)' || true)
+# Only run if a translate input changed: guidelines content, component or token
+# source (stories, meta, props, JSDoc), skills, or the translate scripts.
+AI_RELEVANT=$(echo "$CHANGED_FILES" | grep -E '^(apps/guidelines/content/|packages/components/src/|packages/tokens/src/|\.agents/skills/|scripts/translate)' || true)
 if [ -n "$AI_RELEVANT" ]; then
   echo "🤖 Pre-push: Checking .ai/ docs are up to date..."
-  yarn translate --tokens --components --llms-txt 2>/dev/null
-  AI_DIFF=$(git diff --name-only -- 'packages/components/.ai/' 'packages/tokens/.ai/' 'packages/components/llms.txt' 'packages/tokens/llms.txt')
+  if ! yarn translate; then
+    echo ""
+    echo "❌ yarn translate failed, so the .ai/ docs could not be checked."
+    echo ""
+    exit 1
+  fi
+  AI_PATHS="packages/components/.ai/ packages/tokens/.ai/ packages/components/llms.txt packages/tokens/llms.txt"
+  # shellcheck disable=SC2086
+  AI_DIFF=$( (git diff --name-only -- $AI_PATHS; git ls-files --others --exclude-standard -- $AI_PATHS) | sort -u)
   if [ -n "$AI_DIFF" ]; then
     echo ""
     echo "❌ .ai/ docs are stale! The following files changed after running yarn translate:"
