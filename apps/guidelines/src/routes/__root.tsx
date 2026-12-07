@@ -17,7 +17,7 @@ import {
 } from '@iress-oss/ids-components';
 import { Search } from '../components/Search';
 import { AiPanel } from '../components/AiPanel';
-import { NAV_ITEMS } from '../nav';
+import { NAV_ITEMS, getActiveNavKey } from '../nav';
 import {
   Component,
   useLayoutEffect,
@@ -56,9 +56,7 @@ class ErrorBoundary extends Component<
 
 function RootLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const activeKey =
-    NAV_ITEMS.find((item) => pathname.startsWith(`/${item.key}`))?.key ??
-    NAV_ITEMS[0].key;
+  const activeKey = getActiveNavKey(pathname);
 
   const navItems = NAV_ITEMS.map((item) => ({
     ...item,

@@ -579,3 +579,39 @@ export const NAV_ITEMS: SideNavItem[] = [
     ],
   },
 ];
+
+interface NavNode {
+  href?: string;
+  children?: NavNode[];
+}
+
+/** The item's own href and those of everything nested under it. */
+function getHrefs(item: NavNode): string[] {
+  return [
+    ...(item.href ? [item.href] : []),
+    ...(item.children ?? []).flatMap(getHrefs),
+  ];
+}
+
+const firstSegment = (path: string) => path.split('/')[1] ?? '';
+
+/**
+ * Key of the top-level section a page belongs to, which decides the sub
+ * navigation shown in the sidebar. Matched on hrefs rather than keys, as
+ * keys don't always match the URL (e.g. Migration Guides lives under
+ * `/migration`). Falls back to the first section.
+ */
+export function getActiveNavKey(pathname: string): string {
+  const exact = NAV_ITEMS.find((item) =>
+    getHrefs(item as NavNode).includes(pathname),
+  );
+  if (exact) return exact.key;
+
+  const segment = firstSegment(pathname);
+  const bySection =
+    segment &&
+    NAV_ITEMS.find((item) =>
+      getHrefs(item as NavNode).some((href) => firstSegment(href) === segment),
+    );
+  return bySection ? bySection.key : NAV_ITEMS[0].key;
+}

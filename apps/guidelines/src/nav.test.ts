@@ -1,4 +1,4 @@
-import { NAV_ITEMS } from './nav';
+import { NAV_ITEMS, getActiveNavKey } from './nav';
 
 describe('NAV_ITEMS', () => {
   it('is a non-empty array', () => {
@@ -69,5 +69,28 @@ describe('NAV_ITEMS', () => {
       });
     };
     checkHrefs(NAV_ITEMS);
+  });
+});
+
+describe('getActiveNavKey', () => {
+  it.each([
+    ['/', 'get-started'],
+    ['/get-started/faq', 'get-started'],
+    ['/components/button', 'components'],
+    ['/migration/from-v5-to-v6', 'resources-migration-guides'],
+    ['/migration/migration-from-v4-to-v5', 'resources-migration-guides'],
+    ['/contact', 'contact'],
+  ])('maps %s to %s', (pathname, key) => {
+    expect(getActiveNavKey(pathname)).toBe(key);
+  });
+
+  it('uses the section of pages missing from the nav', () => {
+    expect(getActiveNavKey('/migration/some-new-guide')).toBe(
+      'resources-migration-guides',
+    );
+  });
+
+  it('falls back to the first section for unknown pages', () => {
+    expect(getActiveNavKey('/nowhere')).toBe(NAV_ITEMS[0].key);
   });
 });
