@@ -68,7 +68,7 @@ export function CopyPageButton({ page }: { page: string }) {
       onActivated={() => void copy()}
       activator={
         <IressButton mode="quaternary" icon="content_copy">
-          Copy page
+          Copy content for AI
         </IressButton>
       }
     >

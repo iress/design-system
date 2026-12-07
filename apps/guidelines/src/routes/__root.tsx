@@ -1,5 +1,6 @@
 import {
   createRootRoute,
+  Link,
   Outlet,
   useRouterState,
 } from '@tanstack/react-router';
@@ -14,6 +15,7 @@ import {
   IressSkipLink,
   IressAlert,
   IressTooltip,
+  IressPill,
 } from '@iress-oss/ids-components';
 import { Search } from '../components/Search';
 import { NAV_ITEMS, getActiveNavKey } from '../nav';
@@ -89,6 +91,13 @@ function RootLayout() {
               alt="Iress Design System"
               maxWidth={125}
             />
+            <Link
+              to="/$"
+              params={{ _splat: 'get-started/versions' }}
+              aria-label={`Version ${__IDS_VERSION__}, see all versions`}
+            >
+              <IressPill mode="10">v{__IDS_VERSION__}</IressPill>
+            </Link>
             <IressText element="h2" srOnly>
               Guidelines
             </IressText>

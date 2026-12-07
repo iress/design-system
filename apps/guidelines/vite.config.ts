@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import { resolve } from 'node:path';
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { rehypeStorybookBranch } from './src/rehypeStorybookBranch';
 import { rehypeTabSections } from './src/rehypeTabSections';
 import { rehypePageHeading } from './src/rehypePageHeading';
@@ -38,6 +39,13 @@ export function toStorybookBranch(branch: string) {
 const buildBranch = process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch();
 const storybookBranch = toStorybookBranch(buildBranch);
 
+const idsVersion: string = JSON.parse(
+  readFileSync(
+    resolve(__dirname, '../../packages/components/package.json'),
+    'utf-8',
+  ),
+).version;
+
 export default defineConfig({
   plugins: [
     tanstackRouter(),
@@ -61,6 +69,7 @@ export default defineConfig({
   base: '/design-system/',
   define: {
     __STORYBOOK_BRANCH__: JSON.stringify(storybookBranch),
+    __IDS_VERSION__: JSON.stringify(idsVersion),
   },
   resolve: {
     alias: {

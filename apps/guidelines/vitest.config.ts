@@ -9,6 +9,7 @@ export default defineConfig({
   ],
   define: {
     __STORYBOOK_BRANCH__: JSON.stringify('main'),
+    __IDS_VERSION__: JSON.stringify('6.0.0'),
   },
   resolve: {
     alias: {

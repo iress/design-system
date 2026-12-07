@@ -25,7 +25,11 @@ export function ContentWithToc({
       <IressCol className="content-with-toc__content" pt={pt}>
         {children}
       </IressCol>
-      <IressCol className="content-with-toc__toc" hideBelow="xl" pt={pt}>
+      <IressCol
+        className="content-with-toc__toc"
+        hideBelow="xl"
+        pt={offset ? 'spacing.4' : 'spacing.6'}
+      >
         <aside className="content-with-toc__toc-inner">
           <TableOfContents levels={levels} />
         </aside>

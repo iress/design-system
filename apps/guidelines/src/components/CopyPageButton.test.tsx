@@ -32,7 +32,9 @@ describe('CopyPageButton', () => {
     render(<CopyPageButton page="components/button" />);
 
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Copy page/ }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Copy content for AI' }),
+      );
     });
 
     expect(fetch).toHaveBeenCalledWith(BUTTON_URL);
@@ -48,7 +50,9 @@ describe('CopyPageButton', () => {
   it('copies again from the menu', async () => {
     render(<CopyPageButton page="components/button" />);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Copy page' }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Copy content for AI' }),
+      );
     });
     writeText.mockClear();
 
@@ -62,7 +66,9 @@ describe('CopyPageButton', () => {
   it('goes back to Copy page after a few seconds', async () => {
     render(<CopyPageButton page="components/button" />);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Copy page' }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Copy content for AI' }),
+      );
     });
     await screen.findByRole('menuitem', { name: /Copied!/ });
 
@@ -82,7 +88,9 @@ describe('CopyPageButton', () => {
     render(<CopyPageButton page="components/button" />);
 
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Copy page/ }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Copy content for AI' }),
+      );
     });
 
     expect(writeText).not.toHaveBeenCalled();

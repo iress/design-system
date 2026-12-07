@@ -9,3 +9,6 @@ declare module 'virtual:ai-pages' {
   };
   export default aiPages;
 }
+
+/** Version of @iress-oss/ids-components the site documents */
+declare const __IDS_VERSION__: string;
