@@ -28,6 +28,29 @@ export function getMarkdownUrl(page: string): string | undefined {
 }
 
 /**
+ * Writes text that is still being fetched to the clipboard.
+ *
+ * Safari only allows clipboard writes during the click that asked for them,
+ * and the click is over once a fetch resolves, so `writeText` after `await
+ * fetch` fails there. Handing `ClipboardItem` a promise starts the write
+ * during the click and lets the text arrive later. Browsers without
+ * `ClipboardItem` fall back to `writeText`.
+ */
+export async function writeToClipboard(text: Promise<string>) {
+  if (typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        'text/plain': text.then(
+          (value) => new Blob([value], { type: 'text/plain' }),
+        ),
+      }),
+    ]);
+    return;
+  }
+  await navigator.clipboard.writeText(await text);
+}
+
+/**
  * Copies the markdown version of a guidelines page (the same file the npm
  * packages ship in `.ai/`) so it can be pasted into an AI tool. Opening the
  * menu copies the page, and its first item changes to "Copied!". People can
@@ -51,9 +74,11 @@ export function CopyPageButton({ page }: { page: string }) {
     clearTimeout(timer.current);
     setState('copying');
     try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`${response.status}`);
-      await navigator.clipboard.writeText(await response.text());
+      const text = fetch(url).then(async (response) => {
+        if (!response.ok) throw new Error(`${response.status}`);
+        return response.text();
+      });
+      await writeToClipboard(text);
       finish('copied');
     } catch {
       finish('failed');

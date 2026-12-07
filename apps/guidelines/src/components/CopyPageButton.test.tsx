@@ -99,6 +99,39 @@ describe('CopyPageButton', () => {
     ).toBeInTheDocument();
   });
 
+  it('starts the clipboard write during the click, before the page has loaded (Safari)', async () => {
+    const write = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText, write } });
+    class FakeClipboardItem {
+      constructor(public items: Record<string, Promise<Blob>>) {}
+    }
+    vi.stubGlobal('ClipboardItem', FakeClipboardItem);
+    let respond!: (value: Response) => void;
+    vi.mocked(fetch).mockReturnValue(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    render(<CopyPageButton page="components/button" />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Copy content for AI' }),
+    );
+
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(writeText).not.toHaveBeenCalled();
+
+    await act(async () => {
+      respond({ ok: true, text: async () => '# Button' } as Response);
+    });
+    const [[item]] = write.mock.calls as [[FakeClipboardItem[]]];
+    const blob = await item[0].items['text/plain'];
+    expect(await blob.text()).toBe('# Button');
+    expect(
+      await screen.findByRole('menuitem', { name: /Copied!/ }),
+    ).toBeInTheDocument();
+  });
+
   it('renders nothing for pages without a markdown version', () => {
     const { container } = render(<CopyPageButton page="contact" />);
 
