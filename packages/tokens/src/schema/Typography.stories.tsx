@@ -2,7 +2,6 @@ import { type Meta, type StoryObj } from '@storybook/react-vite';
 import typography from './typography';
 import {
   IressCol,
-  IressDivider,
   IressInline,
   IressRow,
   IressStack,
@@ -186,7 +185,7 @@ export const Headings: Story = {
 
           return (
             <IressRow gutter="xl" key={tokenName}>
-              <IressCol span={{ lg: 8 }}>
+              <IressCol span={{ xs: 12, sm: 8 }}>
                 <IressText
                   textStyle={tokenName as never}
                   mb="sm"
@@ -194,7 +193,6 @@ export const Headings: Story = {
                 >
                   {name}
                 </IressText>
-                <IressText element="strong">{name}</IressText>
                 <Markdown>{token.$description}</Markdown>
               </IressCol>
               <IressCol pt="sm">
@@ -248,7 +246,7 @@ export const Body: Story = {
       <IressStack gap="xl" p="xs">
         {body.map(({ name, token, tokenName }) => (
           <IressRow gutter="xl" key={tokenName} verticalAlign="stretch">
-            <IressCol span={{ lg: 4 }}>
+            <IressCol span={{ xs: 12, sm: 4 }}>
               <IressText
                 textStyle={tokenName as never}
                 mb="sm"
@@ -278,9 +276,6 @@ export const Body: Story = {
               <Markdown>{token.$description}</Markdown>
               <TokenTag>{tokenName}</TokenTag>
             </IressCol>
-            <IressCol span={{ lg: 1 }}>
-              <IressDivider vertical stretch />
-            </IressCol>
             <IressCol>
               <IressRow gutter="md">
                 {bodyVariants.map((variant) => {
@@ -296,7 +291,7 @@ export const Body: Story = {
                   );
 
                   return (
-                    <IressCol key={variant} span={{ lg: 6 }}>
+                    <IressCol key={variant} span={{ xs: 12, sm: 6 }}>
                       <IressStack gap="sm">
                         <IressText style={{ font: variantCssVar }}>
                           {variant}
@@ -352,7 +347,7 @@ export const Code: Story = {
     children: (
       <IressStack gap="xl" p="xs">
         <IressRow gutter="xl">
-          <IressCol span={{ lg: 4 }}>
+          <IressCol span={{ xs: 12, sm: 4 }}>
             <IressText
               textStyle="typography.code"
               mb="sm"

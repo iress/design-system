@@ -216,7 +216,7 @@ function FigmaIcon() {
 
 function FigmaLink(props: IressButtonProps) {
   return (
-    <IressButton {...props} mode="tertiary" prepend={<FigmaIcon />}>
+    <IressButton mb="md" {...props} mode="tertiary" prepend={<FigmaIcon />}>
       View in Figma
     </IressButton>
   );
