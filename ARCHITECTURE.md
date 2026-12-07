@@ -37,27 +37,27 @@ flowchart TD
 
 ## Package Dependency Graph
 
-| Package | Depends on | Consumers |
-|---------|-----------|-----------|
-| `@iress-oss/ids-tokens` | — | theme-preset, components, translate pipeline |
-| `@iress-oss/ids-theme-preset` | tokens | components (Panda CSS preset) |
-| `@iress-oss/ids-components` | tokens, theme-preset | product applications, guidelines site |
-| `@iress-oss/ids-storybook-config` | components | all Storybook addons, component stories |
+| Package                           | Depends on           | Consumers                                    |
+| --------------------------------- | -------------------- | -------------------------------------------- |
+| `@iress-oss/ids-tokens`           | —                    | theme-preset, components, translate pipeline |
+| `@iress-oss/ids-theme-preset`     | tokens               | components (Panda CSS preset)                |
+| `@iress-oss/ids-components`       | tokens, theme-preset | product applications, guidelines site        |
+| `@iress-oss/ids-storybook-config` | components           | all Storybook addons, component stories      |
 
 ## Technology Stack
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| Components | React 19 + TypeScript | UI library |
-| Styling | Panda CSS + design tokens | Zero-runtime CSS-in-JS via theme preset |
-| Build | Vite | Library bundling (components, tokens, theme-preset) |
-| Testing | Vitest + Testing Library | Unit/integration tests |
-| Storybook | Storybook 9 + Chromatic | Component development, visual regression |
-| Documentation | MDX + TanStack Router | Guidelines site (SPA on GitHub Pages) |
-| Search | Pagefind | Client-side full-text search on guidelines site |
-| CI/CD | GitHub Actions | Lint, test, typecheck, size, deploy |
-| Package Manager | Yarn 4 (Berry) + Corepack | Monorepo workspace management |
-| Linting | ESLint 10 (flat config) + Prettier | Code quality enforcement |
+| Layer           | Technology                         | Purpose                                             |
+| --------------- | ---------------------------------- | --------------------------------------------------- |
+| Components      | React 19 + TypeScript              | UI library                                          |
+| Styling         | Panda CSS + design tokens          | Zero-runtime CSS-in-JS via theme preset             |
+| Build           | Vite                               | Library bundling (components, tokens, theme-preset) |
+| Testing         | Vitest + Testing Library           | Unit/integration tests                              |
+| Storybook       | Storybook 9 + Chromatic            | Component development, visual regression            |
+| Documentation   | MDX + TanStack Router              | Guidelines site (SPA on GitHub Pages)               |
+| Search          | Pagefind                           | Client-side full-text search on guidelines site     |
+| CI/CD           | GitHub Actions                     | Lint, test, typecheck, size, deploy                 |
+| Package Manager | Yarn 4 (Berry) + Corepack          | Monorepo workspace management                       |
+| Linting         | ESLint 10 (flat config) + Prettier | Code quality enforcement                            |
 
 ## Build Pipeline
 
@@ -93,7 +93,6 @@ flowchart TD
         C["--components"]
         S["--skills"]
         L["--llms-txt"]
-        F["--full-reference"]
     end
 
     subgraph Outputs["Generated Artifacts (.ai/)"]
@@ -101,12 +100,11 @@ flowchart TD
         TokenRef["packages/tokens/.ai/<br/>tokens-reference.md"]
         SkillsDocs["packages/components/.ai/skills/*.md"]
         LlmsFile["packages/*/llms.txt"]
-        FullRefFile[".ai/IDS-FULL-REFERENCE.md"]
     end
 
     subgraph Consumers["Consumers"]
         NPM["npm package<br/>(@iress-oss/ids-components)"]
-        Gem["Iris Gemini Gem"]
+        Iris["Iris (Glean agent,<br/>Copilot Space)"]
         GHPages["Guidelines Site<br/>(GitHub Pages)"]
         Storybook["Storybook<br/>(Chromatic)"]
     end
@@ -121,12 +119,12 @@ flowchart TD
     C --> CompDocs
     S --> SkillsDocs
     CompDocs --> L --> LlmsFile
-    CompDocs --> F --> FullRefFile
 
     CompDocs --> NPM
     TokenRef --> NPM
     LlmsFile --> NPM
-    FullRefFile --> Gem
+    CompDocs --> GHPages
+    GHPages --> Iris
     MDX --> GHPages
     Stories --> Storybook
 ```
@@ -169,7 +167,6 @@ flowchart LR
         C["--components"]
         S["--skills"]
         L["--llms-txt"]
-        F["--full-reference"]
     end
 
     subgraph Helpers["scripts/translate/helpers/"]
@@ -221,11 +218,11 @@ The `docs-check` job rebuilds the guidelines site and fails if `docs/` is stale 
 
 Stories follow three strict patterns to ensure the translate pipeline can extract clean, standalone code examples for AI documentation. This was a deliberate design decision — stories are both interactive Storybook demos AND the source material for shipped `.ai/` docs.
 
-| Pattern | When to use | How it works |
-|---------|-------------|--------------|
-| **P1: Args-only** | Simple prop demos | Story has `args: { ... }` with literal values. Pipeline reads args and renders `<IressComponent prop="value" />` |
-| **P2: Mock + withSource** | Complex examples, multi-component | A `mocks/` file has the full example. Story imports it with `?raw` and uses `withSource()`. Pipeline reads the raw file directly. |
-| **P3: Inline render** | Interactive demos needing state/logic | Story has `render: (args) => <JSX />`. Pipeline extracts the render body and inlines args. |
+| Pattern                   | When to use                           | How it works                                                                                                                      |
+| ------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **P1: Args-only**         | Simple prop demos                     | Story has `args: { ... }` with literal values. Pipeline reads args and renders `<IressComponent prop="value" />`                  |
+| **P2: Mock + withSource** | Complex examples, multi-component     | A `mocks/` file has the full example. Story imports it with `?raw` and uses `withSource()`. Pipeline reads the raw file directly. |
+| **P3: Inline render**     | Interactive demos needing state/logic | Story has `render: (args) => <JSX />`. Pipeline extracts the render body and inlines args.                                        |
 
 **Why this matters:** Without these patterns, the pipeline would need to execute Storybook at build time to get rendered output. Instead, stories are statically analysable — the pipeline reads source files, not runtime output. This makes `yarn translate` fast (~5s for 98 docs) and deterministic.
 
@@ -239,15 +236,15 @@ Stories follow three strict patterns to ensure the translate pipeline can extrac
 
 ## Key Design Decisions
 
-| Decision | Rationale |
-|----------|-----------|
-| Panda CSS (zero-runtime) | No CSS-in-JS overhead at runtime; tokens compile to CSS variables |
-| Guidelines MDX is source of truth | Single place to edit documentation; `.ai/` is derived |
-| Stories use P1/P2/P3 patterns | Enables automated code extraction without runtime evaluation |
-| Props via react-docgen-typescript | Reads TypeScript interfaces directly; `.d.ts` fallback for complex patterns |
-| Plugins for story overrides | Generates from source data (constants, configs) — prevents drift |
-| `componentStoryMeta()` helper | Standardises testMeta, description, stylingProps without hiding Storybook patterns |
-| ESLint enforces quality | Catches missing meta, arg spreads, unprefixed types at authoring time |
-| Component prefix (`Iress*`) | Avoids collisions with HTML elements and third-party libraries |
-| Committed `.ai/` folder | Ships in npm package; AI tools can read docs without build step |
-| `llms.txt` in package root | Standard discovery mechanism for AI agents to find component docs |
+| Decision                          | Rationale                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| Panda CSS (zero-runtime)          | No CSS-in-JS overhead at runtime; tokens compile to CSS variables                  |
+| Guidelines MDX is source of truth | Single place to edit documentation; `.ai/` is derived                              |
+| Stories use P1/P2/P3 patterns     | Enables automated code extraction without runtime evaluation                       |
+| Props via react-docgen-typescript | Reads TypeScript interfaces directly; `.d.ts` fallback for complex patterns        |
+| Plugins for story overrides       | Generates from source data (constants, configs) — prevents drift                   |
+| `componentStoryMeta()` helper     | Standardises testMeta, description, stylingProps without hiding Storybook patterns |
+| ESLint enforces quality           | Catches missing meta, arg spreads, unprefixed types at authoring time              |
+| Component prefix (`Iress*`)       | Avoids collisions with HTML elements and third-party libraries                     |
+| Committed `.ai/` folder           | Ships in npm package; AI tools can read docs without build step                    |
+| `llms.txt` in package root        | Standard discovery mechanism for AI agents to find component docs                  |

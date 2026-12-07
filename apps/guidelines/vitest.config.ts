@@ -1,8 +1,12 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vitest/config';
 import { resolve } from 'path';
+import { aiFilesPlugin } from './src/aiFiles';
 
 export default defineConfig({
+  plugins: [
+    aiFilesPlugin({ repoRoot: resolve(__dirname, '../..'), branch: 'main' }),
+  ],
   define: {
     __STORYBOOK_BRANCH__: JSON.stringify('main'),
   },

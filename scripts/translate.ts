@@ -11,14 +11,12 @@
  *   tsx scripts/translate.ts --tokens         # Token reference
  *   tsx scripts/translate.ts --skills         # Skills
  *   tsx scripts/translate.ts --llms-txt       # llms.txt
- *   tsx scripts/translate.ts --full-reference # IDS-FULL-REFERENCE.md
  */
 
 import { translateComponents } from './translate/components';
 import { translateTokens } from './translate/tokens';
 import { translateSkills } from './translate/skills';
 import { generateLlmsTxt } from './translate/llms-txt';
-import { generateFullReference } from './translate/full-reference';
 
 const args = process.argv.slice(2);
 
@@ -28,7 +26,6 @@ const commands: Record<string, () => Promise<void>> = {
   '--tokens': translateTokens,
   '--skills': translateSkills,
   '--llms-txt': generateLlmsTxt,
-  '--full-reference': generateFullReference,
 };
 
 async function main() {
@@ -36,10 +33,13 @@ async function main() {
 
   const selected = args.length
     ? args.filter((a) => a in commands)
-    : ['--tokens', '--components', '--skills', '--llms-txt', '--full-reference'];
+    : ['--tokens', '--components', '--skills', '--llms-txt'];
 
   if (selected.length === 0) {
-    console.error('Unknown command. Available:', Object.keys(commands).join(', '));
+    console.error(
+      'Unknown command. Available:',
+      Object.keys(commands).join(', '),
+    );
     process.exit(1);
   }
 

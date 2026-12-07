@@ -5,7 +5,15 @@
  * from guidelines MDX + component meta + testMeta.
  */
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync, unlinkSync } from 'fs';
+import {
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+  statSync,
+  unlinkSync,
+} from 'fs';
 import { join, basename, relative } from 'path';
 import { stripMdx } from './helpers/strip-mdx';
 import { resolveStoryEmbeds } from './helpers/resolve-stories';
@@ -58,7 +66,14 @@ function getGuidelineFiles(type: string): string[] {
     .map((f) => join(dir, f));
 }
 
-function renderTestMetaFromArray(testMeta: Array<{ part: string; description: string; query?: unknown; testId: string }>): string {
+function renderTestMetaFromArray(
+  testMeta: Array<{
+    part: string;
+    description: string;
+    query?: unknown;
+    testId: string;
+  }>,
+): string {
   if (!testMeta?.length) return '';
 
   const rows = testMeta.map((entry) => {
@@ -69,9 +84,14 @@ function renderTestMetaFromArray(testMeta: Array<{ part: string; description: st
         const html = renderToStaticMarkup(entry.query as React.ReactElement);
         // Strip HTML tags, keep backtick-wrapped code, decode entities
         query = html
-          .replace(/<code>/g, '`').replace(/<\/code>/g, '`').replace(/<[^>]+>/g, '')
-          .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
-          .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+          .replace(/<code>/g, '`')
+          .replace(/<\/code>/g, '`')
+          .replace(/<[^>]+>/g, '')
+          .replace(/&#x27;/g, "'")
+          .replace(/&quot;/g, '"')
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>');
       } catch {
         const str = String(entry.query);
         if (str && str !== '[object Object]') query = str;
@@ -88,7 +108,25 @@ function renderTestMetaFromArray(testMeta: Array<{ part: string; description: st
 }
 
 function slugToName(slug: string): string {
-  return slug.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+  return slug
+    .split('-')
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .join('');
+}
+
+/**
+ * Read a string property from an MDX `export const meta = { ... }` block.
+ * Handles single- or double-quoted values with escaped quotes, e.g.
+ * `description: 'Accessibility is everyone\'s responsibility.'`.
+ */
+export function readMetaString(
+  source: string,
+  key: string,
+): string | undefined {
+  const match = source.match(
+    new RegExp(`\\b${key}:\\s*(['"])((?:\\\\.|(?!\\1)[^\\\\])*)\\1`),
+  );
+  return match?.[2].replace(/\\(.)/g, '$1');
 }
 
 function findMeta(name: string, type: string): string | null {
@@ -96,8 +134,16 @@ function findMeta(name: string, type: string): string | null {
   return existsSync(path) ? path : null;
 }
 
-
-async function buildDoc(file: string, type: string): Promise<{ slug: string; markdown: string; description: string; importStatement: string; name?: string } | null> {
+async function buildDoc(
+  file: string,
+  type: string,
+): Promise<{
+  slug: string;
+  markdown: string;
+  description: string;
+  importStatement: string;
+  name?: string;
+} | null> {
   const slug = basename(file, '.mdx');
   const name = slugToName(slug);
   const isComponent = type === 'components' || type === 'patterns';
@@ -119,15 +165,25 @@ async function buildDoc(file: string, type: string): Promise<{ slug: string; mar
   let importStatement = '';
   let testMetaTable = '';
   let subComponents: string[] = [];
-  let additionalProps: Array<{ name: string; type: string; required?: boolean; default?: string; description: string; condition?: string }> = [];
+  let additionalProps: Array<{
+    name: string;
+    type: string;
+    required?: boolean;
+    default?: string;
+    description: string;
+    condition?: string;
+  }> = [];
   const metaLinks: string[] = [];
 
   // Extract description from MDX meta for non-component types
+  let title: string | undefined;
   if (!isComponent) {
-    const metaMatch = source.match(/export\s+const\s+meta\s*=\s*\{([^}]*)\}/s);
+    const metaMatch = source.match(
+      /export\s+const\s+meta\s*=\s*\{(.*?)\n\};?/s,
+    );
     if (metaMatch) {
-      const descMatch = metaMatch[1].match(/description:\s*['"]([^'"]+)['"]/);
-      if (descMatch) description = descMatch[1];
+      description = readMetaString(metaMatch[1], 'description') ?? '';
+      title = readMetaString(metaMatch[1], 'title');
     }
   }
 
@@ -146,9 +202,12 @@ async function buildDoc(file: string, type: string): Promise<{ slug: string; mar
 
         if (meta.storybook) metaLinks.push(`- [Storybook](${meta.storybook})`);
         if (meta.figma) metaLinks.push(`- [Figma](${meta.figma})`);
-        if (meta.github?.source) metaLinks.push(`- [Source](${meta.github.source})`);
-        if (meta.github?.reportIssue) metaLinks.push(`- [Report issue](${meta.github.reportIssue})`);
-        if (meta.github?.requestFeature) metaLinks.push(`- [Request feature](${meta.github.requestFeature})`);
+        if (meta.github?.source)
+          metaLinks.push(`- [Source](${meta.github.source})`);
+        if (meta.github?.reportIssue)
+          metaLinks.push(`- [Report issue](${meta.github.reportIssue})`);
+        if (meta.github?.requestFeature)
+          metaLinks.push(`- [Request feature](${meta.github.requestFeature})`);
       }
 
       // testMeta is a named export, not on default
@@ -182,7 +241,10 @@ async function buildDoc(file: string, type: string): Promise<{ slug: string; mar
     }
 
     // Props table (from .d.ts)
-    const props = extractProps(`Iress${name}`, type as 'components' | 'patterns');
+    const props = extractProps(
+      `Iress${name}`,
+      type as 'components' | 'patterns',
+    );
     if (props || additionalProps.length > 0) {
       const allProps = [
         ...(props ?? []),
@@ -197,13 +259,18 @@ async function buildDoc(file: string, type: string): Promise<{ slug: string; mar
       sections.push('## Props\n');
       sections.push('> Required props are **bold**.\n');
       sections.push(renderPropsTable(allProps, `Iress${name}`, type) + '\n');
-      sections.push('Also accepts all [styling props](../styling-props/overview.md) ([type definition](../../dist/interfaces.d.ts), [token values](../tokens/tokens-reference.md)).\n');
+      sections.push(
+        'Also accepts all [styling props](../styling-props/overview.md) ([type definition](../../dist/interfaces.d.ts), [token values](../tokens/tokens-reference.md)).\n',
+      );
     }
 
     // Sub-component props (declared in meta.subComponents)
     if (subComponents.length > 0) {
       for (const subName of subComponents) {
-        const subProps = extractProps(subName, type as 'components' | 'patterns');
+        const subProps = extractProps(
+          subName,
+          type as 'components' | 'patterns',
+        );
         if (subProps) {
           sections.push(`### ${subName} Props\n`);
           sections.push(renderPropsTable(subProps, subName, type) + '\n');
@@ -242,7 +309,13 @@ async function buildDoc(file: string, type: string): Promise<{ slug: string; mar
     }
   }
 
-  return { slug, markdown: sections.join('\n'), description, importStatement, name: isComponent && slug !== 'overview' ? `Iress${name}` : undefined };
+  return {
+    slug,
+    markdown: sections.join('\n'),
+    description,
+    importStatement,
+    name: isComponent && slug !== 'overview' ? `Iress${name}` : title,
+  };
 }
 
 interface RecipeEntry {
@@ -250,7 +323,11 @@ interface RecipeEntry {
   code: string;
 }
 
-function getUnreferencedRecipes(componentName: string, type: string, resolvedProse: string): RecipeEntry[] {
+function getUnreferencedRecipes(
+  componentName: string,
+  type: string,
+  resolvedProse: string,
+): RecipeEntry[] {
   const COMPONENTS_SRC_DIR = join(ROOT, 'packages/components/src');
   const dirName = componentName;
 
@@ -258,7 +335,9 @@ function getUnreferencedRecipes(componentName: string, type: string, resolvedPro
   const storiesDir = join(COMPONENTS_SRC_DIR, type, dirName);
   if (!existsSync(storiesDir)) return [];
 
-  const storiesFile = readdirSync(storiesDir).find((f) => f.endsWith('.stories.tsx'));
+  const storiesFile = readdirSync(storiesDir).find((f) =>
+    f.endsWith('.stories.tsx'),
+  );
   if (!storiesFile) return [];
 
   const storiesPath = join(storiesDir, storiesFile);
@@ -274,20 +353,37 @@ function getUnreferencedRecipes(componentName: string, type: string, resolvedPro
     const storyBody = match[2];
 
     // Only process recipe-tagged stories
-    if (!storyBody.includes("tags: ['recipe']") && !storyBody.includes("tags: ['recipe'")) continue;
+    if (
+      !storyBody.includes("tags: ['recipe']") &&
+      !storyBody.includes("tags: ['recipe'")
+    )
+      continue;
 
     // Convert export name to kebab slug to check if it was already referenced
-    const slug = storyName.replace(/([A-Z])/g, (_, c, i) => (i > 0 ? '-' : '') + c.toLowerCase());
-    const spacedName = storyName.replace(/([A-Z])/g, ' $1').trim().toLowerCase();
+    const slug = storyName.replace(
+      /([A-Z])/g,
+      (_, c, i) => (i > 0 ? '-' : '') + c.toLowerCase(),
+    );
+    const spacedName = storyName
+      .replace(/([A-Z])/g, ' $1')
+      .trim()
+      .toLowerCase();
     const proseLC = resolvedProse.toLowerCase();
-    if (proseLC.includes(slug) || proseLC.includes(storyName.toLowerCase()) || proseLC.includes(spacedName)) continue;
+    if (
+      proseLC.includes(slug) ||
+      proseLC.includes(storyName.toLowerCase()) ||
+      proseLC.includes(spacedName)
+    )
+      continue;
 
     // Only extract P2 stories (withSource)
     const sourceVarMatch = storyBody.match(/withSource\((\w+Source)/);
     if (!sourceVarMatch) continue;
 
     const sourceVar = sourceVarMatch[1];
-    const rawImportRegex = new RegExp(`import\\s+${sourceVar}\\s+from\\s+['"]([^'"]+)\\?raw['"]`);
+    const rawImportRegex = new RegExp(
+      `import\\s+${sourceVar}\\s+from\\s+['"]([^'"]+)\\?raw['"]`,
+    );
     const rawImportMatch = source.match(rawImportRegex);
     if (!rawImportMatch) continue;
 
@@ -312,8 +408,8 @@ export async function translateComponents() {
 
   // Scan all directories in apps/guidelines/content/
   const contentDir = join(ROOT, 'apps/guidelines/content');
-  const contentTypes = readdirSync(contentDir).filter(
-    (d) => statSync(join(contentDir, d)).isDirectory(),
+  const contentTypes = readdirSync(contentDir).filter((d) =>
+    statSync(join(contentDir, d)).isDirectory(),
   );
 
   // Clean stale .md files before regenerating (prevents orphaned manually-committed files)
@@ -344,7 +440,9 @@ export async function translateComponents() {
       // Warn if unresolved <StoryEmbed> tags remain in output
       if (formatted.includes('<StoryEmbed')) {
         const count = (formatted.match(/<StoryEmbed/g) || []).length;
-        console.warn(`  ⚠ ${type}/${doc.slug}.md has ${count} unresolved <StoryEmbed> tag(s)`);
+        console.warn(
+          `  ⚠ ${type}/${doc.slug}.md has ${count} unresolved <StoryEmbed> tag(s)`,
+        );
       }
 
       writeFileSync(join(outDir, `${doc.slug}.md`), formatted);
@@ -364,12 +462,16 @@ export async function translateComponents() {
   const tokensOutDir = join(OUTPUT_DIR, 'tokens');
   mkdirSync(tokensOutDir, { recursive: true });
   if (existsSync(tokensRef)) {
-    writeFileSync(join(tokensOutDir, 'tokens-reference.md'), readFileSync(tokensRef, 'utf-8'));
+    writeFileSync(
+      join(tokensOutDir, 'tokens-reference.md'),
+      readFileSync(tokensRef, 'utf-8'),
+    );
     index.push({
       slug: 'tokens-reference',
       type: 'tokens',
       name: 'Token Reference',
-      description: 'Complete enumeration of all IDS design tokens with values, descriptions, and accessibility pairings.',
+      description:
+        'Complete enumeration of all IDS design tokens with values, descriptions, and accessibility pairings.',
       path: 'tokens/tokens-reference.md',
     });
   }
@@ -378,23 +480,35 @@ export async function translateComponents() {
   // Exclude tokens-reference.md since it already lives at packages/tokens/.ai/tokens-reference.md
   const tokensPackageAiDir = join(ROOT, 'packages/tokens/.ai/tokens');
   mkdirSync(tokensPackageAiDir, { recursive: true });
-  for (const file of readdirSync(tokensOutDir).filter((f) => f.endsWith('.md') && f !== 'tokens-reference.md')) {
-    const content = readFileSync(join(tokensOutDir, file), 'utf-8')
-      .replaceAll('](./tokens-reference.md)', '](../tokens-reference.md)');
+  for (const file of readdirSync(tokensOutDir).filter(
+    (f) => f.endsWith('.md') && f !== 'tokens-reference.md',
+  )) {
+    const content = readFileSync(join(tokensOutDir, file), 'utf-8').replaceAll(
+      '](./tokens-reference.md)',
+      '](../tokens-reference.md)',
+    );
     writeFileSync(join(tokensPackageAiDir, file), content);
   }
 
   // Generate packages/tokens/.ai/index.json
   const tokensAiRoot = join(ROOT, 'packages/tokens/.ai');
-  const tokensDocs: { slug: string; name: string; description: string; path: string }[] = [
+  const tokensDocs: {
+    slug: string;
+    name: string;
+    description: string;
+    path: string;
+  }[] = [
     {
       slug: 'tokens-reference',
       name: 'Token Reference',
-      description: 'Complete enumeration of all design tokens with values, descriptions, and accessibility pairings.',
+      description:
+        'Complete enumeration of all design tokens with values, descriptions, and accessibility pairings.',
       path: 'tokens-reference.md',
     },
   ];
-  for (const file of readdirSync(tokensPackageAiDir).filter((f) => f.endsWith('.md'))) {
+  for (const file of readdirSync(tokensPackageAiDir).filter((f) =>
+    f.endsWith('.md'),
+  )) {
     const slug = file.replace('.md', '');
     if (slug === 'tokens-reference') continue; // already added above
     // Get description from MDX meta
@@ -402,35 +516,53 @@ export async function translateComponents() {
     let desc = '';
     if (existsSync(mdxPath)) {
       const mdxContent = readFileSync(mdxPath, 'utf-8');
-      const descMatch = mdxContent.match(/description:\s*['"]([^'"]+)['"]/);
-      if (descMatch) desc = descMatch[1];
+      desc = readMetaString(mdxContent, 'description') ?? '';
     }
-    tokensDocs.push({ slug, name: slug.charAt(0).toUpperCase() + slug.slice(1), description: desc, path: `tokens/${file}` });
+    tokensDocs.push({
+      slug,
+      name: slug.charAt(0).toUpperCase() + slug.slice(1),
+      description: desc,
+      path: `tokens/${file}`,
+    });
   }
   const tokensSkills: { name: string; path: string }[] = [];
   const tokensSkillsDir = join(tokensAiRoot, 'skills');
   if (existsSync(tokensSkillsDir)) {
-    for (const file of readdirSync(tokensSkillsDir).filter((f) => f.endsWith('.md'))) {
-      tokensSkills.push({ name: file.replace('.md', ''), path: `skills/${file}` });
+    for (const file of readdirSync(tokensSkillsDir).filter((f) =>
+      f.endsWith('.md'),
+    )) {
+      tokensSkills.push({
+        name: file.replace('.md', ''),
+        path: `skills/${file}`,
+      });
     }
   }
   const tokensIndex = {
     package: '@iress-oss/ids-tokens',
-    description: 'Design tokens for the Iress Design System — colours, spacing, radius, and typography as CSS custom properties and typed JavaScript objects.',
+    description:
+      'Design tokens for the Iress Design System — colours, spacing, radius, and typography as CSS custom properties and typed JavaScript objects.',
     docs: tokensDocs,
     skills: tokensSkills,
     sources: {
       css: { importPath: '@iress-oss/ids-tokens/build/css-vars.css' },
       cssVars: { importPath: '@iress-oss/ids-tokens', exportName: 'cssVars' },
-      designTokens: { importPath: '@iress-oss/ids-tokens', exportName: 'designTokens' },
+      designTokens: {
+        importPath: '@iress-oss/ids-tokens',
+        exportName: 'designTokens',
+      },
     },
   };
-  writeFileSync(join(tokensAiRoot, 'index.json'), JSON.stringify(tokensIndex, null, 2) + '\n');
+  writeFileSync(
+    join(tokensAiRoot, 'index.json'),
+    JSON.stringify(tokensIndex, null, 2) + '\n',
+  );
 
   // Add skills to index
   const skillsDir = join(OUTPUT_DIR, 'skills');
   if (existsSync(skillsDir)) {
-    for (const file of readdirSync(skillsDir).filter((f) => f.endsWith('.md'))) {
+    for (const file of readdirSync(skillsDir).filter((f) =>
+      f.endsWith('.md'),
+    )) {
       const skillSlug = file.replace('.md', '');
       index.push({ slug: skillSlug, type: 'skills', path: `skills/${file}` });
     }

@@ -1,4 +1,5 @@
 import { TabbedSections, TabSection } from './components/TabbedSections';
+import { PageHeading } from './components/PageHeading';
 import {
   IressAlert,
   type IressAlertProps,
@@ -231,5 +232,6 @@ export function useMDXComponents() {
     FigmaLink,
     TabbedSections,
     TabSection,
+    PageHeading,
   };
 }

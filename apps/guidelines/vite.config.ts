@@ -9,6 +9,8 @@ import { resolve } from 'node:path';
 import { execSync } from 'node:child_process';
 import { rehypeStorybookBranch } from './src/rehypeStorybookBranch';
 import { rehypeTabSections } from './src/rehypeTabSections';
+import { rehypePageHeading } from './src/rehypePageHeading';
+import { aiFilesPlugin, toGitBranch } from './src/aiFiles';
 
 function getCurrentBranch() {
   try {
@@ -33,9 +35,8 @@ export function toStorybookBranch(branch: string) {
   );
 }
 
-const storybookBranch = toStorybookBranch(
-  process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch(),
-);
+const buildBranch = process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch();
+const storybookBranch = toStorybookBranch(buildBranch);
 
 export default defineConfig({
   plugins: [
@@ -45,12 +46,17 @@ export default defineConfig({
       rehypePlugins: [
         rehypeSlug,
         rehypeTabSections,
+        rehypePageHeading,
         [rehypePrism, { ignoreMissing: true }],
         [rehypeStorybookBranch, { branch: storybookBranch }],
       ],
       providerImportSource: '@mdx-js/react',
     }),
     react(),
+    aiFilesPlugin({
+      repoRoot: resolve(__dirname, '../..'),
+      branch: toGitBranch(buildBranch),
+    }),
   ],
   base: '/design-system/',
   define: {

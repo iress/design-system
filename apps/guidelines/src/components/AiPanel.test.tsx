@@ -27,24 +27,21 @@ describe('AiPanel', () => {
     expect(screen.getByText('🌸 Ask Iris')).toBeInTheDocument();
   });
 
-  it('links to the Gemini Gem URL', () => {
+  it('opens the AI page until the Glean agent exists', () => {
     render(<AiPanel />);
+    const link = screen.getByTestId('ids-button');
+    expect(link).toHaveAttribute('href', '#/get-started/ai');
+    expect(link).not.toHaveAttribute('target');
+  });
+
+  it('opens the Glean agent in a new tab when it is set', () => {
+    render(<AiPanel irisUrl="https://app.glean.com/chat/agents/iris" />);
     const link = screen.getByTestId('ids-button');
     expect(link).toHaveAttribute(
       'href',
-      'https://gemini.google.com/gem/68dd0863ccea',
+      'https://app.glean.com/chat/agents/iris',
     );
-  });
-
-  it('opens in a new tab', () => {
-    render(<AiPanel />);
-    const link = screen.getByTestId('ids-button');
     expect(link).toHaveAttribute('target', '_blank');
-  });
-
-  it('has noopener noreferrer for security', () => {
-    render(<AiPanel />);
-    const link = screen.getByTestId('ids-button');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 

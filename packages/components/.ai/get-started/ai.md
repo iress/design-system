@@ -4,22 +4,23 @@ IDS provides agent skills that give AI coding assistants contextual knowledge ab
 
 ## Ask Iris
 
-🌸 **Ask Iris** is our AI assistant powered by Google Gemini, pre-loaded with
-comprehensive IDS documentation. Click the "Ask Iris" button in the site header
-to open a conversation — no setup required.
+🌸 **Iris** is the IDS assistant. It answers questions using the same IDS
+documentation the npm packages ship, so its answers match the latest release.
 
-Ask Iris is designed for **designers, product managers, and anyone working with
-IDS** — you don't need to be a developer to use it. Ask questions in plain
-language, upload screenshots or mockups for feedback, and get answers grounded
-in the design system. Iris can look at your designs and tell you which IDS
-components map to what you've drawn, flag inconsistencies, or suggest
-improvements.
+Iris is for **designers, product managers, and anyone working with IDS** —
+you don't need to be a developer to use it. Ask questions in plain language,
+upload screenshots or mockups for feedback, and get answers grounded in the
+design system.
+
+Iris is moving from Google Gemini to the AI tools Iress already uses. Until
+then, any AI tool can read the IDS docs directly (see
+[Use IDS docs in any AI tool](#use-ids-docs-in-any-ai-tool)).
 
 Here are some ways to get the most out of it:
 
 ### Best practices
 
-Ask Iris for guidance on correct component usage, accessibility requirements,
+Ask for guidance on correct component usage, accessibility requirements,
 and design system conventions.
 
 - "What's the best way to handle form validation with IDS components?"
@@ -29,7 +30,7 @@ and design system conventions.
 
 ### Brainstorming and wireframing
 
-Describe what you're building and let Iris help you plan the component
+Describe what you're building and get help planning the component
 composition and layout before you write any code.
 
 - "I need a settings page with grouped preferences — what IDS components
@@ -42,8 +43,8 @@ composition and layout before you write any code.
 
 ### Visual feedback on screenshots
 
-Upload a screenshot, Figma export, or sketch and ask Iris to review it against
-IDS guidelines.
+Upload a screenshot, Figma export, or sketch and ask for a review against IDS
+guidelines.
 
 - "Here's my mockup — which IDS components should the developer use to build
   this?"
@@ -81,8 +82,8 @@ latest IDS.
 
 ### Accessibility audits
 
-Describe your current implementation and ask Iris to review it for
-accessibility gaps.
+Describe your current implementation and ask for a review of accessibility
+gaps.
 
 - "Review this form markup — am I missing any aria attributes?"
 - "What keyboard interactions should my custom tab component support?"
@@ -98,14 +99,50 @@ solutions from scratch.
 - "What's the recommended approach for responsive layouts with IDS?"
 - "Show me how other teams handle error boundaries with IDS components"
 
+## Use IDS docs in any AI tool
+
+Every guidelines page has a markdown version, generated from the same source
+and shipped in the npm packages. AI tools read these more reliably than the
+website.
+
+- **Copy a page:** use the **Copy page** button next to the page title, then
+  paste it into any AI assistant. The menu beside it opens the markdown file.
+- **Point a tool at the index:**
+  [`llms.txt`](https://iress.github.io/design-system/llms.txt) lists every
+  doc, in the [llms.txt](https://llmstxt.org) format.
+- **Browse the files:** they live in
+  [`packages/components/.ai/`](https://github.com/iress/design-system/tree/main/packages/components/.ai)
+  and
+  [`packages/tokens/.ai/`](https://github.com/iress/design-system/tree/main/packages/tokens/.ai)
+  on GitHub, and in `node_modules` once you install the packages.
+- **Coding agents:** install the [agent skills](#available-skills) below.
+
+### MCP
+
+Any MCP client can read the docs through [GitMCP](https://gitmcp.io), a free
+service that turns a GitHub Pages site into a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "iress-design-system": {
+      "url": "https://iress.gitmcp.io/design-system"
+    }
+  }
+}
+```
+
+GitMCP is a third-party service, so check it's allowed in your team before
+using it.
+
 ## Available Skills
 
-| Skill | Description |
-|-------|-------------|
-| `figma-to-ids` | Translate Figma design properties into IDS component implementations |
-| `ui-translation` | Translate natural language UI descriptions into IDS component code |
-| `ui-doctor` | Audit and validate IDS component usage and compliance |
-| `token-usage` | Guide on correctly using IDS design tokens in React components and CSS |
+| Skill               | Description                                                            |
+| ------------------- | ---------------------------------------------------------------------- |
+| `figma-to-ids`      | Translate Figma design properties into IDS component implementations   |
+| `ui-translation`    | Translate natural language UI descriptions into IDS component code     |
+| `ui-doctor`         | Audit and validate IDS component usage and compliance                  |
+| `token-usage`       | Guide on correctly using IDS design tokens in React components and CSS |
 | `version-migration` | Migrate applications between IDS major versions (v4→v5, v5→v6, OUI→v6) |
 
 ## Installation
@@ -166,4 +203,4 @@ node_modules/@iress-oss/ids-components/.ai/
   index.json
 ```
 
-These files are automatically generated from the guidelines content and Storybook examples. They are designed to be easily parsed by AI tools, providing up-to-date information on component APIs, usage patterns, and design tokens.
+The same files are linked from [`llms.txt`](#use-ids-docs-in-any-ai-tool) on this site. These files are automatically generated from the guidelines content and Storybook examples. They are designed to be easily parsed by AI tools, providing up-to-date information on component APIs, usage patterns, and design tokens.

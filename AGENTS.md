@@ -41,7 +41,6 @@ The `yarn translate` command runs the unified `scripts/translate.ts` pipeline wh
 - `--components` — translates all `apps/guidelines/content/` MDX to `.ai/` markdown (components, patterns, foundations, tokens, styling-props, etc.)
 - `--skills` — copies skills to package `.ai/skills/` directories
 - `--llms-txt` — generates `llms.txt` discovery files
-- `--full-reference` — concatenates all docs into `IDS-FULL-REFERENCE.md`
 
 The `yarn monorepo` alias runs `yarn workspaces foreach -Ai --topological-dev --exclude=@iress/design-system-monorepo`. Use it for cross-package commands.
 
@@ -151,7 +150,8 @@ All narrative documentation lives in `apps/guidelines/content/`:
 
 - `packages/components/.ai/` — AI-optimized markdown derived from guidelines content, shipped in npm package
 - `packages/tokens/.ai/` — token reference and skills, shipped in npm package
-- `.ai/IDS-FULL-REFERENCE.md` — concatenated reference for AI assistants (Gemini Gem, etc.)
+
+The guidelines build publishes `/llms.txt`, an index linking to the package `.ai/` files on GitHub (see `apps/guidelines/src/aiFiles.ts`). Instructions and setup for the Iris assistant (Glean agent, Copilot Space) are hand-written in `.github/ai-assistant/`.
 
 ## File organization
 
