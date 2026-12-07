@@ -148,6 +148,12 @@ export const NAV_ITEMS: SideNavItem[] = [
         element: Link,
       },
       {
+        key: 'avatar',
+        label: 'Avatar',
+        href: '/components/avatar',
+        element: Link,
+      },
+      {
         key: 'button',
         label: 'Button',
         href: '/components/button',

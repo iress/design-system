@@ -18,4 +18,19 @@ export default {
     },
   ],
   Thumbnail: lazy(() => import('./Thumbnail')),
+  import:
+    "import { IressAvatar, IressAvatarGroup } from '@iress-oss/ids-components';",
+  github: {
+    source:
+      'https://github.com/iress/design-system/tree/main/packages/components/src/components/Avatar',
+    guidelines:
+      'https://github.com/iress/design-system/edit/main/apps/guidelines/content/components/avatar.mdx',
+    storybook:
+      'https://github.com/iress/design-system/edit/main/packages/components/src/components/Avatar/Avatar.stories.tsx',
+    reportIssue:
+      'https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=avatar&title=[Avatar]+Bug:+',
+    requestFeature:
+      'https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=avatar,enhancement&title=[Avatar]+Feature:+',
+  },
+  guidelines: 'https://iress.github.io/design-system/#/components/avatar',
 } satisfies ComponentMeta;

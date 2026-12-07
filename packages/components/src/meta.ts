@@ -13,6 +13,7 @@ export type { ComponentMeta, TestComponentMeta } from '@helpers/meta/types';
 // Components
 export { default as alertMeta } from '@/components/Alert/meta';
 export { default as autocompleteMeta } from '@/components/Autocomplete/meta';
+export { default as avatarMeta } from '@/components/Avatar/meta';
 export { default as buttonMeta } from '@/components/Button/meta';
 export { default as buttonGroupMeta } from '@/components/ButtonGroup/meta';
 export { default as cardMeta } from '@/components/Card/meta';

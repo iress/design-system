@@ -149,7 +149,7 @@ Notes:
 
 #### Status colours
 
-Pass an object to `pill` with a `mode` to give the pill a status colour: `neutral` (default), `danger`, `warning`, `success` or `info`. Status pills keep their colour on the active tab.
+Pass an `IressTabPillProps` object (`{ children, mode }`) to `pill` to give the pill a status colour: `neutral` (default), `danger`, `warning`, `success` or `info`. Status pills keep their colour on the active tab.
 
 ```tsx
 <IressTab label="Overdue" pill={{ children: 3, mode: 'danger' }}>

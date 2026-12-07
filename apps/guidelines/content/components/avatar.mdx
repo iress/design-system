@@ -1,0 +1,152 @@
+import { avatarMeta } from '@iress-oss/ids-components/meta';
+import { IressButton } from '@iress-oss/ids-components';
+
+# Avatar
+
+Avatars display user identity in a circular frame, with optional badge and type
+indicators.
+
+<Metadata meta={avatarMeta} />
+
+<StoryEmbed id="components-avatar--default" />
+
+## Design
+
+### When to use
+
+Use avatars to **represent users or entities** in your interface:
+
+- **Profile identity**: Display a user's initials, icon or image
+- **Ownership**: Show who an item is assigned to or owned by
+- **Shared entities**: Indicate shared or joint entities with the `type` icon
+- **Multiple users**: Stack several users with `IressAvatarGroup`
+
+### Content guidelines
+
+- **Accessible name**: Set `aria-label` to the person's full name when the
+  initials alone do not identify them
+- **Badge and type**: Give every badge and type icon an `ariaLabel` that
+  explains what it means, such as "Featured" or "Group"
+
+### Related patterns
+
+- [Tooltip](/components/tooltip) — the `rich` variant is used by the avatar
+  `tooltip` prop
+- [Icon](/components/icon) — for the icon names used in `badge` and `type`
+
+## Develop
+
+### Quick Start
+
+```tsx
+import { IressAvatar, IressAvatarGroup } from '@iress-oss/ids-components';
+
+<IressAvatar aria-label="Baron-Cohen, Sacha">BC</IressAvatar>;
+
+<IressAvatarGroup>
+  <IressAvatar aria-label="Baron-Cohen, Sacha">BC</IressAvatar>
+  <IressAvatar aria-label="M. Thompson">MT</IressAvatar>
+</IressAvatarGroup>;
+```
+
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-avatar--docs#api-props"
+>
+  View all props
+</IressButton>
+
+### Usage
+
+#### Badge
+
+Pass a `badge` object with an `icon` name, an `ariaLabel` and an optional `mode`
+colour to show an indicator at the top-right.
+
+<StoryEmbed id="components-avatar--with-badge" />
+
+#### Badge with colour
+
+The badge `mode` accepts any value from the data palette (10-90) or system
+status spectrum (`danger`, `info`, `success`, `warning`).
+
+<StoryEmbed id="components-avatar--with-badge-color" />
+
+#### Type
+
+Pass a `type` object with an `icon` name to display a secondary circle at the
+bottom-right, useful for indicating shared entities or roles.
+
+<StoryEmbed id="components-avatar--with-type" />
+
+#### Mode
+
+The `mode` prop controls the avatar's background and text colour using the data
+palette (10-90) or system status colours.
+
+<StoryEmbed id="components-avatar--mode" />
+
+#### Compact
+
+Set `compact={true}` for a smaller avatar with a white stroke border, designed
+for stacking.
+
+<StoryEmbed id="components-avatar--compact" />
+
+#### Tooltip
+
+Pass a `tooltip` object to display a rich tooltip on hover. The tooltip shows
+the user's name prominently and optional metadata (`badge`, `type`) in muted
+text separated by a dot.
+
+<StoryEmbed id="components-avatar--with-tooltip" />
+
+### Avatar Group
+
+Use `IressAvatarGroup` to stack multiple avatars with proper overlap and
+z-ordering. The first avatar appears in the foreground.
+
+<StoryEmbed id="components-avatar-avatargroup--compact" />
+
+#### Max avatars
+
+Set `max` to limit visible avatars. An overflow indicator shows the remaining
+count.
+
+<StoryEmbed id="components-avatar-avatargroup--max-avatars" />
+
+#### Custom overflow label
+
+Pass a render prop to `overflowLabel` for full control over the overflow
+indicator.
+
+<StoryEmbed id="components-avatar-avatargroup--custom-overflow-label" />
+
+### Testing
+
+Query avatars by their accessible role and label:
+
+```tsx
+// Accessible name defaults to text content
+// <IressAvatar>LS</IressAvatar>
+const avatar = screen.getByRole('img', { name: 'LS' });
+
+// Or use aria-label for a custom accessible name
+// <IressAvatar aria-label="Luke Skywalker">LS</IressAvatar>
+const avatar = screen.getByRole('img', { name: 'Luke Skywalker' });
+```
+
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-avatar--docs#testing"
+>
+  View test IDs
+</IressButton>
+
+---
+
+### Storybook
+
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-avatar--docs">
+  View in Storybook
+</IressButton>
