@@ -45,6 +45,28 @@ function jsx(
   };
 }
 
+function isTitle(node: Node): boolean {
+  return node.type === 'element' && node.tagName === 'h1';
+}
+
+/**
+ * Pages without tabs: wrap everything after the `# Title` in
+ * `<PageSections>`, so it gets the "On this page" column too. Imports and
+ * exports stay at the top level.
+ */
+function wrapPageSections(tree: Node) {
+  const children = tree.children ?? [];
+  const start = children.findIndex(isTitle) + 1;
+  const body = children.slice(start);
+  const content = body.filter((node) => node.type !== 'mdxjsEsm');
+  if (content.length === 0) return;
+  tree.children = [
+    ...children.slice(0, start),
+    ...body.filter((node) => node.type === 'mdxjsEsm'),
+    jsx('PageSections', {}, content),
+  ];
+}
+
 /**
  * Rehype plugin that groups everything from the first top-level
  * `## Design`, `## Develop` or `## Specifications` heading onwards into:
@@ -58,13 +80,18 @@ function jsx(
  *
  * so the tabs and their layout are rendered by React components rather than
  * by editing the DOM after render. Content before the first tab heading is
- * left in place. Run after rehype-slug so the headings have ids.
+ * left in place. Pages without tab headings have everything after their
+ * title wrapped in `<PageSections>` instead. Run after rehype-slug so the
+ * headings have ids, and before rehypePageHeading.
  */
 export function rehypeTabSections() {
   return (tree: Node) => {
     const children = tree.children ?? [];
     const first = children.findIndex(isTabHeading);
-    if (first === -1) return;
+    if (first === -1) {
+      wrapPageSections(tree);
+      return;
+    }
 
     const esm: Node[] = [];
     const sections: JsxNode[] = [];

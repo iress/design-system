@@ -1,5 +1,6 @@
 import { TabbedSections, TabSection } from './components/TabbedSections';
 import { PageHeading } from './components/PageHeading';
+import { PageSections } from './components/ContentWithToc';
 import {
   IressAlert,
   type IressAlertProps,
@@ -233,5 +234,6 @@ export function useMDXComponents() {
     TabbedSections,
     TabSection,
     PageHeading,
+    PageSections,
   };
 }

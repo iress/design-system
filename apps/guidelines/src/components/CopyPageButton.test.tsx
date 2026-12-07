@@ -45,6 +45,22 @@ describe('CopyPageButton', () => {
     ).toHaveAttribute('href', BUTTON_URL);
   });
 
+  it('copies again from the menu', async () => {
+    render(<CopyPageButton page="components/button" />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy page' }));
+    });
+    writeText.mockClear();
+
+    await act(async () => {
+      fireEvent.click(
+        await screen.findByRole('menuitem', { name: /Copy page to clipboard/ }),
+      );
+    });
+
+    expect(writeText).toHaveBeenCalledWith('# Button');
+  });
+
   it('says when copying fails', async () => {
     vi.mocked(fetch).mockResolvedValue({ ok: false, status: 404 } as Response);
     render(<CopyPageButton page="components/button" />);

@@ -26,8 +26,9 @@ export function getMarkdownUrl(page: string): string | undefined {
 
 /**
  * Copies the markdown version of a guidelines page (the same file the npm
- * packages ship in `.ai/`) so it can be pasted into an AI tool. The popover
- * that opens shows whether it worked and links to the file.
+ * packages ship in `.ai/`) so it can be pasted into an AI tool. Opening the
+ * popover copies the page; the popover shows whether it worked, and lets
+ * people copy again or open the file.
  */
 export function CopyPageButton({ page }: { page: string }) {
   const [state, setState] = useState<CopyState>('copying');
@@ -54,11 +55,8 @@ export function CopyPageButton({ page }: { page: string }) {
       contentStyle={{ p: 'none' }}
       onActivated={() => void copy()}
       activator={
-        <IressButton
-          mode="quaternary"
-          prepend={<IressIcon name="content_copy" />}
-        >
-          Copy page
+        <IressButton mode="quaternary" aria-label="Copy page">
+          <IressIcon name="content_copy" />
         </IressButton>
       }
     >
@@ -74,6 +72,12 @@ export function CopyPageButton({ page }: { page: string }) {
         {STATUS[state]}
       </IressText>
       <IressMenu role="menu">
+        <IressMenuItem
+          prepend={<IressIcon name="content_copy" />}
+          onClick={() => void copy()}
+        >
+          Copy page to clipboard
+        </IressMenuItem>
         <IressMenuItem
           href={url}
           target="_blank"

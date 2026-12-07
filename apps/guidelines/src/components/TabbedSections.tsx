@@ -11,15 +11,12 @@ import {
 } from 'react';
 import {
   IressButton,
-  IressCol,
   IressIcon,
-  IressRow,
   IressTab,
   IressTabSet,
 } from '@iress-oss/ids-components';
 import { SECTION_EVENT, getSectionFromUrl } from '../sectionLinks';
-import { TableOfContents } from './TableOfContents';
-import './TabbedSections.css';
+import { ContentWithToc } from './ContentWithToc';
 
 interface TabSectionProps {
   /** Tab label: Design, Develop or Specifications */
@@ -159,20 +156,7 @@ export function TabbedSections({ children }: { children?: ReactNode }) {
             <IressTab key={name} label={name} />
           ))}
         </IressTabSet>
-        <IressRow gutter="lg">
-          <IressCol className="tabbed-sections__content" pt="spacing.4">
-            {children}
-          </IressCol>
-          <IressCol
-            className="tabbed-sections__toc"
-            hideBelow="xl"
-            pt="spacing.4"
-          >
-            <aside className="tabbed-sections__toc-inner">
-              <TableOfContents />
-            </aside>
-          </IressCol>
-        </IressRow>
+        <ContentWithToc offset>{children}</ContentWithToc>
       </div>
     </ActiveTabContext.Provider>
   );

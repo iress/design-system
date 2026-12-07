@@ -78,9 +78,26 @@ describe('rehypeTabSections', () => {
     expect(tabs.children[0].children).toEqual([h2('Usage'), p('Text')]);
   });
 
-  it('leaves pages without tab headings unchanged', () => {
-    const children = [h2('Consistency'), p('Text')];
+  it('wraps the content of pages without tabs after the title', () => {
+    const title = { ...h2('Principles'), tagName: 'h1' };
+    const esm = { type: 'mdxjsEsm', value: 'export const meta = {}' };
+    const tree = run([esm, title, h2('Consistency'), p('Text')]);
 
-    expect(run(children).children).toEqual(children);
+    expect(tree.children).toEqual([
+      esm,
+      title,
+      {
+        type: 'mdxJsxFlowElement',
+        name: 'PageSections',
+        attributes: [],
+        children: [h2('Consistency'), p('Text')],
+      },
+    ]);
+  });
+
+  it('leaves pages with only a title unchanged', () => {
+    const title = { ...h2('Contact'), tagName: 'h1' };
+
+    expect(run([title]).children).toEqual([title]);
   });
 });

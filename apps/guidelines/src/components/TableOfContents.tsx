@@ -17,15 +17,29 @@ interface TocEntry {
 /**
  * Reads h2/h3 headings from the main content area and renders a
  * table of contents using IressMenu, styled like the Storybook "Jump to"
- * panel. Rendered by TabbedSections next to the Design/Develop tab content,
+ * panel. Rendered by ContentWithToc next to the page content,
  * which hides it below the xl breakpoint.
  */
 export function TableOfContents() {
   const [headings, setHeadings] = useState<TocEntry[]>([]);
   const [activeId, setActiveId] = useState<string>('');
-  const [visibleTab, setVisibleTab] = useState<string>('');
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const rescanTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Keep the highlighted heading visible when the list scrolls
+  useEffect(() => {
+    const nav = navRef.current;
+    const item = nav?.querySelector<HTMLElement>(
+      `[data-toc-id="${CSS.escape(activeId)}"]`,
+    );
+    if (!nav || !item || nav.scrollHeight <= nav.clientHeight) return;
+    const list = nav.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    if (box.top < list.top || box.bottom > list.bottom) {
+      nav.scrollTop += box.top - list.top - nav.clientHeight / 2;
+    }
+  }, [activeId]);
 
   const getScrollContainer = useCallback((): HTMLElement | null => {
     const main = document.getElementById('main-content');
@@ -40,30 +54,6 @@ export function TableOfContents() {
     }
     return null;
   }, []);
-
-  // Track active tab — empty string means no tabs on this page
-  useEffect(() => {
-    const updateTab = () => {
-      const params = new URLSearchParams(
-        window.location.hash.split('?')[1] ?? '',
-      );
-      const tab = params.get('tab');
-      // Only show TOC on pages with Design/Develop/Specifications tabs
-      const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
-      const hasComponentTabs = tabButtons.some(
-        (btn) =>
-          btn.textContent?.trim() === 'Design' ||
-          btn.textContent?.trim() === 'Develop',
-      );
-      setVisibleTab(hasComponentTabs ? (tab ?? 'design') : '');
-    };
-    const timer = setTimeout(updateTab, 200);
-    window.addEventListener('hashchange', updateTab);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('hashchange', updateTab);
-    };
-  }, [pathname]);
 
   const scanHeadings = useCallback(() => {
     const main = document.getElementById('main-content');
@@ -81,8 +71,17 @@ export function TableOfContents() {
         level: el.tagName === 'H2' ? 2 : 3,
       });
     });
-    setHeadings(entries);
-    setActiveId(entries[0]?.id ?? '');
+    // Rescans run on any style change in the page, so keep the current list
+    // and highlight unless the headings actually changed
+    const key = entries.map((entry) => entry.id).join('|');
+    setHeadings((prev) =>
+      prev.map((entry) => entry.id).join('|') === key ? prev : entries,
+    );
+    setActiveId((prev) =>
+      entries.some((entry) => entry.id === prev)
+        ? prev
+        : (entries[0]?.id ?? ''),
+    );
   }, []);
 
   // Extract headings after render, re-scan on tab change
@@ -131,9 +130,7 @@ export function TableOfContents() {
           }
         }
       }
-      if (current !== activeId) {
-        setActiveId(current);
-      }
+      setActiveId(current);
     };
 
     scrollContainer.addEventListener('scroll', handleScroll, { passive: true });
@@ -155,12 +152,11 @@ export function TableOfContents() {
     [getScrollContainer],
   );
 
-  // Only show on tabbed pages with enough headings
-  if (!visibleTab) return null;
+  // Only show when there's enough to navigate
   if (headings.length < 2) return null;
 
   return (
-    <nav className="toc">
+    <nav className="toc" ref={navRef}>
       <IressPanel px="none" py="sm">
         <IressMenuHeading>On this page</IressMenuHeading>
         <IressMenu variant="side" width="12/12">
@@ -168,6 +164,7 @@ export function TableOfContents() {
             <IressMenuItem
               key={heading.id}
               selected={activeId === heading.id}
+              data-toc-id={heading.id}
               onClick={() => scrollToHeading(heading.id)}
             >
               {heading.text}
