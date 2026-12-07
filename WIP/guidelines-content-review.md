@@ -17,7 +17,7 @@ Reviewed: 2026-06-16
 | Rec 12 (FAQ)                                                       | Open; drop SSR (the FAQ covers it)                                                                                                                         |
 | Rec 13 (Styling Props migration content)                           | Open                                                                                                                                                       |
 | Rec 14 (Storybook button styling)                                  | Open for Alert only; every other component page uses `mode="secondary"`                                                                                    |
-| Contact (Get Started table)                                        | Now explains the team, but "AI Produce Engineering" is likely a typo. `contact.mdx` is at the content root, not in `get-started/`                          |
+| Contact (Get Started table)                                        | Now explains the team; the "AI Produce Engineering" typo is fixed. `contact.mdx` is at the content root, not in `get-started/`                             |
 | Common Mistakes (Foundations table)                                | Lives in `get-started/`, not `foundations/`                                                                                                                |
 | Avatar                                                             | Guidelines page added in PR #846                                                                                                                           |
 

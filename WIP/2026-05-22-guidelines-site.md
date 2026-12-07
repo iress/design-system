@@ -623,8 +623,8 @@ packages/components/.ai/components/button.md (shipped in npm)
 
 ### Task 11.3: Build unified `translate.ts` pipeline
 
-> **Expanded from original scope.** See `plans/ai-docs-pipeline-consolidation.md` for full details
-> and `plans/story-code-patterns.md` for the story migration that simplifies extraction.
+> **Expanded from original scope.** See `WIP/ai-docs-pipeline-consolidation.md` for full details
+> and `WIP/story-code-patterns.md` for the story migration that simplifies extraction.
 
 - [x] **Step 1:** Migrate complex stories to mock files (prerequisite — simplifies extraction)
 - [x] **Step 2:** Create `scripts/translate.ts` with `--components` subcommand

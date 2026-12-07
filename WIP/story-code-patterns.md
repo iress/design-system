@@ -1135,7 +1135,7 @@ This reduces the number of helper patterns from 3+ down to 1.
   - Removed unused `MENU_CHILDREN_OPTIONS` mapping pattern
   - Storybook fully tested — all code panels show complete, copy-paste-able examples
 - [~] **Step 3: Create `createMeta` factory** (Phase 12.10 from guidelines plan) — skipped; stories use the `componentStoryMeta()` helper
-- [x] **Step 4: Build `translate.ts`** (see `plans/ai-docs-pipeline-consolidation.md`)
+- [x] **Step 4: Build `translate.ts`** (see `WIP/ai-docs-pipeline-consolidation.md`)
 
 ### ⚠️ Storybook Quirk: Always spread args into mock components
 

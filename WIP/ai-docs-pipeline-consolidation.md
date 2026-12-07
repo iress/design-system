@@ -447,9 +447,9 @@ dev-watcher.ts detects change
 
 ### Risk Assessment
 
-| Risk                               | Mitigation                                                                                                                                                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Story source extraction complexity | Handled by the story-code-patterns migration (see `plans/story-code-patterns.md`). Once stories are standardised, extraction is straightforward. This work is done first, then absorbed into `translate.ts`. |
+| Risk                               | Mitigation                                                                                                                                                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Story source extraction complexity | Handled by the story-code-patterns migration (see `WIP/story-code-patterns.md`). Once stories are standardised, extraction is straightforward. This work is done first, then absorbed into `translate.ts`. |
 
 ### Future: Token Documentation in Guidelines
 
