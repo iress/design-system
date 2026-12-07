@@ -12,3 +12,9 @@
 .content-with-toc__toc-inner {
   height: 100%;
 }
+
+/* The table of contents renders nothing on pages with fewer than two
+   headings, so drop its column and let the content use the full width */
+.content-with-toc__toc:not(:has(.toc)) {
+  display: none;
+}
