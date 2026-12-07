@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import {
   IressInput,
   IressInputPopover,
@@ -10,6 +10,7 @@ import {
   IressIcon,
 } from '@iress-oss/ids-components';
 import { latestOnly } from './latestOnly';
+import { opensElsewhere } from './opensElsewhere';
 
 interface PagefindResult {
   url: string;
@@ -52,7 +53,6 @@ async function searchPagefind(
 }
 
 export function Search() {
-  const navigate = useNavigate();
   const [results, setResults] = useState<PagefindResult[]>([]);
   const [searchError, setSearchError] = useState(false);
   const inputRef = useRef<{
@@ -115,8 +115,10 @@ export function Search() {
               key={r.url}
               element={Link}
               to={r.url?.split('#')[1]}
-              onClick={() => {
-                void navigate({ to: r.url?.split('#')[1] });
+              onClick={(e) => {
+                // The Link navigates. A modified click opens the result
+                // elsewhere, so leave this page and its focus alone.
+                if (opensElsewhere(e)) return;
                 document
                   .querySelector<HTMLElement>('[data-pagefind-body]')
                   ?.focus({
