@@ -160,8 +160,14 @@ export function TabbedSections({ children }: { children?: ReactNode }) {
           ))}
         </IressTabSet>
         <IressRow gutter="lg">
-          <IressCol className="tabbed-sections__content">{children}</IressCol>
-          <IressCol className="tabbed-sections__toc" pt="spacing.4">
+          <IressCol className="tabbed-sections__content" pt="spacing.4">
+            {children}
+          </IressCol>
+          <IressCol
+            className="tabbed-sections__toc"
+            hideBelow="xl"
+            pt="spacing.4"
+          >
             <aside className="tabbed-sections__toc-inner">
               <TableOfContents />
             </aside>

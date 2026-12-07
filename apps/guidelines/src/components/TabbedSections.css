@@ -5,15 +5,7 @@
 }
 
 .tabbed-sections__toc {
-  display: none;
   flex: 0 0 calc(240px + var(--col-gap, 0px));
-}
-
-/* Matches the IDS xl breakpoint */
-@media (min-width: 1280px) {
-  .tabbed-sections__toc {
-    display: block;
-  }
 }
 
 /* Stretch to the column height so the sticky table of contents can move */
