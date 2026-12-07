@@ -1,3 +1,4 @@
+import { TabbedSections, TabSection } from './components/TabbedSections';
 import {
   IressAlert,
   type IressAlertProps,
@@ -228,5 +229,7 @@ export function useMDXComponents() {
     StoryEmbed,
     Details,
     FigmaLink,
+    TabbedSections,
+    TabSection,
   };
 }

@@ -8,6 +8,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import { resolve } from 'node:path';
 import { execSync } from 'node:child_process';
 import { rehypeStorybookBranch } from './src/rehypeStorybookBranch';
+import { rehypeTabSections } from './src/rehypeTabSections';
 
 function getCurrentBranch() {
   try {
@@ -43,6 +44,7 @@ export default defineConfig({
       remarkPlugins: [remarkGfm],
       rehypePlugins: [
         rehypeSlug,
+        rehypeTabSections,
         [rehypePrism, { ignoreMissing: true }],
         [rehypeStorybookBranch, { branch: storybookBranch }],
       ],

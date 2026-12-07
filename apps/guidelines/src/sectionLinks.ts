@@ -4,7 +4,7 @@
  * The site uses hash routing (`#/components/button?tab=design`), so a native
  * `#heading-id` fragment would replace the route. Instead, the target heading
  * is stored in a `section` search param (`#/components/button?section=id`)
- * and `TabbedContent` selects the right tab and scrolls to it.
+ * `TabbedSections` selects the right tab and `TabbedContent` scrolls to it.
  */
 
 export const SECTION_PARAM = 'section';

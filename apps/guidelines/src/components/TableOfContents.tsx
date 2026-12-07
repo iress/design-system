@@ -17,7 +17,7 @@ interface TocEntry {
 /**
  * Reads h2/h3 headings from the main content area and renders a
  * table of contents using IressMenu, styled like the Storybook "Jump to"
- * panel. Rendered by TabbedContent next to the Design/Develop tab content,
+ * panel. Rendered by TabbedSections next to the Design/Develop tab content,
  * which hides it below the xl breakpoint.
  */
 export function TableOfContents() {
@@ -74,7 +74,7 @@ export function TableOfContents() {
     elements.forEach((el) => {
       const htmlEl = el as HTMLElement;
       if (htmlEl.style.display === 'none') return;
-      if (htmlEl.closest('[style*="display: none"]')) return;
+      if (htmlEl.closest('[style*="display: none"], [hidden]')) return;
       entries.push({
         id: el.id,
         text: el.textContent?.trim() ?? '',
@@ -98,7 +98,7 @@ export function TableOfContents() {
       observer.observe(main, {
         attributes: true,
         subtree: true,
-        attributeFilter: ['style'],
+        attributeFilter: ['style', 'hidden'],
       });
       return () => {
         clearTimeout(timer);

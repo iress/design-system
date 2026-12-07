@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { TabbedContent } from './TabbedContent';
+import { TabbedSections, TabSection } from './TabbedSections';
 import { navigateToSection } from '../sectionLinks';
 
 const { scrollToSection } = vi.hoisted(() => ({ scrollToSection: vi.fn() }));
@@ -39,15 +41,26 @@ vi.mock('@iress-oss/ids-components', () => ({
   IressTab: () => null,
   IressButton: () => null,
   IressIcon: () => null,
+  IressRow: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  IressCol: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
+/** What an MDX page with tabs compiles to, after rehypeTabSections */
 function Page() {
   return (
     <TabbedContent>
-      <h2>Design</h2>
-      <h4 id="avoid-using-disabled">Avoid using disabled</h4>
-      <h2>Develop</h2>
-      <h4 id="loading">Loading</h4>
+      <p>Intro</p>
+      <TabbedSections>
+        <TabSection name="Design" id="design">
+          <h4 id="avoid-using-disabled">Avoid using disabled</h4>
+        </TabSection>
+        <TabSection name="Develop" id="develop">
+          <h4 id="loading">Loading</h4>
+        </TabSection>
+        <TabSection name="Specifications" id="specifications">
+          <h3 id="behaviour">Behaviour</h3>
+        </TabSection>
+      </TabbedSections>
     </TabbedContent>
   );
 }
@@ -56,6 +69,13 @@ async function flushFrames() {
   await act(async () => {
     await new Promise((resolve) => requestAnimationFrame(resolve));
   });
+}
+
+function expectSelected(name: string) {
+  expect(screen.getByRole('tab', { name })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
 }
 
 describe('TabbedContent', () => {
@@ -67,16 +87,32 @@ describe('TabbedContent', () => {
     window.history.replaceState(null, '', '/');
   });
 
+  it('shows the first tab by default, with the intro above the tabs', () => {
+    render(<Page />);
+
+    expectSelected('Design');
+    expect(screen.getByText('Intro')).toBeVisible();
+    expect(screen.getByText('Avoid using disabled')).toBeVisible();
+    expect(screen.getByText('Loading')).not.toBeVisible();
+  });
+
   it('shows the tab from the URL', () => {
     window.history.replaceState(null, '', '/#/components/button?tab=develop');
     render(<Page />);
 
-    expect(screen.getByRole('tab', { name: 'Develop' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
+    expectSelected('Develop');
     expect(screen.getByText('Loading')).toBeVisible();
     expect(screen.getByText('Avoid using disabled')).not.toBeVisible();
+  });
+
+  it('updates the URL when a tab is selected', () => {
+    window.history.replaceState(null, '', '/#/components/button');
+    render(<Page />);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Develop' }));
+
+    expectSelected('Develop');
+    expect(window.location.hash).toBe('#/components/button?tab=develop');
   });
 
   it('opens the tab containing the section from the URL and scrolls to it', async () => {
@@ -88,10 +124,7 @@ describe('TabbedContent', () => {
     render(<Page />);
     await flushFrames();
 
-    expect(screen.getByRole('tab', { name: 'Design' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
+    expectSelected('Design');
     expect(screen.getByText('Avoid using disabled')).toBeVisible();
     expect(scrollToSection).toHaveBeenCalledWith('avoid-using-disabled');
   });
@@ -105,10 +138,7 @@ describe('TabbedContent', () => {
     act(() => navigateToSection('avoid-using-disabled'));
     await flushFrames();
 
-    expect(screen.getByRole('tab', { name: 'Design' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
+    expectSelected('Design');
     expect(screen.getByText('Avoid using disabled')).toBeVisible();
     expect(scrollToSection).toHaveBeenCalledWith('avoid-using-disabled');
   });
@@ -149,10 +179,7 @@ describe('TabbedContent', () => {
     act(() => navigateToSection('missing'));
     await flushFrames();
 
-    expect(screen.getByRole('tab', { name: 'Develop' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
+    expectSelected('Develop');
     expect(scrollToSection).not.toHaveBeenCalled();
   });
 
@@ -172,39 +199,15 @@ describe('TabbedContent', () => {
     expect(scrollToSection).toHaveBeenCalledWith('consistency');
   });
 
-  it('shows the table of contents below the tab bar on tabbed pages', () => {
-    const offsetTop = vi
-      .spyOn(HTMLElement.prototype, 'offsetTop', 'get')
-      .mockReturnValue(100);
-    const offsetHeight = vi
-      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
-      .mockReturnValue(40);
-    render(<Page />);
-
-    const toc = screen.getByRole('navigation');
-    expect(toc.parentElement).toHaveStyle({ top: '140px' });
-    offsetTop.mockRestore();
-    offsetHeight.mockRestore();
-  });
-
-  it('shows the table of contents on the Specifications tab', () => {
+  it('shows the table of contents beside the tabs, including on Specifications', () => {
     window.history.replaceState(
       null,
       '',
       '/#/components/button?tab=design&section=behaviour',
     );
-    render(
-      <TabbedContent>
-        <h2>Design</h2>
-        <h4 id="usage">Usage</h4>
-        <h2>Specifications</h2>
-        <h3 id="behaviour">Behaviour</h3>
-      </TabbedContent>,
-    );
-    expect(screen.getByRole('tab', { name: 'Specifications' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
+    render(<Page />);
+
+    expectSelected('Specifications');
     expect(screen.getByRole('navigation')).toBeInTheDocument();
   });
 

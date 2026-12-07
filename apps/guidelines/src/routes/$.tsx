@@ -111,7 +111,7 @@ function SplatRoute() {
   const Content = page.default;
   return (
     <article>
-      <TabbedContent>
+      <TabbedContent key={splat}>
         <Content />
       </TabbedContent>
     </article>
