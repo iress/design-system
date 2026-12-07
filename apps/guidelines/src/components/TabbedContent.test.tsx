@@ -187,7 +187,7 @@ describe('TabbedContent', () => {
     offsetHeight.mockRestore();
   });
 
-  it('hides the table of contents on the Specifications tab', () => {
+  it('shows the table of contents on the Specifications tab', () => {
     window.history.replaceState(
       null,
       '',
@@ -201,9 +201,10 @@ describe('TabbedContent', () => {
         <h3 id="behaviour">Behaviour</h3>
       </TabbedContent>,
     );
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Design' }));
+    expect(screen.getByRole('tab', { name: 'Specifications' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     expect(screen.getByRole('navigation')).toBeInTheDocument();
   });
 

@@ -222,13 +222,11 @@ export function TabbedContent({ children }: { children: ReactNode }) {
     <>
       <div className="tabbed-content">
         <div ref={containerRef}>{children}</div>
-        {tabs.length > 0 &&
-          selectedTab !== undefined &&
-          tabs[selectedTab] !== 'Specifications' && (
-            <aside className="tabbed-content__toc" style={{ top: tocTop }}>
-              <TableOfContents />
-            </aside>
-          )}
+        {tabs.length > 0 && (
+          <aside className="tabbed-content__toc" style={{ top: tocTop }}>
+            <TableOfContents />
+          </aside>
+        )}
       </div>
       {tabs.length > 0 &&
         tabHostRef.current &&

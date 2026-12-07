@@ -155,8 +155,7 @@ export function TableOfContents() {
     [getScrollContainer],
   );
 
-  // Only show on tabbed pages with enough headings. TabbedContent hides it
-  // on the Specifications tab, based on the selected tab rather than the URL.
+  // Only show on tabbed pages with enough headings
   if (!visibleTab) return null;
   if (headings.length < 2) return null;
 
