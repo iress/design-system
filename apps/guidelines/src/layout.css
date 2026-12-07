@@ -1,0 +1,9 @@
+/*
+ * <main> is a flex item, and flex items default to `min-width: auto`, so it
+ * can't be narrower than its widest content. A long unbreakable line, such as
+ * a one-line code sample, then stretched the page wider than the screen
+ * instead of scrolling inside its code block.
+ */
+#main-content {
+  min-width: 0;
+}
