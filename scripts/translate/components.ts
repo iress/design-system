@@ -37,7 +37,10 @@ const CHROMATIC_PROJECT_IDS = [
   '69169618e0408bbf7684f876', // tokens
 ];
 
-const STORYBOOK_BRANCH = process.env.STORYBOOK_BRANCH || 'main';
+/** Chromatic branch subdomain, slugified the same way as the guidelines app (`feat/x` → `feat-x`). */
+const STORYBOOK_BRANCH = (process.env.STORYBOOK_BRANCH?.trim() || 'main')
+  .replace(/^HEAD$/, 'main')
+  .replace(/[^a-zA-Z0-9-]/g, '-');
 
 /** Replace hardcoded branch prefixes in Chromatic URLs with the current branch. */
 function replaceChromaticBranch(content: string): string {

@@ -19,7 +19,11 @@ const COMPONENTS_SRC = join(ROOT, 'packages/components/src');
 
 /** Args that are render-plumbing, not real component props — excluded from P1 output */
 const RENDER_HELPER_ARGS = new Set([
-  'input', 'inputs', 'row', 'numberOfColumns', 'columnProps',
+  'input',
+  'inputs',
+  'row',
+  'numberOfColumns',
+  'columnProps',
   'stylingProps',
 ]);
 
@@ -80,32 +84,60 @@ function findStoriesFile(storyId: string, storyType?: string): string | null {
       // Storybook generates IDs by lowercasing the title segment without hyphens
       // Components/ButtonGroup -> components-buttongroup
       const lowered = entry.toLowerCase(); // "buttongroup"
-      const kebab = entry.replace(/([A-Z])/g, (_, c, i) => (i > 0 ? '-' : '') + c.toLowerCase()); // "button-group"
+      const kebab = entry.replace(
+        /([A-Z])/g,
+        (_, c, i) => (i > 0 ? '-' : '') + c.toLowerCase(),
+      ); // "button-group"
 
-      if (slug === lowered || slug === kebab || slug.startsWith(lowered + '-') || slug.startsWith(kebab + '-')) {
+      if (
+        slug === lowered ||
+        slug === kebab ||
+        slug.startsWith(lowered + '-') ||
+        slug.startsWith(kebab + '-')
+      ) {
         // Might be a sub-component: "button-closebutton" -> Button/CloseButton/
-        const matchedPrefix = slug === lowered ? lowered : (slug === kebab ? kebab : (slug.startsWith(lowered + '-') ? lowered : kebab));
-        if (slug !== matchedPrefix && (slug.startsWith(lowered + '-') || slug.startsWith(kebab + '-'))) {
-          const subSlug = slug.startsWith(lowered + '-') ? slug.slice(lowered.length + 1) : slug.slice(kebab.length + 1);
+        const matchedPrefix =
+          slug === lowered
+            ? lowered
+            : slug === kebab
+              ? kebab
+              : slug.startsWith(lowered + '-')
+                ? lowered
+                : kebab;
+        if (
+          slug !== matchedPrefix &&
+          (slug.startsWith(lowered + '-') || slug.startsWith(kebab + '-'))
+        ) {
+          const subSlug = slug.startsWith(lowered + '-')
+            ? slug.slice(lowered.length + 1)
+            : slug.slice(kebab.length + 1);
           // Look in subdirectories
           for (const sub of readdirSync(entryPath)) {
             const subPath = join(entryPath, sub);
             if (!statSync(subPath).isDirectory()) continue;
             const subLowered = sub.toLowerCase();
-            if (subLowered === subSlug || subLowered.endsWith(subSlug.replace(/-/g, ''))) {
-              const files = readdirSync(subPath).filter((f: string) => f.endsWith('.stories.tsx'));
+            if (
+              subLowered === subSlug ||
+              subLowered.endsWith(subSlug.replace(/-/g, ''))
+            ) {
+              const files = readdirSync(subPath).filter((f: string) =>
+                f.endsWith('.stories.tsx'),
+              );
               if (files.length > 0) return join(subPath, files[0]);
             }
           }
           // Also check for a stories file named after the sub-component in the parent dir
           // e.g. Modal/ModalProvider.stories.tsx for "modal-modalprovider"
           const subFile = readdirSync(entryPath).find(
-            (f) => f.endsWith('.stories.tsx') && f.toLowerCase().includes(subSlug),
+            (f) =>
+              f.endsWith('.stories.tsx') && f.toLowerCase().includes(subSlug),
           );
           if (subFile) return join(entryPath, subFile);
         }
 
-        const files = readdirSync(entryPath).filter((f: string) => f.endsWith('.stories.tsx'));
+        const files = readdirSync(entryPath).filter((f: string) =>
+          f.endsWith('.stories.tsx'),
+        );
         if (files.length > 0) return join(entryPath, files[0]);
       }
     }
@@ -114,7 +146,10 @@ function findStoriesFile(storyId: string, storyType?: string): string | null {
   return null;
 }
 
-function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedStory | null {
+function resolveStoryToCode(
+  storiesFile: string,
+  storySlug: string,
+): ResolvedStory | null {
   const source = readFileSync(storiesFile, 'utf-8');
   const storiesDir = dirname(storiesFile);
 
@@ -125,11 +160,17 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
     .join('');
 
   // Find the story export (try exact PascalCase, then case-insensitive)
-  let storyRegex = new RegExp(`export const ${exportName}[^=]*=\\s*\\{([\\s\\S]*?)\\n?\\};`, 'm');
+  let storyRegex = new RegExp(
+    `export const ${exportName}[^=]*=\\s*\\{([\\s\\S]*?)\\n?\\};`,
+    'm',
+  );
   let storyMatch = source.match(storyRegex);
   if (!storyMatch) {
     // Fallback: case-insensitive search for the export name
-    const ciRegex = new RegExp(`export const (${exportName})[^=]*=\\s*\\{([\\s\\S]*?)\\n?\\};`, 'mi');
+    const ciRegex = new RegExp(
+      `export const (${exportName})[^=]*=\\s*\\{([\\s\\S]*?)\\n?\\};`,
+      'mi',
+    );
     const ciMatch = source.match(ciRegex);
     if (ciMatch) {
       storyMatch = [ciMatch[0], ciMatch[2]];
@@ -144,7 +185,9 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
   const sourceVarMatch = storyBody.match(/withSource\((\w+Source)/);
   if (sourceVarMatch) {
     const sourceVar = sourceVarMatch[1];
-    const rawImportRegex = new RegExp(`import\\s+${sourceVar}\\s+from\\s+['"]([^'"]+)\\?raw['"]`);
+    const rawImportRegex = new RegExp(
+      `import\\s+${sourceVar}\\s+from\\s+['"]([^'"]+)\\?raw['"]`,
+    );
     const rawImportMatch = source.match(rawImportRegex);
     if (rawImportMatch) {
       const mockPath = join(storiesDir, rawImportMatch[1]);
@@ -157,10 +200,14 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
   }
 
   // P2 fallback: render uses a mock component (imported from ./mocks/)
-  const mockRenderMatch = storyBody.match(/render:\s*\(?[^)]*\)?\s*=>\s*<(\w+)/);
+  const mockRenderMatch = storyBody.match(
+    /render:\s*\(?[^)]*\)?\s*=>\s*<(\w+)/,
+  );
   if (mockRenderMatch) {
     const mockName = mockRenderMatch[1];
-    const mockImportRegex = new RegExp(`import\\s*\\{[^}]*\\b${mockName}\\b[^}]*\\}\\s*from\\s+['"](\\.\/mocks\/[^'"]+)['"]`);
+    const mockImportRegex = new RegExp(
+      `import\\s*\\{[^}]*\\b${mockName}\\b[^}]*\\}\\s*from\\s+['"](\\.\/mocks\/[^'"]+)['"]`,
+    );
     const mockImportMatch = source.match(mockImportRegex);
     if (mockImportMatch) {
       const mockPath = join(storiesDir, mockImportMatch[1] + '.tsx');
@@ -173,7 +220,10 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
   }
 
   // P1: Args-only (no render function) — extract raw args and format as JSX
-  if (!storyBody.includes('render:') || storyBody.includes('render: undefined')) {
+  if (
+    !storyBody.includes('render:') ||
+    storyBody.includes('render: undefined')
+  ) {
     const componentMatch = source.match(/component:\s*(\w+)/);
     const componentName = componentMatch?.[1] ?? 'Component';
 
@@ -192,12 +242,24 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
 
   // P3: Inline render — resolve {...args} and strip destructured arg spreads
   // Extract destructured param names from render signature (e.g. { messages, ...args })
-  const renderSig = storyBody.match(/render:\s*\(\s*\{?\s*([^)]*)\}\s*\)/)?.[1] ?? '';
+  const renderSig =
+    storyBody.match(/render:\s*\(\s*\{?\s*([^)]*)\}\s*\)/)?.[1] ?? '';
   const destructuredParams = new Set(
-    renderSig.split(',').map((p) => p.trim().replace(/^\.\.\./, '').split(/[=:]/)[0].trim()).filter(Boolean),
+    renderSig
+      .split(',')
+      .map((p) =>
+        p
+          .trim()
+          .replace(/^\.\.\./, '')
+          .split(/[=:]/)[0]
+          .trim(),
+      )
+      .filter(Boolean),
   );
 
-  const multiLineRender = storyBody.match(/render:\s*\([^)]*\)\s*=>\s*\(\s*\n([\s\S]*?)\n\s*\)/);
+  const multiLineRender = storyBody.match(
+    /render:\s*\([^)]*\)\s*=>\s*\(\s*\n([\s\S]*?)\n\s*\)/,
+  );
   if (multiLineRender) {
     let jsx = multiLineRender[1].trim();
     jsx = inlineArgsIntoJsx(jsx, storyBody, source, destructuredParams);
@@ -212,7 +274,9 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
   }
 
   // P3: Block-body render — extract return (...) JSX
-  const blockRender = storyBody.match(/render:\s*\([^)]*\)\s*=>\s*\{[\s\S]*?return\s*\(\s*\n([\s\S]*?)\n\s*\);\s*\n\s*\}/);
+  const blockRender = storyBody.match(
+    /render:\s*\([^)]*\)\s*=>\s*\{[\s\S]*?return\s*\(\s*\n([\s\S]*?)\n\s*\);\s*\n\s*\}/,
+  );
   if (blockRender) {
     let jsx = blockRender[1].trim();
     jsx = inlineArgsIntoJsx(jsx, storyBody, source, destructuredParams);
@@ -225,7 +289,10 @@ function resolveStoryToCode(storiesFile: string, storySlug: string): ResolvedSto
 /**
  * Resolves all args for a story, following spread references recursively.
  */
-function resolveArgs(storyBody: string, fullSource: string): Record<string, string> {
+function resolveArgs(
+  storyBody: string,
+  fullSource: string,
+): Record<string, string> {
   const result: Record<string, string> = {};
 
   // Follow ...OtherStory.args spreads
@@ -233,7 +300,10 @@ function resolveArgs(storyBody: string, fullSource: string): Record<string, stri
   for (const spread of spreads) {
     const refName = spread.match(/\.\.\.(\w+)\.args/)?.[1];
     if (!refName) continue;
-    const refRegex = new RegExp(`export const ${refName}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`, 'm');
+    const refRegex = new RegExp(
+      `export const ${refName}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`,
+      'm',
+    );
     const refMatch = fullSource.match(refRegex);
     if (refMatch) {
       // Recursively resolve the referenced story's args
@@ -255,8 +325,18 @@ function resolveArgs(storyBody: string, fullSource: string): Record<string, stri
  * Replaces {...args} in JSX with resolved prop attributes from the story's args block.
  * Also removes {args.X ? ...} ternaries and replaces {args.propName} references.
  */
-function inlineArgsIntoJsx(jsx: string, storyBody: string, _fullSource: string, excludeParams?: Set<string>): string {
-  if (!jsx.includes('{...args}') && !jsx.includes('{...') && !jsx.includes('{args.')) return jsx;
+function inlineArgsIntoJsx(
+  jsx: string,
+  storyBody: string,
+  _fullSource: string,
+  excludeParams?: Set<string>,
+): string {
+  if (
+    !jsx.includes('{...args}') &&
+    !jsx.includes('{...') &&
+    !jsx.includes('{args.')
+  )
+    return jsx;
 
   // Extract args from the story body
   const argsRaw = extractArgsBlock(storyBody);
@@ -371,8 +451,15 @@ function extractArgsBlock(storyBody: string): string | null {
       continue;
     }
 
-    if (ch === "'" || ch === '"') { inString = true; stringChar = ch; continue; }
-    if (ch === '`') { inTemplate = true; continue; }
+    if (ch === "'" || ch === '"') {
+      inString = true;
+      stringChar = ch;
+      continue;
+    }
+    if (ch === '`') {
+      inTemplate = true;
+      continue;
+    }
     if (ch === '{' || ch === '(' || ch === '[') depth++;
     else if (ch === '}' || ch === ')' || ch === ']') {
       depth--;
@@ -388,7 +475,11 @@ function extractArgsBlock(storyBody: string): string | null {
  * Converts a raw args block into JSX for a component.
  * Parses top-level key: value pairs and renders them as props.
  */
-function argsToJsx(componentName: string, argsRaw: string, excludeArgs?: Set<string>): string | null {
+function argsToJsx(
+  componentName: string,
+  argsRaw: string,
+  excludeArgs?: Set<string>,
+): string | null {
   const props: string[] = [];
   let children = '';
   const excludedArgValues: Record<string, string> = {};
@@ -455,7 +546,7 @@ function argsToJsx(componentName: string, argsRaw: string, excludeArgs?: Set<str
   // Use plugin to generate children from excluded args
   if (!children && Object.keys(excludedArgValues).length > 0) {
     const plugin = getPlugin(componentName);
-    if (plugin) {
+    if (plugin?.renderChildren) {
       children = plugin.renderChildren(excludedArgValues) ?? '';
     }
   }
@@ -472,7 +563,9 @@ function argsToJsx(componentName: string, argsRaw: string, excludeArgs?: Set<str
     }
     // If children is an array of JSX elements, unwrap the array and strip keys
     if (children.startsWith('[')) {
-      const inner = children.slice(1, -1).trim()
+      const inner = children
+        .slice(1, -1)
+        .trim()
         .replace(/\s*key="[^"]*"/g, '')
         .replace(/\s*key={'[^']*'}/g, '')
         .replace(/>,\s*/g, '>\n  ')
@@ -513,20 +606,37 @@ function findValueEnd(source: string, start: number): number {
 
     if (inString) {
       if (ch === stringChar && prev !== '\\') inString = false;
-      i++; continue;
+      i++;
+      continue;
     }
     if (inTemplate) {
       if (ch === '`' && prev !== '\\') inTemplate = false;
-      i++; continue;
+      i++;
+      continue;
     }
 
-    if (ch === "'" || ch === '"') { inString = true; stringChar = ch; i++; continue; }
-    if (ch === '`') { inTemplate = true; i++; continue; }
+    if (ch === "'" || ch === '"') {
+      inString = true;
+      stringChar = ch;
+      i++;
+      continue;
+    }
+    if (ch === '`') {
+      inTemplate = true;
+      i++;
+      continue;
+    }
 
-    if (ch === '{' || ch === '(' || ch === '[') { depth++; i++; continue; }
+    if (ch === '{' || ch === '(' || ch === '[') {
+      depth++;
+      i++;
+      continue;
+    }
     if (ch === '}' || ch === ')' || ch === ']') {
       if (depth === 0) return i;
-      depth--; i++; continue;
+      depth--;
+      i++;
+      continue;
     }
 
     // At top level, comma or newline followed by a key indicates end
@@ -573,7 +683,9 @@ export function resolveStoryEmbeds(markdown: string): string {
         try {
           const result = override.render(storyId);
           if (result) return result;
-        } catch { /* fall through to normal extraction */ }
+        } catch {
+          /* fall through to normal extraction */
+        }
       }
 
       // Detect type="tokens" attribute
@@ -599,7 +711,11 @@ export function resolveStoryEmbeds(markdown: string): string {
  * Collects ALL mock files from a component's mocks/ directory
  * that weren't already inlined via StoryEmbed resolution.
  */
-export function collectAdditionalMocks(componentName: string, type: string, alreadyResolved: Set<string>): string {
+export function collectAdditionalMocks(
+  componentName: string,
+  type: string,
+  alreadyResolved: Set<string>,
+): string {
   const mocksDir = join(COMPONENTS_SRC, type, componentName, 'mocks');
   if (!existsSync(mocksDir)) return '';
 
