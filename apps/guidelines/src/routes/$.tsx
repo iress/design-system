@@ -7,6 +7,7 @@ import {
   IressSkeleton,
 } from '@iress-oss/ids-components';
 import { TabbedContent } from '../components/TabbedContent';
+import { usePageTitle } from '../pageTitle';
 
 interface MdxModule {
   default: React.ComponentType;
@@ -60,6 +61,12 @@ async function fetchSuggestions(splat: string): Promise<Suggestion[]> {
   }
 }
 
+/** Sets the tab title for the not-found page. A component, because pages set their own title from their heading */
+function NotFoundTitle() {
+  usePageTitle('Page not found');
+  return null;
+}
+
 function SplatRoute() {
   const { _splat: splat } = Route.useParams();
   const page = getPage(splat ?? '');
@@ -79,6 +86,7 @@ function SplatRoute() {
   if (!page) {
     return (
       <IressStack gap="lg">
+        <NotFoundTitle />
         <IressText element="h1">Page not found</IressText>
         <IressText element="p" color="colour.neutral.70">
           No page found for &ldquo;{splat}&rdquo;.

@@ -9,6 +9,7 @@ import {
   IressText,
 } from '@iress-oss/ids-components';
 import { lazy, Suspense } from 'react';
+import { usePageTitle } from '../pageTitle';
 
 const HomePageHero = lazy(() => import('../components/heroes/HomePageHero'));
 const ComponentsHero = lazy(
@@ -24,6 +25,7 @@ export const Route = createFileRoute('/')({
 });
 
 function HomePage() {
+  usePageTitle();
   return (
     <IressStack gap="lg" maxWidth="overlay.lg" mx="auto">
       <IressRow verticalAlign="middle" gutter="lg">
