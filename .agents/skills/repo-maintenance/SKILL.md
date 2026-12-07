@@ -50,7 +50,7 @@ flowchart TD
 - Features are paused — ask requesters to file a `feature_request` or `new-component-proposal` issue so we can validate the approach when the team is at full capacity
 - Large visual regressions (layout shifts, theme breakage, component redesigns) need Design team sign-off before merging
 - For functional bugs: users create a GitHub issue using the `bug_report` template (`.github/ISSUE_TEMPLATE/bug_report.md`), then assign it to Copilot
-- Copilot's bug-fixing agent will solve issues autonomously — see `docs/COPILOT-AGENT-SETUP.md` for setup and usage
+- Copilot's bug-fixing agent will solve issues autonomously — see `.github/docs/COPILOT-AGENT-SETUP.md` for setup and usage
 - Cross-branch bugs use labels (`affects-main`, `affects-5.x`, `affects-both-branches`) — the Copilot agent handles this automatically, see `.github/CROSS_BRANCH_LABELS.md`
 
 **Issue templates available:**
@@ -87,7 +87,7 @@ Build order: `tokens` → `theme-preset` → `components`. Always respect this w
 `yarn build` runs all package builds in topological order, then runs `yarn translate` which generates:
 
 - AI component docs (`packages/*/.ai/`) — from `apps/guidelines/content/` MDX + component meta + stories
-- Token reference (`token-reference.md`) — from `@iress-oss/ids-tokens` schema
+- Token reference (`tokens-reference.md`) — from `@iress-oss/ids-tokens` schema
 - Skills translations — from `.agents/skills/` to package `.ai/skills/`
 - `llms.txt` discovery files for each package
 
@@ -118,8 +118,11 @@ ComponentName/
 ├── ComponentName.styles.ts     # Panda CSS CVA recipe
 ├── ComponentName.stories.tsx   # Storybook stories
 ├── ComponentName.test.tsx      # Vitest tests
-└── ComponentName.docs.mdx      # Documentation
+├── meta/index.tsx              # ComponentMeta (description, links, subComponents)
+└── mocks/                      # P2 example components used by stories
 ```
+
+Narrative docs go in `apps/guidelines/content/components/<name>.mdx`, not in the package.
 
 Checklist:
 
@@ -128,7 +131,7 @@ Checklist:
 3. Include `propagateTestid` support
 4. Add comprehensive JSDoc on all props
 5. Export from `packages/components/src/main.ts`
-6. Add `.ai/components/<name>.md` AI context doc
+6. Add the guidelines page `apps/guidelines/content/components/<name>.mdx`, then run `yarn translate` to generate `.ai/components/<name>.md` (never edit `.ai/` by hand)
 7. Update agent skills if the component introduces a new pattern (see [PR Documentation Sync](#7-pr-documentation-sync))
 
 Full guide: `.github/instructions/component-creation.instructions.md`
@@ -334,14 +337,14 @@ flowchart TD
 
 When code changes, these docs must stay in sync. Flag missing updates as required changes in PR review.
 
-| What changed                                 | Update these                                                                                |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Token schema (`packages/tokens/src/schema/`) | `packages/tokens/.ai/` (auto-generated via `yarn translate`), `.agents/skills/token-usage/` |
-| Component API (new/renamed/removed props)    | `.ai/components/<name>.md`, relevant agent skills                                           |
-| New component                                | `main.ts` export, `.ai/components/`, skills (`ui-translation`, `figma-to-ids`, `ui-doctor`) |
-| Package scripts or setup steps               | Root `AGENTS.md`, package-level `AGENTS.md`                                                 |
-| Monorepo structure                           | Root `AGENTS.md`, `README.md`                                                               |
-| Code style config                            | Root `AGENTS.md` (`.prettierrc.cjs`, `.editorconfig` sections)                              |
+| What changed                                 | Update these                                                                                                |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Token schema (`packages/tokens/src/schema/`) | `packages/tokens/.ai/` (auto-generated via `yarn translate`), `.agents/skills/token-usage/`                 |
+| Component API (new/renamed/removed props)    | `apps/guidelines/content/` page, then `yarn translate` for `.ai/`, relevant agent skills                    |
+| New component                                | `main.ts` export, guidelines page, `yarn translate`, skills (`ui-translation`, `figma-to-ids`, `ui-doctor`) |
+| Package scripts or setup steps               | Root `AGENTS.md`, package-level `AGENTS.md`                                                                 |
+| Monorepo structure                           | Root `AGENTS.md`, `README.md`                                                                               |
+| Code style config                            | Root `AGENTS.md` (`.prettierrc.cjs`, `.editorconfig` sections)                                              |
 
 Full PR review guide: `.github/instructions/pr-review.instructions.md`
 
@@ -365,7 +368,7 @@ flowchart TD
 **Preferred workflow — let Copilot handle it:**
 
 1. Ensure the issue is in GitHub with clear reproduction steps
-2. Assign the issue to GitHub Copilot (see `docs/COPILOT-AGENT-SETUP.md`)
+2. Assign the issue to GitHub Copilot (see `.github/docs/COPILOT-AGENT-SETUP.md`)
 3. Copilot's bug-fixing agent will analyse, create a reproduction story, fix, and open a PR
 4. Review the PR Copilot creates — check the fix is targeted and tests cover the regression
 5. If the PR needs changes, leave review comments and re-assign to Copilot
@@ -405,7 +408,7 @@ Use `yarn dev` when you need to visually debug with Playwright CLI/MCP or Chrome
 
 1. Add `@deprecated` JSDoc tag to the component and its props interface with a migration note
 2. Keep the component exported from `main.ts` (don't remove — that's a breaking change)
-3. Update the component's `.docs.mdx` with a deprecation banner and migration guidance
+3. Update the component's guidelines page (`apps/guidelines/content/components/<name>.mdx`) with a deprecation banner and migration guidance
 4. Update `.agents/skills/ui-doctor/` so it flags usage of the deprecated component
 5. Update `.agents/skills/version-migration/` if this will be removed in the next major
 

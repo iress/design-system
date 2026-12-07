@@ -144,7 +144,7 @@ All narrative documentation lives in `apps/guidelines/content/`:
 - `foundations/*.mdx` — design foundations (accessibility, responsive, consistency, etc.)
 - `get-started/*.mdx` — getting started guides (develop, design, etc.)
 - `styling-props/*.mdx` — styling prop documentation (spacing, sizing, layout, etc.)
-- `resources/*.mdx` — migration guides and other resources
+- `migration/*.mdx` — migration guides
 
 **Derived artifacts** (do not edit directly):
 

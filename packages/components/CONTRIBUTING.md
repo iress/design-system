@@ -22,45 +22,34 @@ Please refer to the [README.md](../../README.md) file in the root of this reposi
 - Creating pull requests
 - Publishing and release processes
 
-## 🤖 AI-Assisted Development
+## 🤖 AI Documentation (`.ai/`)
 
-The guidelines site and `.ai/` docs use AI tools to validate and improve code examples during development. This is optional — if no AI tool is installed, the dev watcher skips the improvement step.
-
-### Supported AI Tools
-
-Install **one** of the following (first available is used):
-
-| Tool | Install | Docs |
-|------|---------|------|
-| kiro-cli | `npm i -g @anthropic-ai/kiro` | [kiro-cli docs](https://kiro.dev) |
-| GitHub Copilot CLI | `npm i -g @github/copilot` | [Copilot CLI docs](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli) |
+The `.ai/` docs are generated from the guidelines content
+(`apps/guidelines/content/`), stories and component meta by
+`scripts/translate.ts`. No AI tool is needed. See the root
+[CONTRIBUTING.md](../../CONTRIBUTING.md) for the full pipeline.
 
 ### How It Works
 
-When you run `yarn dev`, a file watcher monitors:
-- `apps/guidelines/content/**/*.mdx` (guidelines content)
-- `packages/components/src/**/*.stories.tsx` (Storybook stories)
+When you run `yarn dev`, `yarn dev:ai` (`scripts/dev-watcher.ts`) watches:
 
-On change:
-1. `scripts/derive-ai-docs.ts` regenerates `packages/components/.ai/` (incremental)
-2. `scripts/ai-runner.ts` invokes your AI tool to validate and improve code examples
+- `apps/guidelines/content/` (guidelines content)
+- `packages/components/src/` (stories, meta and props)
+- `packages/tokens/src/` (token source)
+
+On change it runs `scripts/translate.ts --components` (or
+`--tokens --components` when token source changes) to regenerate `.ai/`.
 
 ### Manual Usage
 
 ```bash
-# Derive .ai/ from guidelines content
-yarn derive:ai-docs
-
-# Improve specific files
-yarn ai-improve --target guidelines --files apps/guidelines/content/components/button.mdx
-
-# Improve with a freeform prompt
-yarn ai-improve --prompt "improve all code examples"
-
-# Dry run (show what would change)
-yarn derive:ai-docs --dry-run
+yarn translate                # regenerate everything
+yarn translate --components   # guidelines content to .ai/ markdown
+yarn translate --tokens       # token reference
+yarn translate --skills       # copy skills to package .ai/skills/
+yarn translate --llms-txt     # llms.txt discovery files
 ```
 
 ### Committing `.ai/` Changes
 
-The `packages/components/.ai/` folder is committed to git and ships with the npm package. After running the dev watcher or manual commands, commit any `.ai/` changes with your PR.
+The `packages/components/.ai/` folder is committed to git and ships with the npm package. After running the dev watcher or `yarn translate`, commit any `.ai/` changes with your PR. The pre-push hook and the CI `ai-docs-check` job fail if `.ai/` or `llms.txt` is stale.
