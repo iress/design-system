@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   IressButton,
   IressIcon,
@@ -8,11 +8,14 @@ import {
 } from '@iress-oss/ids-components';
 import aiPages from 'virtual:ai-pages';
 
+/** How long "Copied!" shows before the item goes back to "Copy page" */
+export const RESET_MS = 2000;
+
 type CopyState = 'idle' | 'copying' | 'copied' | 'failed';
 
 const COPY_LABELS: Record<CopyState, string> = {
-  idle: 'Copy page to clipboard',
-  copying: 'Copy page to clipboard',
+  idle: 'Copy page',
+  copying: 'Copy page',
   copied: 'Copied!',
   failed: "Couldn't copy, try again",
 };
@@ -32,19 +35,28 @@ export function getMarkdownUrl(page: string): string | undefined {
  */
 export function CopyPageButton({ page }: { page: string }) {
   const [state, setState] = useState<CopyState>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const url = getMarkdownUrl(page);
   if (!url) return null;
 
+  const finish = (result: CopyState) => {
+    setState(result);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState('idle'), RESET_MS);
+  };
+
   const copy = async () => {
+    clearTimeout(timer.current);
     setState('copying');
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(`${response.status}`);
       await navigator.clipboard.writeText(await response.text());
-      setState('copied');
+      finish('copied');
     } catch {
-      setState('failed');
+      finish('failed');
     }
   };
 

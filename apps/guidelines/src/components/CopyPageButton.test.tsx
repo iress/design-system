@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { CopyPageButton, getMarkdownUrl } from './CopyPageButton';
+import { CopyPageButton, RESET_MS, getMarkdownUrl } from './CopyPageButton';
 
 const BUTTON_URL =
   'https://raw.githubusercontent.com/iress/design-system/main/packages/components/.ai/components/button.md';
@@ -57,6 +57,24 @@ describe('CopyPageButton', () => {
     });
 
     expect(writeText).toHaveBeenCalledWith('# Button');
+  });
+
+  it('goes back to Copy page after a few seconds', async () => {
+    render(<CopyPageButton page="components/button" />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy page' }));
+    });
+    await screen.findByRole('menuitem', { name: /Copied!/ });
+
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, RESET_MS + 50));
+    });
+
+    expect(
+      screen.getByRole('menuitem', {
+        name: /^content_copy\s*Copy page$|Copy page$/,
+      }),
+    ).toBeInTheDocument();
   });
 
   it('says when copying fails', async () => {
