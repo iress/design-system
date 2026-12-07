@@ -9,6 +9,7 @@ import {
   IressStack,
   IressIcon,
 } from '@iress-oss/ids-components';
+import { latestOnly } from './latestOnly';
 
 interface PagefindResult {
   url: string;
@@ -36,6 +37,20 @@ async function getPagefind(): Promise<PagefindAPI> {
   return pagefind;
 }
 
+/** Returns the top results for a query, `[]` for a blank one, or `undefined` if search failed */
+async function searchPagefind(
+  query: string,
+): Promise<PagefindResult[] | undefined> {
+  if (!query.trim()) return [];
+  try {
+    const pf = await getPagefind();
+    const search = await pf.search(query);
+    return await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+  } catch {
+    return undefined;
+  }
+}
+
 export function Search() {
   const navigate = useNavigate();
   const [results, setResults] = useState<PagefindResult[]>([]);
@@ -57,27 +72,19 @@ export function Search() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const [search] = useState(() => latestOnly(searchPagefind));
+
   const handleChange = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
-      const query = e.target.value;
-      if (!query.trim()) {
-        setResults([]);
-        return;
-      }
-      try {
-        const pf = await getPagefind();
-        const search = await pf.search(query);
-        const data = await Promise.all(
-          search.results.slice(0, 8).map((r) => r.data()),
-        );
-        setResults(data);
-        setSearchError(false);
-      } catch {
-        setSearchError(true);
-        setResults([]);
-      }
+      // Clearing the input also goes through search, so a search still
+      // running for the old text can't bring its results back
+      const response = await search(e.target.value);
+      if (!response.latest) return;
+      const { value } = response;
+      setSearchError(value === undefined);
+      setResults(value ?? []);
     },
-    [],
+    [search],
   );
 
   return (
