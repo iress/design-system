@@ -5,7 +5,6 @@ import {
   Controls,
   DocsContext,
   useOf,
-  ArgTypes,
   Story,
 } from '@storybook/addon-docs/blocks';
 import { ComponentCanvas } from '../ComponentCanvas';
@@ -13,6 +12,7 @@ import { use, useContext, useState } from 'react';
 import { IressStorybookContext } from '../IressStorybookContext';
 import { ComponentStatus } from '../ComponentStatus';
 import { TestTable } from '../TestTable';
+import { ApiPropsTable } from '../ApiPropsTable';
 import { IressButton, IressCol, IressRow } from '@iress-oss/ids-components';
 import type { ParametersConfig } from '../../types';
 import {
@@ -185,7 +185,7 @@ export const ComponentAutoDocs = () => {
               withToolbar
               refresh
             />
-            <Controls />
+            <Controls sort="alpha" />
           </IressTab>
         )}
         {Array.from(customTabs.entries()).map(([tabName, tabStories]) => {
@@ -251,7 +251,7 @@ export const ComponentAutoDocs = () => {
           </IressTab>
         )}
         <IressTab label="API (Props)" value="api">
-          <ArgTypes />
+          <ApiPropsTable />
         </IressTab>
       </IressTabSet>
     </>

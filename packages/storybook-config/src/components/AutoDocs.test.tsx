@@ -53,6 +53,10 @@ vi.mock('./ComponentCanvas', () => ({
   ),
 }));
 
+vi.mock('./ApiPropsTable', () => ({
+  ApiPropsTable: () => <div>Component properties</div>,
+}));
+
 vi.mock('./ComponentStatus', () => ({
   ComponentStatus: () => null,
 }));
