@@ -112,7 +112,8 @@ yarn workspace @iress/ids-guidelines run dev
 `yarn workspace @iress/ids-guidelines run build` writes the committed `docs/`
 site. Its story embeds and Storybook links follow the current branch, so a PR's
 `docs/` shows that PR's stories. Before merging into `main`, rebuild with
-`VITE_STORYBOOK_BRANCH=main` and commit `docs/`.
+`VITE_STORYBOOK_BRANCH=main` and commit `docs/`. The pre-push hook checks
+`docs/` was built for the branch you're pushing to (or for `main`).
 
 ### How Content Becomes .ai/ Docs
 

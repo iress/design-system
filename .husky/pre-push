@@ -1,5 +1,10 @@
 #!/bin/sh
 
+# Git passes the refs being pushed on stdin ("<local ref> <local sha> <remote
+# ref> <remote sha>" per line). Read them once, before anything else can consume
+# or replace stdin; the docs/ branch check and ggshield both use them.
+PUSH_REFS=$(cat)
+
 # shellcheck disable=SC1091
 . "$(dirname "$0")/common.sh"
 
@@ -98,5 +103,9 @@ if [ -n "$GUIDELINES_CHANGED" ] && [ -n "$DOCS_CHANGED" ]; then
   echo "✅ docs/ has been updated alongside guidelines changes"
 fi
 
+# Check docs/ links point at the right branch (see check-docs-branch.sh)
+DOCS_PUSHED=$(echo "$CHANGED_FILES" | grep -E '^docs/' || true)
+printf '%s\n' "$PUSH_REFS" | DOCS_PUSHED="$DOCS_PUSHED" sh "$(dirname "$0")/check-docs-branch.sh" || exit 1
+
 # Check there are no commits with secrets before pushing
-ggshield secret scan pre-push "$@"
+printf '%s\n' "$PUSH_REFS" | ggshield secret scan pre-push "$@"

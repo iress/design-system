@@ -80,4 +80,6 @@ Also:
   branch in `docs/build-branch.txt`, and the `docs-check` CI job rebuilds with
   that branch. Before merging into `main`, rebuild with
   `VITE_STORYBOOK_BRANCH=main yarn workspace @iress/ids-guidelines run build`
-  and commit `docs/`, so `main` doesn't link to the PR branch.
+  and commit `docs/`, so `main` doesn't link to the PR branch. The pre-push
+  hook (`.husky/check-docs-branch.sh`) blocks a push to `main` whose `docs/`
+  isn't built for `main`, and a push of `docs/` built for another branch.
