@@ -94,6 +94,12 @@ export type IressSideNavPanelItem =
   | IressSideNavSideMenuGroup;
 
 /**
+ * @deprecated Use `IressSideNavPanelItem` instead. This type will be removed in a future release.
+ */
+// eslint-disable-next-line sonarjs/redundant-type-aliases -- deprecated alias kept so consumers of the old name don't break
+export type SideNavPanelItem = IressSideNavPanelItem;
+
+/**
  * A top-level navigation item with a rail icon and optional panel children.
  */
 export interface IressSideNavItem {

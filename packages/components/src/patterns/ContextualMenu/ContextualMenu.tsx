@@ -43,7 +43,7 @@ export interface IressContextualMenuItem extends Omit<
 /**
  * @deprecated Use `IressContextualMenuItem` instead. This type will be removed in a future release.
  */
-export type ConectualMenuItem = IressContextualMenuItem;
+export type ContextualMenuItem = IressContextualMenuItem;
 
 export interface IressContextualMenuProps extends Omit<
   IressPopoverProps,
