@@ -36,7 +36,7 @@ const fourDaysAgo = new Date();
 fourDaysAgo.setDate(fourDaysAgo.getDate() - 4);
 
 export const FormattedValue: Story = {
-  render: () => <TableFormattedValueExample />,
+  render: (_args) => <TableFormattedValueExample />,
   parameters: {
     controls: { disable: true },
     ...withSource(TableFormattedValueExampleSource, { stripImports: true }),

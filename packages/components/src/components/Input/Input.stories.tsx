@@ -70,7 +70,7 @@ export const InputModesStory: Story = {
 };
 
 export const FileType: Story = {
-  render: () => <InputFileType />,
+  render: (args) => <InputFileType {...args} />,
   parameters: {
     controls: { disable: true },
     ...withSource(InputFileTypeSource, { stripImports: true }),

@@ -155,7 +155,7 @@ export const Inline: Story = {
     ...Default.args,
     inline: true,
   },
-  render: () => (
+  render: (_args) => (
     <IressFieldGroup label="Full name" inline>
       <IressField label="First name" htmlFor="firstName">
         <IressInput id="firstName" />
@@ -277,7 +277,7 @@ export const Join: Story = {
     ...Default.args,
     join: true,
   },
-  render: () => (
+  render: (_args) => (
     <IressFieldGroup label="Full name" join>
       <IressField label="First name" htmlFor="firstName">
         <IressInput id="firstName" />
@@ -295,7 +295,7 @@ export const JoinSink: Story = {
     ...InlineSink.args,
     join: true,
   },
-  render: () => (
+  render: (_args) => (
     <form>
       <IressFieldGroup label="Full name" inline join>
         <IressField label="Emoji" htmlFor="emoji">

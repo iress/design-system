@@ -40,7 +40,7 @@ export const HiddenOn: Story = {
     ...disableArgTypes(['children', 'hiddenOn']),
   },
   decorators: [withBreakpointLabel()],
-  render: () => (
+  render: (_args) => (
     <IressStack gap="spacing.1">
       <IressHide hiddenOn={{ xs: true }}>
         <IressText>This text is hidden on xs screens and above.</IressText>
@@ -74,7 +74,7 @@ export const VisuallyHidden: Story = {
   args: {
     visuallyHidden: true,
   },
-  render: () => (
+  render: (_args) => (
     <IressStack gap="spacing.1">
       <IressHide visuallyHidden hiddenOn={{ xs: true }}>
         <IressText>

@@ -6,6 +6,11 @@ applyTo: '**/*.stories.tsx'
 
 Every `.stories.tsx` file must use one of these 3 patterns.
 
+Intro and landing pages (`src/*.stories.tsx` and numbered pages such as
+`010-Introduction.stories.tsx`) render a whole docs page rather than a
+component, so they are exempt from the `render: (args) =>` and meta-level
+`controls` rules. ESLint applies the same exemption.
+
 ## P1: Args-only (no render)
 
 ```tsx
@@ -24,12 +29,16 @@ export const Example: Story = {
   render: (args) => <MockName {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(MockNameSource, { stripImports: true, stripExportFunction: true }),
+    ...withSource(MockNameSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
 ```
 
 Rules:
+
 - Presentational mocks (no hooks): use `{ stripImports: true, stripExportFunction: true }`
 - Stateful mocks (uses `useState`, `useEffect`, etc.): use `{ stripImports: true }` only — the function wrapper must remain visible
 - All P2 stories MUST have `controls: { disable: true }` on the individual story
@@ -45,15 +54,15 @@ export const Download: Story = {
 };
 ```
 
-Use for adding 1–2 extra props/wrappers. Must be ≤10 lines and ≤3 components. Beyond that → use P2.
+Use for adding 1–2 extra props/wrappers. Must be ≤10 lines and use ≤3 component types (a Stack with three Buttons is 2 types). Beyond that → use P2.
 
 ## Modifiers (apply to any pattern)
 
-| Modifier | Usage |
-|----------|-------|
-| `tags: ['recipe']` | Marks a story as a recipe |
+| Modifier                              | Usage                                       |
+| ------------------------------------- | ------------------------------------------- |
+| `tags: ['recipe']`                    | Marks a story as a recipe                   |
 | `decorators: [withBreakpointLabel()]` | Responsive stories — shows breakpoint label |
-| `withBreakpointLabel('container')` | Container query stories |
+| `withBreakpointLabel('container')`    | Container query stories                     |
 
 ## Tags
 
@@ -63,27 +72,27 @@ Tags control how stories appear in the docs page tabs and how the component stat
 
 These set the component's status badge at the top of its docs page:
 
-| Tag | Meaning | When to use |
-|-----|---------|-------------|
-| `'updated'` | Shows "Updated" badge | Component has recently added/changed props |
-| `'beta'` or `'beta: '` | Shows "Beta — New component" badge | New component, not yet stable |
-| `'beta:OldComponent'` | Shows "Beta — Replaces OldComponent" badge | New component replacing an existing one |
-| `'caution:newProps'` | Shows "Caution — Use newProps instead" badge | Component's design is changing |
+| Tag                    | Meaning                                      | When to use                                |
+| ---------------------- | -------------------------------------------- | ------------------------------------------ |
+| `'updated'`            | Shows "Updated" badge                        | Component has recently added/changed props |
+| `'beta'` or `'beta: '` | Shows "Beta — New component" badge           | New component, not yet stable              |
+| `'beta:OldComponent'`  | Shows "Beta — Replaces OldComponent" badge   | New component replacing an existing one    |
+| `'caution:newProps'`   | Shows "Caution — Use newProps instead" badge | Component's design is changing             |
 
 ### Story-level tags (on individual stories)
 
 These determine which tab the story appears in:
 
-| Tag | Tab | When to use |
-|-----|-----|-------------|
-| (no tag) | Examples | Default — most stories go here |
-| `'recipe'` | Recipes | Complex integration examples (multi-component, external libraries) |
-| `'reference'` | References | Background info, rationale, migration tables — renders without canvas |
-| `'migration'` | Migration | Shows v5→v6 diffs or old→new comparisons |
-| `'tab:<name>'` | Custom tab (capitalised `<name>`) | Custom grouping (e.g. `'tab:slots'`, `'tab:fields'`, `'tab:patterns'`) |
-| `'!autodocs'` | Hidden | Story exists but not shown on the docs page |
-| `'!tab:<name>'` | Excluded from custom tab | Exclude a story from a custom tab it would otherwise inherit |
-| `'hideInSidebar'` | — | Hide from Storybook sidebar (still shown in docs) |
+| Tag               | Tab                               | When to use                                                            |
+| ----------------- | --------------------------------- | ---------------------------------------------------------------------- |
+| (no tag)          | Examples                          | Default — most stories go here                                         |
+| `'recipe'`        | Recipes                           | Complex integration examples (multi-component, external libraries)     |
+| `'reference'`     | References                        | Background info, rationale, migration tables — renders without canvas  |
+| `'migration'`     | Migration                         | Shows v5→v6 diffs or old→new comparisons                               |
+| `'tab:<name>'`    | Custom tab (capitalised `<name>`) | Custom grouping (e.g. `'tab:slots'`, `'tab:fields'`, `'tab:patterns'`) |
+| `'!autodocs'`     | Hidden                            | Story exists but not shown on the docs page                            |
+| `'!tab:<name>'`   | Excluded from custom tab          | Exclude a story from a custom tab it would otherwise inherit           |
+| `'hideInSidebar'` | —                                 | Hide from Storybook sidebar (still shown in docs)                      |
 
 ### Rules
 
@@ -93,20 +102,19 @@ These determine which tab the story appears in:
 4. **Reference stories render without a code panel** — use for documentation-only content (tables, migration guides)
 5. **Status tags are optional** — only add `'updated'`, `'beta'`, or `'caution'` when the component's status warrants it
 
-
 ## Disallowed — never use these
 
-| Pattern | Reason |
-|---------|--------|
-| `withCustomSource(...)` | Replaced by `withSource` |
-| `withTransformedRawSource(...)` | Replaced by `withSource` |
-| `<CurrentBreakpoint />` | Replaced by `withBreakpointLabel()` decorator |
-| `render: () => <Mock />` (no args) | Code panel won't show; always use `render: (args) =>` |
-| `controls: { disable: true }` on meta/default export | Only on individual gallery stories |
-| Separate `*Recipes.stories.tsx` files | Merge into main file with `tags: ['recipe']` |
-| `internalArgs` | Removed helper |
-| `stripInternalPropsFromSource` | Removed helper |
-| `supportedCardSlots` or external variable refs in args | Inline JSX directly |
+| Pattern                                                | Reason                                                |
+| ------------------------------------------------------ | ----------------------------------------------------- |
+| `withCustomSource(...)`                                | Replaced by `withSource`                              |
+| `withTransformedRawSource(...)`                        | Replaced by `withSource`                              |
+| `<CurrentBreakpoint />`                                | Replaced by `withBreakpointLabel()` decorator         |
+| `render: () => <Mock />` (no args)                     | Code panel won't show; always use `render: (args) =>` |
+| `controls: { disable: true }` on meta/default export   | Only on individual gallery stories                    |
+| Separate `*Recipes.stories.tsx` files                  | Merge into main file with `tags: ['recipe']`          |
+| `internalArgs`                                         | Removed helper                                        |
+| `stripInternalPropsFromSource`                         | Removed helper                                        |
+| `supportedCardSlots` or external variable refs in args | Inline JSX directly                                   |
 
 ## Imports
 

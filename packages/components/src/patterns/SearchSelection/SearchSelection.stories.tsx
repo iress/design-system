@@ -21,9 +21,6 @@ export default {
       chromatic: {
         disableSnapshot: true,
       },
-      controls: {
-        disable: true,
-      },
     },
   }),
 } as Meta<typeof SearchSelectionDecisionTree>;
@@ -31,6 +28,7 @@ export default {
 export const DecisionTree: Story = {
   render: (_args) => <SearchSelectionDecisionTree />,
   parameters: {
+    controls: { disable: true },
     ...withSource(SearchSelectionDecisionTreeSource, { stripImports: true }),
   },
 };

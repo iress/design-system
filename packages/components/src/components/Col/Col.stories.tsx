@@ -176,7 +176,7 @@ export const Span: Story = {
 };
 
 export const ResponsiveSpan: Story = {
-  render: () => <ColResponsiveSpan />,
+  render: (args) => <ColResponsiveSpan {...args} />,
   parameters: {
     controls: { disable: true },
     ...withSource(ColResponsiveSpanSource, { stripImports: true }),
@@ -260,7 +260,7 @@ export const ResponsiveOffset: Story = {
     ...removeArgTypes(['numberOfColumns', 'offset']),
   },
   decorators: [withBreakpointLabel()],
-  render: () => (
+  render: (_args) => (
     <IressStack gap="spacing.4">
       <IressRow>
         <IressCol offset={{ md: 5, lg: 2 }}>

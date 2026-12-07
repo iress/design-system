@@ -31,7 +31,7 @@ export const MaxWidth: Story = {
   args: {
     ...Default.args,
   },
-  render: () => (
+  render: (_args) => (
     <IressStack gap="md">
       <IressText element="h3">70</IressText>
       <IressImage

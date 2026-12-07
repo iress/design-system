@@ -80,7 +80,7 @@ export const Label: Story = {
   argTypes: {
     ...disableArgTypes(['label']),
   },
-  render: () => (
+  render: (_args) => (
     <IressField
       label={
         <>
@@ -106,7 +106,7 @@ export const Hint: Story = {
       type: 'email',
     },
   },
-  render: () => (
+  render: (_args) => (
     <IressField
       label="Email address"
       hint="For us to be able to contact you in the future"
@@ -138,7 +138,7 @@ export const ErrorMessage: Story = {
       ],
     },
   },
-  render: () => (
+  render: (_args) => (
     <IressField
       label="Error message"
       errorMessages={[{ message: 'This field is required' }]}

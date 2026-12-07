@@ -88,7 +88,7 @@ export const ShowWithState: Story = {
 };
 
 export const Modes: Story = {
-  render: () => <SlideoutModes />,
+  render: (args) => <SlideoutModes {...args} />,
   parameters: {
     controls: { disable: true },
     ...withSource(SlideoutModesSource, { stripImports: true }),

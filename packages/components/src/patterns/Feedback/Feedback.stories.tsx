@@ -21,9 +21,6 @@ export default {
       chromatic: {
         disableSnapshot: true,
       },
-      controls: {
-        disable: true,
-      },
     },
   }),
 } as Meta<typeof FeedbackDecisionTree>;
@@ -31,6 +28,7 @@ export default {
 export const DecisionTree: Story = {
   render: (_args) => <FeedbackDecisionTree />,
   parameters: {
+    controls: { disable: true },
     ...withSource(FeedbackDecisionTreeSource, { stripImports: true }),
   },
 };

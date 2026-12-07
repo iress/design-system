@@ -13,8 +13,8 @@ export default {
 } as Meta<typeof IressAvatarGroup>;
 
 export const Default: Story = {
-  render: () => (
-    <IressAvatarGroup>
+  render: (args) => (
+    <IressAvatarGroup {...args}>
       <IressAvatar mode={30}>MT</IressAvatar>
       <IressAvatar mode={20}>HM</IressAvatar>
       <IressAvatar mode={50}>TL</IressAvatar>
@@ -23,8 +23,8 @@ export const Default: Story = {
 };
 
 export const Compact: Story = {
-  render: () => (
-    <IressAvatarGroup compact>
+  render: (args) => (
+    <IressAvatarGroup {...args} compact>
       <IressAvatar mode={30}>MT</IressAvatar>
       <IressAvatar mode={20}>HM</IressAvatar>
       <IressAvatar mode={50}>TL</IressAvatar>
@@ -33,8 +33,8 @@ export const Compact: Story = {
 };
 
 export const MaxAvatars: Story = {
-  render: () => (
-    <IressAvatarGroup compact max={3}>
+  render: (args) => (
+    <IressAvatarGroup {...args} compact max={3}>
       <IressAvatar mode={30}>MT</IressAvatar>
       <IressAvatar mode={20}>HM</IressAvatar>
       <IressAvatar mode={50}>TL</IressAvatar>
@@ -45,8 +45,9 @@ export const MaxAvatars: Story = {
 };
 
 export const CustomOverflowLabel: Story = {
-  render: () => (
+  render: (args) => (
     <IressAvatarGroup
+      {...args}
       compact
       max={2}
       overflowLabel={(count) => `+${count} awesome users`}
