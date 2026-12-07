@@ -56,6 +56,15 @@ export interface BroadcastHashEvent {
 }
 
 /**
+ * Event posted from a Storybook iframe to its parent to ask for the current
+ * hash. Used in composed Storybooks, where the iframe is cross-origin and
+ * cannot read the parent's hash directly. The parent replies with UPDATE_HASH.
+ */
+export interface RequestHashEvent {
+  type: 'REQUEST_HASH';
+}
+
+/**
  * Event posted from a Storybook iframe to its parent with the current content height.
  * Used by storybook embeds to auto-size the iframe.
  */

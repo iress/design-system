@@ -1,5 +1,5 @@
 import { Description, Story } from '@storybook/addon-docs/blocks';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ComponentCanvas } from './ComponentCanvas';
 import {
   IressCol,
@@ -10,7 +10,7 @@ import {
   IressRow,
   IressStyled,
 } from '@iress-oss/ids-components';
-import type { BroadcastHashEvent } from '../types';
+import type { BroadcastHashEvent, RequestHashEvent } from '../types';
 import { cssVars } from '@iress-oss/ids-tokens';
 
 export interface StoryItem {
@@ -41,34 +41,45 @@ export const scrollToStory = (storyId: string) => {
  * @param onNavigate Optional callback receiving the full hash string (e.g. "examples_story-id")
  */
 export function useHashNavigation(onNavigate?: (hash: string) => void) {
+  // Keep the latest callback without re-running the effect on every render
+  const onNavigateRef = useRef(onNavigate);
+  onNavigateRef.current = onNavigate;
+
   useEffect(() => {
-    const handleHashMessage = (event: MessageEvent<BroadcastHashEvent>) => {
-      if (event.data?.type !== 'UPDATE_HASH' || !event.data.hash) return;
-      const hash = event.data.hash;
-      if (onNavigate) onNavigate(hash);
+    const navigate = (hash: string, delay?: number) => {
+      onNavigateRef.current?.(hash);
       const storyId = hash.includes('_')
         ? hash.split('_').slice(1).join('_')
         : hash;
-      scrollToStory(storyId);
+      if (delay) setTimeout(() => scrollToStory(storyId), delay);
+      else scrollToStory(storyId);
     };
 
-    let initialHash = '';
-    try {
-      initialHash = window.parent.location.hash.substring(1);
-    } catch {
-      // Cross-origin: cannot read parent hash directly, rely on postMessage
-    }
-    if (initialHash) {
-      if (onNavigate) onNavigate(initialHash);
-      const storyId = initialHash.includes('_')
-        ? initialHash.split('_').slice(1).join('_')
-        : initialHash;
-      setTimeout(() => scrollToStory(storyId), 200);
-    }
+    const handleHashMessage = (event: MessageEvent<BroadcastHashEvent>) => {
+      if (event.data?.type !== 'UPDATE_HASH' || !event.data.hash) return;
+      // The parent broadcasts location.hash, which includes the leading "#"
+      const hash = event.data.hash.replace(/^#/, '');
+      if (hash) navigate(hash);
+    };
 
     window.addEventListener('message', handleHashMessage);
+
+    try {
+      const initialHash = window.parent.location.hash.substring(1);
+      if (initialHash) navigate(initialHash, 200);
+    } catch {
+      // Cross-origin (e.g. a composed Storybook): the parent's hash cannot be
+      // read directly, so ask the parent for it. This restores the selected
+      // tab when the docs re-render after a hash change.
+      // eslint-disable-next-line sonarjs/post-message
+      window.parent.postMessage(
+        { type: 'REQUEST_HASH' } satisfies RequestHashEvent,
+        '*',
+      );
+    }
+
     return () => window.removeEventListener('message', handleHashMessage);
-  }, [onNavigate]);
+  }, []);
 }
 
 /**

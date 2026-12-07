@@ -258,7 +258,18 @@ export const getMainConfig = ({
 
   // Listen for UPDATE_HASH from child iframes (cross-origin composition)
   window.addEventListener('message', function(event) {
-    if (!event.data || event.data.type !== 'UPDATE_HASH') return;
+    if (!event.data) return;
+    // Reply to REQUEST_HASH so cross-origin iframes can restore their state
+    if (event.data.type === 'REQUEST_HASH') {
+      if (event.source) {
+        event.source.postMessage(
+          { type: 'UPDATE_HASH', hash: window.location.hash.substring(1) },
+          '*',
+        );
+      }
+      return;
+    }
+    if (event.data.type !== 'UPDATE_HASH') return;
     var hash = event.data.hash;
     if (hash != null && window.location.hash !== '#' + hash) {
       window.location.hash = hash;

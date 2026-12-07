@@ -121,6 +121,53 @@ describe('story navigation', () => {
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
+  it('asks a cross-origin parent for its hash and restores it from the reply', () => {
+    const postMessage = vi.fn();
+    const parent = new Proxy(window, {
+      get(target, property) {
+        if (property === 'location') throw new Error('Cross-origin access');
+        if (property === 'postMessage') return postMessage;
+        const value: unknown = Reflect.get(target, property);
+        return value;
+      },
+    });
+    vi.spyOn(window, 'parent', 'get').mockReturnValue(parent);
+    const onNavigate = vi.fn();
+    renderHook(() => useHashNavigation(onNavigate));
+
+    expect(postMessage).toHaveBeenCalledWith({ type: 'REQUEST_HASH' }, '*');
+
+    fireEvent(
+      window,
+      new MessageEvent('message', {
+        data: { type: 'UPDATE_HASH', hash: '#examples' },
+      }),
+    );
+    expect(onNavigate).toHaveBeenCalledWith('examples');
+  });
+
+  it('only subscribes once when the callback changes between renders', () => {
+    const addEventListener = vi.spyOn(window, 'addEventListener');
+    const { rerender } = renderHook(
+      ({ onNavigate }) => useHashNavigation(onNavigate),
+      { initialProps: { onNavigate: vi.fn() } },
+    );
+    const latest = vi.fn();
+    rerender({ onNavigate: latest });
+
+    expect(
+      addEventListener.mock.calls.filter(([type]) => type === 'message'),
+    ).toHaveLength(1);
+
+    fireEvent(
+      window,
+      new MessageEvent('message', {
+        data: { type: 'UPDATE_HASH', hash: 'api' },
+      }),
+    );
+    expect(latest).toHaveBeenCalledWith('api');
+  });
+
   it('omits a redundant TOC for a single story', () => {
     render(<StoriesWithToc stories={stories.slice(0, 1)} />);
 
