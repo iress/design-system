@@ -68,6 +68,18 @@ function RootLayout() {
   const [navHeight, setNavHeight] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
 
+  // Pages scroll inside the content container, not the window, so the router
+  // doesn't reset it. Start each new page at the top; section links scroll
+  // to their heading after this.
+  useLayoutEffect(() => {
+    const main = document.getElementById('main-content');
+    let el = main?.parentElement;
+    while (el && !['auto', 'scroll'].includes(getComputedStyle(el).overflowY)) {
+      el = el.parentElement;
+    }
+    el?.scrollTo({ top: 0 });
+  }, [pathname]);
+
   useLayoutEffect(() => {
     if (headerRef.current) {
       setNavHeight(headerRef.current.offsetHeight + 10);
