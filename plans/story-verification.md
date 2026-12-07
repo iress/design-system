@@ -1,5 +1,8 @@
 # Story Verification Plan
 
+**Status (2026-12-07):** Code-level global checks done; per-story visual
+verification not recorded.
+
 ## Allowed Patterns (Post-Migration)
 
 Every story MUST use one of these 3 patterns:
@@ -85,8 +88,8 @@ These are NOT separate patterns — they modify the patterns above:
 | Separate `*Recipes.stories.tsx` files                  | Should be merged with `tags: ['recipe']`      |
 | `controls: { disable: true }` on meta level            | Only on individual gallery stories            |
 | Missing `controls: { disable: true }` on gallery mocks | All mock-only stories need this               |
-| Shared render factory functions (`renderWithButtonFn`) | Replace with mock files (planned)             |
-| `DiffViewer` stories                                   | Move to `apps/guidelines/content/` (planned)  |
+| Shared render factory functions (`renderWithButtonFn`) | Replaced with mock files (done)               |
+| `DiffViewer` stories                                   | Removed (0539fb89); diffs in guidelines MDX   |
 
 ---
 
@@ -116,7 +119,7 @@ For each story file, check:
 ### Known tech debt (flag as warning, planned migration)
 
 - [x] `renderWithButtonFn` factory in Modal/Slideout → replaced with mock files
-- [x] `DiffViewer` stories in Modal/Slideout/Form → kept in Form (planned: move to guidelines)
+- [x] `DiffViewer` stories → removed (0539fb89); diffs live in `apps/guidelines/content/migration/`
 
 ### Visual checks (via Chrome DevTools MCP on http://localhost:6006)
 
@@ -155,7 +158,8 @@ For each component, navigate to its docs page and verify ALL of the following:
 ### Rules for P2 (Mock file + withSource)
 
 - Story file has BOTH `import { Mock } from './mocks/Mock'` AND `import MockSource from './mocks/Mock.tsx?raw'`
-- `withSource` always uses `{ stripImports: true, stripExportFunction: true }`
+- `withSource` uses `{ stripImports: true, stripExportFunction: true }` for presentational
+  mocks only; stateful mocks omit `stripExportFunction`
 - Mock file imports from `@/main`
 - Mock file exports a named function (no default export, no args parameter)
 
@@ -173,14 +177,14 @@ For each component, navigate to its docs page and verify ALL of the following:
 
 ### Batch 2: Components C
 
-| #   | File                        | Type  | Key checks                                               |
-| --- | --------------------------- | ----- | -------------------------------------------------------- |
-| 6   | Card/Card                   | P1/P3 | No external variable refs (supportedCardSlots removed?)  |
-| 7   | Card/CardSlots              | P1/P2 | Inline JSX in args, no `supportedCardSlots` external ref |
-| 8   | Checkbox/Checkbox           | P2    | Variants, ReadOnly, WithTable mocks                      |
-| 9   | CheckboxGroup/CheckboxGroup | P1+P2 | Playground has children, Layout mock, Table recipe       |
-| 10  | Col/Col                     | P3    | ResponsiveSpan/Offset: withBreakpointLabel()             |
-| 11  | Container/Container         | P3    | withBreakpointLabel('container')                         |
+| #   | File                                       | Type  | Key checks                                               |
+| --- | ------------------------------------------ | ----- | -------------------------------------------------------- |
+| 6   | Card/Card                                  | P1/P3 | No external variable refs (supportedCardSlots removed?)  |
+| 7   | ~~Card/CardSlots~~ (merged into Card/Card) | P1/P2 | Inline JSX in args, no `supportedCardSlots` external ref |
+| 8   | Checkbox/Checkbox                          | P2    | Variants, ReadOnly, WithTable mocks                      |
+| 9   | CheckboxGroup/CheckboxGroup                | P1+P2 | Playground has children, Layout mock, Table recipe       |
+| 10  | Col/Col                                    | P3    | ResponsiveSpan/Offset: withBreakpointLabel()             |
+| 11  | Container/Container                        | P3    | withBreakpointLabel('container')                         |
 
 ### Batch 3: Components D-H
 
@@ -190,7 +194,7 @@ For each component, navigate to its docs page and verify ALL of the following:
 | 14  | Expander/Expander               | P2    | Mode mock                                       |
 | 15  | ExpanderChevron/ExpanderChevron | P1    | Verify pattern                                  |
 | 16  | Field/Field                     | P1/P3 | Complex — may have tech debt (stateful renders) |
-| 17  | Field/FieldGroup/FieldGroup     | P1/P3 | container: document.body                        |
+| 17  | FieldGroup/FieldGroup           | P1/P3 | container: document.body                        |
 | 18  | Hide/Hide                       | P3    | HiddenOn/BreakpointTable: withBreakpointLabel() |
 
 ### Batch 4: Components I-L
@@ -214,7 +218,7 @@ For each component, navigate to its docs page and verify ALL of the following:
 | 28  | Menu/MenuDivider/MenuDivider      | P1    | Verify pattern                                                     |
 | 29  | Menu/MenuGroup/MenuGroup          | P1    | Verify pattern                                                     |
 | 30  | Menu/MenuItem/MenuItem            | P1    | Verify pattern                                                     |
-| 31  | Menu/MenuText/MenuHeading         | P1    | Verify pattern                                                     |
+| 31  | Menu/MenuHeading/MenuHeading      | P1    | Verify pattern                                                     |
 | 32  | Menu/MenuText/MenuText            | P1    | Verify pattern                                                     |
 | 33  | Modal/Modal                       | P1+P2 | ResponsiveSize: withBreakpointLabel, tech debt: renderWithButtonFn |
 | 34  | Modal/ModalProvider               | P1    | Verify pattern                                                     |
@@ -265,7 +269,7 @@ For each component, navigate to its docs page and verify ALL of the following:
 | 69  | TabSet/Tab/Tab                                        | P1    | Verify pattern                         |
 | 70  | TabSet/TabSet                                         | P1+P2 | Layout mock                            |
 | 71  | Tag/Tag                                               | P2    | Mode, Status, Bordered, Deletion mocks |
-| 72  | Tag/TagInput/TagInput                                 | P1    | Verify pattern                         |
+| 72  | TagInput/TagInput                                     | P1    | Verify pattern                         |
 | 73  | Text/Text                                             | P2    | Element, Variant, Mode, Align mocks    |
 | 74  | Toaster/Toaster                                       | P1+P2 | container: document.body               |
 | 75  | Toggle/Toggle                                         | P2    | Layout mock                            |
@@ -276,28 +280,40 @@ For each component, navigate to its docs page and verify ALL of the following:
 
 ### Batch 8: Patterns
 
-| #   | File                                         | Type  | Key checks                                                |
-| --- | -------------------------------------------- | ----- | --------------------------------------------------------- |
-| 80  | patterns/Breadcrumbs/Breadcrumbs             | P2    | withSource correct                                        |
-| 81  | patterns/ContextualMenu/ContextualMenu       | P2    | withSource correct                                        |
-| 82  | patterns/DropdownMenu/DropdownMenu           | P2    | withSource correct                                        |
-| 83  | patterns/Feedback/Feedback                   | P1/P3 | Verify pattern                                            |
-| 84  | patterns/Form/Form                           | P2    | Recipes merged, withSource correct, tech debt: DiffViewer |
-| 85  | patterns/Form/FormField/FormField            | P1/P3 | Verify pattern                                            |
-| 86  | patterns/Form/FormRules                      | P1/P3 | Verify pattern                                            |
-| 87  | patterns/Form/HookForm/HookForm              | P2    | withSource correct                                        |
-| 88  | patterns/Form/components/LongForm            | P1/P3 | Verify pattern                                            |
-| 89  | patterns/Form/components/ShortForm           | P1/P3 | Verify pattern                                            |
-| 90  | patterns/Loading/Loading                     | P2    | withSource correct                                        |
-| 91  | patterns/Loading/LoadingSuspense             | P2    | withSource correct                                        |
-| 92  | patterns/Loading/components/ComponentLoading | P2    | withSource correct                                        |
-| 93  | patterns/Loading/components/DefaultLoading   | P1/P3 | Verify pattern                                            |
-| 94  | patterns/Loading/components/LongLoading      | P2    | withSource correct                                        |
-| 95  | patterns/Loading/components/PageLoading      | P2    | withSource correct                                        |
-| 96  | patterns/Loading/components/StartUpLoading   | P1/P3 | Verify pattern                                            |
-| 97  | patterns/Loading/components/ValidateLoading  | P1/P3 | Verify pattern                                            |
-| 98  | patterns/Shadow/Shadow                       | P1/P3 | Verify pattern                                            |
-| 99  | patterns/SideNav/SideNav                     | P2    | withSource correct                                        |
+| #   | File                                                                   | Type  | Key checks                                                |
+| --- | ---------------------------------------------------------------------- | ----- | --------------------------------------------------------- |
+| 80  | patterns/Breadcrumbs/Breadcrumbs                                       | P2    | withSource correct                                        |
+| 81  | patterns/ContextualMenu/ContextualMenu                                 | P2    | withSource correct                                        |
+| 82  | patterns/DropdownMenu/DropdownMenu                                     | P2    | withSource correct                                        |
+| 83  | patterns/Feedback/Feedback                                             | P1/P3 | Verify pattern                                            |
+| 84  | patterns/Form/Form                                                     | P2    | Recipes merged, withSource correct, tech debt: DiffViewer |
+| 85  | patterns/Form/FormField/FormField                                      | P1/P3 | Verify pattern                                            |
+| 86  | ~~patterns/Form/FormRules~~ (removed)                                  | P1/P3 | Verify pattern                                            |
+| 87  | patterns/Form/HookForm/HookForm                                        | P2    | withSource correct                                        |
+| 88  | ~~patterns/Form/components/LongForm~~ (merged into Form)               | P1/P3 | Verify pattern                                            |
+| 89  | ~~patterns/Form/components/ShortForm~~ (merged into Form)              | P1/P3 | Verify pattern                                            |
+| 90  | patterns/Loading/Loading                                               | P2    | withSource correct                                        |
+| 91  | patterns/Loading/LoadingSuspense                                       | P2    | withSource correct                                        |
+| 92  | ~~patterns/Loading/components/ComponentLoading~~ (merged into Loading) | P2    | withSource correct                                        |
+| 93  | ~~patterns/Loading/components/DefaultLoading~~ (merged into Loading)   | P1/P3 | Verify pattern                                            |
+| 94  | ~~patterns/Loading/components/LongLoading~~ (merged into Loading)      | P2    | withSource correct                                        |
+| 95  | ~~patterns/Loading/components/PageLoading~~ (merged into Loading)      | P2    | withSource correct                                        |
+| 96  | ~~patterns/Loading/components/StartUpLoading~~ (merged into Loading)   | P1/P3 | Verify pattern                                            |
+| 97  | ~~patterns/Loading/components/ValidateLoading~~ (merged into Loading)  | P1/P3 | Verify pattern                                            |
+| 98  | patterns/Shadow/Shadow                                                 | P1/P3 | Verify pattern                                            |
+| 99  | patterns/SideNav/SideNav                                               | P2    | withSource correct                                        |
+
+### Batch 9: Added since the plan was written
+
+| #   | File                                                                                                                                        | Type | Key checks     |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---- | -------------- |
+| 100 | Avatar/Avatar                                                                                                                               | —    | Verify pattern |
+| 101 | Avatar/AvatarGroup/AvatarGroup                                                                                                              | —    | Verify pattern |
+| 102 | CheckboxMark/CheckboxMark                                                                                                                   | —    | Verify pattern |
+| 103 | patterns/Form/FormValidationSummary/FormValidationSummary                                                                                   | —    | Verify pattern |
+| 104 | patterns/SearchSelection/SearchSelection                                                                                                    | —    | Verify pattern |
+| 105 | Foundation                                                                                                                                  | —    | Verify pattern |
+| 106 | styling-props/\* (8 stories: 010-Reference, 015-Accessibility, 020-Colour, 035-Layout, 040-Radius, 060-Sizing, 070-Spacing, 080-Typography) | —    | Verify pattern |
 
 ### Excluded from verification
 
@@ -323,12 +339,12 @@ Each component has exactly **one** `.stories.tsx` file. This keeps maintenance s
 
 **Stays as separate file (reference stories):**
 
-- `patterns/Form/FormRules.stories.tsx` — interactive validation playground, tag as `['reference']`
+- ~~`patterns/Form/FormRules.stories.tsx` — interactive validation playground, tag as `['reference']`~~ (merged/removed; the file no longer exists)
 
 **Planned moves:**
 
 - [x] `Menu/MenuText/MenuHeading.stories.tsx` → moved to `Menu/MenuHeading/MenuHeading.stories.tsx`
-- [ ] Extract `IressMenuHeading` component from `MenuText/MenuText.tsx` into `MenuHeading/MenuHeading.tsx` (depends on IressMenuText, needs careful refactor)
+- [x] Extract `IressMenuHeading` component from `MenuText/MenuText.tsx` into `MenuHeading/MenuHeading.tsx` (depends on IressMenuText, needs careful refactor)
 
 ---
 
@@ -341,10 +357,10 @@ Each component has exactly **one** `.stories.tsx` file. This keeps maintenance s
 - [x] No `supportedCardSlots` or other external variable references in args
 - [x] No `internalArgs` usage (removed helper)
 - [x] No `stripInternalPropsFromSource` usage (removed helper)
-- [ ] `sourceReplacements` default in `getPreview` handles `container: {}`
-- [ ] `withSource` `transformSource` handles `container: {}`
-- [ ] `withBreakpointLabel` exported from storybook-config (factory function)
-- [ ] `applySourceReplacements` shared between preview and withSource
+- [x] `sourceReplacements` default in `getPreview` handles `container: {}` (`helpers/sourceReplacements.ts:11`)
+- [x] `withSource` `transformSource` handles `container: {}` (`helpers/withSource.ts:101`)
+- [x] `withBreakpointLabel` exported from storybook-config (factory function) (`index.ts:5`)
+- [x] `applySourceReplacements` shared between preview and withSource (`preview.tsx:19`, `helpers/withSource.ts:3`)
 - [ ] storybook-config builds successfully
 - [ ] TypeScript compiles with 0 new errors
 - [ ] Every `?raw` import has a matching component import (and vice versa)

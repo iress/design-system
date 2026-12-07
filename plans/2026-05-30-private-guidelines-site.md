@@ -4,6 +4,8 @@
 framework as the public IDS guidelines, protected by GitHub authentication, composing
 public IDS content alongside private wealth-specific content.
 
+**Status:** Not started (as of 2026-12-07).
+
 ---
 
 ## Findings
@@ -12,9 +14,9 @@ public IDS content alongside private wealth-specific content.
 
 Both orgs are on **GitHub Enterprise Cloud** (`plan.name: "enterprise"`):
 
-| Org | Plan | Seats | Private Pages |
-|-----|------|-------|---------------|
-| `iress` | Enterprise | 738/750 | `members_can_create_private_pages: true` |
+| Org            | Plan       | Seats   | Private Pages                                                                      |
+| -------------- | ---------- | ------- | ---------------------------------------------------------------------------------- |
+| `iress`        | Enterprise | 738/750 | `members_can_create_private_pages: true`                                           |
 | `iress-wealth` | Enterprise | 738/750 | `members_can_create_private_pages: true`, `members_can_create_public_pages: false` |
 
 **Key finding:** `iress-wealth` can create **private pages only** (public pages disabled).
@@ -46,7 +48,7 @@ Pages in the org — there is no policy blocker.
 ┌─────────────────────────────────────────────────────────────────┐
 │  @iress/ids-guidelines-framework (shared package)               │
 │  - Vite + MDX config factory                                    │
-│  - Layout shell (sidebar, header, search, AI panel)             │
+│  - Layout shell (sidebar, header, search, Copy page)            │
 │  - StoryEmbed, CodeBlock, MdxLayout components                  │
 │  - Route generation (splat route, section grouping)             │
 │  - Build scripts (Pagefind search index)                        │
@@ -88,6 +90,7 @@ packages/components/
 ```
 
 This means:
+
 - `guidelines/` is the **source of truth** for documentation
 - `.ai/` is **derived** from `guidelines/` (AI-improved for LLM consumption)
 - Both are shipped in the npm package via exports:
@@ -126,8 +129,8 @@ Move `apps/guidelines/content/` → `packages/components/guidelines/` and update
 - [ ] Move `apps/guidelines/content/**/*.mdx` → `packages/components/guidelines/`
 - [ ] Add `"./guidelines/*"` export to `packages/components/package.json`
 - [ ] Update `apps/guidelines/` to read from `packages/components/guidelines/` (via workspace link or import)
-- [ ] Update `derive-ai-docs.ts` to read from new location
-- [ ] Update `ai-runner.ts` targets to point to new location
+- [ ] Update content paths in `scripts/translate/components.ts`, `scripts/dev-watcher.ts` and
+      `apps/guidelines/scripts/build-search-index.ts`
 - [ ] Verify guidelines site still builds and works
 - [ ] Verify `.ai/` derivation still works
 
@@ -137,7 +140,8 @@ Extract the reusable parts of `apps/guidelines/` into a shared package.
 
 - [ ] Create `packages/guidelines-framework/` (or `packages/guidelines-app/`)
 - [ ] Move: Vite config factory, MDX plugin setup
-- [ ] Move: Layout components (`MdxLayout`, `CodeBlock`, `StoryEmbed`, `Search`, `AiPanel`)
+- [ ] Move: Layout components (`MdxLayout`, `CodeBlock`, `StoryEmbed`, `Search`, `CopyPageButton`,
+      `TableOfContents`/`ContentWithToc`, `Metadata`), `aiFiles.ts` (llms.txt) and the `rehype*` plugins
 - [ ] Move: Route generation logic (splat route, section grouping, 404)
 - [ ] Move: Build scripts (Pagefind index generation)
 - [ ] Export `createGuidelinesApp(config)` — accepts:
@@ -145,7 +149,6 @@ Extract the reusable parts of `apps/guidelines/` into a shared package.
   - `contentPaths` — array of directories to scan for MDX (local + imported)
   - `chromaticProjectId` — for StoryEmbed iframe URLs
   - `sections` — nav section config
-  - `aiPanelUrl` — optional Iris/Gem link
 - [ ] Refactor `apps/guidelines/` to be a thin shell consuming the framework
 - [ ] Verify public site still builds and works
 
@@ -177,13 +180,13 @@ Extract the reusable parts of `apps/guidelines/` into a shared package.
 
 ## Alternatives considered
 
-| Option | Verdict |
-|--------|---------|
-| GitHub Enterprise Private Pages | ✅ **Selected** — zero infra, native auth, already in use |
-| Cloudflare Pages + Access | Good but unnecessary — adds vendor, Enterprise Pages suffices |
-| Client-side auth gate | ❌ Not secure — content visible in source |
-| Chromatic only | Covers Storybook but not guidelines content |
-| Single combined site | ❌ Can't publish private content on public Pages |
+| Option                          | Verdict                                                       |
+| ------------------------------- | ------------------------------------------------------------- |
+| GitHub Enterprise Private Pages | ✅ **Selected** — zero infra, native auth, already in use     |
+| Cloudflare Pages + Access       | Good but unnecessary — adds vendor, Enterprise Pages suffices |
+| Client-side auth gate           | ❌ Not secure — content visible in source                     |
+| Chromatic only                  | Covers Storybook but not guidelines content                   |
+| Single combined site            | ❌ Can't publish private content on public Pages              |
 
 ---
 
@@ -197,4 +200,4 @@ Extract the reusable parts of `apps/guidelines/` into a shared package.
 
 - **npm package size:** `guidelines/` MDX files are shipped in the npm package but excluded from the built app bundle (they're only consumed at build time by the guidelines framework). This is the same pattern as `.ai/` — source content, not runtime code.
 - **Versioning:** Wealth site uses `latest` of `@iress-oss/ids-components` for guidelines content. Content freshness over stability — wealth site always shows current IDS docs.
-- **Framework extraction (Phase 2):** Do this upfront to avoid repeating the template. The current guidelines app structure is good and worth sharing immediately.
+- **Framework extraction (Phase 2):** Not implemented yet. Plan is to do this upfront to avoid repeating the template. The current guidelines app structure is good and worth sharing immediately.

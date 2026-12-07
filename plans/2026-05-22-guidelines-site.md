@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a standalone IDS guidelines site with MDX documentation, live Storybook story embeds via Chromatic iframes, full-text search, and an AI assistance panel — deployed to GitHub Pages. The guidelines site is the source of truth for all IDS documentation; `.ai/` docs are derived during dev for npm distribution.
+**Goal:** Build a standalone IDS guidelines site with MDX documentation, live Storybook story embeds via Chromatic iframes, Pagefind full-text search, and llms.txt + a Copy page button for AI tools — deployed to GitHub Pages. The guidelines site is the source of truth for all IDS documentation; `.ai/` docs are derived during dev for npm distribution.
 
-**Architecture:** React SPA using TanStack Router (hash-based routing for GH Pages), Vite for build, MDX for content pages. Live examples are rendered via Chromatic iframe embeds. `packages/components/.ai/` is derived from guidelines content with AI-improved code examples (validated against component source). Flexsearch provides client-side search. AI assistance via Iris Gemini Gem.
+**Architecture:** React SPA using TanStack Router (hash-based routing for GH Pages), Vite for build, MDX for content pages. Live examples are rendered via Chromatic iframe embeds. `packages/components/.ai/` is derived from guidelines content with AI-improved code examples (validated against component source). Pagefind provides client-side search. AI tools use llms.txt + the Copy page button (the Iris Gemini Gem was retired).
 
-**Tech Stack:** React 19, TanStack Router (file-based, hash history), Vite 8, MDX, Flexsearch, GitHub Actions, GitHub Pages
+**Tech Stack:** React 19, TanStack Router (file-based, hash history), Vite 8, MDX, Pagefind, GitHub Actions, GitHub Pages
 
 **Ticket:** [APE-1237](https://iress-wealth.atlassian.net/browse/APE-1237)
 
@@ -19,8 +19,8 @@ This plan is split into 12 phases. Each phase produces working, testable softwar
 1. **Project scaffolding** — Vite + React + TanStack Router app in `apps/guidelines`
 2. **MDX content infrastructure** — MDX plugin, layout, and first guideline page
 3. **One-time translate** — Migrate `.docs.mdx` → `apps/guidelines/content/` (done once)
-4. **Client-side search** — Flexsearch index built at compile time from MDX content
-5. **AI assistance panel** — Iris Gemini Gem linked from guidelines site
+4. **Client-side search** — Flexsearch index built at compile time from MDX content (superseded by Pagefind)
+5. **AI assistance** — llms.txt + Copy page (Gem retired, 31aa68b2)
 6. **GitHub Pages deployment** — GitHub Actions workflow for automated deploys
 7. **AI-improved code examples** — Skill, ai-runner, derive script, dev watcher
 8. **Dogfood IDS components** — Guidelines site UI uses IDS itself
@@ -129,7 +129,7 @@ Committed as `624f65fe chore: guidelines p1`
 
 - [x] Added `--target=ai|guidelines` flag (both by default)
 - [x] Created `buildGuidelinesComponentOutput()` and `buildGuidelinesGuideOutput()` functions
-- [x] Output goes to section subfolders: `content/{components,patterns,foundations,get-started,styling-props,resources-migration-guides}/*.mdx`
+- [x] Output goes to section subfolders: `content/{components,patterns,foundations,get-started,styling-props,migration}/*.mdx`
 - [x] Guide slugs use `guideSbSlug` (e.g. `accessibility` not `foundations-accessibility`)
 
 ### Task 3.2: Wire guidelines app routing
@@ -152,6 +152,10 @@ Committed as `624f65fe chore: guidelines p1`
 
 ## Phase 4: Client-Side Search ✅
 
+> **Superseded:** FlexSearch was replaced by Pagefind
+> (`apps/guidelines/scripts/build-search-index.ts`); `useSearch.ts` was deleted in
+> 3536ee32.
+
 - [x] Added `flexsearch` dependency
 - [x] Created `src/hooks/useSearch.ts` — FlexSearch index over all MDX meta (title + description)
 - [x] Created `src/components/Search.tsx` — search input with results dropdown
@@ -160,7 +164,11 @@ Committed as `624f65fe chore: guidelines p1`
 
 ---
 
-## Phase 5: AI Assistance — "Iris" Gemini Gem ✅
+## Phase 5: AI Assistance — "Iris" Gemini Gem (Retired 2026-12-07)
+
+> **Retired** in 31aa68b2 and 957cfd18: the Gem, `IDS-FULL-REFERENCE.md`, `AiPanel`
+> and Ask Iris were removed, replaced by `llms.txt` plus the Copy page button. Kept
+> below as history.
 
 > **Approach changed:** Instead of a custom in-browser knowledge search panel, we created
 > a Gemini Gem ("Iris") pre-loaded with all IDS documentation. The guidelines site has a
@@ -179,11 +187,11 @@ Committed as `624f65fe chore: guidelines p1`
 - Instructions: scoped to IDS, adapts responses for developers and non-developers
 - Prompt starters configured in Gem settings
 
-**To update:** Re-run `yarn translate`, then re-upload `.ai/IDS-FULL-REFERENCE.md` to the Gem.
+~~**To update:** Re-run `yarn translate`, then re-upload `.ai/IDS-FULL-REFERENCE.md` to the Gem.~~
 
-**TODO (after Phase 9):** When `translate-components.ts` is removed, move `IDS-FULL-REFERENCE.md`
+~~**TODO (after Phase 9):** When `translate-components.ts` is removed, move `IDS-FULL-REFERENCE.md`
 generation into `derive-ai-docs.ts` (it concatenates all `.ai/*.md` files + skills into a single file).
-Source is `packages/components/.ai/` (AI-optimized format), not raw guidelines MDX.
+Source is `packages/components/.ai/` (AI-optimized format), not raw guidelines MDX.~~ (moot: retired)
 
 ---
 
@@ -208,6 +216,7 @@ and git push). `peaceiris/actions-gh-pages@v4` was also blocked for the same rea
 **Deploy URL:** `https://iress.github.io/design-system/`
 
 **⚠️ TODO — Contact Platform Tech to re-enable automated CI deployment:**
+
 1. Enable "Allow GitHub Actions" toggle in org IP allowlist settings (simplest), OR
 2. Add GitHub Actions runner IP ranges to the org IP allowlist, OR
 3. Provide a self-hosted runner whose IP is already allowlisted
@@ -215,29 +224,25 @@ and git push). `peaceiris/actions-gh-pages@v4` was also blocked for the same rea
 Once unblocked, uncomment the `deploy-guidelines` job in `ci-cd.yml`, switch Pages source
 back to "GitHub Actions", and remove the `docs-check` CI job and `docs/` from the repo.
 
-**TODO (after Phase 9):** Remove `yarn translate` from the deploy workflow once `.docs.mdx`
-files are deleted and content is fully human-authored. The deploy step becomes just
-`yarn workspace @iress/ids-guidelines build`.
-
 ---
 
 ## Summary
 
-| Phase  | Deliverable                                               | Key dependency         |
-| ------ | --------------------------------------------------------- | ---------------------- |
-| 1      | Working SPA shell with routing                            | None                   |
-| 2      | MDX pages rendering with navigation                       | Phase 1                |
-| 3      | One-time translate → guidelines MDX (from `.docs.mdx`)    | Phase 2                |
-| 4      | Client-side full-text search                              | Phase 2                |
-| 5      | AI assistance (Iris Gemini Gem)                           | Phase 2                |
+| Phase  | Deliverable                                                  | Key dependency         |
+| ------ | ------------------------------------------------------------ | ---------------------- |
+| 1      | Working SPA shell with routing                               | None                   |
+| 2      | MDX pages rendering with navigation                          | Phase 1                |
+| 3      | One-time translate → guidelines MDX (from `.docs.mdx`)       | Phase 2                |
+| 4      | Client-side full-text search                                 | Phase 2                |
+| 5      | llms.txt + Copy page (Gem retired, 31aa68b2)                 | Phase 2                |
 | 6      | GitHub Pages deploy (manual via `docs/`, CI staleness check) | Phase 1                |
-| 7      | AI-improved code examples (skill + ai-runner + derive)    | Phase 3                |
-| 8      | Dogfood IDS components in guidelines site UI              | Phase 1                |
-| 9      | Token documentation in guidelines                         | Phase 2                |
-| 10     | Remove `.docs.mdx` — Storybook autodocs only             | Phase 3, 7, 9          |
-| 11     | Story embeds (Chromatic iframes) + derived code examples  | Phase 7, 9             |
-| 12     | Validation, cleanup, transition cutover                   | Phase 7, 10, 11        |
-| Future | WebLLM AI mode (private repo, pending approval)           | Phase 5 context format |
+| 7      | AI-improved code examples (skill + ai-runner + derive)       | Phase 3                |
+| 8      | Dogfood IDS components in guidelines site UI                 | Phase 1                |
+| 9      | Token documentation in guidelines                            | Phase 2                |
+| 10     | Remove `.docs.mdx` — Storybook autodocs only                 | Phase 3, 7, 9          |
+| 11     | Story embeds (Chromatic iframes) + derived code examples     | Phase 7, 9             |
+| 12     | Validation, cleanup, transition cutover                      | Phase 7, 10, 11        |
+| Future | WebLLM AI mode (private repo, pending approval)              | Phase 5 context format |
 
 **Parallelism:** Phases 3–9 are independent (depend only on Phase 1 or 2).
 Phase 10 requires 3 + 7 + 9. Phase 11 requires 7 + 9. Phase 12 is the final cutover after 7, 10, 11.
@@ -271,6 +276,8 @@ apps/guidelines/content/*.mdx     ← source of truth (committed, human-authored
 - [x] **Step 3:** Commit the current `.ai/` output as baseline
 
 ### Task 7.2: Create `improve-code-examples` skill
+
+> **Removed:** the skill was deleted in 910f686a.
 
 **Skill location:** `.kiro/skills/improve-code-examples/SKILL.md`
 
@@ -306,6 +313,10 @@ The skill instructs the AI agent to:
 > find and fix code examples with spread args
 ```
 
+> **Tasks 7.3–7.6 superseded:** `ai-runner.ts` and `derive-ai-docs.ts` were deleted in
+> 910f686a, replaced by `scripts/translate.ts`, the pre-push `.ai/` staleness check
+> and the CI `ai-docs-check` job. Kept below as history.
+
 ### Task 7.3: Create AI tool runner (`scripts/ai-runner.ts`)
 
 A central, repo-wide script that detects which AI CLI is available and invokes it
@@ -334,11 +345,11 @@ non-interactively. Used by dev watchers, Copilot agent, and manual invocations.
 
 **Targets** (determines which skill/prompt to use):
 
-| Target | Watch paths | Skill invoked |
-|--------|-------------|---------------|
-| `guidelines` | `apps/guidelines/content/components/**/*.mdx` | improve-code-examples |
+| Target          | Watch paths                                      | Skill invoked                       |
+| --------------- | ------------------------------------------------ | ----------------------------------- |
+| `guidelines`    | `apps/guidelines/content/components/**/*.mdx`    | improve-code-examples               |
 | `styling-props` | `apps/guidelines/content/styling-props/**/*.mdx` | improve-code-examples + token-usage |
-| `patterns` | `apps/guidelines/content/patterns/**/*.mdx` | improve-code-examples |
+| `patterns`      | `apps/guidelines/content/patterns/**/*.mdx`      | improve-code-examples               |
 
 - Accepts `--target` (scopes the prompt context) + `--files` (paths to process)
 - Or `--prompt` for freeform invocations
@@ -398,10 +409,12 @@ yarn dev
 > After modifying any file in `apps/guidelines/content/`, follow the `improve-code-examples`
 > skill to validate examples, then run `npx tsx scripts/derive-ai-docs.ts` to sync `.ai/`.
 
-### Task 7.7: Pre-commit hook (lightweight, no AI)
+### Task 7.7: Pre-commit hook (lightweight, no AI) — Dropped
 
-- [x] Add a check to the husky pre-commit hook that warns if staged `.mdx` files
-      contain `{...args}` spreads (quick grep, no AI invocation needed)
+> **Dropped:** no `{...args}` warning exists in the pre-commit hook.
+
+- [~] Add a check to the husky pre-commit hook that warns if staged `.mdx` files
+  contain `{...args}` spreads (quick grep, no AI invocation needed)
 
 ---
 
@@ -443,6 +456,7 @@ yarn dev
 > accessibility pairings. Source content lives in `apps/guidelines/content/tokens/`.
 
 **Existing sources:**
+
 - `packages/tokens/src/schema/*.mdx` — Storybook token docs (Colour, Spacing, Radius, Typography)
 - `packages/tokens/.ai/tokens-reference.md` — auto-generated full token reference with values
 - `packages/tokens/.ai/skills/token-usage.md` — usage guidance skill
@@ -466,13 +480,13 @@ yarn dev
 ### Task 9.3: Generate token content from source data
 
 - [x] **Step 1:** Created `apps/guidelines/scripts/generate-token-pages.ts` — generates MDX from `packages/tokens/.ai/tokens-reference.md`
-- [x] **Step 2:** Run on demand via `npx tsx scripts/generate-token-pages.ts`; wire into build pipeline deferred to Phase 12
+- [x] **Step 2:** Run on demand via `npx tsx scripts/generate-token-pages.ts`; not wired (on-demand only)
 - [x] **Step 3:** Include the auto-generated token tables in each category page
 
 ### Task 9.4: Derive token AI docs
 
-- [x] **Step 1:** `packages/tokens/.ai/` already maintained by `generate-token-reference.ts`
-- [x] **Step 2:** Include token pages in `IDS-FULL-REFERENCE.md` generation — deferred to Phase 12
+- [x] **Step 1:** `packages/tokens/.ai/` maintained by `translate.ts --tokens`
+- [~] **Step 2:** Include token pages in `IDS-FULL-REFERENCE.md` generation — N/A (retired)
 
 ---
 
@@ -512,13 +526,14 @@ render the same information that `.docs.mdx` provided (description, status, etc.
 - [x] **Step 6:** Storybook URLs are inferred from title (no explicit URL needed in meta)
 
 **Design constraints:**
+
 - Meta must be data-only (no JSX in the shared export — `Thumbnail` stays in the local `meta/` but isn't re-exported via `/meta`)
 - Separate entry point keeps it tree-shakeable
 - Co-located with each component for easy authoring
 
 ### Task 10.4: Remove `.docs.mdx` files
 
-- [x] **Step 1:** Delete all 65 `*.docs.mdx` files from `packages/components/src/`
+- [x] **Step 1:** Delete all 65 `*.docs.mdx` files from `packages/components/src/` (the last, orphan `Avatar.docs.mdx`, was migrated to an Avatar guidelines page in PR #846)
 - [x] **Step 2:** Remove `packages/components/docs/` folder (guides moved to guidelines site)
 - [x] **Step 3:** Delete all `.mdx` files from `packages/tokens/`:
   - `packages/tokens/docs/010-Introduction.mdx`
@@ -572,7 +587,7 @@ can be retained and adapted to read from meta instead of `.docs.mdx`.
 
 **Architecture:**
 
-```
+````
 apps/guidelines/content/components/button.mdx (human-authored)
     │
     │  <StoryEmbed id="components-button--default" />   ← live iframe in guidelines
@@ -590,7 +605,7 @@ packages/components/.ai/components/button.md (shipped in npm)
     import { IressButton } from '@iress-oss/ids-components';
     <IressButton variant="primary">Click</IressButton>
     ```
-```
+````
 
 ### Task 11.1: Create `<StoryEmbed>` component for guidelines site
 
@@ -603,7 +618,7 @@ packages/components/.ai/components/button.md (shipped in npm)
 ### Task 11.2: Use `<StoryEmbed>` in guidelines content
 
 - [x] **Step 1:** Replace hardcoded JSX snippets in `apps/guidelines/content/components/*.mdx`
-  with `<StoryEmbed id="..." />` where a live demo is needed
+      with `<StoryEmbed id="..." />` where a live demo is needed
 - [x] **Step 2:** Keep prose/written code snippets for simple prop demonstrations (not everything needs an iframe)
 
 ### Task 11.3: Build unified `translate.ts` pipeline
@@ -619,15 +634,15 @@ packages/components/.ai/components/button.md (shipped in npm)
   - Writes to `packages/components/.ai/{components,patterns}/*.md`
 - [x] **Step 3:** Add `--tokens` subcommand (port from `generate-token-reference.ts`)
 - [x] **Step 4:** Add `--skills` subcommand (port skill concatenation)
-- [x] **Step 5:** Add `--full-reference` subcommand (generates `IDS-FULL-REFERENCE.md`)
-- [x] **Step 6:** Add `--all` (default) that runs all subcommands
+- [~] **Step 5:** Add `--full-reference` subcommand (generates `IDS-FULL-REFERENCE.md`) — removed with the Gem
+- [x] **Step 6:** No args (default) runs all subcommands (`--tokens --components --skills --llms-txt`); there is no `--all` flag
 - [x] **Step 7:** Wire into `package.json` as `"translate": "tsx scripts/translate.ts"`
 
 ### Task 11.4: Keeping examples in sync
 
 - Stories change → Chromatic iframe automatically reflects the update (no rebuild needed)
-- `.ai/` code examples update on next `yarn dev` run (derive step re-extracts source)
-- improve-code-examples validates against current TypeScript interfaces
+- `.ai/` code examples update via `yarn translate` (or the `yarn dev` watcher)
+- The pre-push hook and CI `ai-docs-check` fail if `.ai/` is stale
 
 ---
 
@@ -648,7 +663,7 @@ for the pattern — a JSDoc comment with a brief description above the component
 ### Task 11.5.1: Define JSDoc standards
 
 - [x] **Step 1:** Define the required JSDoc format:
-  ```ts
+  ````ts
   /**
    * <description from meta — must match meta.description>
    *
@@ -660,7 +675,7 @@ for the pattern — a JSDoc comment with a brief description above the component
    * ```
    */
   export const IressAlert = ...
-  ```
+  ````
 - [x] **Step 2:** Description must match the component's `meta/index.tsx` `description` field
 - [x] **Step 3:** Example should be a minimal, self-contained usage (import + JSX)
 
@@ -690,28 +705,28 @@ for the pattern — a JSDoc comment with a brief description above the component
 
 ### Task 12.2: Bundle size — code splitting
 
-- [ ] Add route-based code splitting (lazy-load each section)
-- [ ] Target: initial bundle < 300KB (currently 1.1MB)
-- [ ] Verify Lighthouse performance score
+> **Skipped** (internal site). The bundle is now ~2.4 MB raw (`docs/assets/index-*.js`).
+
+- [~] Add route-based code splitting (lazy-load each section)
+- [~] Target: initial bundle < 300KB (currently ~2.4 MB)
+- [~] Verify Lighthouse performance score
 
 ### Task 12.3: Simplify dev watcher (post Phase 11)
 
-After Phase 11, guidelines content uses `<StoryEmbed>` instead of inline code examples.
-The AI improve step only targets `.ai/` output (not content files), eliminating the
-write-back loop.
+The watcher (`scripts/dev-watcher.ts`) runs `translate.ts --components` (or
+`--tokens --components` when token source changes). There is no AI step.
 
-- [x] Update ai-runner to target `.ai/` files (not content MDX) — derive produces rough
-  examples, AI cleans them up in `.ai/` only
-- [x] Remove `ignoreChanges` loop-prevention logic (AI no longer writes to watched content dir)
-- [x] Watcher becomes: content/story change → derive → AI improve `.ai/` — no loop
-- [x] Delete `apps/guidelines/.ai-improve.log` gitignore entry if unused
+- [~] Update ai-runner to target `.ai/` files — N/A (`ai-runner.ts` deleted in 910f686a)
+- [ ] Remove `ignoreChanges` loop-prevention logic (still in `scripts/dev-watcher.ts`)
+- [x] Watcher becomes: content/story/token change → `translate.ts` → `.ai/` — no loop
+- [x] Delete the `.ai-improve.log` gitignore entry (removed from root `.gitignore`)
 
 ### Task 12.4: Transition cutover (old → new workflow)
 
 Performed after Phases 7, 9, 10, and 11.3 are complete:
 
-- [x] **Step 1:** Run `translate.ts --all` to produce a clean `.ai/` baseline from current content
-- [x] **Step 2:** Run `ai-improve.ts` on all files to validate/improve (optional)
+- [x] **Step 1:** Run `translate.ts` (no args) to produce a clean `.ai/` baseline from current content
+- [~] **Step 2:** Run `ai-improve.ts` on all files to validate/improve (optional) — N/A (removed)
 - [x] **Step 3:** Commit `.ai/` as the authoritative baseline
 - [x] **Step 4:** Update `yarn build` to use `yarn translate` (now runs `translate.ts`)
 - [x] **Step 5:** Delete old scripts: `translate-components.ts`, `derive-ai-docs.ts`, `generate-token-reference.ts`
@@ -721,12 +736,14 @@ Performed after Phases 7, 9, 10, and 11.3 are complete:
 - [x] **Step 9:** Remove deprecated `withCustomSource` / `withTransformedRawSource` exports (replaced by `withSource`)
 - [x] **Step 10:** Remove old `withCustomSource.test.ts`
 
-### Task 12.4: Update `IDS-FULL-REFERENCE.md` generation
+### Task 12.4: Update `IDS-FULL-REFERENCE.md` generation — Retired
+
+> **Retired** with the Gem (31aa68b2).
 
 - [x] Now handled by `translate.ts --full-reference` subcommand
 - [x] Source: `packages/components/.ai/**/*.md` + `.kiro/skills/` (AI-optimized, not raw MDX)
 - [x] Verify `.ai/IDS-FULL-REFERENCE.md` is regenerated correctly
-- [ ] Re-upload to Iris Gemini Gem
+- [~] Re-upload to Iris Gemini Gem
 
 ### Task 12.5: Architecture diagrams
 
@@ -734,36 +751,35 @@ Performed after Phases 7, 9, 10, and 11.3 are complete:
   ```
   .stories.tsx → Chromatic (visual) → <StoryEmbed> iframe in guidelines
   content/*.mdx → guidelines site (GitHub Pages)
-  content/*.mdx → derive-ai-docs → .ai/*.md → npm package
-  content + skills → IDS-FULL-REFERENCE.md → Iris Gem
+  content/*.mdx → translate.ts → .ai/*.md + llms.txt → npm package
   ```
 - [x] **Diagram 2: Dev workflow** — what happens during `yarn dev`
   ```
-  file change (story or content) → watcher → derive-ai-docs (incremental) → ai-runner (validate/improve) → .ai/ updated → developer commits
+  file change (story, content or token) → dev-watcher → translate.ts → .ai/ updated → developer commits
   ```
-- [x] Add diagrams to `apps/guidelines/` README or `docs/ARCHITECTURE.md`
+- [x] Add diagrams (they live in root `ARCHITECTURE.md`)
 - [x] Use mermaid so they render in GitHub
 
 ### Task 12.6: Documentation
 
-- [x] Update `AGENTS.md` to reflect new workflow (no more `yarn translate`, use `yarn dev` for .ai updates)
+- [x] Update `AGENTS.md` to reflect new workflow (documents `yarn translate`)
 - [x] Update `README.md` development section if needed
 - [x] Add a `CONTRIBUTING.md` note about committing `.ai/` changes with PRs
 
 ### Task 12.7: Sub-navigation and anchor link search
 
-- [ ] [MOVED TO PHASE 13] **Step 1:** Generate sub-menu items from MDX headings (h2/h3) for each page
+- [x] [MOVED TO PHASE 13] **Step 1:** Done as the in-page `TableOfContents` / `ContentWithToc`. Generate sub-menu items from MDX headings (h2/h3) for each page
   - Parse MDX headings at build time or on page load
   - Show heading-level navigation in the SideNav panel when a page is active
   - Use `IressSideNav` `children` items with `href` anchor links (`#heading-id`)
-- [ ] **Step 2:** Add heading IDs to rendered MDX content
+- [x] **Step 2:** Add heading IDs to rendered MDX content (done: `rehype-slug`, d325f2cf)
   - Configure remark/rehype plugin to auto-generate `id` attributes on headings
   - Ensure heading anchors work with hash routing (`/#/components/button#usage`)
-- [ ] **Step 3:** Enable Pagefind sub-results for anchor link search
+- [ ] **Step 3:** Enable Pagefind sub-results for anchor link search (not done: no `sub_results` handling)
   - Pagefind `sub_results` returns section-level matches with `url` including `#anchor`
   - Update `build-search-index.ts` to include heading structure in indexed content
   - Update `Search.tsx` to render sub-results with section titles and anchor URLs
-- [ ] **Step 4:** Verify anchor navigation works end-to-end
+- [~] **Step 4:** Verify anchor navigation works end-to-end (partial: heading links work; search sub-results pending Step 3)
   - Clicking a search result with `#anchor` scrolls to the correct section
   - Sub-menu items highlight the active section on scroll
 
@@ -771,7 +787,7 @@ Performed after Phases 7, 9, 10, and 11.3 are complete:
 
 Document how to add/edit guidelines content for contributors and AI agents:
 
-- [x] **Step 1:** Create `apps/guidelines/CONTRIBUTING.md` covering:
+- [x] **Step 1:** Contributor docs covering the items below (`apps/guidelines/CONTRIBUTING.md` was never created; the content is in root `CONTRIBUTING.md`):
   - How to add a new guideline page (create MDX in `content/<section>/`, add meta export)
   - Content structure (sections: `components`, `patterns`, `tokens`, `foundations`, `get-started`, etc.)
   - MDX format requirements (frontmatter, meta export, code block conventions)
@@ -789,7 +805,7 @@ Document how to add/edit guidelines content for contributors and AI agents:
 Add a single MDX introduction page to the components Storybook that explains its new role
 and directs users to the guidelines site for full documentation.
 
-- [x] **Step 1:** Create an introduction MDX page (e.g. `packages/components/src/Introduction.mdx`) with:
+- [x] **Step 1:** Create an introduction page (built as `packages/components/src/Introduction.stories.tsx`) with:
   - Clear statement: Storybook is for interactive examples, visual regression testing, and API documentation
   - Link to the guidelines site for design guidance, usage patterns, and full component docs
   - Brief explanation of how autodocs pages work (auto-generated from component props + stories)
@@ -800,9 +816,9 @@ and directs users to the guidelines site for full documentation.
 > **Decision (2026-07-01): SKIPPED.** Decided against the story factory — it makes the
 > Storybook implementation less obvious to contributors. Sticking with standard Storybook
 > story files using `componentStoryMeta()` helper for shared config (already in place for
-> 106 files) without a full factory abstraction. Steps 1-5 below are cancelled; Steps 6-10
+> 54 story files) without a full factory abstraction. Steps 1-5 below are cancelled; Steps 6-10
 > (ESLint rules, migration story cleanup, CI validation) remain independently actionable.
-enforces conventions and reduces boilerplate across all component/pattern story files.
+> enforces conventions and reduces boilerplate across all component/pattern story files.
 
 - [~] **Step 1:** Design the factory API:
   ```ts
@@ -825,7 +841,7 @@ enforces conventions and reduces boilerplate across all component/pattern story 
 - [x] **Step 7:** Add ESLint rule to ban `...OtherStory.args` spreads in P1 stories. Every story's `args` must be self-contained with literal values (no computed expressions, no spreads from other stories). This ensures the AI translate pipeline can extract complete code examples without runtime evaluation. P2/P3 stories (with `render` or `withSource`) are exempt.
 - [x] **Step 8:** Add ESLint rule to enforce `Iress` prefix on exported component-specific types (e.g. `IressAlertButtonProps`, `IressCheckboxVariants`). Shared/utility types (`FormControlValue`, `LabelValueMeta`, `PositiveSpacingToken`, etc.) must NOT have the prefix. This convention allows the AI translate pipeline to distinguish component types (linked to component `.d.ts` files) from shared types (linked to `types.d.ts`/`interfaces.d.ts`).
 - [x] **Step 9:** Remove `tags: ['migration']` stories from Storybook. Migration content is already documented in `apps/guidelines/content/migration/*.mdx` using markdown diff code blocks, which are easier for both AI and developers to understand than the DiffViewer React component. Remove the migration-tagged stories and their DiffViewer dependencies.
-- [x] **Step 10:** Add CI validation script for `.ai/` prop tables. Cross-references generated prop tables against exported TypeScript interfaces to catch drift (missing props, incorrect types, stale descriptions). Run as part of `yarn test:ci`. Flags regressions when component interfaces change without regenerating docs.
+- [~] **Step 10:** (Partial: built as a `.ai/` staleness check — pre-push + CI `ai-docs-check` — not a prop cross-check.) Add CI validation script for `.ai/` prop tables. Cross-references generated prop tables against exported TypeScript interfaces to catch drift (missing props, incorrect types, stale descriptions). Run as part of `yarn test:ci`. Flags regressions when component interfaces change without regenerating docs.
 
 ---
 
@@ -849,12 +865,12 @@ apps/guidelines/content/components/
 
 ### Tab structure and audiences
 
-| Tab | Primary audience | Key sections |
-|-----|-----------------|--------------|
-| **Overview** | Everyone | Quick import, links (Storybook, GitHub, Figma, npm `.ai/`, edit page), bundle size |
-| **Design** | Designers, PMs, content designers | When to use / when not to, do's/don'ts, content guidelines (labels, errors, tone), related patterns, Figma link |
-| **Develop** | Developers, AI agents | Quick Start, Props (from react-docgen), Examples (from stories), Recipes, Dynamic tabs (slots, rules, etc.), Migration, Testing |
-| **Specifications** | QA, compliance, BAs | Expected behaviour per state, accessibility (WCAG level, ARIA roles, keyboard table), states matrix, edge cases |
+| Tab                | Primary audience                  | Key sections                                                                                                                    |
+| ------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Overview**       | Everyone                          | Quick import, links (Storybook, GitHub, Figma, npm `.ai/`, edit page), bundle size                                              |
+| **Design**         | Designers, PMs, content designers | When to use / when not to, do's/don'ts, content guidelines (labels, errors, tone), related patterns, Figma link                 |
+| **Develop**        | Developers, AI agents             | Quick Start, Props (from react-docgen), Examples (from stories), Recipes, Dynamic tabs (slots, rules, etc.), Migration, Testing |
+| **Specifications** | QA, compliance, BAs               | Expected behaviour per state, accessibility (WCAG level, ARIA roles, keyboard table), states matrix, edge cases                 |
 
 ### How the translate pipeline uses this
 
@@ -866,28 +882,31 @@ apps/guidelines/content/components/
 - The `.ai/` doc is the **assembled view** combining all perspectives into one self-contained reference
 - Additionally pulls from: react-docgen (Props), testMeta (test IDs), story mocks (code examples)
 
+> **Tasks 13.1–13.3 skipped:** tabs are built by `apps/guidelines/src/rehypeTabSections.ts`
+> from `## Design` / `## Develop` / `## Specifications` headings in a single MDX file.
+
 ### Task 13.1: Implement tabbed component pages
 
-- [ ] **Step 1:** Create the multi-file structure for Alert as reference implementation
-- [ ] **Step 2:** Implement tab UI using `IressTabSet` (dogfooding) — route renders tabs based on available `*.{design,develop,specifications}.mdx` files
-- [ ] **Step 3:** Update the splat route to detect multi-file components and render tabbed pages
-- [ ] **Step 4:** Update navigation to show component name (tabs appear within the page, not sidebar)
-- [ ] **Step 5:** Migrate remaining component content into the multi-file structure
+- [~] **Step 1:** Create the multi-file structure for Alert as reference implementation
+- [~] **Step 2:** Implement tab UI using `IressTabSet` (dogfooding) — route renders tabs based on available `*.{design,develop,specifications}.mdx` files
+- [~] **Step 3:** Update the splat route to detect multi-file components and render tabbed pages
+- [~] **Step 4:** Update navigation to show component name (tabs appear within the page, not sidebar)
+- [~] **Step 5:** Migrate remaining component content into the multi-file structure
 
 ### Task 13.2: Define content templates
 
-- [ ] **Step 1:** Define Overview template:
+- [~] **Step 1:** Define Overview template:
   - Component name + one-line description
   - Quick import code block
   - Links: Storybook | GitHub source | Figma | npm `.ai/` | Edit this page
   - Bundle size (from `.size-limit.json` or calculated)
-- [ ] **Step 2:** Define Design template:
+- [~] **Step 2:** Define Design template:
   - When to use / When not to use
   - Do's and don'ts (with visual examples or descriptions)
   - Content guidelines (label conventions, error messages, character limits)
   - Related patterns
   - Figma link (source of truth for visual specs)
-- [ ] **Step 3:** Define Develop template:
+- [~] **Step 3:** Define Develop template:
   - Quick Start (minimal working example)
   - Props table (generated from react-docgen-typescript at translate time)
   - Examples (from stories — P1/P2/P3 extraction)
@@ -896,22 +915,22 @@ apps/guidelines/content/components/
   - Migration (from `tags: ['migration']` stories or inline diffs)
   - Testing (from `testMeta` — recommended queries + test IDs table)
   - Styling props reference
-- [ ] **Step 4:** Define Specifications template:
+- [~] **Step 4:** Define Specifications template:
   - Behaviour by state (default, hover, focus, active, disabled, error, loading)
   - Accessibility (WCAG criteria met, required ARIA attributes, screen reader announcements)
   - Keyboard interaction table (key → action)
   - Edge cases (overflow, empty, long text, many items)
   - Customisation points (stable system tokens that can be themed)
-- [ ] **Step 5:** Populate content for key components (Alert, Button, Modal, Form, Select)
+- [~] **Step 5:** Populate content for key components (Alert, Button, Modal, Form, Select)
 
 ### Task 13.3: Set up TypeDoc for API reference
 
-- [ ] **Step 1:** Install and configure TypeDoc for `@iress-oss/ids-components`
-- [ ] **Step 2:** Configure to read from component source + JSDoc comments (from Phase 11.5)
-- [ ] **Step 3:** Generate static HTML output to a `/api/` path (e.g. `docs/api/` or separate deploy)
-- [ ] **Step 4:** Add TypeDoc generation to the build pipeline
-- [ ] **Step 5:** Add "View full API →" link from each component's Specifications tab to the TypeDoc page
-- [ ] **Step 6:** Style TypeDoc output to match IDS design language (custom theme or CSS overrides)
+- [~] **Step 1:** Install and configure TypeDoc for `@iress-oss/ids-components`
+- [~] **Step 2:** Configure to read from component source + JSDoc comments (from Phase 11.5)
+- [~] **Step 3:** Generate static HTML output to a `/api/` path (e.g. `docs/api/` or separate deploy)
+- [~] **Step 4:** Add TypeDoc generation to the build pipeline
+- [~] **Step 5:** Add "View full API →" link from each component's Specifications tab to the TypeDoc page
+- [~] **Step 6:** Style TypeDoc output to match IDS design language (custom theme or CSS overrides)
 
 ### Task 13.5: Surface component specifications in Storybook autodocs
 
@@ -919,7 +938,8 @@ Add component-level metadata (links, resources, ownership) to `ComponentMeta` an
 it in the Storybook autodocs page via `AutoDocsPage`. This gives developers quick access
 to related resources without leaving Storybook.
 
-- [ ] **Step 1:** Extend `ComponentMeta` interface with optional specification fields:
+- [~] **Step 1:** Extend `ComponentMeta` interface with optional specification fields (partial: only `figma` exists):
+
   ```ts
   interface ComponentMeta {
     // existing fields...
@@ -928,18 +948,20 @@ to related resources without leaving Storybook.
     tags: string[];
 
     // new specification fields (human-authored)
-    github?: string;         // e.g. 'packages/components/src/components/Alert'
-    figma?: string;          // Figma file/frame URL
-    guidelines?: string;     // guidelines site URL path (e.g. '/components/alert')
-    owner?: string;          // team or individual responsible
+    github?: string; // e.g. 'packages/components/src/components/Alert'
+    figma?: string; // Figma file/frame URL
+    guidelines?: string; // guidelines site URL path (e.g. '/components/alert')
+    owner?: string; // team or individual responsible
     status?: 'stable' | 'beta' | 'deprecated' | 'experimental';
-    related?: string[];      // related components (e.g. ['IressToaster', 'IressModal'])
+    related?: string[]; // related components (e.g. ['IressToaster', 'IressModal'])
     a11y?: 'audited' | 'partial' | 'unaudited'; // accessibility conformance level
   }
   ```
+
   **Note:** `since` (version introduced) stays in the auto-generated `component-versions.json`
   — it's already wired into `AutoDocsPage` via `parameters.docs.componentVersions`. Machine-derivable
   data should not be hand-maintained in meta.
+
 - [ ] **Step 2:** Populate these fields in each component's `meta/index.tsx`
 - [ ] **Step 3:** Pass specification metadata through story parameters (via `createMeta` factory)
 - [ ] **Step 4:** Render a "Resources" section in `AutoDocsPage` showing:
@@ -954,6 +976,7 @@ to related resources without leaving Storybook.
 
   **Issue link format:** `https://github.com/iress/design-system/issues/new?template=bug_report.md&title=[BUG]+ComponentName:+&labels=bug,component:component-name`
   — derived automatically from the component's meta heading (no manual config needed).
+
 - [ ] **Step 5:** Style the resources section to be compact and non-intrusive (e.g. a collapsible panel or inline chips at the top of the page)
 - [ ] **Step 6:** Enhance the existing Introduction page (from Task 12.9) to also show library-level resources:
   - 📦 NPM package link (`@iress-oss/ids-components`)
@@ -1002,12 +1025,11 @@ had the following issues, now resolved:
 
 4. ~~**Controls tab showing by default**~~ ✅ Fixed — Refactored `EMBED_STORYBOOK` handler to filter panels FIRST, then select the desired panel after filtering is complete.
 
-5. **Search not indexing dynamic content**: Since component pages now import metadata
-   dynamically (from `meta/index.tsx`), the Pagefind search index may not capture the
-   full page content at build time. This is a Pagefind limitation, not a StoryEmbed bug.
-   Workaround: pre-render pages at build time or switch to a search index built from MDX source files.
+5. ~~**Search not indexing dynamic content**~~ ✅ Fixed — the Pagefind index is built
+   from the MDX source files by `apps/guidelines/scripts/build-search-index.ts`.
 
 **UI Verified (2026-08-11):** All fixes (1-4) confirmed working via browser automation testing:
+
 - Panel starts closed on page load ✅
 - Loading overlay fades out smoothly ✅
 - "Show code" toggles to "Hide code" and closes panel when clicked again ✅
@@ -1021,8 +1043,9 @@ had the following issues, now resolved:
 **Goal:** Make it trivial for AI agents (and the skills that drive them) to find IDS documentation, locate types, and verify props exist — without relying on MCP or dumping full component metadata into context.
 
 **Rationale:** The MCP approach (`addon-mcp`) eats context by preloading all component metadata upfront. Instead, AI agents should:
-1. Know *where* to find docs (`.ai/` folder, `llms.txt`)
-2. Know *where* to verify types (`node_modules` installed package types)
+
+1. Know _where_ to find docs (`.ai/` folder, `llms.txt`)
+2. Know _where_ to verify types (`node_modules` installed package types)
 3. Look up only what they need, when they need it
 
 ### Task 14.1: Create `llms.txt` for the IDS package
@@ -1053,15 +1076,15 @@ A small script (or instructions in the skill) that helps AI locate the right fil
 find node_modules/@iress-oss/ids-components/.ai -name "*.md"
 
 # Find type definitions for a component
-find node_modules/@iress-oss/ids-components/dist/types -name "Alert*"
+find node_modules/@iress-oss/ids-components/dist/components -name "Alert*"
 ```
 
 Or a helper the skill can call:
 
 ```bash
 npx ids-docs find Alert
-# → .ai/alert.md
-# → dist/types/components/Alert/Alert.d.ts
+# → .ai/components/alert.md
+# → dist/components/Alert/Alert.d.ts
 ```
 
 - [x] Create `bin/ids-docs.ts` CLI helper (or document in skill as shell commands) — documented in skills as shell commands
@@ -1072,7 +1095,7 @@ npx ids-docs find Alert
 
 Add instructions to both skills:
 
-1. **Before using a component:** Read its type definition from `node_modules/@iress-oss/ids-components/dist/types/` to verify props exist
+1. **Before using a component:** Read its type definition from `node_modules/@iress-oss/ids-components/dist/components/<Name>/<Name>.d.ts` to verify props exist
 2. **For usage guidance:** Read the `.ai/` markdown doc for the component
 3. **For discovery:** Read `llms.txt` to find available components and their doc paths
 4. **Never assume props** — always verify against installed types
@@ -1089,53 +1112,56 @@ Verify the published package structure makes type lookup easy:
 ```
 @iress-oss/ids-components/
 ├── .ai/
-│   ├── llms.txt
-│   ├── alert.md
-│   ├── button.md
-│   └── ...
+│   └── components/
+│       ├── alert.md
+│       ├── button.md
+│       └── ...
 ├── dist/
-│   └── types/
-│       └── components/
-│           ├── Alert/Alert.d.ts
-│           ├── Button/Button.d.ts
-│           └── ...
+│   └── components/
+│       ├── Alert/Alert.d.ts
+│       ├── Button/Button.d.ts
+│       └── ...
+├── llms.txt
 └── package.json
 ```
 
 - [x] Verify `.ai/` is included in `files` in `package.json`
-- [x] Verify `dist/types/` has per-component `.d.ts` files (not a single bundled type)
+- [x] Verify `dist/components/` has per-component `.d.ts` files (not a single bundled type)
 - [x] Verify paths are stable across versions (no hash suffixes, etc.)
 
 ---
 
-## Remaining Work Checklist (Updated 2026-07-01)
+## Remaining Work Checklist (Updated 2026-12-07)
 
-| # | Item | Status | Depends on |
-|---|------|--------|-----------|
-| 1 | Testing documentation (testMeta for all components) | ✅ Done | — |
-| 2 | Story verification cleanup (8 tasks) | ✅ Done | — |
-| 3 | createMeta factory (standardise story meta) | ✅ Done | — |
-| 4 | Pipeline consolidation (scripts/translate.ts) | ✅ Done | — |
-| — | Phase 1–11 (site, MDX, search, AI panel, deploy, stories, dogfood, tokens, autodocs, embeds, JSDoc) | ✅ Done | — |
-| 5 | Phase 12 | ✅ Done | — |
-|   | — Bundle size / code splitting (Task 12.2) | ⏭️ Skipped (internal site) | — |
-|   | — Remove `withCustomSource` export + test (Task 12.4 Steps 9-10) | ✅ Done | — |
-|   | — Re-upload IDS-FULL-REFERENCE to Gemini Gem (Task 12.4) | ❌ manual | — |
-|   | — Architecture diagrams (Task 12.5) | ✅ Done | — |
-|   | — Documentation: CONTRIBUTING.md, README, AGENTS.md, instructions (Tasks 12.6, 12.8) | ✅ Done | — |
-|   | — Sub-navigation / TOC (Task 12.7) | ✅ Done (IressMenu + IressHide, xl+ only, Design/Develop tabs) | — |
-|   | — createMeta factory migration (Task 12.10 Steps 1-5) | ⏭️ Skipped | — |
-|   | — ESLint rules (Task 12.10 Steps 6-8) | ✅ Done | — |
-|   | — Remove migration stories (Task 12.10 Step 9) | ✅ Done | — |
-|   | — CI prop table validation (Task 12.10 Step 10) | ✅ Done (pre-push hook) | — |
-|   | — Verify CI builds pass (Task 12.4 Step 7) | ✅ Done (verified 2026-08-11) | — |
-|   | — Fix tokens REVIEW issues | ✅ Done | — |
-|   | — Figma links in translate pipeline | ✅ Done (meta + FigmaLink MDX component) | — |
-| 6 | Phase 13: Tabbed content + TypeDoc | ⏭️ Descoped | — |
-|   | — Tabbed file split (Task 13.1-13.2) | ⏭️ Skipped (broke Pagefind, over-engineering) | — |
-|   | — TypeDoc API reference (Task 13.3) | ⏭️ Skipped (covered by .ai/ + JSDoc + IDE) | — |
-|   | — ComponentMeta extensions (Task 13.5) | ✅ Done (figma field exists + populated) | — |
-|   | — Sub-navigation (from Task 12.7) | ✅ Done (moved here, implemented) | — |
-| 7 | Phase 14 remaining: CLI helper, skill updates (7 items) | ✅ Done (skills already have verification docs) | — |
-| 8 | Private guidelines site | ❌ | — |
-| 9 | Phase 11.5.3 Step 2: Lint rule to verify JSDoc matches meta (optional) | ❌ | — |
+| #   | Item                                                                                                | Status                                                             | Depends on                 |
+| --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------- |
+| 1   | Testing documentation (testMeta for all components)                                                 | ✅ Done                                                            | —                          |
+| 2   | Story verification cleanup (8 tasks)                                                                | ✅ Done                                                            | —                          |
+| 3   | `componentStoryMeta()` helper (factory skipped)                                                     | ✅ Done                                                            | —                          |
+| 4   | Pipeline consolidation (scripts/translate.ts)                                                       | ✅ Done                                                            | —                          |
+| —   | Phase 1–11 (site, MDX, search, AI panel, deploy, stories, dogfood, tokens, autodocs, embeds, JSDoc) | ✅ Done                                                            | —                          |
+| 5   | Phase 12                                                                                            | ✅ Done                                                            | —                          |
+|     | — Bundle size / code splitting (Task 12.2)                                                          | ⏭️ Skipped (internal site)                                         | —                          |
+|     | — Remove `withCustomSource` export + test (Task 12.4 Steps 9-10)                                    | ✅ Done                                                            | —                          |
+|     | — Re-upload IDS-FULL-REFERENCE to Gemini Gem (Task 12.4)                                            | 🪦 Retired (31aa68b2)                                              | —                          |
+|     | — Architecture diagrams (Task 12.5)                                                                 | ✅ Done                                                            | —                          |
+|     | — Documentation: CONTRIBUTING.md, README, AGENTS.md, instructions (Tasks 12.6, 12.8)                | ✅ Done                                                            | —                          |
+|     | — Sub-navigation / TOC (Task 12.7)                                                                  | ✅ Done (TableOfContents / ContentWithToc)                         | —                          |
+|     | — Pagefind sub-results (Task 12.7 Step 3)                                                           | ❌                                                                 | —                          |
+|     | — createMeta factory migration (Task 12.10 Steps 1-5)                                               | ⏭️ Skipped                                                         | —                          |
+|     | — ESLint rules (Task 12.10 Steps 6-8)                                                               | ✅ Done                                                            | —                          |
+|     | — Remove migration stories (Task 12.10 Step 9)                                                      | ✅ Done                                                            | —                          |
+|     | — CI prop table validation (Task 12.10 Step 10)                                                     | 🟡 Partial (`.ai/` staleness check: pre-push + CI `ai-docs-check`) | —                          |
+|     | — Verify CI builds pass (Task 12.4 Step 7)                                                          | ✅ Done (verified 2026-08-11)                                      | —                          |
+|     | — Fix tokens REVIEW issues                                                                          | ✅ Done                                                            | —                          |
+|     | — Figma links in translate pipeline                                                                 | ✅ Done (meta + FigmaLink MDX component)                           | —                          |
+| 6   | Phase 13: Tabbed content + TypeDoc                                                                  | ⏭️ Descoped                                                        | —                          |
+|     | — Tabbed file split (Task 13.1-13.2)                                                                | ⏭️ Skipped (broke Pagefind, over-engineering)                      | —                          |
+|     | — TypeDoc API reference (Task 13.3)                                                                 | ⏭️ Skipped (covered by .ai/ + JSDoc + IDE)                         | —                          |
+|     | — ComponentMeta extensions (Task 13.5)                                                              | ✅ Done (figma field exists + populated)                           | —                          |
+|     | — Sub-navigation (from Task 12.7)                                                                   | ✅ Done (moved here, implemented)                                  | —                          |
+| 7   | Phase 14 remaining: CLI helper, skill updates (7 items)                                             | ✅ Done (skills already have verification docs)                    | —                          |
+| 8   | Private guidelines site                                                                             | ❌                                                                 | —                          |
+| 9   | Phase 11.5.3 Step 2: Lint rule to verify JSDoc matches meta (optional)                              | ❌                                                                 | —                          |
+| 10  | CI `deploy-guidelines` job still commented out                                                      | ❌                                                                 | Platform Tech IP allowlist |
+| 11  | Avatar guidelines page (orphan `Avatar.docs.mdx` removed)                                           | ✅ Done (PR #846)                                                  | —                          |

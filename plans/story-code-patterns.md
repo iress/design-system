@@ -2,6 +2,9 @@
 
 Analysis of all 107 `.stories.tsx` files in `packages/components/src/` (both `components/` and `patterns/` subdirectories).
 
+> **Snapshot (2026-05):** counts and examples below reflect the codebase at the time.
+> There are now 102 non-introduction story files.
+
 ---
 
 ## Pattern Categories
@@ -93,7 +96,12 @@ export const Sizing: Story = {
   render: ({ placeholder, ...args }) => (
     <IressStack gap="md">
       {FORM_ELEMENT_WIDTHS.map((width) => (
-        <IressInput {...args} placeholder={placeholder ?? width} width={width} key={width} />
+        <IressInput
+          {...args}
+          placeholder={placeholder ?? width}
+          width={width}
+          key={width}
+        />
       ))}
     </IressStack>
   ),
@@ -130,8 +138,12 @@ export const Padding: Story = {
   args: { ...Default.args },
   render: ({ ...args }) => (
     <IressStack gap="md">
-      <IressCard {...args} p="none">I'm a card with no padding</IressCard>
-      <IressCard {...args} p="xs">I'm a card with xs padding</IressCard>
+      <IressCard {...args} p="none">
+        I'm a card with no padding
+      </IressCard>
+      <IressCard {...args} p="xs">
+        I'm a card with xs padding
+      </IressCard>
     </IressStack>
   ),
 };
@@ -232,7 +244,10 @@ export const Provider: Story = {
 export const Controlled: Story = {
   render: (args) => <AutocompleteUsingState {...args} />,
   parameters: {
-    ...withTransformedRawSource(AutocompleteUsingStateSource, 'IressAutocompleteProps'),
+    ...withTransformedRawSource(
+      AutocompleteUsingStateSource,
+      'IressAutocompleteProps',
+    ),
   },
 };
 ```
@@ -271,7 +286,10 @@ return (
   <Story />
 );`,
     ),
-    ...withJsxTransformer({ showFunctions: true, useFragmentShortSyntax: true }),
+    ...withJsxTransformer({
+      showFunctions: true,
+      useFragmentShortSyntax: true,
+    }),
   },
 };
 ```
@@ -546,7 +564,9 @@ export const Default: Story = {
 ```tsx
 // components/Input/Input.stories.tsx → FileType
 export const FileType: Story = {
-  render: (args) => { /* ... */ },
+  render: (args) => {
+    /* ... */
+  },
   decorators: [
     (Story) => (
       <IressToasterProvider>
@@ -591,7 +611,9 @@ const renderWithButtonFn = <TStatus extends ModalStatus>(
     const { showModal } = useModal();
     return (
       <>
-        <IressButton onClick={() => showModal(MODAL_ID)}>{buttonTitle}</IressButton>
+        <IressButton onClick={() => showModal(MODAL_ID)}>
+          {buttonTitle}
+        </IressButton>
         <IressModal {...args} show={false} />
       </>
     );
@@ -610,7 +632,9 @@ const renderWithButtonFn = (buttonTitle = 'Toggle slideout') => {
     const { showSlideout } = useSlideout();
     return (
       <>
-        <IressButton onClick={() => showSlideout(SLIDEOUT_ID)}>{buttonTitle}</IressButton>
+        <IressButton onClick={() => showSlideout(SLIDEOUT_ID)}>
+          {buttonTitle}
+        </IressButton>
         <IressSlideout {...args} />
       </>
     );
@@ -629,6 +653,7 @@ const renderWithButtonFn = (buttonTitle = 'Toggle slideout') => {
 **Approximate count:** 82 tag usages across 80 files
 
 **Tag values observed:**
+
 - `'updated'` — most common (~65 files), indicates v5-updated component
 - `'beta'` / `'beta: '` — beta/in-progress components (~12 files)
 - `'recipe'` — recipe/pattern story (1 story-level usage)
@@ -649,7 +674,10 @@ const renderWithButtonFn = (buttonTitle = 'Toggle slideout') => {
 
 ```tsx
 // components/Select/Select.stories.tsx
-import { generateLabelValueMeta, MOCK_LABEL_VALUE_META } from '@/mocks/generateLabelValues';
+import {
+  generateLabelValueMeta,
+  MOCK_LABEL_VALUE_META,
+} from '@/mocks/generateLabelValues';
 
 export const SingleSelect: Story = {
   args: {
@@ -687,7 +715,9 @@ export const HeaderFooter: Story = {
     header: (
       <>
         <IressMenuText>
-          <IressText element="h3" style={{ margin: 0 }}>Header</IressText>
+          <IressText element="h3" style={{ margin: 0 }}>
+            Header
+          </IressText>
         </IressMenuText>
         <IressDivider style={{ marginTop: 0 }} />
       </>
@@ -712,8 +742,12 @@ export const HeaderFooter: Story = {
 export const Panels: Story = {
   args: {
     children: [
-      <IressTab key="address" label="Address">Address information goes here</IressTab>,
-      <IressTab key="employment" label="Employment">Employment information goes here</IressTab>,
+      <IressTab key="address" label="Address">
+        Address information goes here
+      </IressTab>,
+      <IressTab key="employment" label="Employment">
+        Employment information goes here
+      </IressTab>,
     ],
   },
 };
@@ -738,7 +772,11 @@ export const Supplementary: Story = {
     const [error, setError] = useState<string | undefined>();
     return (
       <IressStack gap="spacing.5">
-        <IressToggle onChange={(checked) => setError(checked ? 'This field is required' : undefined)}>
+        <IressToggle
+          onChange={(checked) =>
+            setError(checked ? 'This field is required' : undefined)
+          }
+        >
           Show error
         </IressToggle>
         <IressField {...args} error={error}>
@@ -760,7 +798,11 @@ export const DisableClosing: Story = {
         <IressButton onClick={() => showModal('disable-backdrop-click')} fluid>
           Disable backdrop click
         </IressButton>
-        <IressModal {...args} id="disable-backdrop-click" disableBackdropClick />
+        <IressModal
+          {...args}
+          id="disable-backdrop-click"
+          disableBackdropClick
+        />
       </IressStack>
     );
   },
@@ -768,6 +810,7 @@ export const DisableClosing: Story = {
 ```
 
 **Translation strategy:** Wrap the render body in a named component function. The hooks require a component boundary. Output as:
+
 ```tsx
 const Example = () => {
   const [error, setError] = useState<string | undefined>();
@@ -824,52 +867,57 @@ export default {
 
 ## Summary Statistics
 
-| Pattern | Approx. Stories | Files |
-|---------|----------------|-------|
-| Args-only (no render) | ~150 | 90 |
-| Render with `{...args}` spread | ~180 | 67 |
-| Render with destructured params | ~36 | 13 |
-| `withCustomSource` (external mock) | ~78 | 26 |
-| `withTransformedRawSource` (transformed mock) | ~48 | 14 |
-| `withTransformedProviderSource` | ~4 | 2 |
-| `withJsxTransformer` | ~26 | 10 |
-| Direct `docs.source.code` | ~8 | 7 |
-| References other stories' args | ~147 | 37 |
-| Render-only (no args) | ~30 | — |
-| DiffViewer (migration) | ~7 | 3 |
-| Decorators (providers) | ~9 | 9 |
-| Shared render functions | ~10 | 2 |
-| Mock data imports | ~188 | 40 |
-| Inline JSX in args | ~50+ | — |
-| Stateful render (hooks) | ~15 | — |
-| Custom Storybook-only argTypes | ~10 | — |
+| Pattern                                       | Approx. Stories | Files |
+| --------------------------------------------- | --------------- | ----- |
+| Args-only (no render)                         | ~150            | 90    |
+| Render with `{...args}` spread                | ~180            | 67    |
+| Render with destructured params               | ~36             | 13    |
+| `withCustomSource` (external mock)            | ~78             | 26    |
+| `withTransformedRawSource` (transformed mock) | ~48             | 14    |
+| `withTransformedProviderSource`               | ~4              | 2     |
+| `withJsxTransformer`                          | ~26             | 10    |
+| Direct `docs.source.code`                     | ~8              | 7     |
+| References other stories' args                | ~147            | 37    |
+| Render-only (no args)                         | ~30             | —     |
+| DiffViewer (migration)                        | ~7              | 3     |
+| Decorators (providers)                        | ~9              | 9     |
+| Shared render functions                       | ~10             | 2     |
+| Mock data imports                             | ~188            | 40    |
+| Inline JSX in args                            | ~50+            | —     |
+| Stateful render (hooks)                       | ~15             | —     |
+| Custom Storybook-only argTypes                | ~10             | —     |
 
 ---
 
 ## Derive Script Handling Priority
 
 ### Tier 1 — Already solved (use raw source directly)
+
 - **`withCustomSource`** — The mock file IS the example. Read it.
 - **`withTransformedRawSource`** — The mock file with minor type/prop cleanup.
 - **Direct `docs.source.code`** — Same as withCustomSource.
 
 ### Tier 2 — Straightforward transformation
+
 - **Args-only** — Map args to JSX props. Simplest case.
 - **Args referencing other stories** — Resolve inheritance chain, then treat as args-only.
 - **Inline JSX in args** — Render as children/props naturally.
 
 ### Tier 3 — Moderate complexity
+
 - **Render with `{...args}` spread** — Resolve args, inline into the JSX. Remove Storybook conditional logic.
 - **Render with destructured params** — Merge destructured values, produce clean JSX.
 - **`withJsxTransformer`** — Apply the display hints (show functions, custom stringification).
 
 ### Tier 4 — Requires wrapping/restructuring
+
 - **Stateful render functions** — Wrap in a named component.
 - **Decorators (providers)** — Include provider in output.
 - **`withTransformedProviderSource`** — Combine provider + inner code.
 - **Shared render functions** — Inline the factory output.
 
 ### Tier 5 — Special cases (may skip or handle differently)
+
 - **DiffViewer stories** — Extract both `oldValue` and `newValue`, output as a `diff-tsx` fenced code block (patch style with `+`/`-` prefixes). This gives AI consumers a clear before/after migration example.
 - **Custom Storybook-only argTypes** — Resolve mapped values, ignore controls.
 - **Mock data imports** — Inline representative data subset.
@@ -910,6 +958,7 @@ import { IressButton, IressStack } from '@iress-oss/ids-components';
 ```
 
 This applies to:
+
 - All `withCustomSource` raw imports
 - All `withTransformedRawSource` raw imports
 - Any other raw file content used as code examples
@@ -999,6 +1048,7 @@ export const Actions: Story = {
 These ~50-80 stories have render functions with arg spreading, `.map()` calls, conditional logic, and Storybook-only control values. They give controls interactivity but produce unusable code examples.
 
 **Current:**
+
 ```tsx
 export const Status: Story = {
   args: { ...Default.args, messages: { info: '...', danger: '...' } },
@@ -1035,13 +1085,13 @@ export function AlertStatus() {
 
 ### Summary: Pattern priority matrix
 
-| Pattern | Interactivity | Code quality | Derive difficulty | Use for |
-|---------|:---:|:---:|:---:|---|
-| Args-only | ✅ Full | ✅ Trivial | Easy | Simple prop demos |
-| Render without args | ❌ None | ✅ Direct | Easy | Multi-variant galleries |
-| Mock + `withCustomSource` (with args) | ✅ Via args | ✅ Raw file | Easy (read file) | Important integrations |
-| Mock + `withCustomSource` (no args) | ❌ None | ✅ Perfect | Easy (read file) | Compositions, patterns |
-| Complex render + args (MIGRATE THESE) | ✅ Full | ❌ Hard to derive | Hard | — migrate to mock files |
+| Pattern                               | Interactivity |   Code quality    | Derive difficulty | Use for                 |
+| ------------------------------------- | :-----------: | :---------------: | :---------------: | ----------------------- |
+| Args-only                             |    ✅ Full    |    ✅ Trivial     |       Easy        | Simple prop demos       |
+| Render without args                   |    ❌ None    |     ✅ Direct     |       Easy        | Multi-variant galleries |
+| Mock + `withCustomSource` (with args) |  ✅ Via args  |    ✅ Raw file    | Easy (read file)  | Important integrations  |
+| Mock + `withCustomSource` (no args)   |    ❌ None    |    ✅ Perfect     | Easy (read file)  | Compositions, patterns  |
+| Complex render + args (MIGRATE THESE) |    ✅ Full    | ❌ Hard to derive |       Hard        | — migrate to mock files |
 
 ### Consolidated helper: `withSource`
 
@@ -1074,8 +1124,8 @@ This reduces the number of helper patterns from 3+ down to 1.
   - `stripImports` option removes import statements (for cleaner Storybook display)
   - `format` option (default: true) runs prettier via Storybook's async transform API
   - Exports `transformSource` for reuse by the derive script (no Storybook deps)
-  - Backwards-compatible: `withCustomSource` and `withTransformedRawSource` re-exported as deprecated aliases
-  - 20 tests passing (`packages/storybook-config/src/helpers/withSource.test.ts`)
+  - ~~Backwards-compatible: `withCustomSource` and `withTransformedRawSource` re-exported as deprecated aliases~~ Removed; banned by ESLint (`packages/components/eslint.config.js:71–72`)
+  - 22 tests passing (`packages/storybook-config/src/helpers/withSource.test.ts`)
 - [x] **Step 2: Migrate ~50 complex render+args stories to mock files**
   - All `render: () =>` patterns eliminated (71 stories converted to `render: (args) =>`)
   - Migrated complex inline stories to self-contained mock files (Field, Input, Menu, Modal, Popover, Select, Slideout, TabSet, Table, Toggle, Provider, Feedback, SideNav, Form patterns)
@@ -1084,8 +1134,8 @@ This reduces the number of helper patterns from 3+ down to 1.
   - Added `!autodocs` tag support to custom ComponentAutoDocs template
   - Removed unused `MENU_CHILDREN_OPTIONS` mapping pattern
   - Storybook fully tested — all code panels show complete, copy-paste-able examples
-- [ ] **Step 3: Create `createMeta` factory** (Phase 12.10 from guidelines plan)
-- [ ] **Step 4: Build `translate.ts`** (see `plans/ai-docs-pipeline-consolidation.md`)
+- [~] **Step 3: Create `createMeta` factory** (Phase 12.10 from guidelines plan) — skipped; stories use the `componentStoryMeta()` helper
+- [x] **Step 4: Build `translate.ts`** (see `plans/ai-docs-pipeline-consolidation.md`)
 
 ### ⚠️ Storybook Quirk: Always spread args into mock components
 
@@ -1098,7 +1148,7 @@ The mock component should accept and ignore the spread (it uses concrete props i
 render: (args) => <AlertStatus {...args} />,
 
 // In the mock file (args are accepted but not used):
-export function AlertStatus({ ...args }) {
+export function AlertStatus() {
   return (
     <IressStack gap="md">
       <IressAlert status="danger">...</IressAlert>
@@ -1118,7 +1168,10 @@ export const Mode: ButtonStory = {
   render: (args) => <ButtonMode {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ButtonModeSource, { stripImports: true, stripExportFunction: true }),
+    ...withSource(ButtonModeSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
 ```
@@ -1150,6 +1203,7 @@ export function AlertInteractive() {
 ```
 
 This pattern:
+
 - Keeps the mock self-contained (no Storybook dependency)
 - AI translation picks it up as a working example with state management
 - Storybook controls stay disabled (`controls: { disable: true }`)
@@ -1212,7 +1266,10 @@ export const WithConfirmModal: ButtonStory = {
   render: (args) => <ButtonWithConfirmModal {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ButtonWithConfirmModalSource, { stripImports: true, stripExportFunction: true }),
+    ...withSource(ButtonWithConfirmModalSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
 ```
@@ -1232,7 +1289,9 @@ export const IconReference: Story = {
   parameters: {
     controls: { disable: true },
     docs: {
-      description: { story: 'Search and browse all available Material Symbols icons.' },
+      description: {
+        story: 'Search and browse all available Material Symbols icons.',
+      },
       source: { code: '' }, // hide code panel
     },
   },
@@ -1241,8 +1300,9 @@ export const IconReference: Story = {
 ```
 
 **Implementation steps:**
-- [ ] Add `reference` tag filtering in AutoDocsPage (same pattern as `recipe`)
-- [ ] Create a "References" tab that renders these stories with their descriptions
+
+- [x] Add `reference` tag filtering in AutoDocsPage (same pattern as `recipe`)
+- [x] Create a "References" tab that renders these stories with their descriptions
 - [ ] Hide code panel for reference stories (`source.code: ''`)
 - [ ] Disable controls for reference stories
 - [ ] These also appear in the guidelines site Specifications tab via StoryEmbed
@@ -1254,6 +1314,7 @@ Several components set `container: document.body` or `popoverProps: { container:
 **Fix implemented:** `transformSource` in `withSource` replaces serialized DOM elements with `document.body`. This handles all stories that use `withSource`.
 
 For args-only stories (no `withSource`), use a meta-level `docs.source.transform`:
+
 ```tsx
 parameters: {
   docs: {
@@ -1267,7 +1328,7 @@ parameters: {
 **Plan:** Add this transform to the `createMeta` factory so it applies globally to all components without per-file configuration.
 
 - [x] Added to `transformSource` in `withSource` (handles mock-based stories)
-- [ ] Add to `createMeta` factory as global fallback (handles args-only stories)
+- [x] Global fallback for args-only stories — handled by the default `sourceReplacements` in `getPreview` (`preview.tsx`)
 
 ### Replace shared render factories with mock files (Modal/Slideout)
 
@@ -1281,8 +1342,12 @@ export function ModalDefault() {
   const { showModal } = useModal();
   return (
     <IressModalProvider>
-      <IressButton onClick={() => showModal('my-modal')}>Show modal</IressButton>
-      <IressModal id="my-modal" show={false}>Modal content</IressModal>
+      <IressButton onClick={() => showModal('my-modal')}>
+        Show modal
+      </IressButton>
+      <IressModal id="my-modal" show={false}>
+        Modal content
+      </IressModal>
     </IressModalProvider>
   );
 }
@@ -1290,58 +1355,64 @@ export function ModalDefault() {
 
 Each mock is a complete, copy-paste-able example including the Provider. Removes the need for the decorator + factory pattern.
 
-- [ ] Migrate Modal stories (~5) to mock files
-- [ ] Migrate Slideout stories (~3) to mock files
-- [ ] Remove `renderWithButtonFn` from both files
+- [x] Migrate Modal stories (~5) to mock files
+- [x] Migrate Slideout stories (~3) to mock files
+- [x] Remove `renderWithButtonFn` from both files
 
 ### Move DiffViewer migration stories to guidelines
 
 DiffViewer stories (v4→v5 migration guides) don't belong in Storybook — it's a library reference, not a guide. Move them to `apps/guidelines/content/`:
 
-- [ ] Move Modal v4→v5 diff content to guidelines
-- [ ] Move Slideout v4→v5 diff content to guidelines
-- [ ] Move Form v4→v5 diff content to guidelines
-- [ ] Remove DiffViewer stories from component story files
+- [x] Move Modal v4→v5 diff content to guidelines
+- [x] Move Slideout v4→v5 diff content to guidelines
+- [x] Move Form v4→v5 diff content to guidelines
+- [x] Remove DiffViewer stories from component story files (removed in 0539fb89)
 
 ### Removed `CurrentBreakpoint` from stories
 
-`CurrentBreakpoint` is a Storybook-only component from `storybook-config` that doesn't serialize properly in the code panel (renders as `<p />`). Replaced with static text `(resize to see changes)` in inline stories.
+`CurrentBreakpoint` is a Storybook-only component from `storybook-config` that doesn't serialize properly in the code panel (renders as `<p />`). Replaced with the `withBreakpointLabel()` decorator.
 
 For mock files that need the live breakpoint value, use `useBreakpoint` from `@iress-oss/ids-components` inside the mock component (since mocks are proper components that can use hooks).
 
 ### Add Guidelines panel to Storybook addon panel
 
 Add a "Guidelines" tab to the Storybook addon panel that shows:
+
 - Component description (from meta)
 - Link to the full guidelines page
 - Quick reference info (status, owner, related components)
 
 This gives developers in-Storybook access to documentation without switching to the guidelines site. Implementation as part of Phase 13.5 (component specifications in Storybook).
 
+> **Partial:** a guidelines link exists in the Storybook manager; the panel was not built.
+
 ### Old → New Pattern Mapping
 
-| # | Old Pattern | New Pattern | Action |
-|---|---|---|---|
-| 1 | Args-only (no render) | **Keep as-is** | No change needed. Derive translates args to JSX. |
-| 2 | Render with `{...args}` spread (simple, single component) | **Args-only** | Remove the render function, move props to `args`. |
-| 3 | Render with `{...args}` spread (multi-variant, maps, conditionals) | **Mock file + `withSource`** | Extract to a mock file with concrete values. Story uses `render: (args) => <Mock {...args} />` if controls needed, or `render: () => <Mock />` if not. |
-| 4 | Render with destructured params + spread | **Mock file + `withSource`** | Same as #3 — extract to mock, merge destructured values into concrete props. |
-| 5 | `withCustomSource(Source)` | **`withSource(Source)`** | Rename helper. Now auto-transforms `@/main`. |
-| 6 | `withTransformedRawSource(Source, 'Props')` | **`withSource(Source, { replacePropsType: 'Props' })`** | Use unified helper with options. |
-| 7 | `withTransformedRawSource(Source, 'Props', ['container'])` | **`withSource(Source, { replacePropsType: 'Props', removeProps: ['container'] })`** | Use unified helper with options. |
-| 8 | Direct `parameters.docs.source.code` | **`withSource(inlineString)`** | Pass string directly to unified helper. |
-| 9 | `withJsxTransformer` | **Keep as-is** | Only affects Storybook display formatting. Derive script ignores it. |
-| 10 | Render without args (gallery) | **Keep as-is** | Render body IS the example. Derive extracts it directly. |
-| 11 | DiffViewer with inline template strings | **DiffViewer with separate old/new files** | Move `oldValue`/`newValue` into `mocks/ComponentV4.tsx` and `mocks/ComponentV5.tsx`. Derive produces `diff-tsx` fence. |
-| 12 | Stateful render (hooks in render) | **Mock file + `withSource`** | Already the recommended pattern — most of these already use mock files. |
-| 13 | Decorators (provider wrappers) | **Keep decorators, mock file for display** | Decorators stay for Storybook rendering. Mock file shows the full provider + component code. |
-| 14 | References other stories' args (`...Default.args`) | **Keep for Storybook controls, ignore for derive** | Args inheritance is fine for controls. Derive resolves the chain or uses the mock file. |
-| 15 | Mock data imports from `./mocks/` | **Keep, inline subset in mock file** | Mock files should contain representative sample data (3-5 items, not 200). |
-| 16 | `tags: ['recipe']` | **Keep as-is** | Tag doesn't affect code extraction. Recipes should always use mock files. |
-| 17 | Shared render functions (factories) | **Mock file per story** | Each story gets its own mock file instead of sharing a factory. |
-| 18 | `withTransformedProviderSource` | **Mock file + `withSource`** | Replace with a mock file that includes the provider wrapper. |
+| #   | Old Pattern                                                        | New Pattern                                                                         | Action                                                                                                                                                 |
+| --- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Args-only (no render)                                              | **Keep as-is**                                                                      | No change needed. `translate.ts` translates args to JSX. ("Derive" wording obsolete.)                                                                  |
+| 2   | Render with `{...args}` spread (simple, single component)          | **Args-only**                                                                       | Remove the render function, move props to `args`.                                                                                                      |
+| 3   | Render with `{...args}` spread (multi-variant, maps, conditionals) | **Mock file + `withSource`**                                                        | Extract to a mock file with concrete values. Story uses `render: (args) => <Mock {...args} />` if controls needed, or `render: () => <Mock />` if not. |
+| 4   | Render with destructured params + spread                           | **Mock file + `withSource`**                                                        | Same as #3 — extract to mock, merge destructured values into concrete props.                                                                           |
+| 5   | `withCustomSource(Source)`                                         | **`withSource(Source)`**                                                            | Rename helper. Now auto-transforms `@/main`.                                                                                                           |
+| 6   | `withTransformedRawSource(Source, 'Props')`                        | **`withSource(Source, { replacePropsType: 'Props' })`**                             | Use unified helper with options.                                                                                                                       |
+| 7   | `withTransformedRawSource(Source, 'Props', ['container'])`         | **`withSource(Source, { replacePropsType: 'Props', removeProps: ['container'] })`** | Use unified helper with options.                                                                                                                       |
+| 8   | Direct `parameters.docs.source.code`                               | **`withSource(inlineString)`**                                                      | Pass string directly to unified helper.                                                                                                                |
+| 9   | `withJsxTransformer`                                               | **Keep as-is**                                                                      | Only affects Storybook display formatting. (Obsolete: derive script deleted; `translate.ts` ignores it.)                                               |
+| 10  | Render without args (gallery)                                      | **Keep as-is**                                                                      | Render body IS the example. Derive extracts it directly.                                                                                               |
+| 11  | DiffViewer with inline template strings                            | **DiffViewer with separate old/new files**                                          | Move `oldValue`/`newValue` into `mocks/ComponentV4.tsx` and `mocks/ComponentV5.tsx`. Derive produces `diff-tsx` fence.                                 |
+| 12  | Stateful render (hooks in render)                                  | **Mock file + `withSource`**                                                        | Already the recommended pattern — most of these already use mock files.                                                                                |
+| 13  | Decorators (provider wrappers)                                     | **Keep decorators, mock file for display**                                          | Decorators stay for Storybook rendering. Mock file shows the full provider + component code.                                                           |
+| 14  | References other stories' args (`...Default.args`)                 | **Keep for Storybook controls, ignore for derive**                                  | Args inheritance is fine for controls. Derive resolves the chain or uses the mock file.                                                                |
+| 15  | Mock data imports from `./mocks/`                                  | **Keep, inline subset in mock file**                                                | Mock files should contain representative sample data (3-5 items, not 200).                                                                             |
+| 16  | `tags: ['recipe']`                                                 | **Keep as-is**                                                                      | Tag doesn't affect code extraction. Recipes should always use mock files.                                                                              |
+| 17  | Shared render functions (factories)                                | **Mock file per story**                                                             | Each story gets its own mock file instead of sharing a factory.                                                                                        |
+| 18  | `withTransformedProviderSource`                                    | **Mock file + `withSource`**                                                        | Replace with a mock file that includes the provider wrapper.                                                                                           |
 
 ### Steps
+
+> **Done / historical:** these steps are complete; the derive script was replaced by
+> `scripts/translate.ts`.
 
 1. **Immediate (derive script):** Handle `@/main` → `@iress-oss/ids-components` transformation in all raw source
 2. **Immediate (derive script):** Implement Tier 1 — read `withCustomSource`/`withTransformedRawSource` raw files directly (~130 stories)
