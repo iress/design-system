@@ -75,3 +75,9 @@ Also:
   job fail when the committed `.ai/` output differs from a fresh translate.
 - Guidelines source changes also need `docs/` rebuilt:
   `yarn workspace @iress/ids-guidelines run build`.
+  The build points story embeds, Storybook links and raw GitHub links at the
+  current branch, so a PR's `docs/` shows that PR's stories. It records the
+  branch in `docs/build-branch.txt`, and the `docs-check` CI job rebuilds with
+  that branch. Before merging into `main`, rebuild with
+  `VITE_STORYBOOK_BRANCH=main yarn workspace @iress/ids-guidelines run build`
+  and commit `docs/`, so `main` doesn't link to the PR branch.

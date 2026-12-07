@@ -39,3 +39,28 @@ describe('toStorybookBranch', () => {
     expect(toStorybookBranch(branch)).toBe(expected);
   });
 });
+
+describe('build-branch.txt', () => {
+  it('records the branch the site was built from', async () => {
+    vi.resetModules();
+    const { default: config } = await import('../vite.config');
+    const plugin = config.plugins
+      ?.flat()
+      .find(
+        (p): p is { name: string; generateBundle: () => void } =>
+          typeof p === 'object' &&
+          p !== null &&
+          'name' in p &&
+          p.name === 'build-branch',
+      );
+    const emitFile = vi.fn();
+
+    plugin?.generateBundle.call({ emitFile });
+
+    expect(emitFile).toHaveBeenCalledWith({
+      type: 'asset',
+      fileName: 'build-branch.txt',
+      source: 'feat/guidelines\n',
+    });
+  });
+});

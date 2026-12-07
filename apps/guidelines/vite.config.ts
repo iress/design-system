@@ -36,10 +36,10 @@ export function toStorybookBranch(branch: string) {
   );
 }
 
-// `yarn build` sets VITE_STORYBOOK_BRANCH=main, because docs/ is committed and
-// published from main: a branch name baked in would break the docs-check job on
-// main and in the merge queue, and the links once the branch is deleted. `dev`
-// and `preview` use the current branch so local previews embed its stories.
+// Story embeds, Storybook links and raw GitHub links point at the branch the
+// site is built from, so a PR's docs/ shows that PR's stories. The branch is
+// written to `build-branch.txt` so the docs-check CI job can rebuild with the
+// same branch and compare content only.
 const buildBranch = process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch();
 const storybookBranch = toStorybookBranch(buildBranch);
 
@@ -65,6 +65,16 @@ export default defineConfig({
       providerImportSource: '@mdx-js/react',
     }),
     react(),
+    {
+      name: 'build-branch',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'build-branch.txt',
+          source: `${toGitBranch(buildBranch)}\n`,
+        });
+      },
+    },
     aiFilesPlugin({
       repoRoot: resolve(__dirname, '../..'),
       branch: toGitBranch(buildBranch),

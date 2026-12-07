@@ -109,6 +109,11 @@ Content...
 yarn workspace @iress/ids-guidelines run dev
 ```
 
+`yarn workspace @iress/ids-guidelines run build` writes the committed `docs/`
+site. Its story embeds and Storybook links follow the current branch, so a PR's
+`docs/` shows that PR's stories. Before merging into `main`, rebuild with
+`VITE_STORYBOOK_BRANCH=main` and commit `docs/`.
+
 ### How Content Becomes .ai/ Docs
 
 `yarn translate` reads MDX → strips syntax → resolves StoryEmbeds → extracts props → formats → writes to `.ai/`. See `ARCHITECTURE.md` for diagrams.

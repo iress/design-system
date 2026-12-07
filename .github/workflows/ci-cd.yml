@@ -165,8 +165,11 @@ jobs:
               fi
             done
           elif [ "${{ matrix.check }}" = "docs-check" ]; then
-            # Verify docs/ is up to date with the guidelines build
-            yarn workspace @iress/ids-guidelines run build
+            # Verify docs/ is up to date with the guidelines build. Rebuild with the
+            # branch docs/ was built from, so this checks content, not which branch
+            # the links point at (it differs on main and in the merge queue).
+            BUILD_BRANCH="$(cat docs/build-branch.txt 2>/dev/null || echo main)"
+            VITE_STORYBOOK_BRANCH="$BUILD_BRANCH" yarn workspace @iress/ids-guidelines run build
             # Pagefind ships platform-specific vendor WASM; compare the site and search index, not those binaries.
             DOCS_PATHS=(docs/ ':!docs/pagefind/wasm.en.pagefind' ':!docs/pagefind/wasm.unknown.pagefind')
             if [ -n "$(git diff --name-only -- "${DOCS_PATHS[@]}")" ] || [ -n "$(git ls-files --others --exclude-standard -- "${DOCS_PATHS[@]}")" ]; then
