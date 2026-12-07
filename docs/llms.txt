@@ -7,7 +7,7 @@
 
 ## Get started
 
-- [AI](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/get-started/ai.md): Use AI agent skills to accelerate development with the Iress Design System.
+- [AI](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/get-started/ai.md): Get accurate IDS help from AI tools, whether you design, build, plan or test.
 - [Common mistakes](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/get-started/common-mistakes.md): Patterns we see trip people up when building with IDS. Each section shows what goes wrong, why, and the fix.
 - [Content Security Policy (CSP)](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/get-started/content-security-policy.md): IDS loads external stylesheets and fonts at runtime. If your application enforces a Content Security Policy, you need to allowlist the origins IDS loads from.
 - [Design](https://raw.githubusercontent.com/iress/design-system/feat/guidelines/packages/components/.ai/get-started/design.md): Get set-up to use the latest version of the Iress Design System (IDS) in Figma.

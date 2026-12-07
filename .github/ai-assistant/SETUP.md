@@ -44,10 +44,9 @@ Then complete the [connector request form][connector-form]. Suggested message:
    `packages/components/.ai` and `packages/tokens/.ai` folders if Glean
    allows folder scope.
 4. Share it with all Iress staff.
-5. Copy the agent's URL into `IRIS_URL` in
-   `apps/guidelines/src/components/AiPanel.tsx`, so the site's "Ask Iris"
-   button opens it, and add it to the AI page
-   (`apps/guidelines/content/get-started/ai.mdx`).
+5. Add the agent's URL to the AI page
+   (`apps/guidelines/content/get-started/ai.mdx`), under "Ask questions in
+   a chat assistant".
 
 ### 3. Optional: skills and MCP
 

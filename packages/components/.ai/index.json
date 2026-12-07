@@ -471,7 +471,7 @@
     "slug": "ai",
     "type": "get-started",
     "name": "AI",
-    "description": "Use AI agent skills to accelerate development with the Iress Design System.",
+    "description": "Get accurate IDS help from AI tools, whether you design, build, plan or test.",
     "path": "get-started/ai.md"
   },
   {

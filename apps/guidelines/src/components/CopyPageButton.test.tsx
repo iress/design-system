@@ -28,7 +28,7 @@ describe('getMarkdownUrl', () => {
 });
 
 describe('CopyPageButton', () => {
-  it('copies the page markdown to the clipboard', async () => {
+  it('copies the page markdown and opens the popover with a link to the file', async () => {
     render(<CopyPageButton page="components/button" />);
 
     await act(async () => {
@@ -37,7 +37,12 @@ describe('CopyPageButton', () => {
 
     expect(fetch).toHaveBeenCalledWith(BUTTON_URL);
     expect(writeText).toHaveBeenCalledWith('# Button');
-    expect(screen.getByRole('button', { name: /Copied/ })).toBeInTheDocument();
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Page copied as Markdown',
+    );
+    expect(
+      screen.getByRole('menuitem', { name: /View as Markdown/ }),
+    ).toHaveAttribute('href', BUTTON_URL);
   });
 
   it('says when copying fails', async () => {
@@ -49,9 +54,9 @@ describe('CopyPageButton', () => {
     });
 
     expect(writeText).not.toHaveBeenCalled();
-    expect(
-      screen.getByRole('button', { name: /Copy failed/ }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      "Couldn't copy the page",
+    );
   });
 
   it('renders nothing for pages without a markdown version', () => {

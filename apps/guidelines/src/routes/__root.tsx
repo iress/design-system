@@ -16,7 +16,6 @@ import {
   IressTooltip,
 } from '@iress-oss/ids-components';
 import { Search } from '../components/Search';
-import { AiPanel } from '../components/AiPanel';
 import { NAV_ITEMS, getActiveNavKey } from '../nav';
 import {
   Component,
@@ -115,7 +114,6 @@ function RootLayout() {
                 </svg>
               </a>
             </IressTooltip>
-            <AiPanel />
           </IressInline>
         </IressInline>
         <IressDivider />
