@@ -1,11 +1,10 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { RadioGroupCustomLayout } from './mocks/RadioGroupCustomLayout';
+import RadioGroupCustomLayoutSource from './mocks/RadioGroupCustomLayout.tsx?raw';
+import { RadioGroupHiddenRadioButtons } from './mocks/RadioGroupHiddenRadioButtons';
+import RadioGroupHiddenRadioButtonsSource from './mocks/RadioGroupHiddenRadioButtons.tsx?raw';
 import { IressRadioGroup } from '.';
 import { IressRadio } from '../Radio';
-import { IressField } from '../Field';
-import {
-  getFinancialReviewChildren,
-  getFinancialReviewManyChildren,
-} from './mocks/radioGroupChildren';
 import {
   componentStoryMeta,
   disableArgTypes,
@@ -101,55 +100,19 @@ export const Layout: Story = {
 };
 
 export const HiddenRadioButtons: Story = {
-  args: {
-    defaultValue: 'home',
-    required: true,
-    layout: 'inline',
-    children: getFinancialReviewChildren(),
-    variant: 'card',
+  render: (args) => <RadioGroupHiddenRadioButtons {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(RadioGroupHiddenRadioButtonsSource),
   },
-  render: (args) => (
-    <IressField
-      label="I'd like to discuss the following in my financial review:"
-      hint="Select one option"
-    >
-      <IressRadioGroup {...args} />
-    </IressField>
-  ),
 };
 
 export const CustomRadioGroupLayout: Story = {
-  args: {
-    name: 'financial-review',
-    required: true,
-    layout: 'block',
-    children: getFinancialReviewManyChildren(),
-    variant: 'card',
+  render: (args) => <RadioGroupCustomLayout {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(RadioGroupCustomLayoutSource),
   },
-  render: ({ children, ...args }) => (
-    <IressField
-      label="I'd like to discuss the following in my financial review:"
-      hint="Select one option"
-    >
-      <IressRadioGroup {...args}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gridAutoRows: '1fr',
-            gridGap: '0.75rem',
-            width: '100%',
-            padding: '0.5rem',
-            border: '1px dashed hsl(43deg 100% 45%)',
-            resize: 'horizontal',
-            overflow: 'auto',
-          }}
-        >
-          {children}
-        </div>
-      </IressRadioGroup>
-    </IressField>
-  ),
 };
 
 export const ReadOnly: Story = {

@@ -158,7 +158,9 @@ The `scripts/translate.ts` pipeline extracts code examples from stories for `.ai
 - Use `(args) =>` with `{...args}` spread into the component — the translator inlines arg values. Put the story's values in `args`, not hard-coded on the element, unless they are the point of the story
 - Do NOT use `.map()` over constants — use explicit repeated elements
 - Do NOT use `{args.propName ? ... : ...}` ternaries — Storybook control logic that confuses translation
-- Do NOT destructure args like `({ messages, ...args })` unless necessary — the translator excludes destructured params from inlining
+- Avoid destructuring args like `({ messages, ...args })`. The translator substitutes a destructured arg used as `{name}` or `prop={name}` with its literal value, but it cannot resolve helper calls (`children: getItems()`), so use P2 for those
+- When a prop is written on the element and also in `args`, the translator keeps the written one, so the output has no duplicate attributes
+- Top-level string and number constants (`const MODAL_ID = 'storybook-modal'`) are inlined; other top-level constants the example uses are copied above it. Imported constants are not resolved, so inline them or use P2
 - Props that are the point of the story should be explicit on the element (e.g. `<IressInline {...args} noWrap>`)
 
 ### Children control mappings
@@ -168,6 +170,6 @@ The `scripts/translate.ts` pipeline extracts code examples from stories for `.ai
 
 ### Stories referenced by `<StoryEmbed>`
 
-- Ensure they produce standalone, complete code examples
+- Ensure they produce standalone, complete code examples: the `.ai/` example must work when copied, with every prop it needs (e.g. `IressTable` needs `caption`; meta-level args are not included)
 - If a story can't be cleanly extracted, convert it to P2 (mock + withSource)
 - The translate pipeline leaves unresolvable StoryEmbeds in place (visible in output)
