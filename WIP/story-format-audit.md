@@ -3,12 +3,12 @@
 Audit of every `*.stories.tsx` file against
 `.github/instructions/story-patterns.instructions.md`, run on 2026-12-08 against
 `main` (13b49466) with a TypeScript-AST script. Status: **report only**, apart
-from the ESLint fix below.
+from the fixes listed below.
 
 ## Summary
 
-- **191 findings in 135 component and pattern stories** across 50 files.
-- **62 stories need converting from P3 (inline) to P2 (mock + `withSource`)**: the biggest job, one new mock file each.
+- **157 findings in 117 component and pattern stories** across 42 files.
+- **53 stories need converting from P3 (inline) to P2 (mock + `withSource`)**: the biggest job, one new mock file each.
 - Everything else is a one-line change to the story.
 - 67 more findings are in landing pages, tokens and the `storybook-*` tooling packages. They are listed at the end and were left out of scope.
 
@@ -18,27 +18,42 @@ from the ESLint fix below.
   `**/*.stories.tsx`. In flat config the later block replaces the rule, so the
   checks banning `render: () =>` and meta-level `controls: { disable: true }`
   were off. All story selectors now live in one rule.
-- Re-enabling them surfaced 30 errors. Landing pages (`src/*.stories.tsx`,
-  numbered `0xx-*` pages) are now exempt from those two checks. The other 21 were
-  fixed: P2 renders pass `{...args}`; P3 renders that deliberately ignore the meta
-  args use `(_args) =>`; Feedback and Search & Selection moved `controls` onto
-  their story.
+- **New lint rule:** `render: (_args) =>` is now an error. Args must be spread
+  into the component or mock so the code panel and translation pick them up.
+- Landing pages (`src/*.stories.tsx`, numbered `0xx-*` pages) are exempt from
+  the `render: () =>` and meta `controls` checks; they render a whole docs page.
+- **Stories fixed** so every render spreads `{...args}`:
+  - P2 renders now pass `{...args}` to their mock (Col, Input, Slideout, Table,
+    Icon `Filled`, the Popover, Provider, Slideout and Tooltip provider stories,
+    Feedback, Search & Selection).
+  - Field `Label`, `Hint`, `ErrorMessage` and FieldGroup `Inline`, `Join` use
+    literal args spread into the component.
+  - Converted to P2 mocks: Col `ResponsiveOffset`, Hide `HiddenOn` and
+    `VisuallyHidden`, Image `MaxWidth`, FieldGroup `InlineSink`,
+    `InlineAndReadonly` and `JoinSink`, Icon `Icons` (the icon browser) and
+    `FontAwesomeToMaterialMigration`, Icon Provider.
+  - AvatarGroup stories spread args onto the group.
+  - Feedback and Search & Selection moved `controls` onto their story.
+- **TabSet pills:** the `TabsWithPills` and `TabsWithStatusPills` mocks built
+  their tabs from a local array with `.map()`, so `stripExportFunction` showed
+  code referencing a variable that was not there, and the AI docs showed the
+  whole loop. Both are now explicit JSX. `DynamicBadge` uses a JSDoc
+  description and a plain `...withSource`.
 - The P3 limit now reads "≤3 component types".
 
 ## Findings by fix
 
 | Fix                               | Why                                                                                       | Findings |
 | --------------------------------- | ----------------------------------------------------------------------------------------- | -------- |
-| Convert to P2                     | Inline render is over 10 lines.                                                           | 58       |
-| Convert to P2                     | Inline render uses more than 3 component types.                                           | 26       |
+| Convert to P2                     | Inline render is over 10 lines.                                                           | 49       |
+| Convert to P2                     | Inline render uses more than 3 component types.                                           | 21       |
 | Convert to P2                     | `.map()` in an inline render; the translator needs explicit elements.                     | 3        |
-| Convert to P2                     | Hooks in an inline render.                                                                | 1        |
 | Add `controls: { disable: true }` | Mock-based story still shows controls.                                                    | 22       |
-| Add `withSource`                  | Renders a mock without `withSource`, so the code panel shows the mock call, not its code. | 3        |
+| Add `withSource`                  | Renders a mock without `withSource`, so the code panel shows the mock call, not its code. | 5        |
 | Add `stripImports: true`          | `withSource` keeps the mock imports in the code panel.                                    | 8        |
 | Add `stripExportFunction: true`   | Mock has no hooks and nothing else at the top level, so the function wrapper is noise.    | 18       |
 | Remove `stripExportFunction`      | Mock uses hooks, so the function wrapper must stay visible.                               | 1        |
-| Pass `{...args}` or convert to P2 | Render takes args but ignores them, so controls do nothing.                               | 22       |
+| Pass `{...args}` or convert to P2 | Render takes args but ignores them, so controls do nothing.                               | 1        |
 | Avoid destructuring               | Destructured args are left out of translated examples.                                    | 14       |
 | Inline literal values             | P1 args reference constants or expressions the translator cannot inline.                  | 15       |
 
@@ -47,10 +62,8 @@ Notes:
 - All 8 `stripImports` findings are Form recipe stories. Recipes may keep their
   imports on purpose so the whole example can be copied; decide before changing
   them.
-- 11 of the "pass `{...args}`" findings are stories changed to `(_args) =>` in
-  this branch. They ignore the meta args on purpose (the meta args hold
-  Storybook-only keys and default children), so converting them to P2 is the
-  real fix.
+- Slideout `Microfrontend` combines `withSource` with a story height using
+  `mergeStorybookConfig`. That is a reasonable exception and is not listed.
 
 ## Component and pattern stories
 
@@ -81,77 +94,44 @@ Notes:
 
 ### `components/Col/Col.stories.tsx`
 
-- L69: Avoid destructuring. Default: render destructures args ({ numberOfColumns, row, ...args })
-- L69: Convert to P2. Default: inline render is 13 lines (max 10)
-- L69: Convert to P2. Default: .map() in inline render
-- L89: Avoid destructuring. AutoSized: render destructures args ({ numberOfColumns: \_noc, row, ...column })
-- L89: Convert to P2. AutoSized: inline render is 23 lines (max 10)
-- L89: Convert to P2. AutoSized: 13 component elements, 4 types (IressStack, IressRow, IressCol, IressPlaceholder)
-- L119: Avoid destructuring. Span: render destructures args ({ numberOfColumns: \_noc, row, ...column })
-- L119: Convert to P2. Span: inline render is 57 lines (max 10)
-- L119: Convert to P2. Span: 34 component elements, 4 types (IressStack, IressRow, IressCol, IressPlaceholder)
-- L179: Add `stripExportFunction: true`. ResponsiveSpan: packages/components/src/components/Col/mocks/ColResponsiveSpan.tsx has no hooks; use stripExportFunction: true
-- L196: Avoid destructuring. Offset: render destructures args ({ numberOfColumns: \_noc, row, ...column })
-- L196: Convert to P2. Offset: inline render is 59 lines (max 10)
-- L196: Convert to P2. Offset: 34 component elements, 4 types (IressStack, IressRow, IressCol, IressPlaceholder)
-- L263: Pass `{...args}` or convert to P2. ResponsiveOffset: render takes \_args but never spreads {...\_args}
-- L263: Convert to P2. ResponsiveOffset: inline render is 13 lines (max 10)
-- L263: Convert to P2. ResponsiveOffset: 5 component elements, 5 types (IressStack, IressRow, IressCol, IressPlaceholder, IressText)
-- L283: Avoid destructuring. AlignSelf: render destructures args ({ numberOfColumns: \_noc, row, ...column })
-- L283: Convert to P2. AlignSelf: inline render is 21 lines (max 10)
-- L283: Convert to P2. AlignSelf: 10 component elements, 4 types (IressContainer, IressRow, IressCol, IressPlaceholder)
+- L70: Avoid destructuring. Default: render destructures args ({ numberOfColumns, row, ...args })
+- L70: Convert to P2. Default: inline render is 13 lines (max 10)
+- L70: Convert to P2. Default: .map() in inline render
+- L90: Avoid destructuring. AutoSized: render destructures args ({ numberOfColumns: \_noc, row, ...column })
+- L90: Convert to P2. AutoSized: inline render is 23 lines (max 10)
+- L90: Convert to P2. AutoSized: 13 component elements, 4 types (IressStack, IressRow, IressCol, IressPlaceholder)
+- L120: Avoid destructuring. Span: render destructures args ({ numberOfColumns: \_noc, row, ...column })
+- L120: Convert to P2. Span: inline render is 57 lines (max 10)
+- L120: Convert to P2. Span: 34 component elements, 4 types (IressStack, IressRow, IressCol, IressPlaceholder)
+- L180: Add `stripExportFunction: true`. ResponsiveSpan: packages/components/src/components/Col/mocks/ColResponsiveSpan.tsx has no hooks; use stripExportFunction: true
+- L197: Avoid destructuring. Offset: render destructures args ({ numberOfColumns: \_noc, row, ...column })
+- L197: Convert to P2. Offset: inline render is 59 lines (max 10)
+- L197: Convert to P2. Offset: 34 component elements, 4 types (IressStack, IressRow, IressCol, IressPlaceholder)
+- L278: Avoid destructuring. AlignSelf: render destructures args ({ numberOfColumns: \_noc, row, ...column })
+- L278: Convert to P2. AlignSelf: inline render is 21 lines (max 10)
+- L278: Convert to P2. AlignSelf: 10 component elements, 4 types (IressContainer, IressRow, IressCol, IressPlaceholder)
 
 ### `components/Field/Field.stories.tsx`
 
 - L63: Avoid destructuring. Default: render destructures args ({ input, ...args })
-- L83: Pass `{...args}` or convert to P2. Label: render takes \_args but never spreads {...\_args}
-- L83: Convert to P2. Label: inline render is 11 lines (max 10)
-- L109: Pass `{...args}` or convert to P2. Hint: render takes \_args but never spreads {...\_args}
-- L141: Pass `{...args}` or convert to P2. ErrorMessage: render takes \_args but never spreads {...\_args}
-- L228: Avoid destructuring. ReadonlyData: render destructures args ({ input: { variant: \_variant, ...input }, ...args })
-- L247: Avoid destructuring. LockedReadonlyData: render destructures args ({ input: { variant: \_variant, ...input }, ...args })
-- L320: Avoid destructuring. HorizontalLabelWidthExamples: render destructures args ({ input, ...args })
-- L320: Convert to P2. HorizontalLabelWidthExamples: inline render is 19 lines (max 10)
+- L189: Avoid destructuring. ReadonlyData: render destructures args ({ input: { variant: \_variant, ...input }, ...args })
+- L208: Avoid destructuring. LockedReadonlyData: render destructures args ({ input: { variant: \_variant, ...input }, ...args })
+- L281: Avoid destructuring. HorizontalLabelWidthExamples: render destructures args ({ input, ...args })
+- L281: Convert to P2. HorizontalLabelWidthExamples: inline render is 19 lines (max 10)
 
 ### `components/FieldGroup/FieldGroup.stories.tsx`
 
-- L141: Avoid destructuring. Default: render destructures args ({ inputs, ...args })
-- L141: Convert to P2. Default: .map() in inline render
-- L158: Pass `{...args}` or convert to P2. Inline: render takes \_args but never spreads {...\_args}
-- L176: Pass `{...args}` or convert to P2. InlineSink: render takes args but never spreads {...args}
-- L176: Convert to P2. InlineSink: inline render is 51 lines (max 10)
-- L176: Convert to P2. InlineSink: 13 component elements, 7 types (IressFieldGroup, IressField, IressSelect, IressInput, IressButton, IressPopover, IressIcon)
-- L235: Pass `{...args}` or convert to P2. InlineAndReadonly: render takes args but never spreads {...args}
-- L235: Convert to P2. InlineAndReadonly: inline render is 37 lines (max 10)
-- L235: Convert to P2. InlineAndReadonly: 11 component elements, 8 types (IressFieldGroup, IressField, IressSelect, IressInput, IressReadonly, IressButton, IressPopover, IressIcon)
-- L280: Pass `{...args}` or convert to P2. Join: render takes \_args but never spreads {...\_args}
-- L298: Pass `{...args}` or convert to P2. JoinSink: render takes \_args but never spreads {...\_args}
-- L298: Convert to P2. JoinSink: inline render is 28 lines (max 10)
-- L298: Convert to P2. JoinSink: 8 component elements, 5 types (IressFieldGroup, IressField, IressSelect, IressInput, IressButton)
-
-### `components/Hide/Hide.stories.tsx`
-
-- L43: Pass `{...args}` or convert to P2. HiddenOn: render takes \_args but never spreads {...\_args}
-- L43: Convert to P2. HiddenOn: inline render is 27 lines (max 10)
-- L77: Pass `{...args}` or convert to P2. VisuallyHidden: render takes \_args but never spreads {...\_args}
-- L77: Convert to P2. VisuallyHidden: inline render is 14 lines (max 10)
+- L143: Avoid destructuring. Default: render destructures args ({ inputs, ...args })
+- L143: Convert to P2. Default: .map() in inline render
 
 ### `components/Icon/Icon.stories.tsx`
 
-- L272: Pass `{...args}` or convert to P2. Filled: render takes \_args but never spreads {...\_args}
-
-### `components/Icon/IconProvider.stories.tsx`
-
-- L89: Pass `{...args}` or convert to P2. Provider: render takes \_args but never spreads {...\_args}
-- L89: Convert to P2. Provider: inline render is 154 lines (max 10)
-- L89: Convert to P2. Provider: 40 component elements, 5 types (IressIconProvider, IressText, IressInline, IressIcon, IressButton)
-- L89: Convert to P2. Provider: hooks in inline render (use a P2 mock)
+- L86: Add `withSource`. Icons: renders mock IconBrowser without withSource
+- L161: Add `withSource`. FontAwesomeToMaterialMigration: renders mock IconMigrationReference without withSource
 
 ### `components/Image/Image.stories.tsx`
 
-- L24: Avoid destructuring. Default: render destructures args ({ stylingProps: \_stylingProps, ...args })
-- L34: Pass `{...args}` or convert to P2. MaxWidth: render takes \_args but never spreads {...\_args}
-- L34: Convert to P2. MaxWidth: inline render is 30 lines (max 10)
+- L27: Avoid destructuring. Default: render destructures args ({ stylingProps: \_stylingProps, ...args })
 
 ### `components/Inline/Inline.stories.tsx`
 
@@ -205,14 +185,6 @@ Notes:
 - L124: Convert to P2. Align: 37 component elements, 5 types (IressStack, IressInline, IressPopover, IressTooltip, IressButton)
 - L244: Convert to P2. Overflow: inline render is 17 lines (max 10)
 
-### `components/Popover/PopoverProvider.stories.tsx`
-
-- L45: Pass `{...args}` or convert to P2. Provider: render takes \_args but never spreads {...\_args}
-
-### `components/Provider/Provider.stories.tsx`
-
-- L43: Pass `{...args}` or convert to P2. Default: render takes \_args but never spreads {...\_args}
-
 ### `components/RadioGroup/RadioGroup.stories.tsx`
 
 - L129: Avoid destructuring. CustomRadioGroupLayout: render destructures args ({ children, ...args })
@@ -265,10 +237,6 @@ Notes:
 
 - L29: Convert to P2. SkipLink: inline render is 30 lines (max 10)
 
-### `components/Slideout/SlideoutProvider.stories.tsx`
-
-- L45: Pass `{...args}` or convert to P2. Provider: render takes \_args but never spreads {...\_args}
-
 ### `components/Stack/Stack.stories.tsx`
 
 - L91: Convert to P2. Gap: inline render is 22 lines (max 10)
@@ -282,7 +250,7 @@ Notes:
 
 ### `components/TabSet/TabSet.stories.tsx`
 
-- L248: Convert to P2. Type: 5 component elements, 4 types (IressStack, IressText, IressTabSet, IressExpander)
+- L244: Convert to P2. Type: 5 component elements, 4 types (IressStack, IressText, IressTabSet, IressExpander)
 
 ### `components/Table/Table.stories.tsx`
 
@@ -290,7 +258,6 @@ Notes:
 
 ### `components/Table/TableFormattedValue/TableFormattedValue.stories.tsx`
 
-- L39: Pass `{...args}` or convert to P2. FormattedValue: render takes \_args but never spreads {...\_args}
 - L39: Add `stripExportFunction: true`. FormattedValue: packages/components/src/components/Table/TableFormattedValue/mocks/TableFormattedValueExample.tsx has no hooks; use stripExportFunction: true
 
 ### `components/Text/Text.stories.tsx`
@@ -307,10 +274,6 @@ Notes:
 - L59: Convert to P2. Align: 36 component elements, 4 types (IressStack, IressInline, IressTooltip, IressButton)
 - L132: Convert to P2. Delay: inline render is 16 lines (max 10)
 - L132: Convert to P2. Delay: 8 component elements, 4 types (IressStyled, IressInline, IressTooltip, IressButton)
-
-### `components/Tooltip/TooltipProvider.stories.tsx`
-
-- L45: Pass `{...args}` or convert to P2. Provider: render takes \_args but never spreads {...\_args}
 
 ### `components/ValidationMessage/ValidationMessage.stories.tsx`
 
@@ -331,10 +294,6 @@ Notes:
 - L111: Add `controls: { disable: true }`. MultiSelect: P2 story missing controls: { disable: true }
 - L120: Add `controls: { disable: true }`. AsyncOptions: P2 story missing controls: { disable: true }
 - L120: Add `stripExportFunction: true`. AsyncOptions: packages/components/src/patterns/DropdownMenu/mocks/ControlledDropdownMenuAsync.tsx has no hooks; use stripExportFunction: true
-
-### `patterns/Feedback/Feedback.stories.tsx`
-
-- L29: Pass `{...args}` or convert to P2. DecisionTree: render takes \_args but never spreads {...\_args}
 
 ### `patterns/Form/Form.stories.tsx`
 
@@ -390,10 +349,6 @@ Notes:
 ### `patterns/Loading/Loading.stories.tsx`
 
 - L128: Convert to P2. Long: inline render is 11 lines (max 10)
-
-### `patterns/SearchSelection/SearchSelection.stories.tsx`
-
-- L29: Pass `{...args}` or convert to P2. DecisionTree: render takes \_args but never spreads {...\_args}
 
 ## Out of scope: landing pages, tokens and tooling
 
