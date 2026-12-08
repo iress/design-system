@@ -7,7 +7,7 @@ Use the IressForm component when you want to request, validate and process data 
 
 <Metadata meta={formMeta} />
 
-<StoryEmbed id="patterns-form--simple"/>
+<StoryEmbed id="patterns-form--simple" />
 
 ```tsx
 import { IressForm } from '@iress-oss/ids-components';
@@ -23,11 +23,11 @@ import { IressForm } from '@iress-oss/ids-components';
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Validate on submit for short forms (≤ 8 fields) | Disable the submit button to indicate errors |
-| Use `IressFormField` for every input in the form | Use `useState` to manage form field values |
-| Mark required fields with the `required` rule | Rely solely on colour to indicate errors |
+| ✅ Do                                            | ❌ Don't                                     |
+| ------------------------------------------------ | -------------------------------------------- |
+| Validate on submit for short forms (≤ 8 fields)  | Disable the submit button to indicate errors |
+| Use `IressFormField` for every input in the form | Use `useState` to manage form field values   |
+| Mark required fields with the `required` rule    | Rely solely on colour to indicate errors     |
 
 ### Content guidelines
 
@@ -72,7 +72,11 @@ yarn add @iress-oss/ids-components react-hook-form
 import { IressForm } from '@iress-oss/ids-components';
 
 <IressForm
-  actions={<IressButton mode="primary" type="submit">Submit</IressButton>}
+  actions={
+    <IressButton mode="primary" type="submit">
+      Submit
+    </IressButton>
+  }
 >
   <IressFormField
     label="Name"
@@ -82,10 +86,15 @@ import { IressForm } from '@iress-oss/ids-components';
       required: true,
     }}
   />
-</IressForm>
+</IressForm>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Key concepts
 
@@ -163,6 +172,7 @@ See below an example comparing a version 4 and version 5 `IressForm` when managi
 ```
 
 #### Validation
+
 #### Validation
 
 Validation is now done declaratively using the `rules` prop on the `IressFormField` component. This is based on the [rules available in React Hook Forms](https://www.react-hook-form.com/api/useform/register/#options). This change was made to allow for more complex validation rules to be implemented.
@@ -261,7 +271,7 @@ It has three required props:
 
 Here are some examples of how to use `IressFormField` with different form controls. If you are using a form control that has multiple inputs inside (for example, `IressCheckboxGroup`), you can use `IressFormFieldset`, which changes the HTML structure to use a `fieldset` and `legend` element to group the inputs.
 
-<StoryEmbed id="patterns-form--fields"/>
+<StoryEmbed id="patterns-form--fields" />
 
 #### Supplementary content
 
@@ -279,7 +289,7 @@ Common use cases include:
 - **Dynamic hints**: Provide contextual help based on the field value
 - **Custom validation feedback**: Display real-time validation feedback separate from error messages
 
-<StoryEmbed id="patterns-form-formfield--render-supplementary"/>
+<StoryEmbed id="patterns-form-formfield--render-supplementary" />
 
 #### Rules
 
@@ -291,7 +301,7 @@ Use the `rules` prop on the `IressFormField` component to add validation rules. 
 
 A boolean which, if `true`, indicates that the input must have a value before the form can be submitted. You can assign a string to return a custom error message.
 
-<StoryEmbed id="patterns-form--required"/>
+<StoryEmbed id="patterns-form--required" />
 
 ##### `maxLength`
 
@@ -302,7 +312,7 @@ The maximum character length of the value to accept for this input.
 - For `IressInput`, you should also set the `maxLength` to stop the user from entering more characters than allowed.
 - Only applies to: `IressAutocomplete`, `IressInput`, `IressRadioGroup` and `IressSelect`.
 
-<StoryEmbed id="patterns-form--max-length"/>
+<StoryEmbed id="patterns-form--max-length" />
 
 ##### `minLength`
 
@@ -313,7 +323,7 @@ The minimum character length of the value to accept for this input.
 - For `IressInput`, you should also set the `minLength` to stop the user from entering more characters than allowed.
 - Only applies to: `IressAutocomplete`, `IressInput`, `IressRadioGroup` and `IressSelect`.
 
-<StoryEmbed id="patterns-form--min-length"/>
+<StoryEmbed id="patterns-form--min-length" />
 
 ##### `max`
 
@@ -323,7 +333,7 @@ The maximum number to accept for this input.
 
 - Only applies to: `IressAutocomplete`, `IressInput`, `IressRadioGroup` and `IressSelect`.
 
-<StoryEmbed id="patterns-form--max"/>
+<StoryEmbed id="patterns-form--max" />
 
 ##### `min`
 
@@ -333,7 +343,7 @@ The minimum number to accept for this input.
 
 - Only applies to: `IressAutocomplete`, `IressInput`, `IressRadioGroup` and `IressSelect`.
 
-<StoryEmbed id="patterns-form--min"/>
+<StoryEmbed id="patterns-form--min" />
 
 ##### `pattern`
 
@@ -343,7 +353,7 @@ The accepted regex pattern for the input.
 
 - Only applies to: `IressAutocomplete`, `IressInput`, `IressRadioGroup` and `IressSelect`.
 
-<StoryEmbed id="patterns-form--pattern"/>
+<StoryEmbed id="patterns-form--pattern" />
 
 ##### `minDate`
 
@@ -351,7 +361,7 @@ The minimum date to accept for this input.
 
 **Note:** This is a custom rule created for `IressForm` and its sub-components. It will translate the rule into a `validate` rule for react-hook-forms. It will not work with a `validate` function, only if you set the `validate` prop to an `object` of functions.
 
-<StoryEmbed id="patterns-form--min-date"/>
+<StoryEmbed id="patterns-form--min-date" />
 
 ##### `maxDate`
 
@@ -359,7 +369,7 @@ The maximum date to accept for this input.
 
 **Note:** This is a custom rule created for `IressForm` and its sub-components. It will translate the rule into a `validate` rule for react-hook-forms. It will not work with a `validate` function, only if you set the `validate` prop to an `object` of functions.
 
-<StoryEmbed id="patterns-form--max-date"/>
+<StoryEmbed id="patterns-form--max-date" />
 
 ##### `email`
 
@@ -367,7 +377,7 @@ Ensures the input is a valid email address.
 
 **Note:** This is a custom rule created for `IressForm` and its sub-components. It will translate the rule into a `validate` rule for react-hook-forms. It will not work with a `validate` function, only if you set the `validate` prop to an `object` of functions.
 
-<StoryEmbed id="patterns-form--email"/>
+<StoryEmbed id="patterns-form--email" />
 
 ##### `validate`
 
@@ -377,7 +387,7 @@ You can pass a callback function as the argument to validate, or you can pass an
 
 - for `object` or `array` input data, it's recommended to use the validate function for validation as the other rules mostly apply to `string`, `string[]`, `number` and `boolean` data types.
 
-<StoryEmbed id="patterns-form--validate"/>
+<StoryEmbed id="patterns-form--validate" />
 
 #### Handling submission
 
@@ -477,10 +487,10 @@ Pass `updateErrorSummaryOnSubmit` to `IressForm` (or `IressHookForm`) to prevent
 </IressForm>
 ```
 
-| Approach | When to use |
-|---|---|
+| Approach                                             | When to use                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------------------- |
 | `aria-live="polite"` on `IressFormValidationSummary` | Real-time feedback is still desirable but should not interrupt the user |
-| `updateErrorSummaryOnSubmit` on `IressForm` | Errors should only be announced once the user tries to submit |
+| `updateErrorSummaryOnSubmit` on `IressForm`          | Errors should only be announced once the user tries to submit           |
 
 #### With readonly data
 
@@ -614,7 +624,12 @@ const summaryError = await screen.findByText(
 expect(summaryError).toBeInTheDocument();
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs#testing">View test roles/IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs#testing"
+>
+  View test roles/IDs
+</IressButton>
 
 ### Caveats
 
@@ -625,23 +640,26 @@ When resetting fields that accept non-string values (like `IressSelect`), you sh
 **Problem:**
 
 ```tsx
+import { useFormContext } from 'react-hook-form';
+
 const { resetField } = useFormContext();
 
 resetField('rich-select', {
-  label: '',
-  value: '',
+  defaultValue: { label: '', value: '' },
 });
 ```
 
 In this case, it will look like it cleared the field, but actually it has not. This is obvious with a `placeholder` set, as it will not show the placeholder.
 
 **Solution:**
-Override the `onChange` handler to pass the actual value as a second parameter:
+Reset the field to `null` (or `undefined`) instead:
 
 ```tsx
+import { useFormContext } from 'react-hook-form';
+
 const { resetField } = useFormContext();
 
-resetField('rich-select', null); // or undefined
+resetField('rich-select', { defaultValue: null }); // or undefined
 ```
 
 This will properly reset the field to null and clear the field value.
@@ -693,7 +711,12 @@ If you see the warning _"A primitive value was passed but cannot be resolved bec
 
 ---
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
@@ -719,4 +742,9 @@ Automated validation is now solely contained in `IressForm` and `IressFormField`
 
 ---
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs">View in Storybook →</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-form--docs"
+>
+  View in Storybook →
+</IressButton>

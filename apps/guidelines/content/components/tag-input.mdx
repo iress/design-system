@@ -25,12 +25,12 @@ A form control that allows users to enter and manage a collection of tags via ke
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-| --- | --- |
-| Provide a clear placeholder indicating expected input | Leave the input without guidance |
-| Set a reasonable `tagLimit` when appropriate | Allow unlimited tags if the backend has constraints |
-| Use within a [Field](/components/field) for label and validation | Use without a visible label |
-| Validate tag content before adding (e.g. email format) | Accept any input without validation |
+| ✅ Do                                                            | ❌ Don't                                            |
+| ---------------------------------------------------------------- | --------------------------------------------------- |
+| Provide a clear placeholder indicating expected input            | Leave the input without guidance                    |
+| Set a reasonable `tagLimit` when appropriate                     | Allow unlimited tags if the backend has constraints |
+| Use within a [Field](/components/field) for label and validation | Use without a visible label                         |
+| Validate tag content before adding (e.g. email format)           | Accept any input without validation                 |
 
 ### Content guidelines
 
@@ -55,23 +55,28 @@ import { IressTagInput } from '@iress-oss/ids-components';
 <IressTagInput
   defaultValue={['Tag 1', 'Tag 2']}
   placeholder="Type and press Enter"
-/>
+/>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-taginput--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-taginput--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Controlled usage
 
 Use `value` and `onChange` for controlled tag management:
 
 ```tsx
-const [tags, setTags] = useState(['initial']);
+const [tags, setTags] = useState<string[]>(['initial']);
 
 <IressTagInput
   value={tags}
-  onChange={setTags}
+  onChange={(_e, value) => setTags(value ?? [])}
   placeholder="Add tags"
-/>
+/>;
 ```
 
 ### With Field
@@ -96,11 +101,11 @@ Restrict the number of tags a user can add:
 
 ### Keyboard interaction
 
-| Key | Action |
-| --- | --- |
-| Enter | Adds the current input text as a tag |
+| Key       | Action                                   |
+| --------- | ---------------------------------------- |
+| Enter     | Adds the current input text as a tag     |
 | Backspace | Removes the last tag when input is empty |
-| Tab | Moves focus out of the component |
+| Tab       | Moves focus out of the component         |
 
 ### Accessibility
 
