@@ -246,6 +246,7 @@ Set a custom width when content needs more space than the theme default.
 
 ```tsx
 <IressPopover
+  activator={<IressButton>Toggle popover</IressButton>}
   container={document.body}
   contentStyle={{ style: { maxWidth: '30rem' } }}
 >

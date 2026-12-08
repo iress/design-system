@@ -212,7 +212,7 @@ const ModalWithTrigger = ({
 The `heading` prop sets a heading for the modal, rendered in the header and announced by screen readers when opened.
 
 ```tsx
-<IressModal heading="Modal heading" id={MODAL_ID}>
+<IressModal heading="Modal heading" id="storybook-modal">
   Modal content goes here.
 </IressModal>;
 ```

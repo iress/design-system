@@ -109,7 +109,13 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 ```tsx
 import { IressAutocomplete } from '@iress-oss/ids-components';
 
-<IressAutocomplete />;
+<IressAutocomplete
+  options={[
+    { label: 'Option 1' },
+    { label: 'Option 2' },
+    { label: 'Option 3' },
+  ]}
+/>;
 ```
 
 [View all props](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#api-props)
@@ -358,15 +364,15 @@ If you would like to show a message when there are no results, you can use the `
 ```tsx
 <IressAutocomplete
   options={[
-      { label: 'Option 1' },
-      { label: 'Option 2' },
-      { label: 'Option 3' },
-      { label: 'Option 4' },
-      { label: 'Option 5' },
-    ]}
-  placeholder="Type "no" to see the no results text"
+    { label: 'Option 1' },
+    { label: 'Option 2' },
+    { label: 'Option 3' },
+    { label: 'Option 4' },
+    { label: 'Option 5' },
+  ]}
+  placeholder={'Type "no" to see the no results text'}
   noResultsText={<IressPanel noBorder>No results found</IressPanel>}
-/>
+/>;
 ```
 
 #### Popover props

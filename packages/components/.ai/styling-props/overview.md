@@ -165,10 +165,10 @@ import styled from 'styled-components';
 
 // ✅ CORRECT - Using cssVars in CSS-in-JS
 const StyledComponent = styled.div`
-  padding: ${cssVars.spacing[400]}; /* md spacing */
+  padding: ${cssVars.spacing[4]}; /* md spacing */
   background-color: ${cssVars.colour.primary.fill};
   color: ${cssVars.colour.primary.onFill};
-  font-family: ${cssVars.typography.fontFamily.body};
+  font-family: ${cssVars.typography.base.bodyFont};
 `;
 
 // ❌ INCORRECT - Hardcoded values in CSS-in-JS

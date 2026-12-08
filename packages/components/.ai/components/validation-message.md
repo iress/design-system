@@ -139,32 +139,16 @@ You can use the `linkToTarget` prop to link the message to a specific target in 
 ```tsx
 <IressStack gap="md">
   <IressStack>
-    <IressValidationMessage
-      linkToTarget="input"
-      status="info"
-      linkToTarget="input"
-    >
+    <IressValidationMessage status="info" linkToTarget="input">
       Something you should know.
     </IressValidationMessage>
-    <IressValidationMessage
-      linkToTarget="input"
-      status="danger"
-      linkToTarget="input"
-    >
+    <IressValidationMessage status="danger" linkToTarget="input">
       Something is wrong.
     </IressValidationMessage>
-    <IressValidationMessage
-      linkToTarget="input"
-      status="warning"
-      linkToTarget="input"
-    >
+    <IressValidationMessage status="warning" linkToTarget="input">
       Something could go wrong.
     </IressValidationMessage>
-    <IressValidationMessage
-      linkToTarget="input"
-      status="success"
-      linkToTarget="input"
-    >
+    <IressValidationMessage status="success" linkToTarget="input">
       Something went right.
     </IressValidationMessage>
   </IressStack>

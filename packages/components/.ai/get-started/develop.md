@@ -18,7 +18,12 @@ import '@iress-oss/ids-components/dist/style.css';
 ```
 3. Import the components. The provider is optional, but recommended for most applications. It sets up the design system and provides a consistent container for components like modals, slideouts, and toasts. If you are using `IressProvider`, you do not need to add `IressModalProvider`, `IressSlideoutProvider`, `IressToasterProvider`, or `IressIconProvider` separately — they are all included. The same applies when using `IressShadow`, which includes `IressProvider` internally.
    ```tsx
-import { IressProvider, IressButton } from '@iress-oss/ids-components';
+import { createRoot } from 'react-dom/client';
+import {
+  IressButton,
+  IressProvider,
+  useToaster,
+} from '@iress-oss/ids-components';
 ```
 4. Use the components:
 
@@ -27,13 +32,13 @@ const App = () => {
   const { success } = useToaster();
 
   return (
-    <IressButton onClick={() => success({ children: 'Toast triggered' })}>
+    <IressButton onClick={() => success({ content: 'Toast triggered' })}>
       Trigger toast
     </IressButton>
   );
 };
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!).render(
   <IressProvider>
     <App />
   </IressProvider>,

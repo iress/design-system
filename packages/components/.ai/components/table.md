@@ -938,6 +938,7 @@ Use the `empty` prop to display content when there is no row data. Requires `col
 
 ```tsx
 <IressTable
+  caption="My investments"
   columns={[
     {
       key: 'investment_name',
@@ -1030,7 +1031,7 @@ Customise rows with `rowProps` — pass an object or a function receiving the ro
       totalPercentage: 26.2,
     },
   ]}
-  rowProps={(row: Row<{ cost?: number }>) => ({
+  rowProps={(row: { original: { cost?: number } }) => ({
     bg:
       row.original.cost && row.original.cost > 30000
         ? 'colour.neutral.10'

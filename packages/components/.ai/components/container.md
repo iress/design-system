@@ -76,14 +76,24 @@ import { IressContainer } from '@iress-oss/ids-components';
 The `IressContainer` snaps to fixed max widths at different breakpoints:
 
 ```tsx
-<IressTable
-  caption="Container breakpoints"
-  rows={BREAKPOINTS.map((breakpoint) => ({
-    breakpoint,
-    screenWidths: BREAKPOINT_DETAILS[breakpoint].screenWidthRange,
-    maxWidth: BREAKPOINT_DETAILS[breakpoint].containerMaxWidth,
-  }))}
-/>;
+import {
+  BREAKPOINT_DETAILS,
+  BREAKPOINTS,
+  IressTable,
+} from '@iress-oss/ids-components';
+
+export function ContainerBreakpointTable() {
+  return (
+    <IressTable
+      caption="Container breakpoints"
+      rows={BREAKPOINTS.map((breakpoint) => ({
+        breakpoint,
+        screenWidths: BREAKPOINT_DETAILS[breakpoint].screenWidthRange,
+        maxWidth: BREAKPOINT_DETAILS[breakpoint].containerMaxWidth,
+      }))}
+    />
+  );
+}
 ```
 
 #### Fluid

@@ -111,9 +111,13 @@ import { IressTagInput } from '@iress-oss/ids-components';
 Use `value` and `onChange` for controlled tag management:
 
 ```tsx
-const [tags, setTags] = useState(['initial']);
+const [tags, setTags] = useState<string[]>(['initial']);
 
-<IressTagInput value={tags} onChange={setTags} placeholder="Add tags" />;
+<IressTagInput
+  value={tags}
+  onChange={(_e, value) => setTags(value ?? [])}
+  placeholder="Add tags"
+/>;
 ```
 
 ### With Field
