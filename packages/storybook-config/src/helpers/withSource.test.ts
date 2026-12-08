@@ -175,6 +175,15 @@ export const MultipleExpander = () => (
       expect(result).toContain('<X />');
     });
 
+    it('removes multi-line and side-effect imports', () => {
+      const result = transformSource(
+        `import {\n  IressButton,\n  IressStack,\n} from '@/main';\nimport { useState } from 'react';\nimport './styles.css';\n\n<IressStack />`,
+        { stripImports: true },
+      );
+
+      expect(result).toBe('<IressStack />');
+    });
+
     it('keeps imports by default', () => {
       const result = transformSource(`import { X } from '@/main';\n\n<X />`);
 

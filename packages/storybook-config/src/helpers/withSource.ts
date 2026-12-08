@@ -11,7 +11,11 @@ interface WithSourceOptions {
   replacePropsType?: string;
   /** Prop names to strip from the component usage in the source. */
   removeProps?: string[];
-  /** Remove import statements from the displayed source. Defaults to false. */
+  /**
+   * Remove import statements from the displayed source. Defaults to false.
+   * Use it with `stripExportFunction`: a source that shows the whole function
+   * should keep its imports, so it works when copied.
+   */
   stripImports?: boolean;
   /** Extract just the return JSX from `export function X() { return (...) }`. Defaults to false. */
   stripExportFunction?: boolean;
@@ -85,8 +89,11 @@ function transformSource(source: string, options?: WithSourceOptions): string {
 
   // Strip import statements if requested
   if (options?.stripImports) {
-    // eslint-disable-next-line sonarjs/slow-regex
-    code = code.replace(/^import\s+.*;\s*\n/gm, '');
+    // Single-line and multi-line imports, and side-effect imports
+    code = code.replace(
+      /^import\s(?:[^;'"]*?\sfrom\s)?\s*['"][^'"]+['"];?[ \t]*(?:\n|$)/gm,
+      '',
+    );
   }
 
   // Extract just the return JSX from export function
