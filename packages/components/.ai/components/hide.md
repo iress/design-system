@@ -33,31 +33,37 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 Makes it easier to create adaptive designs that show or hide content based on screen size.
 
 ```tsx
-<IressStack gap="spacing.1">
-  <IressHide hiddenOn={{ xs: true }}>
-    <IressText>This text is hidden on xs screens and above.</IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ md: true }}>
-    <IressText color="colour.system.success.text">
-      This text is hidden on md screens and above.
-    </IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ xs: true, lg: false }}>
-    <IressText color="colour.system.danger.text">
-      This text is hidden on md screens and below.
-    </IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ xs: true, sm: false }}>
-    <IressText color="colour.system.info.text">
-      This text is hidden on xs screens only.
-    </IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ xl: true, xxl: false }}>
-    <IressText color="colour.neutral.70">
-      This text is hidden on xl screens only.
-    </IressText>
-  </IressHide>
-</IressStack>;
+import { IressHide, IressStack, IressText } from '@iress-oss/ids-components';
+
+export function HideHiddenOn() {
+  return (
+    <IressStack gap="spacing.1">
+      <IressHide hiddenOn={{ xs: true }}>
+        <IressText>This text is hidden on xs screens and above.</IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ md: true }}>
+        <IressText color="colour.system.success.text">
+          This text is hidden on md screens and above.
+        </IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ xs: true, lg: false }}>
+        <IressText color="colour.system.danger.text">
+          This text is hidden on md screens and below.
+        </IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ xs: true, sm: false }}>
+        <IressText color="colour.system.info.text">
+          This text is hidden on xs screens only.
+        </IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ xl: true, xxl: false }}>
+        <IressText color="colour.neutral.70">
+          This text is hidden on xl screens only.
+        </IressText>
+      </IressHide>
+    </IressStack>
+  );
+}
 ```
 
 ## Design
@@ -109,31 +115,37 @@ import { IressHide } from '@iress-oss/ids-components';
 The `hiddenOn` prop accepts a responsive object. Set a breakpoint to `true` to hide content from that breakpoint upward. Set it to `false` to make content visible again at a larger breakpoint.
 
 ```tsx
-<IressStack gap="spacing.1">
-  <IressHide hiddenOn={{ xs: true }}>
-    <IressText>This text is hidden on xs screens and above.</IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ md: true }}>
-    <IressText color="colour.system.success.text">
-      This text is hidden on md screens and above.
-    </IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ xs: true, lg: false }}>
-    <IressText color="colour.system.danger.text">
-      This text is hidden on md screens and below.
-    </IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ xs: true, sm: false }}>
-    <IressText color="colour.system.info.text">
-      This text is hidden on xs screens only.
-    </IressText>
-  </IressHide>
-  <IressHide hiddenOn={{ xl: true, xxl: false }}>
-    <IressText color="colour.neutral.70">
-      This text is hidden on xl screens only.
-    </IressText>
-  </IressHide>
-</IressStack>;
+import { IressHide, IressStack, IressText } from '@iress-oss/ids-components';
+
+export function HideHiddenOn() {
+  return (
+    <IressStack gap="spacing.1">
+      <IressHide hiddenOn={{ xs: true }}>
+        <IressText>This text is hidden on xs screens and above.</IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ md: true }}>
+        <IressText color="colour.system.success.text">
+          This text is hidden on md screens and above.
+        </IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ xs: true, lg: false }}>
+        <IressText color="colour.system.danger.text">
+          This text is hidden on md screens and below.
+        </IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ xs: true, sm: false }}>
+        <IressText color="colour.system.info.text">
+          This text is hidden on xs screens only.
+        </IressText>
+      </IressHide>
+      <IressHide hiddenOn={{ xl: true, xxl: false }}>
+        <IressText color="colour.neutral.70">
+          This text is hidden on xl screens only.
+        </IressText>
+      </IressHide>
+    </IressStack>
+  );
+}
 ```
 
 #### Visually hidden
@@ -141,16 +153,24 @@ The `hiddenOn` prop accepts a responsive object. Set a breakpoint to `true` to h
 Use `visuallyHidden` for content that should be accessible to screen readers but not visible on screen:
 
 ```tsx
-<IressStack gap="spacing.1">
-  <IressHide visuallyHidden hiddenOn={{ xs: true }}>
-    <IressText>This text is visually hidden on xs screens and above.</IressText>
-  </IressHide>
-  <IressHide visuallyHidden hiddenOn={{ md: true }}>
-    <IressText color="colour.system.success.text">
-      This text is visually hidden on md screens and above.
-    </IressText>
-  </IressHide>
-</IressStack>;
+import { IressHide, IressStack, IressText } from '@iress-oss/ids-components';
+
+export function HideVisuallyHidden() {
+  return (
+    <IressStack gap="spacing.1">
+      <IressHide visuallyHidden hiddenOn={{ xs: true }}>
+        <IressText>
+          This text is visually hidden on xs screens and above.
+        </IressText>
+      </IressHide>
+      <IressHide visuallyHidden hiddenOn={{ md: true }}>
+        <IressText color="colour.system.success.text">
+          This text is visually hidden on md screens and above.
+        </IressText>
+      </IressHide>
+    </IressStack>
+  );
+}
 ```
 
 ### Testing
