@@ -40,6 +40,9 @@ export const FormattedValue: Story = {
   render: (args) => <TableFormattedValueExample {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableFormattedValueExampleSource, { stripImports: true }),
+    ...withSource(TableFormattedValueExampleSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };

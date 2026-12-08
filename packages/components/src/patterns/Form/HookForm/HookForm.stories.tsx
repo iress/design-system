@@ -41,6 +41,6 @@ export default {
 export const HookForm: Story = {
   render: (args) => <HookFormExample {...args} />,
   parameters: {
-    ...withSource(HookFormExampleSource, { stripImports: true }),
+    ...withSource(HookFormExampleSource),
   },
 };

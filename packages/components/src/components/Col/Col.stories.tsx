@@ -180,7 +180,10 @@ export const ResponsiveSpan: Story = {
   render: (args) => <ColResponsiveSpan {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ColResponsiveSpanSource, { stripImports: true }),
+    ...withSource(ColResponsiveSpanSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
   decorators: [withBreakpointLabel()],
 };

@@ -1,7 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import { IressTable } from '@/main';
-import { IressPill } from '@/components/Pill';
-import { IressLoading } from '@/patterns/Loading';
+import { IressLoading, IressPill, IressTable } from '@/main';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {

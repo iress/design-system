@@ -1,5 +1,4 @@
-import { IressTable } from '@/main';
-import { IressPill } from '@/components/Pill';
+import { IressPill, IressTable } from '@/main';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {

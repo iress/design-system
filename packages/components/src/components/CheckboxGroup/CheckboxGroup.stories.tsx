@@ -88,7 +88,7 @@ export const Controlled: Story = {
   render: (args) => <CheckboxGroupUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupUsingStateSource, { stripImports: true }),
+    ...withSource(CheckboxGroupUsingStateSource),
   },
 };
 
@@ -201,9 +201,6 @@ export const Table: Story = {
   render: (args) => <CheckboxGroupTable {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupTableSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withSource(CheckboxGroupTableSource),
   },
 };

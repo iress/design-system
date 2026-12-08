@@ -62,7 +62,7 @@ export const Accordion: StoryObj<typeof IressExpander> = {
   render: (args) => <MultipleExpander {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(MultipleExpanderSource, { stripImports: true }),
+    ...withSource(MultipleExpanderSource),
   },
 };
 

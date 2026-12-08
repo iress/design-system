@@ -39,8 +39,18 @@ export const Example: Story = {
 
 Rules:
 
-- Presentational mocks (no hooks): use `{ stripImports: true, stripExportFunction: true }`
-- Stateful mocks (uses `useState`, `useEffect`, etc.): use `{ stripImports: true }` only — the function wrapper must remain visible
+- The code panel must work when copied and pasted.
+- Presentational mocks (no hooks, no code before the `return`): use
+  `{ stripImports: true, stripExportFunction: true }`. The panel shows just
+  the JSX.
+- Stateful mocks (`useState`, `useEffect`, etc.) and mocks with helpers or
+  locals: use `withSource(MockNameSource)` with no options. The panel shows
+  the whole file, imports included. Never `stripImports` without
+  `stripExportFunction`: the function would be shown without the imports it
+  needs (lint enforces this).
+- Function props (`onClick`, `overflowLabel={(count) => …}`) go in a P2 mock,
+  not in `args`. Args-generated source shows them as minified
+  `function Mye(){}`.
 - All P2 stories MUST have `controls: { disable: true }` on the individual story
 - All P2 stories MUST pass args: `render: (args) => <Mock {...args} />`, never `(_args) =>`
 - Mock files import from `@/main`, not `@iress-oss/ids-components`
@@ -104,18 +114,19 @@ These determine which tab the story appears in:
 
 ## Disallowed — never use these
 
-| Pattern                                                | Reason                                                                                |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `withCustomSource(...)`                                | Replaced by `withSource`                                                              |
-| `withTransformedRawSource(...)`                        | Replaced by `withSource`                                                              |
-| `<CurrentBreakpoint />`                                | Replaced by `withBreakpointLabel()` decorator                                         |
-| `render: () => <Mock />` (no args)                     | Code panel won't show; always use `render: (args) =>`                                 |
-| `render: (_args) => …` (args ignored)                  | Spread `{...args}` into the component or mock; the code panel and translation need it |
-| `controls: { disable: true }` on meta/default export   | Only on individual gallery stories                                                    |
-| Separate `*Recipes.stories.tsx` files                  | Merge into main file with `tags: ['recipe']`                                          |
-| `internalArgs`                                         | Removed helper                                                                        |
-| `stripInternalPropsFromSource`                         | Removed helper                                                                        |
-| `supportedCardSlots` or external variable refs in args | Inline JSX directly                                                                   |
+| Pattern                                                               | Reason                                                                                |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `withCustomSource(...)`                                               | Replaced by `withSource`                                                              |
+| `withTransformedRawSource(...)`                                       | Replaced by `withSource`                                                              |
+| `<CurrentBreakpoint />`                                               | Replaced by `withBreakpointLabel()` decorator                                         |
+| `render: () => <Mock />` (no args)                                    | Code panel won't show; always use `render: (args) =>`                                 |
+| `render: (_args) => …` (args ignored)                                 | Spread `{...args}` into the component or mock; the code panel and translation need it |
+| `withSource(X, { stripImports: true })` without `stripExportFunction` | Shows the function without its imports, so the copied code doesn't work               |
+| `controls: { disable: true }` on meta/default export                  | Only on individual gallery stories                                                    |
+| Separate `*Recipes.stories.tsx` files                                 | Merge into main file with `tags: ['recipe']`                                          |
+| `internalArgs`                                                        | Removed helper                                                                        |
+| `stripInternalPropsFromSource`                                        | Removed helper                                                                        |
+| `supportedCardSlots` or external variable refs in args                | Inline JSX directly                                                                   |
 
 ## Imports
 

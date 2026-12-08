@@ -76,7 +76,7 @@ const childrenOptions = {
           readOnly={true}
           {...controlledProps}
           value={'Luke Skywalker'}
-          data-component="IressInput"
+          data-component="IressInputReadonly"
         />
       )}
     />,
@@ -169,13 +169,11 @@ export const formArgTypes = {
 };
 
 export const formParameters = {
-  parameters: {
-    ...withRenderSnippet(),
-    IDS_Sandbox: {
-      dependencies: {
-        '@iress-oss/ids-components': 'beta',
-        'react-hook-form': 'latest',
-      },
-    } as AddonConfig,
-  },
+  ...withRenderSnippet(),
+  IDS_Sandbox: {
+    dependencies: {
+      '@iress-oss/ids-components': 'beta',
+      'react-hook-form': 'latest',
+    },
+  } as AddonConfig,
 };

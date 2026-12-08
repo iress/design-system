@@ -1,6 +1,8 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { stylingProps } from '@iress-oss/ids-storybook-config';
+import { stylingProps, withSource } from '@iress-oss/ids-storybook-config';
 import { IressAvatar, IressAvatarGroup } from '@/main';
+import { AvatarGroupCustomOverflowLabel } from './mocks/AvatarGroupCustomOverflowLabel';
+import AvatarGroupCustomOverflowLabelSource from './mocks/AvatarGroupCustomOverflowLabel.tsx?raw';
 
 type Story = StoryObj<typeof IressAvatarGroup>;
 
@@ -45,17 +47,12 @@ export const MaxAvatars: Story = {
 };
 
 export const CustomOverflowLabel: Story = {
-  render: (args) => (
-    <IressAvatarGroup
-      {...args}
-      compact
-      max={2}
-      overflowLabel={(count) => `+${count} awesome users`}
-    >
-      <IressAvatar mode={30}>MT</IressAvatar>
-      <IressAvatar mode={20}>HM</IressAvatar>
-      <IressAvatar mode={50}>TL</IressAvatar>
-      <IressAvatar mode={10}>JD</IressAvatar>
-    </IressAvatarGroup>
-  ),
+  render: (args) => <AvatarGroupCustomOverflowLabel {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(AvatarGroupCustomOverflowLabelSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
+  },
 };

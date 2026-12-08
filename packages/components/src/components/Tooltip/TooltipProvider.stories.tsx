@@ -46,8 +46,6 @@ export const Provider: Story = {
   render: (args) => <AppWithTooltipProvider {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AppWithTooltipProviderSource, {
-      stripImports: true,
-    }),
+    ...withSource(AppWithTooltipProviderSource),
   },
 };

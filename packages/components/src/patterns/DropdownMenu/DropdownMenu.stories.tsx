@@ -93,7 +93,7 @@ export const Default: SingleStory = {
 export const Controlled: SingleStory = {
   render: (args) => <ControlledDropdownMenu {...args} />,
   parameters: {
-    ...withSource(ControlledDropdownMenuSource, { stripImports: true }),
+    ...withSource(ControlledDropdownMenuSource),
   },
 };
 
@@ -101,7 +101,6 @@ export const SearchTable: SingleStory = {
   render: (args) => <TableWithFilters {...args} />,
   parameters: {
     ...withSource(TableWithFiltersSource, {
-      stripImports: true,
       replacePropsType: 'IressDropdownMenuProps',
     }),
   },
@@ -110,16 +109,14 @@ export const SearchTable: SingleStory = {
 export const MultiSelect: Story = {
   render: (args) => <ControlledDropdownMenuMultiselect {...args} />,
   parameters: {
-    ...withSource(ControlledDropdownMenuMultiselectSource, {
-      stripImports: true,
-    }),
+    ...withSource(ControlledDropdownMenuMultiselectSource),
   },
 };
 
 export const AsyncOptions: SingleStory = {
   render: (args) => <ControlledDropdownMenuAsync {...args} />,
   parameters: {
-    ...withSource(ControlledDropdownMenuAsyncSource, { stripImports: true }),
+    ...withSource(ControlledDropdownMenuAsyncSource),
   },
 };
 

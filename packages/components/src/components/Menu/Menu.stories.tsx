@@ -175,7 +175,7 @@ export const Roles: Story = {
   render: (args) => <MenuRoles {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(MenuRolesSource, { stripImports: true }),
+    ...withSource(MenuRolesSource),
   },
 };
 

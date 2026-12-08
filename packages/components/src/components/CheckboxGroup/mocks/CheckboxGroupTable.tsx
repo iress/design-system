@@ -2,14 +2,13 @@ import {
   type FormControlValue,
   IressButton,
   IressCheckbox,
+  IressCheckboxGroup,
   IressForm,
   IressFormFieldset,
   IressPanel,
   IressStack,
   IressTable,
 } from '@/main';
-import { IressCheckboxGroup } from '../CheckboxGroup';
-import { toArray } from '../../../helpers/formatting/toArray';
 import { useWatch } from 'react-hook-form';
 
 interface FieldValues {
@@ -18,11 +17,11 @@ interface FieldValues {
 
 const SelectedValues = () => {
   const value = useWatch<FieldValues>({ name: 'let-them-eat-cake' });
-  const valueString = toArray(value).join(', ');
+  const valueString = [value ?? []].flat().join(', ');
 
   return (
     <IressPanel>
-      Selected values: {valueString ? valueString : 'None'}
+      Selected values: {valueString === '' ? 'None' : valueString}
     </IressPanel>
   );
 };

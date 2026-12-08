@@ -29,6 +29,6 @@ export const DecisionTree: Story = {
   render: (args) => <SearchSelectionDecisionTree {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SearchSelectionDecisionTreeSource, { stripImports: true }),
+    ...withSource(SearchSelectionDecisionTreeSource),
   },
 };

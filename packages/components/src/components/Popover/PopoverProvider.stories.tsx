@@ -46,6 +46,6 @@ export const Provider: Story = {
   render: (args) => <AppWithPopoverProvider {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AppWithPopoverProviderSource, { stripImports: true }),
+    ...withSource(AppWithPopoverProviderSource),
   },
 };

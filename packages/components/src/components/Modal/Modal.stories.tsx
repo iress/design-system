@@ -120,9 +120,7 @@ export const Default: Story = {
   render: (args) => <ModalWithButton {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalWithButtonSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalWithButtonSource),
   },
 };
 
@@ -140,9 +138,7 @@ export const ShowWithState: Story = {
   render: (args) => <ModalUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalUsingStateSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalUsingStateSource),
   },
 };
 
@@ -177,7 +173,7 @@ export const FixedFooter: Story = {
   render: (args) => <ModalFixedFooter {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalFixedFooterSource, { stripImports: true }),
+    ...withSource(ModalFixedFooterSource),
   },
 };
 
@@ -192,9 +188,7 @@ export const Size: Story = {
   render: (args) => <ModalSizes {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalSizesSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalSizesSource),
   },
 };
 
@@ -203,7 +197,7 @@ export const ResponsiveSize: Story = {
   render: (args) => <ModalResponsiveSize {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalResponsiveSizeSource, { stripImports: true }),
+    ...withSource(ModalResponsiveSizeSource),
   },
   decorators: [withBreakpointLabel()],
 };
@@ -213,7 +207,7 @@ export const DisableClosing: Story = {
   render: (args) => <ModalDisableClosing {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalDisableClosingSource, { stripImports: true }),
+    ...withSource(ModalDisableClosingSource),
   },
 };
 
@@ -221,9 +215,7 @@ export const Status: StatusStory = {
   render: (args) => <ModalStatuses {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalStatusesSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalStatusesSource),
   },
 };
 

@@ -44,6 +44,6 @@ export const Default: Story = {
   render: (args) => <AppWithProvider {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AppWithProviderSource, { stripImports: true }),
+    ...withSource(AppWithProviderSource),
   },
 };

@@ -41,11 +41,25 @@ const p1ArgsSpread = {
   message:
     'Do not spread ...OtherStory.args in P1 story args. Each P1 story must have self-contained literal args for the AI translate pipeline to extract complete code examples. If this story inherits from another story (via spread or render), it is exempt.',
 };
+const sourceHidesImports = {
+  selector:
+    'CallExpression[callee.name="withSource"] > ObjectExpression:has(> Property[key.name="stripImports"][value.value=true]):not(:has(> Property[key.name="stripExportFunction"][value.value=true]))',
+  message:
+    'A code panel that shows the whole function must keep its imports, so the code works when copied. Use `stripImports` only with `stripExportFunction: true`.',
+};
+const docsOverridesSource = {
+  selector:
+    'ObjectExpression:has(> SpreadElement > CallExpression[callee.name="withSource"]) > Property[key.name="docs"]',
+  message:
+    'A `docs` key next to `...withSource()` replaces its source, so the code panel shows generated code. Use `...mergeStorybookConfig(withSource(Source), { docs: { … } })`.',
+};
 const storyPatternSelectors = [
   renderWithoutArgs,
   renderIgnoringArgs,
   metaControlsDisabled,
   p1ArgsSpread,
+  sourceHidesImports,
+  docsOverridesSource,
 ];
 
 // Intro and landing pages render a whole docs page, not a component, so they
@@ -130,7 +144,7 @@ export default [
   {
     files: landingPageStories,
     rules: {
-      'no-restricted-syntax': ['error', p1ArgsSpread],
+      'no-restricted-syntax': ['error', p1ArgsSpread, sourceHidesImports],
     },
   },
   // Step 6: Primary component/pattern stories must include testMeta, description, and stylingProps.

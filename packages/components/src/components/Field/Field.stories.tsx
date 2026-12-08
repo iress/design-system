@@ -224,7 +224,7 @@ export const Supplementary: Story = {
   render: (args) => <FieldSupplementary {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FieldSupplementarySource, { stripImports: true }),
+    ...withSource(FieldSupplementarySource),
   },
 };
 
@@ -313,6 +313,6 @@ export const RemoveErrorMargin: Story = {
   render: (args) => <FieldRemoveErrorMargin {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FieldRemoveErrorMarginSource, { stripImports: true }),
+    ...withSource(FieldRemoveErrorMarginSource),
   },
 };

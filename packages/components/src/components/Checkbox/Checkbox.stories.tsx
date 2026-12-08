@@ -39,7 +39,7 @@ export const Controlled: Story = {
   render: (args) => <CheckboxControlled {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxControlledSource, { stripImports: true }),
+    ...withSource(CheckboxControlledSource),
   },
 };
 

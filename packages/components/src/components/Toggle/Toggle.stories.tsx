@@ -49,7 +49,7 @@ export const Checked: Story = {
   render: (args) => <ControlledToggle {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ControlledToggleSource, { stripImports: true }),
+    ...withSource(ControlledToggleSource),
   },
 };
 

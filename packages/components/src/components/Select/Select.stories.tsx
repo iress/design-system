@@ -2,6 +2,8 @@ import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { IressSelect } from './Select';
 import { SelectAsync } from './mocks/SelectAsync';
 import SelectAsyncSource from './mocks/SelectAsync.tsx?raw';
+import { SelectGroupedWithSearch } from './mocks/SelectGroupedWithSearch';
+import SelectGroupedWithSearchSource from './mocks/SelectGroupedWithSearch.tsx?raw';
 import { SelectAsyncProviderContainer } from './mocks/SelectAsyncProviderContainer';
 import SelectAsyncProviderContainerSource from './mocks/SelectAsyncProviderContainer.tsx?raw';
 import { SelectAsyncErrorText } from './mocks/SelectAsyncErrorText';
@@ -95,29 +97,34 @@ export const AsyncProviderContainer: Story = {
   render: (args) => <SelectAsyncProviderContainer {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectAsyncProviderContainerSource, { stripImports: true }),
-    docs: {
-      description: {
-        story:
-          '[#1076](https://github.com/iress/design-system/issues/1076) — hidden QA story for manual verification. Open the select and type a search query. Async results should stay below the search field inside the dropdown, not move after the app content when a provider container is set.',
+    ...mergeStorybookConfig(withSource(SelectAsyncProviderContainerSource), {
+      docs: {
+        description: {
+          story:
+            '[#1076](https://github.com/iress/design-system/issues/1076) — hidden QA story for manual verification. Open the select and type a search query. Async results should stay below the search field inside the dropdown, not move after the app content when a provider container is set.',
+        },
       },
-    },
+    }),
   },
 };
 
 export const RequiredValidation: Story = {
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectRequiredValidationSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
-    docs: {
-      description: {
-        story:
-          'Submit without selecting a gender, then move focus away from the select. The validation message and red border should remain visible, including while hovering. Previously the unfocused select kept its neutral border.',
+    ...mergeStorybookConfig(
+      withSource(SelectRequiredValidationSource, {
+        stripImports: true,
+        stripExportFunction: true,
+      }),
+      {
+        docs: {
+          description: {
+            story:
+              'Submit without selecting a gender, then move focus away from the select. The validation message and red border should remain visible, including while hovering. Previously the unfocused select kept its neutral border.',
+          },
+        },
       },
-    },
+    ),
   },
   render: (args) => <SelectRequiredValidation {...args} />,
 };
@@ -217,7 +224,7 @@ export const AsyncOptions: Story = {
   render: (args) => <SelectAsync {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectAsyncSource, { stripImports: true }),
+    ...withSource(SelectAsyncSource),
   },
 };
 
@@ -225,7 +232,7 @@ export const AsyncOptionsMinSearchLength: Story = {
   render: (args) => <SelectAsyncMinLength {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectAsyncMinLengthSource, { stripImports: true }),
+    ...withSource(SelectAsyncMinLengthSource),
   },
 };
 
@@ -233,15 +240,16 @@ export const ErrorText: Story = {
   render: (args) => <SelectAsyncErrorText {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectAsyncErrorTextSource, { stripImports: true }),
-    docs: {
-      description: {
-        story: `Use the \`errorText\` prop to customise the error message shown when async
+    ...mergeStorybookConfig(withSource(SelectAsyncErrorTextSource), {
+      docs: {
+        description: {
+          story: `Use the \`errorText\` prop to customise the error message shown when async
 options fail. It accepts a \`ReactNode\` or a render function
 \`(error: boolean | string) => ReactNode\` that receives the error value.
 Type "error" to trigger the error state.`,
+        },
       },
-    },
+    }),
   },
 };
 
@@ -260,7 +268,7 @@ export const Sizing: Story = {
   render: (args) => <SelectSizing {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectSizingSource, { stripImports: true }),
+    ...withSource(SelectSizingSource),
   },
 };
 
@@ -268,7 +276,7 @@ export const CustomLabel: Story = {
   render: (args) => <SelectCustomLabel {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectCustomLabelSource, { stripImports: true }),
+    ...withSource(SelectCustomLabelSource),
   },
   tags: ['recipe'],
 };
@@ -277,7 +285,7 @@ export const CustomOptions: Story = {
   render: (args) => <SelectCustomOptions {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectCustomOptionsSource, { stripImports: true }),
+    ...withSource(SelectCustomOptionsSource),
   },
   tags: ['recipe'],
 };
@@ -286,7 +294,7 @@ export const CreateNewOption: Story = {
   render: (args) => <SelectNewOption {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectNewOptionSource, { stripImports: true }),
+    ...withSource(SelectNewOptionSource),
   },
   tags: ['recipe'],
 };
@@ -343,7 +351,7 @@ export const LotsOfOptions: Story = {
   render: (args) => <SelectLotsOfOptions {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectLotsOfOptionsSource, { stripImports: true }),
+    ...withSource(SelectLotsOfOptionsSource),
   },
 };
 
@@ -351,7 +359,7 @@ export const LongTextOptions: Story = {
   render: (args) => <OptionsLongText {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectOptionLongTextSource, { stripImports: true }),
+    ...withSource(SelectOptionLongTextSource),
   },
 };
 
@@ -460,41 +468,9 @@ export const GroupedMultiSelect: Story = {
 };
 
 export const GroupedWithSearch: Story = {
-  args: {
-    placeholder: 'Select a food',
-    options: async (query: string) => {
-      const allOptions = [
-        {
-          label: 'Fruits',
-          children: [
-            { label: 'Apple', value: 'apple' },
-            { label: 'Banana', value: 'banana' },
-            { label: 'Orange', value: 'orange' },
-            { label: 'Strawberry', value: 'strawberry' },
-          ],
-        },
-        {
-          label: 'Vegetables',
-          children: [
-            { label: 'Carrot', value: 'carrot' },
-            { label: 'Broccoli', value: 'broccoli' },
-            { label: 'Spinach', value: 'spinach' },
-          ],
-        },
-      ];
-
-      if (!query) return Promise.resolve(allOptions);
-
-      return Promise.resolve(
-        allOptions
-          .map((group) => ({
-            ...group,
-            children: group.children.filter((item) =>
-              item.label.toLowerCase().includes(query.toLowerCase()),
-            ),
-          }))
-          .filter((group) => group.children.length > 0),
-      );
-    },
+  render: (args) => <SelectGroupedWithSearch {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(SelectGroupedWithSearchSource),
   },
 };

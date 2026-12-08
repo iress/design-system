@@ -41,7 +41,7 @@ export const SUPPORTED_FORM_FIELDS = {
           <IressInput
             {...controlledProps}
             type="date"
-            data-component="IressInput"
+            data-component="IressInputDate"
           />
         )}
       />
@@ -89,17 +89,17 @@ export const SUPPORTED_FORM_FIELDS = {
           {
             label: 'Male',
             value: 'male',
-            prepend: <IressIcon name="mars" />,
+            prepend: <IressIcon name="male" />,
           },
           {
             label: 'Female',
             value: 'female',
-            prepend: <IressIcon name="venus" />,
+            prepend: <IressIcon name="female" />,
           },
           {
             label: 'Other',
             value: 'other',
-            prepend: <IressIcon name="otter" />,
+            prepend: <IressIcon name="agender" />,
           },
         ]} />
       )`,
@@ -203,7 +203,21 @@ export const SUPPORTED_FORM_FIELDS = {
     renderSnippet: `(controlledProps) => (
       <IressAutocomplete
         {...controlledProps}
-        options={searchStarWarsCharacters}
+        options={async (query: string) => {
+          const response = await fetch(
+            'https://swapi.py4e.com/api/people/?search=' +
+              encodeURIComponent(query),
+          );
+          const data = (await response.json()) as {
+            results: { name: string; gender: string }[];
+          };
+
+          return data.results.map((character) => ({
+            label: character.name,
+            value: character.name,
+            meta: character.gender,
+          }));
+        }}
       />
     )`,
   },
@@ -244,18 +258,31 @@ export const SUPPORTED_FORM_FIELDS = {
 export const SUPPORTED_CONTROLS = Object.keys(SUPPORTED_FORM_FIELDS);
 export type SupportedControls = keyof typeof SUPPORTED_FORM_FIELDS;
 
+/** Snippets for render functions used outside SUPPORTED_FORM_FIELDS. */
+const EXTRA_RENDER_SNIPPETS: Record<string, string> = {
+  IressInputReadonly: `(controlledProps) => <IressInput readOnly {...controlledProps} value="Luke Skywalker" />`,
+};
+
 export const withRenderSnippet = () =>
   withJsxTransformer({
     functionValue: (functionString: string) => {
-      // Extract the component name from the jsxDEV function if available
-      // In production builds, use the data-component attribute instead
-      const displayName =
-        /jsxDEV\(([^,]+)/.exec(functionString)?.[1].trim() ??
-        /"data-component":"([^"]+)"/.exec(functionString)?.[1].trim();
+      // data-component names the field in SUPPORTED_FORM_FIELDS or
+      // EXTRA_RENDER_SNIPPETS. Production builds keep the attribute, not the
+      // component names.
+      const key = /"?data-component"?\s*[:=]\s*["'`]([\w-]+)["'`]/.exec(
+        functionString,
+      )?.[1];
+      const snippets: Record<string, string> = {
+        ...Object.fromEntries(
+          Object.entries(SUPPORTED_FORM_FIELDS).map(([name, field]) => [
+            name,
+            field.renderSnippet,
+          ]),
+        ),
+        ...EXTRA_RENDER_SNIPPETS,
+      };
 
-      return displayName
-        ? SUPPORTED_FORM_FIELDS[displayName as SupportedControls].renderSnippet
-        : functionString;
+      return (key && snippets[key]) ?? functionString;
     },
     showFunctions: true,
   });
