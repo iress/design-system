@@ -2840,8 +2840,6 @@ When resetting fields that accept non-string values (like `IressSelect`), you sh
 **Problem:**
 
 ```tsx
-import { useFormContext } from 'react-hook-form';
-
 const { resetField } = useFormContext();
 
 resetField('rich-select', {
@@ -2855,8 +2853,6 @@ In this case, it will look like it cleared the field, but actually it has not. T
 Reset the field to `null` (or `undefined`) instead:
 
 ```tsx
-import { useFormContext } from 'react-hook-form';
-
 const { resetField } = useFormContext();
 
 resetField('rich-select', { defaultValue: null }); // or undefined

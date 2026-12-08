@@ -7,7 +7,7 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 
 <Metadata meta={autocompleteMeta} />
 
-<StoryEmbed id="components-autocomplete--uncontrolled" />
+<StoryEmbed id="components-autocomplete--uncontrolled"/>
 
 ## Design
 
@@ -25,12 +25,12 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 
 ### Do's and Don'ts
 
-| ✅ Do                                               | ❌ Don't                                                  |
-| --------------------------------------------------- | --------------------------------------------------------- |
-| Provide clear `noResultsText` when no matches found | Leave the dropdown empty with no feedback                 |
-| Use debounce for async options to reduce API calls  | Fire API requests on every keystroke                      |
+| ✅ Do | ❌ Don't |
+|-------|----------|
+| Provide clear `noResultsText` when no matches found | Leave the dropdown empty with no feedback |
+| Use debounce for async options to reduce API calls | Fire API requests on every keystroke |
 | Set appropriate `minSearchLength` for async options | Trigger searches on a single character for expensive APIs |
-| Use `initialOptions` for recommended/recent items   | Overload the dropdown with hundreds of unfiltered results |
+| Use `initialOptions` for recommended/recent items | Overload the dropdown with hundreds of unfiltered results |
 
 ### Content guidelines
 
@@ -50,21 +50,10 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 ```tsx
 import { IressAutocomplete } from '@iress-oss/ids-components';
 
-<IressAutocomplete
-  options={[
-    { label: 'Option 1' },
-    { label: 'Option 2' },
-    { label: 'Option 3' },
-  ]}
-/>;
+<IressAutocomplete options={[{ label: 'Option 1' }, { label: 'Option 2' }]} />
 ```
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#api-props"
->
-  View all props
-</IressButton>
+<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#api-props">View all props</IressButton>
 
 ### Usage
 
@@ -76,13 +65,13 @@ There is no validation done between the suggestions and the input value. They ar
 
 The `defaultValue` prop can be used to set the initial value of the input. The value will be managed by the component.
 
-<StoryEmbed id="components-autocomplete--uncontrolled" />
+<StoryEmbed id="components-autocomplete--uncontrolled"/>
 
 #### Controlled
 
 The `value` prop can be used to completely control the state of the component. Use the `onChange` and `onClear` props to sync your state with the component.
 
-<StoryEmbed id="components-autocomplete--controlled" />
+<StoryEmbed id="components-autocomplete--controlled"/>
 
 #### Providing suggestions
 
@@ -92,31 +81,31 @@ To use the suggestion functionality, you can provide an array of `LabelValueMeta
 
 **Note:** If `value` is provided on a suggestion item, it will be used (casted to a string) instead of the `label` key.
 
-<StoryEmbed id="components-autocomplete--options" />
+<StoryEmbed id="components-autocomplete--options"/>
 
 ##### Asynchronous `options`
 
 If you would like to render suggestions from the server, you can pass a function to the `options` prop. It accepts a string parameter and returns a promise that resolves to an array of `LabelValueMeta[]` objects.
 
-<StoryEmbed id="components-autocomplete--async-options" />
+<StoryEmbed id="components-autocomplete--async-options"/>
 
 ##### Minimum search length for async options
 
 When using asynchronous options, you can set a minimum number of characters required before triggering the search using the `minSearchLength` prop.
 
-<StoryEmbed id="components-autocomplete--async-options-min-search-length" />
+<StoryEmbed id="components-autocomplete--async-options-min-search-length"/>
 
 ##### `initialOptions`
 
 If you want to provide initial options to the user, you can use the `initialOptions` prop. This is useful when you want to provide a list of options to the user before they start typing (eg. recommended search terms).
 
-<StoryEmbed id="components-autocomplete--initial-options" />
+<StoryEmbed id="components-autocomplete--initial-options"/>
 
 #### `autoSelect`
 
 The `autoSelect` prop will automatically select the highlighted option when the user blurs the autocomplete. This is set to true by default, but can be switched off.
 
-<StoryEmbed id="components-autocomplete--remove-auto-select" />
+<StoryEmbed id="components-autocomplete--remove-auto-select"/>
 
 #### Input props
 
@@ -124,13 +113,13 @@ Autocomplete extends `IressInput`, hence it has the same properties as `IressInp
 
 It does have some defaults to help with user experience. `append` automatically has a search icon, and `clearable` is set to true by default.
 
-<StoryEmbed id="components-autocomplete--input-props" />
+<StoryEmbed id="components-autocomplete--input-props"/>
 
 #### No results
 
 If you would like to show a message when there are no results, you can use the `noResultsText` prop. It accepts any React node.
 
-<StoryEmbed id="components-autocomplete--no-results-text" />
+<StoryEmbed id="components-autocomplete--no-results-text"/>
 
 #### Popover props
 
@@ -138,13 +127,13 @@ Under the hood, autocomplete uses `IressInputPopover` to display the suggestions
 
 There are two additional props that autocomplete accepts to customise the popover: `append` and `prepend`.
 
-<StoryEmbed id="components-autocomplete--popover-props" />
+<StoryEmbed id="components-autocomplete--popover-props"/>
 
 #### Debounce threshold
 
 The `debounceThreshold` prop can be used to set the time in milliseconds to wait before making a request to the `options` function.
 
-<StoryEmbed id="components-autocomplete--debounce-threshold" />
+<StoryEmbed id="components-autocomplete--debounce-threshold"/>
 
 #### Result limits
 
@@ -152,13 +141,13 @@ You can limit the maximum amount of search results displayed in the suggestions 
 
 On smaller screens (< 768px), the number of options is further reduced by using the `limitMobile` prop, which defaults to 6.
 
-<StoryEmbed id="components-autocomplete--result-limits" />
+<StoryEmbed id="components-autocomplete--result-limits"/>
 
 #### Read only
 
 The `readOnly` prop can be set to `true` to prevent the user from changing the value of the autocomplete.
 
-<StoryEmbed id="components-autocomplete--read-only" />
+<StoryEmbed id="components-autocomplete--read-only"/>
 
 ### Testing
 
@@ -211,19 +200,16 @@ import { setupServer } from 'msw/node';
 
 const server = setupServer(
   http.get('https://swapi.py4e.com/api/people', () => {
-    return HttpResponse.json([{ name: 'Luke Skywalker', gender: 'male' }]);
+    return HttpResponse.json([
+      { name: 'Luke Skywalker', gender: 'male' },
+    ]);
   }),
 );
 
 server.listen();
 ```
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#testing"
->
-  View test roles/IDs
-</IressButton>
+<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#testing">View test roles/IDs</IressButton>
 
 ---
 
@@ -231,25 +217,20 @@ server.listen();
 
 Storybook provides an interactive playground for testing different prop combinations, more complex recipes, all prop details, and accessibility attributes.
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs"
->
-  View in Storybook
-</IressButton>
+<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs">View in Storybook</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State                  | Behaviour                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| Idle                   | Input is empty, no popover shown                                                   |
-| Typing                 | Suggestions popover appears after first character (or `minSearchLength`)           |
-| Highlighted            | Arrow keys highlight suggestions; focus stays on input (virtual focus)             |
-| Selected               | Clicking or pressing Enter on a suggestion sets the input value and closes popover |
-| Blurred with highlight | If `autoSelect` is true, highlighted option is selected on blur                    |
-| No results             | Shows `noResultsText` content if provided                                          |
+| State | Behaviour |
+|-------|-----------|
+| Idle | Input is empty, no popover shown |
+| Typing | Suggestions popover appears after first character (or `minSearchLength`) |
+| Highlighted | Arrow keys highlight suggestions; focus stays on input (virtual focus) |
+| Selected | Clicking or pressing Enter on a suggestion sets the input value and closes popover |
+| Blurred with highlight | If `autoSelect` is true, highlighted option is selected on blur |
+| No results | Shows `noResultsText` content if provided |
 
 ### Accessibility
 
@@ -263,13 +244,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key      | Action                                                               |
-| -------- | -------------------------------------------------------------------- |
-| `↓`      | Opens popover or moves highlight to next option                      |
-| `↑`      | Moves highlight to previous option; closes popover from first option |
-| `Enter`  | Selects highlighted option and closes popover                        |
-| `Escape` | Closes the popover without selecting                                 |
-| `Tab`    | Selects highlighted option (if any) and moves focus away             |
+| Key | Action |
+|-----|--------|
+| `↓` | Opens popover or moves highlight to next option |
+| `↑` | Moves highlight to previous option; closes popover from first option |
+| `Enter` | Selects highlighted option and closes popover |
+| `Escape` | Closes the popover without selecting |
+| `Tab` | Selects highlighted option (if any) and moves focus away |
 
 ### Edge cases
 
@@ -284,9 +265,4 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton
-  mode="secondary"
-  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs"
->
-  View in Storybook
-</IressButton>
+<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs">View in Storybook</IressButton>

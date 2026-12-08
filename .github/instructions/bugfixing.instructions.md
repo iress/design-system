@@ -54,8 +54,7 @@ Follow `.github/instructions/story-patterns.instructions.md`. QA story rules:
   the stateful component in a `./mocks/<Name>.tsx` file (named export, imports from
   `@/main`, no args param), import it plus `?raw` source, and render with
   `render: (args) => <Mock {...args} />` + `controls: { disable: true }` +
-  `withSource(Source)` (no `stripImports`, so the code panel keeps the imports
-  it needs).
+  `withSource(Source, { stripImports: true })`.
 - **Stateless stories ≤10 lines / ≤3 components** may use the P3 inline render pattern.
 
 **Template — P3 (stateless) QA story:**
@@ -109,7 +108,7 @@ export const DynamicLabels: Story = {
   render: (args) => <TabSetDynamicLabels {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabSetDynamicLabelsSource),
+    ...withSource(TabSetDynamicLabelsSource, { stripImports: true }),
     docs: {
       description: {
         story: `

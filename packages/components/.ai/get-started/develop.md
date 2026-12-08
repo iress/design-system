@@ -20,8 +20,8 @@ import '@iress-oss/ids-components/dist/style.css';
    ```tsx
 import { createRoot } from 'react-dom/client';
 import {
-  IressButton,
   IressProvider,
+  IressButton,
   useToaster,
 } from '@iress-oss/ids-components';
 ```

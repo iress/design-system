@@ -6,10 +6,7 @@ applyTo: '**/*.stories.tsx'
 
 Every `.stories.tsx` file must use one of these 3 patterns.
 
-Intro and landing pages (`src/*.stories.tsx` and numbered pages such as
-`010-Introduction.stories.tsx`) render a whole docs page rather than a
-component, so they are exempt from the `render: (args) =>` and meta-level
-`controls` rules. ESLint applies the same exemption.
+Intro and landing pages (`src/*.stories.tsx` and numbered pages such as `010-Introduction.stories.tsx`) render a whole docs page rather than a component, so they are exempt from the `render: (args) =>` and meta-level `controls` rules. ESLint applies the same exemption.
 
 ## P1: Args-only (no render)
 
@@ -29,29 +26,16 @@ export const Example: Story = {
   render: (args) => <MockName {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(MockNameSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withSource(MockNameSource, { stripImports: true, stripExportFunction: true }),
   },
 };
 ```
 
 Rules:
-
-- The code panel must work when copied and pasted.
-- Presentational mocks (no hooks, no code before the `return`): use
-  `{ stripImports: true, stripExportFunction: true }`. The panel shows just
-  the JSX.
-- Stateful mocks (`useState`, `useEffect`, etc.) and mocks with helpers or
-  locals: use `withSource(MockNameSource)` with no options. The panel shows
-  the whole file, imports included. Never `stripImports` without
-  `stripExportFunction`: the function would be shown without the imports it
-  needs (lint enforces this).
-- Function props (`onClick`, `overflowLabel={(count) => …}`) go in a P2 mock,
-  not in `args`. Args-generated source shows them as minified
-  `function Mye(){}`.
+- Presentational mocks (no hooks): use `{ stripImports: true, stripExportFunction: true }`
+- Stateful mocks (uses `useState`, `useEffect`, etc.): use `{ stripImports: true }` only — the function wrapper must remain visible
 - All P2 stories MUST have `controls: { disable: true }` on the individual story
+- Function props (`onClick`, `overflowLabel={(count) => …}`) go in a P2 mock, not in `args` — args-generated source shows them as minified `function Mye(){}`
 - All P2 stories MUST pass args: `render: (args) => <Mock {...args} />`, never `(_args) =>`
 - Mock files import from `@/main`, not `@iress-oss/ids-components`
 - Mock files export a named function (no default export, no args parameter)
@@ -68,11 +52,11 @@ Use for adding 1–2 extra props/wrappers. Must be ≤10 lines and use ≤3 comp
 
 ## Modifiers (apply to any pattern)
 
-| Modifier                              | Usage                                       |
-| ------------------------------------- | ------------------------------------------- |
-| `tags: ['recipe']`                    | Marks a story as a recipe                   |
+| Modifier | Usage |
+|----------|-------|
+| `tags: ['recipe']` | Marks a story as a recipe |
 | `decorators: [withBreakpointLabel()]` | Responsive stories — shows breakpoint label |
-| `withBreakpointLabel('container')`    | Container query stories                     |
+| `withBreakpointLabel('container')` | Container query stories |
 
 ## Tags
 
@@ -82,27 +66,27 @@ Tags control how stories appear in the docs page tabs and how the component stat
 
 These set the component's status badge at the top of its docs page:
 
-| Tag                    | Meaning                                      | When to use                                |
-| ---------------------- | -------------------------------------------- | ------------------------------------------ |
-| `'updated'`            | Shows "Updated" badge                        | Component has recently added/changed props |
-| `'beta'` or `'beta: '` | Shows "Beta — New component" badge           | New component, not yet stable              |
-| `'beta:OldComponent'`  | Shows "Beta — Replaces OldComponent" badge   | New component replacing an existing one    |
-| `'caution:newProps'`   | Shows "Caution — Use newProps instead" badge | Component's design is changing             |
+| Tag | Meaning | When to use |
+|-----|---------|-------------|
+| `'updated'` | Shows "Updated" badge | Component has recently added/changed props |
+| `'beta'` or `'beta: '` | Shows "Beta — New component" badge | New component, not yet stable |
+| `'beta:OldComponent'` | Shows "Beta — Replaces OldComponent" badge | New component replacing an existing one |
+| `'caution:newProps'` | Shows "Caution — Use newProps instead" badge | Component's design is changing |
 
 ### Story-level tags (on individual stories)
 
 These determine which tab the story appears in:
 
-| Tag               | Tab                               | When to use                                                            |
-| ----------------- | --------------------------------- | ---------------------------------------------------------------------- |
-| (no tag)          | Examples                          | Default — most stories go here                                         |
-| `'recipe'`        | Recipes                           | Complex integration examples (multi-component, external libraries)     |
-| `'reference'`     | References                        | Background info, rationale, migration tables — renders without canvas  |
-| `'migration'`     | Migration                         | Shows v5→v6 diffs or old→new comparisons                               |
-| `'tab:<name>'`    | Custom tab (capitalised `<name>`) | Custom grouping (e.g. `'tab:slots'`, `'tab:fields'`, `'tab:patterns'`) |
-| `'!autodocs'`     | Hidden                            | Story exists but not shown on the docs page                            |
-| `'!tab:<name>'`   | Excluded from custom tab          | Exclude a story from a custom tab it would otherwise inherit           |
-| `'hideInSidebar'` | —                                 | Hide from Storybook sidebar (still shown in docs)                      |
+| Tag | Tab | When to use |
+|-----|-----|-------------|
+| (no tag) | Examples | Default — most stories go here |
+| `'recipe'` | Recipes | Complex integration examples (multi-component, external libraries) |
+| `'reference'` | References | Background info, rationale, migration tables — renders without canvas |
+| `'migration'` | Migration | Shows v5→v6 diffs or old→new comparisons |
+| `'tab:<name>'` | Custom tab (capitalised `<name>`) | Custom grouping (e.g. `'tab:slots'`, `'tab:fields'`, `'tab:patterns'`) |
+| `'!autodocs'` | Hidden | Story exists but not shown on the docs page |
+| `'!tab:<name>'` | Excluded from custom tab | Exclude a story from a custom tab it would otherwise inherit |
+| `'hideInSidebar'` | — | Hide from Storybook sidebar (still shown in docs) |
 
 ### Rules
 
@@ -112,21 +96,22 @@ These determine which tab the story appears in:
 4. **Reference stories render without a code panel** — use for documentation-only content (tables, migration guides)
 5. **Status tags are optional** — only add `'updated'`, `'beta'`, or `'caution'` when the component's status warrants it
 
+
 ## Disallowed — never use these
 
-| Pattern                                                               | Reason                                                                                |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `withCustomSource(...)`                                               | Replaced by `withSource`                                                              |
-| `withTransformedRawSource(...)`                                       | Replaced by `withSource`                                                              |
-| `<CurrentBreakpoint />`                                               | Replaced by `withBreakpointLabel()` decorator                                         |
-| `render: () => <Mock />` (no args)                                    | Code panel won't show; always use `render: (args) =>`                                 |
-| `render: (_args) => …` (args ignored)                                 | Spread `{...args}` into the component or mock; the code panel and translation need it |
-| `withSource(X, { stripImports: true })` without `stripExportFunction` | Shows the function without its imports, so the copied code doesn't work               |
-| `controls: { disable: true }` on meta/default export                  | Only on individual gallery stories                                                    |
-| Separate `*Recipes.stories.tsx` files                                 | Merge into main file with `tags: ['recipe']`                                          |
-| `internalArgs`                                                        | Removed helper                                                                        |
-| `stripInternalPropsFromSource`                                        | Removed helper                                                                        |
-| `supportedCardSlots` or external variable refs in args                | Inline JSX directly                                                                   |
+| Pattern | Reason |
+|---------|--------|
+| `withCustomSource(...)` | Replaced by `withSource` |
+| `withTransformedRawSource(...)` | Replaced by `withSource` |
+| `<CurrentBreakpoint />` | Replaced by `withBreakpointLabel()` decorator |
+| `render: () => <Mock />` (no args) | Code panel won't show; always use `render: (args) =>` |
+| `render: (_args) => …` (args ignored) | Spread `{...args}` into the component or mock; the code panel and translation need it |
+| `docs: { … }` next to `...withSource()` | Replaces the source; use `...mergeStorybookConfig(withSource(Source), { docs: { … } })` |
+| `controls: { disable: true }` on meta/default export | Only on individual gallery stories |
+| Separate `*Recipes.stories.tsx` files | Merge into main file with `tags: ['recipe']` |
+| `internalArgs` | Removed helper |
+| `stripInternalPropsFromSource` | Removed helper |
+| `supportedCardSlots` or external variable refs in args | Inline JSX directly |
 
 ## Imports
 
@@ -170,6 +155,6 @@ The `scripts/translate.ts` pipeline extracts code examples from stories for `.ai
 
 ### Stories referenced by `<StoryEmbed>`
 
-- Ensure they produce standalone, complete code examples: the `.ai/` example must work when copied, with every prop it needs (e.g. `IressTable` needs `caption`; meta-level args are not included)
+- Ensure they produce standalone, complete code examples, with every prop they need (e.g. `IressTable` needs `caption`; meta-level args are not included)
 - If a story can't be cleanly extracted, convert it to P2 (mock + withSource)
 - The translate pipeline leaves unresolvable StoryEmbeds in place (visible in output)

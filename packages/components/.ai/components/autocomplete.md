@@ -109,13 +109,7 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 ```tsx
 import { IressAutocomplete } from '@iress-oss/ids-components';
 
-<IressAutocomplete
-  options={[
-    { label: 'Option 1' },
-    { label: 'Option 2' },
-    { label: 'Option 3' },
-  ]}
-/>;
+<IressAutocomplete options={[{ label: 'Option 1' }, { label: 'Option 2' }]} />;
 ```
 
 [View all props](https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-autocomplete--docs#api-props)
