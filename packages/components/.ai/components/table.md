@@ -453,8 +453,7 @@ export function TableSortingFn() {
 Enable with `filter: true` on a column, or pass a `TableColumnFilter` object for control over default values, custom filter functions, and explicit option lists.
 
 ```tsx
-import { IressTable } from '@iress-oss/ids-components';
-import { IressPill } from '@iress-oss/ids-components';
+import { IressPill, IressTable } from '@iress-oss/ids-components';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {
@@ -552,9 +551,7 @@ Set `filterFn: false` to disable client-side filtering. Use `onChange` to fetch 
 
 ```tsx
 import { useState, useCallback, useRef } from 'react';
-import { IressTable } from '@iress-oss/ids-components';
-import { IressPill } from '@iress-oss/ids-components';
-import { IressLoading } from '@/patterns/Loading';
+import { IressLoading, IressPill, IressTable } from '@iress-oss/ids-components';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {
@@ -1493,9 +1490,7 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ```tsx
 import { useState, useCallback, useRef } from 'react';
-import { IressTable } from '@iress-oss/ids-components';
-import { IressPill } from '@/components/Pill';
-import { IressLoading } from '@/patterns/Loading';
+import { IressLoading, IressPill, IressTable } from '@iress-oss/ids-components';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {

@@ -403,11 +403,11 @@ Here are some examples of how to use `IressFormField` with different form contro
 |---------|---------|--------------|
 | `IressInput` | `IressFormField` | `render={(controlledProps) => <IressInput {...controlledProps} />}` |
 | `IressInputDate` | `IressFormField` | `render={(controlledProps) => <IressInput {...controlledProps} type="date" />}` |
-| `IressSelect` | `IressFormField` | `render={(controlledProps) => ( <IressSelect {...controlledProps} options={[ { label: 'Male', value: 'male', prepend: <IressIcon name="mars" />, }, { label: 'Female', value: 'female', prepend: <IressIcon name="venus" />, }, { label: 'Other', value: 'other', prepend: <IressIcon name="otter" />, }, ]} /> )}` |
+| `IressSelect` | `IressFormField` | `render={(controlledProps) => ( <IressSelect {...controlledProps} options={[ { label: 'Male', value: 'male', prepend: <IressIcon name="male" />, }, { label: 'Female', value: 'female', prepend: <IressIcon name="female" />, }, { label: 'Other', value: 'other', prepend: <IressIcon name="agender" />, }, ]} /> )}` |
 | `IressCheckboxGroup` | `IressFormFieldset` | `render={(controlledProps) => ( <IressCheckboxGroup {...controlledProps}> <IressCheckbox value="reading">Reading</IressCheckbox> <IressCheckbox value="writing">Writing</IressCheckbox> </IressCheckboxGroup> )}` |
 | `IressRadioGroup` | `IressFormFieldset` | `render={(controlledProps) => ( <IressRadioGroup {...controlledProps}> <IressRadio value="steak">Steak</IressRadio> <IressRadio value="fish">Fish</IressRadio> <IressRadio value="salad">Salad</IressRadio> </IressRadioGroup> )}` |
 | `IressCheckbox` | `IressFormField` | `render={({ value, ...controlledProps }) => ( <IressCheckbox {...controlledProps}>I agree to the terms and conditions</IressCheckbox> )}` |
-| `IressAutocomplete` | `IressFormField` | `render={(controlledProps) => ( <IressAutocomplete {...controlledProps} options={searchStarWarsCharacters} /> )}` |
+| `IressAutocomplete` | `IressFormField` | `render={(controlledProps) => ( <IressAutocomplete {...controlledProps} options={async (query: string) => { const response = await fetch( 'https://swapi.py4e.com/api/people/?search=' + encodeURIComponent(query), ); const data = (await response.json()) as { results: { name: string; gender: string }[]; }; return data.results.map((character) => ({ label: character.name, value: character.name, meta: character.gender, })); }} /> )}` |
 | `IressSlider` | `IressFormField` | `render={(controlledProps) => <IressSlider {...controlledProps} />}` |
 | `IressTagInput` | `IressFormField` | `render={(controlledProps) => <IressTagInput {...controlledProps} />}` |
 
