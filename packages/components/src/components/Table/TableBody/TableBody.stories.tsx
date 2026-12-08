@@ -46,6 +46,6 @@ export const Body: Story = {
   render: (args) => <TableGroupedRows {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(GroupedRowsSource),
+    ...withSource(GroupedRowsSource, { stripImports: true }),
   },
 };

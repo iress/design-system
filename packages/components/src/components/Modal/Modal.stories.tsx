@@ -120,7 +120,7 @@ export const Default: Story = {
   render: (args) => <ModalWithButton {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalWithButtonSource),
+    ...withSource(ModalWithButtonSource, { stripImports: true }),
   },
 };
 
@@ -138,7 +138,7 @@ export const ShowWithState: Story = {
   render: (args) => <ModalUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalUsingStateSource),
+    ...withSource(ModalUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -173,7 +173,7 @@ export const FixedFooter: Story = {
   render: (args) => <ModalFixedFooter {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalFixedFooterSource),
+    ...withSource(ModalFixedFooterSource, { stripImports: true }),
   },
 };
 
@@ -188,7 +188,7 @@ export const Size: Story = {
   render: (args) => <ModalSizes {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalSizesSource),
+    ...withSource(ModalSizesSource, { stripImports: true }),
   },
 };
 
@@ -197,7 +197,7 @@ export const ResponsiveSize: Story = {
   render: (args) => <ModalResponsiveSize {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalResponsiveSizeSource),
+    ...withSource(ModalResponsiveSizeSource, { stripImports: true }),
   },
   decorators: [withBreakpointLabel()],
 };
@@ -207,7 +207,7 @@ export const DisableClosing: Story = {
   render: (args) => <ModalDisableClosing {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalDisableClosingSource),
+    ...withSource(ModalDisableClosingSource, { stripImports: true }),
   },
 };
 
@@ -215,7 +215,7 @@ export const Status: StatusStory = {
   render: (args) => <ModalStatuses {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalStatusesSource),
+    ...withSource(ModalStatusesSource, { stripImports: true }),
   },
 };
 

@@ -121,6 +121,6 @@ export const ValidValueOnChageRecipe: Story = {
   render: (args) => <ValidValueOnChage {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ValidValueOnChageSource),
+    ...withSource(ValidValueOnChageSource, { stripImports: true }),
   },
 };

@@ -123,7 +123,7 @@ export const OnChange: Story = {
   render: (args) => <ButtonGroupOnChange {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ButtonGroupOnChangeSource),
+    ...withSource(ButtonGroupOnChangeSource, { stripImports: true }),
   },
 };
 

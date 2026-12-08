@@ -80,6 +80,6 @@ export const Provider: Story = {
   parameters: {
     disableProvider: true, // Disable the default provider wrapper to test the provider in isolation
     controls: { disable: true },
-    ...withSource(IconProviderDynamicLoadingSource),
+    ...withSource(IconProviderDynamicLoadingSource, { stripImports: true }),
   },
 };

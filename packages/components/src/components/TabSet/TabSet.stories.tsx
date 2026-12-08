@@ -100,7 +100,7 @@ export const Controlled: Story = {
   render: (args) => <TabsUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabsUsingStateSource),
+    ...withSource(TabsUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -119,7 +119,7 @@ export const LazyLoading: Story = {
   render: (args) => <TabsLazyLoading {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabsLazyLoadingSource),
+    ...withSource(TabsLazyLoadingSource, { stripImports: true }),
   },
 };
 
@@ -193,7 +193,7 @@ export const DynamicBadge: Story = {
   render: (args) => <TabsWithDynamicBadge {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabsWithDynamicBadgeSource),
+    ...withSource(TabsWithDynamicBadgeSource, { stripImports: true }),
   },
 };
 
@@ -217,10 +217,12 @@ export const DynamicLabels: Story = {
   render: (args) => <TabSetDynamicLabels {...args} />,
   parameters: {
     controls: { disable: true },
-    ...mergeStorybookConfig(withSource(TabSetDynamicLabelsSource), {
-      docs: {
-        description: {
-          story: `
+    ...mergeStorybookConfig(
+      withSource(TabSetDynamicLabelsSource, { stripImports: true }),
+      {
+        docs: {
+          description: {
+            story: `
 [#1078](https://github.com/iress/design-system/issues/1078) — hidden QA story for manual verification.
 
 **Expected behaviour:** When a tab's label changes on selection (e.g. a currency
@@ -230,9 +232,10 @@ tab — no split-colour appearance.
 **How to test:** Click Summary or Details and keep the pointer over the tab. The
 indicators should align with the full label, including the currency suffix.
         `,
+          },
         },
       },
-    }),
+    ),
   },
 };
 

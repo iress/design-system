@@ -870,7 +870,7 @@ export const ResponsiveProps: Story = {
   render: () => <ResponsiveTableColumns />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ResponsiveTableColumnsSource),
+    ...withSource(ResponsiveTableColumnsSource, { stripImports: true }),
   },
   decorators: [withBreakpointLabel()],
 };

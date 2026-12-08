@@ -103,7 +103,7 @@ export const HiddenRadioButtons: Story = {
   render: (args) => <RadioGroupHiddenRadioButtons {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(RadioGroupHiddenRadioButtonsSource),
+    ...withSource(RadioGroupHiddenRadioButtonsSource, { stripImports: true }),
   },
 };
 
@@ -111,7 +111,7 @@ export const CustomRadioGroupLayout: Story = {
   render: (args) => <RadioGroupCustomLayout {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(RadioGroupCustomLayoutSource),
+    ...withSource(RadioGroupCustomLayoutSource, { stripImports: true }),
   },
 };
 

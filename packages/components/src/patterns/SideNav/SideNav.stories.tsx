@@ -123,7 +123,7 @@ export const DynamicSideMenu: Story = {
   render: (args) => <SideNavDynamicMenu {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SideNavDynamicMenuSource),
+    ...withSource(SideNavDynamicMenuSource, { stripImports: true }),
   },
 };
 
@@ -131,7 +131,7 @@ export const Controlled: Story = {
   render: (args) => <SideNavControlled {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SideNavControlledSource),
+    ...withSource(SideNavControlledSource, { stripImports: true }),
   },
 };
 
@@ -139,7 +139,7 @@ export const CustomRouting: Story = {
   render: (args) => <SideNavRouting {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SideNavRoutingSource),
+    ...withSource(SideNavRoutingSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };

@@ -114,7 +114,7 @@ export const DeletingTags: Story = {
   render: (args) => <TagDeletion {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TagDeletionSource),
+    ...withSource(TagDeletionSource, { stripImports: true }),
   },
 };
 

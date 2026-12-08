@@ -54,7 +54,7 @@ export const BreakpointTable: Story = {
   render: (args) => <ContainerBreakpointTable {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ContainerBreakpointTableSource),
+    ...withSource(ContainerBreakpointTableSource, { stripImports: true }),
   },
   tags: ['reference'],
 };

@@ -44,7 +44,7 @@ export default {
 export const Suspense: Story = {
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingSuspenseWizardSource),
+    ...withSource(LoadingSuspenseWizardSource, { stripImports: true }),
     layout: 'fullscreen',
   },
   render: (args) => <LoadingSuspenseWizard {...args} />,
@@ -53,7 +53,7 @@ export const Suspense: Story = {
 export const FastSuspense: Story = {
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingSuspenseWizardFastSource),
+    ...withSource(LoadingSuspenseWizardFastSource, { stripImports: true }),
     layout: 'fullscreen',
   },
   render: (args) => <LoadingSuspenseWizardFast {...args} />,

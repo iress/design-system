@@ -86,6 +86,6 @@ export const RenderSupplementary: Story = {
   render: (args) => <FormFieldSupplementary {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormFieldSupplementarySource),
+    ...withSource(FormFieldSupplementarySource, { stripImports: true }),
   },
 };

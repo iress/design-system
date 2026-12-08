@@ -107,7 +107,7 @@ export const Element: Story = {
   render: (args) => <RoutingLinkMenu {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(RoutingLinkMenuSource),
+    ...withSource(RoutingLinkMenuSource, { stripImports: true }),
   },
 };
 

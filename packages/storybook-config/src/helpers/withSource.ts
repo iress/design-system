@@ -11,11 +11,7 @@ interface WithSourceOptions {
   replacePropsType?: string;
   /** Prop names to strip from the component usage in the source. */
   removeProps?: string[];
-  /**
-   * Remove import statements from the displayed source. Defaults to false.
-   * Use it with `stripExportFunction`: a source that shows the whole function
-   * should keep its imports, so it works when copied.
-   */
+  /** Remove import statements from the displayed source. Defaults to false. */
   stripImports?: boolean;
   /** Extract just the return JSX from `export function X() { return (...) }`. Defaults to false. */
   stripExportFunction?: boolean;

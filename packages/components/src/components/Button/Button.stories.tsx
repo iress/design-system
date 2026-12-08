@@ -143,7 +143,7 @@ export const DeleteConfirmation: ButtonStory = {
   render: (args) => <ButtonDeleteConfirmation {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ButtonDeleteConfirmationSource),
+    ...withSource(ButtonDeleteConfirmationSource, { stripImports: true }),
   },
 };
 
@@ -229,7 +229,7 @@ export const Element: ButtonStory = {
   render: (args) => <RoutingButton {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(RoutingButtonSource),
+    ...withSource(RoutingButtonSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };

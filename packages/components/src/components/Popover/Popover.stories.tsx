@@ -109,7 +109,7 @@ export const ShowWithState: Story = {
   render: (args) => <PopoverUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(PopoverUsingStateSource),
+    ...withSource(PopoverUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -299,7 +299,7 @@ export const ParentContainer: Story = {
   render: (args) => <PopoverParentContainer {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(PopoverParentContainerSource),
+    ...withSource(PopoverParentContainerSource, { stripImports: true }),
   },
 };
 
@@ -308,7 +308,7 @@ export const FocusableChildren: Story = {
   render: (args) => <UsePopoverExample {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(UsePopoverExampleSource),
+    ...withSource(UsePopoverExampleSource, { stripImports: true }),
   },
 };
 
@@ -329,6 +329,6 @@ export const WithListbox: Story = {
   render: (args) => <PopoverWithListbox {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(PopoverWithListboxSource),
+    ...withSource(PopoverWithListboxSource, { stripImports: true }),
   },
 };

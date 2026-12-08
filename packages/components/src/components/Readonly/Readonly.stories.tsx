@@ -69,7 +69,7 @@ export const Actions: Story = {
   render: (args) => <ReadonlyEditToggle {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ReadonlyEditToggleSource),
+    ...withSource(ReadonlyEditToggleSource, { stripImports: true }),
   },
 };
 

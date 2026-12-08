@@ -45,7 +45,7 @@ export const Provider: Story = {
   render: (args) => <SimpleToasterExample {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SimpleToasterExampleSource),
+    ...withSource(SimpleToasterExampleSource, { stripImports: true }),
   },
 };
 
@@ -56,7 +56,7 @@ export const Close: Story = {
   render: (args) => <CloseToastViaProvider {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CloseToastViaProviderSource),
+    ...withSource(CloseToastViaProviderSource, { stripImports: true }),
   },
 };
 
@@ -67,7 +67,7 @@ export const Position: Story = {
   render: (args) => <ToasterPositionExamples {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ToasterPositionExamplesSource),
+    ...withSource(ToasterPositionExamplesSource, { stripImports: true }),
   },
 };
 
@@ -78,7 +78,7 @@ export const Statuses: Story = {
   render: (args) => <ToastStatuses {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ToastStatusesSource),
+    ...withSource(ToastStatusesSource, { stripImports: true }),
   },
 };
 
@@ -89,6 +89,6 @@ export const Timeout: Story = {
   render: (args) => <ToasterTimeout {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ToasterTimeoutSource),
+    ...withSource(ToasterTimeoutSource, { stripImports: true }),
   },
 };

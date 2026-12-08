@@ -162,7 +162,7 @@ export const CurrencyFormatter: Story = {
   render: (args) => <InputCurrencyFormatter {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(InputCurrencyFormatterSource),
+    ...withSource(InputCurrencyFormatterSource, { stripImports: true }),
   },
 };
 
@@ -189,7 +189,7 @@ export const ReactHookForms: Story = {
     controls: { disable: true },
     actions: { disable: true },
     IDS_Sandbox: { scopes: ['react-hook-form'] },
-    ...withSource(ReactHookFormsInputSource),
+    ...withSource(ReactHookFormsInputSource, { stripImports: true }),
   },
 };
 

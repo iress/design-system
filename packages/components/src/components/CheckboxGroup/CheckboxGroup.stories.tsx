@@ -87,7 +87,7 @@ export const Controlled: Story = {
   render: (args) => <CheckboxGroupUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupUsingStateSource),
+    ...withSource(CheckboxGroupUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -106,7 +106,7 @@ export const HiddenCheckboxes: Story = {
   render: (args) => <CheckboxGroupHiddenCheckboxes {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupHiddenCheckboxesSource),
+    ...withSource(CheckboxGroupHiddenCheckboxesSource, { stripImports: true }),
   },
 };
 
@@ -114,7 +114,7 @@ export const CustomCheckboxGroupLayout: Story = {
   render: (args) => <CheckboxGroupCustomLayout {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupCustomLayoutSource),
+    ...withSource(CheckboxGroupCustomLayoutSource, { stripImports: true }),
   },
 };
 
@@ -164,6 +164,6 @@ export const Table: Story = {
   render: (args) => <CheckboxGroupTable {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupTableSource),
+    ...withSource(CheckboxGroupTableSource, { stripImports: true }),
   },
 };

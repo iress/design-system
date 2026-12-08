@@ -45,6 +45,6 @@ export const Provider: Story = {
   render: (args) => <AppWithSlideoutProvider {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AppWithSlideoutProviderSource),
+    ...withSource(AppWithSlideoutProviderSource, { stripImports: true }),
   },
 };

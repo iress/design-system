@@ -246,7 +246,7 @@ export const AllSlots: Story = {
   render: (args) => <CardAllSlots {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CardAllSlotsSource),
+    ...withSource(CardAllSlotsSource, { stripImports: true }),
   },
 };
 

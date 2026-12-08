@@ -29,6 +29,6 @@ export const DecisionTree: Story = {
   render: (args) => <FeedbackDecisionTree {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FeedbackDecisionTreeSource),
+    ...withSource(FeedbackDecisionTreeSource, { stripImports: true }),
   },
 };

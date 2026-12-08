@@ -55,7 +55,7 @@ export const Default: Story = {
   render: (args) => <SlideoutWithButton {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SlideoutWithButtonSource),
+    ...withSource(SlideoutWithButtonSource, { stripImports: true }),
   },
 };
 
@@ -83,7 +83,7 @@ export const ShowWithState: Story = {
   render: (args) => <SlideoutUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SlideoutUsingStateSource),
+    ...withSource(SlideoutUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -91,7 +91,7 @@ export const Modes: Story = {
   render: (args) => <SlideoutModes {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SlideoutModesSource),
+    ...withSource(SlideoutModesSource, { stripImports: true }),
   },
   decorators: [withBreakpointLabel()],
 };
@@ -101,7 +101,7 @@ export const Position: Story = {
   render: (args) => <SlideoutPositions {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SlideoutPositionsSource),
+    ...withSource(SlideoutPositionsSource, { stripImports: true }),
   },
 };
 
@@ -110,7 +110,7 @@ export const Size: Story = {
   render: (args) => <SlideoutSizes {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SlideoutSizesSource),
+    ...withSource(SlideoutSizesSource, { stripImports: true }),
   },
 };
 
@@ -119,7 +119,7 @@ export const Footer: Story = {
   render: (args) => <SlideoutWithFooter {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SlideoutWithFooterSource),
+    ...withSource(SlideoutWithFooterSource, { stripImports: true }),
   },
 };
 
@@ -128,7 +128,7 @@ export const AbsolutePosition: Story = {
   render: (args) => <AbsolutePositionSlideout {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AbsolutePositionSlideoutSource),
+    ...withSource(AbsolutePositionSlideoutSource, { stripImports: true }),
   },
 };
 
@@ -138,13 +138,16 @@ export const Microfrontend: Story = {
   parameters: {
     controls: { disable: true },
     layout: 'fullscreen',
-    ...mergeStorybookConfig(withSource(SlideoutMicrofrontendSource), {
-      docs: {
-        story: {
-          height: '600px',
+    ...mergeStorybookConfig(
+      withSource(SlideoutMicrofrontendSource, { stripImports: true }),
+      {
+        docs: {
+          story: {
+            height: '600px',
+          },
         },
       },
-    }),
+    ),
   },
   tags: ['recipe'],
 };

@@ -84,7 +84,7 @@ export const CustomColumns: Story = {
   render: (args) => <TableCustomColumns {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableCustomColumnsSource),
+    ...withSource(TableCustomColumnsSource, { stripImports: true }),
   },
 };
 
@@ -96,7 +96,7 @@ export const Formats: Story = {
   render: (args) => <TableFormats {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableFormatsSource),
+    ...withSource(TableFormatsSource, { stripImports: true }),
   },
 };
 
@@ -105,7 +105,7 @@ export const Sorting: Story = {
   render: (args) => <TableSorting {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableSortingSource),
+    ...withSource(TableSortingSource, { stripImports: true }),
   },
 };
 
@@ -114,7 +114,7 @@ export const CustomSortingLogic: Story = {
   render: (args) => <TableSortingFn {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableSortingFnSource),
+    ...withSource(TableSortingFnSource, { stripImports: true }),
   },
 };
 
@@ -123,7 +123,7 @@ export const Filtering: Story = {
   render: (args) => <TableFiltering {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableFilteringSource),
+    ...withSource(TableFilteringSource, { stripImports: true }),
   },
 };
 
@@ -132,7 +132,7 @@ export const ServerSideFiltering: Story = {
   render: (args) => <TableFilteringServerSide {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableFilteringServerSideSource),
+    ...withSource(TableFilteringServerSideSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };
@@ -566,7 +566,7 @@ export const Virtualised: Story = {
   render: (args) => <TableVirtualised {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableVirtualisedSource),
+    ...withSource(TableVirtualisedSource, { stripImports: true }),
   },
 };
 

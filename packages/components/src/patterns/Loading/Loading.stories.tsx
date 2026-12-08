@@ -64,7 +64,7 @@ export const Playground: Story = {
 export const Wizard: Story = {
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingWizardSource),
+    ...withSource(LoadingWizardSource, { stripImports: true }),
     layout: 'fullscreen',
   },
   render: (args) => <LoadingWizard {...args} />,
@@ -73,7 +73,7 @@ export const Wizard: Story = {
 export const FastWizard: Story = {
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingWizardFastSource),
+    ...withSource(LoadingWizardFastSource, { stripImports: true }),
     layout: 'fullscreen',
   },
   render: (args) => <LoadingWizardFast {...args} />,
@@ -91,7 +91,7 @@ export const Component: Story = {
   render: (args) => <LoadingGraph {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingGraphSource),
+    ...withSource(LoadingGraphSource, { stripImports: true }),
   },
 };
 
@@ -100,7 +100,7 @@ export const Page: Story = {
   render: (args) => <LoadingDashboard {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingDashboardSource),
+    ...withSource(LoadingDashboardSource, { stripImports: true }),
   },
 };
 
@@ -109,7 +109,7 @@ export const PageError: Story = {
   render: (args) => <LoadingDashboardError {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingDashboardErrorSource),
+    ...withSource(LoadingDashboardErrorSource, { stripImports: true }),
   },
 };
 
@@ -133,7 +133,7 @@ export const LongError: Story = {
   render: (args) => <LoadingLongWithError {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(LoadingLongWithErrorSource),
+    ...withSource(LoadingLongWithErrorSource, { stripImports: true }),
   },
 };
 

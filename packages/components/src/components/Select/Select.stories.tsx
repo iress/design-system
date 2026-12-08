@@ -97,14 +97,17 @@ export const AsyncProviderContainer: Story = {
   render: (args) => <SelectAsyncProviderContainer {...args} />,
   parameters: {
     controls: { disable: true },
-    ...mergeStorybookConfig(withSource(SelectAsyncProviderContainerSource), {
-      docs: {
-        description: {
-          story:
-            '[#1076](https://github.com/iress/design-system/issues/1076) — hidden QA story for manual verification. Open the select and type a search query. Async results should stay below the search field inside the dropdown, not move after the app content when a provider container is set.',
+    ...mergeStorybookConfig(
+      withSource(SelectAsyncProviderContainerSource, { stripImports: true }),
+      {
+        docs: {
+          description: {
+            story:
+              '[#1076](https://github.com/iress/design-system/issues/1076) — hidden QA story for manual verification. Open the select and type a search query. Async results should stay below the search field inside the dropdown, not move after the app content when a provider container is set.',
+          },
         },
       },
-    }),
+    ),
   },
 };
 
@@ -224,7 +227,7 @@ export const AsyncOptions: Story = {
   render: (args) => <SelectAsync {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectAsyncSource),
+    ...withSource(SelectAsyncSource, { stripImports: true }),
   },
 };
 
@@ -232,7 +235,7 @@ export const AsyncOptionsMinSearchLength: Story = {
   render: (args) => <SelectAsyncMinLength {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectAsyncMinLengthSource),
+    ...withSource(SelectAsyncMinLengthSource, { stripImports: true }),
   },
 };
 
@@ -240,16 +243,19 @@ export const ErrorText: Story = {
   render: (args) => <SelectAsyncErrorText {...args} />,
   parameters: {
     controls: { disable: true },
-    ...mergeStorybookConfig(withSource(SelectAsyncErrorTextSource), {
-      docs: {
-        description: {
-          story: `Use the \`errorText\` prop to customise the error message shown when async
+    ...mergeStorybookConfig(
+      withSource(SelectAsyncErrorTextSource, { stripImports: true }),
+      {
+        docs: {
+          description: {
+            story: `Use the \`errorText\` prop to customise the error message shown when async
 options fail. It accepts a \`ReactNode\` or a render function
 \`(error: boolean | string) => ReactNode\` that receives the error value.
 Type "error" to trigger the error state.`,
+          },
         },
       },
-    }),
+    ),
   },
 };
 
@@ -268,7 +274,7 @@ export const Sizing: Story = {
   render: (args) => <SelectSizing {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectSizingSource),
+    ...withSource(SelectSizingSource, { stripImports: true }),
   },
 };
 
@@ -276,7 +282,7 @@ export const CustomLabel: Story = {
   render: (args) => <SelectCustomLabel {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectCustomLabelSource),
+    ...withSource(SelectCustomLabelSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };
@@ -285,7 +291,7 @@ export const CustomOptions: Story = {
   render: (args) => <SelectCustomOptions {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectCustomOptionsSource),
+    ...withSource(SelectCustomOptionsSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };
@@ -294,7 +300,7 @@ export const CreateNewOption: Story = {
   render: (args) => <SelectNewOption {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectNewOptionSource),
+    ...withSource(SelectNewOptionSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };
@@ -351,7 +357,7 @@ export const LotsOfOptions: Story = {
   render: (args) => <SelectLotsOfOptions {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectLotsOfOptionsSource),
+    ...withSource(SelectLotsOfOptionsSource, { stripImports: true }),
   },
 };
 
@@ -359,7 +365,7 @@ export const LongTextOptions: Story = {
   render: (args) => <OptionsLongText {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectOptionLongTextSource),
+    ...withSource(SelectOptionLongTextSource, { stripImports: true }),
   },
 };
 
@@ -471,6 +477,6 @@ export const GroupedWithSearch: Story = {
   render: (args) => <SelectGroupedWithSearch {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SelectGroupedWithSearchSource),
+    ...withSource(SelectGroupedWithSearchSource, { stripImports: true }),
   },
 };

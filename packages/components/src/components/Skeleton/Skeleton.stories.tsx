@@ -51,7 +51,7 @@ export const Text: TextStory = {
   render: (args) => <SkeletonText {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SkeletonTextSource),
+    ...withSource(SkeletonTextSource, { stripImports: true }),
   },
 };
 
@@ -59,7 +59,7 @@ export const Rect: RectStory = {
   render: (args) => <SkeletonRect {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SkeletonRectSource),
+    ...withSource(SkeletonRectSource, { stripImports: true }),
   },
 };
 
@@ -67,7 +67,7 @@ export const Circle: CircleStory = {
   render: (args) => <SkeletonCircle {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SkeletonCircleSource),
+    ...withSource(SkeletonCircleSource, { stripImports: true }),
   },
 };
 
@@ -87,6 +87,6 @@ export const Card: Story = {
   render: (args) => <SkeletonCard {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(SkeletonCardSource),
+    ...withSource(SkeletonCardSource, { stripImports: true }),
   },
 };
