@@ -20,6 +20,12 @@ const renderWithoutArgs = {
   message:
     'Story render must accept args: use `render: (args) =>` not `render: () =>`. The code panel requires args to display correctly.',
 };
+const renderIgnoringArgs = {
+  selector:
+    'Property[key.name="render"] > ArrowFunctionExpression > Identifier.params[name=/^_/]',
+  message:
+    'Story render must use its args: spread `{...args}` into the component (or the P2 mock) so the code panel and the AI translate pipeline pick them up. Do not use `(_args) =>`.',
+};
 const metaControlsDisabled = {
   selector:
     'ExportDefaultDeclaration Property[key.name="controls"] Property[key.name="disable"][value.value=true]',
@@ -37,6 +43,7 @@ const p1ArgsSpread = {
 };
 const storyPatternSelectors = [
   renderWithoutArgs,
+  renderIgnoringArgs,
   metaControlsDisabled,
   p1ArgsSpread,
 ];

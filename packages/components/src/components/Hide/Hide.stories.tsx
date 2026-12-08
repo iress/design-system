@@ -1,15 +1,18 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { IressHide } from '.';
-import { IressStack } from '../Stack';
-import { IressText } from '../Text';
 import {
   componentStoryMeta,
   disableArgTypes,
   reactNodeArgType,
   withBreakpointLabel,
+  withSource,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 import { BREAKPOINT_DETAILS, BREAKPOINTS, IressTable } from '@/main';
+import { HideHiddenOn } from './mocks/HideHiddenOn';
+import HideHiddenOnSource from './mocks/HideHiddenOn.tsx?raw';
+import { HideVisuallyHidden } from './mocks/HideVisuallyHidden';
+import HideVisuallyHiddenSource from './mocks/HideVisuallyHidden.tsx?raw';
 
 type Story = StoryObj<typeof IressHide>;
 
@@ -35,59 +38,30 @@ export const Default: Story = {
 };
 
 export const HiddenOn: Story = {
-  ...Default,
   argTypes: {
     ...disableArgTypes(['children', 'hiddenOn']),
   },
   decorators: [withBreakpointLabel()],
-  render: (_args) => (
-    <IressStack gap="spacing.1">
-      <IressHide hiddenOn={{ xs: true }}>
-        <IressText>This text is hidden on xs screens and above.</IressText>
-      </IressHide>
-      <IressHide hiddenOn={{ md: true }}>
-        <IressText color="colour.system.success.text">
-          This text is hidden on md screens and above.
-        </IressText>
-      </IressHide>
-      <IressHide hiddenOn={{ xs: true, lg: false }}>
-        <IressText color="colour.system.danger.text">
-          This text is hidden on md screens and below.
-        </IressText>
-      </IressHide>
-      <IressHide hiddenOn={{ xs: true, sm: false }}>
-        <IressText color="colour.system.info.text">
-          This text is hidden on xs screens only.
-        </IressText>
-      </IressHide>
-      <IressHide hiddenOn={{ xl: true, xxl: false }}>
-        <IressText color="colour.neutral.70">
-          This text is hidden on xl screens only.
-        </IressText>
-      </IressHide>
-    </IressStack>
-  ),
+  render: (args) => <HideHiddenOn {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(HideHiddenOnSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
+  },
 };
 
 export const VisuallyHidden: Story = {
-  ...HiddenOn,
-  args: {
-    visuallyHidden: true,
+  decorators: [withBreakpointLabel()],
+  render: (args) => <HideVisuallyHidden {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(HideVisuallyHiddenSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
-  render: (_args) => (
-    <IressStack gap="spacing.1">
-      <IressHide visuallyHidden hiddenOn={{ xs: true }}>
-        <IressText>
-          This text is visually hidden on xs screens and above.
-        </IressText>
-      </IressHide>
-      <IressHide visuallyHidden hiddenOn={{ md: true }}>
-        <IressText color="colour.system.success.text">
-          This text is visually hidden on md screens and above.
-        </IressText>
-      </IressHide>
-    </IressStack>
-  ),
 };
 
 export const BreakpointTable: Story = {

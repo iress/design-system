@@ -572,7 +572,7 @@ export const Virtualised: Story = {
 
 export const ColumnAPI: Story = {
   tags: ['reference'],
-  render: (_args) => <TableColumnReference />,
+  render: (args) => <TableColumnReference {...args} />,
   parameters: {
     controls: { disable: true },
   },

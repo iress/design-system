@@ -1,15 +1,10 @@
 import { type StoryObj, type Meta } from '@storybook/react-vite';
 import { IressFieldGroup } from './FieldGroup';
 import {
-  IressButton,
   IressField,
   type IressFieldProps,
-  IressIcon,
   IressInput,
   type IressInputProps,
-  IressPopover,
-  IressReadonly,
-  IressSelect,
 } from '@/main';
 import { type ComponentProps } from 'react';
 import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
@@ -18,7 +13,14 @@ import {
   STORYBOOK_ONLY_CATEGORY,
   reactNodeArgType,
   stylingProps,
+  withSource,
 } from '@iress-oss/ids-storybook-config';
+import { FieldGroupInlineSink } from './mocks/FieldGroupInlineSink';
+import FieldGroupInlineSinkSource from './mocks/FieldGroupInlineSink.tsx?raw';
+import { FieldGroupInlineAndReadonly } from './mocks/FieldGroupInlineAndReadonly';
+import FieldGroupInlineAndReadonlySource from './mocks/FieldGroupInlineAndReadonly.tsx?raw';
+import { FieldGroupJoinSink } from './mocks/FieldGroupJoinSink';
+import FieldGroupJoinSinkSource from './mocks/FieldGroupJoinSink.tsx?raw';
 
 interface FieldAndInputProps {
   field: IressFieldProps;
@@ -150,13 +152,12 @@ export const Default: Story = {
 };
 
 export const Inline: Story = {
-  ...Default,
   args: {
-    ...Default.args,
+    label: 'Full name',
     inline: true,
   },
-  render: (_args) => (
-    <IressFieldGroup label="Full name" inline>
+  render: (args) => (
+    <IressFieldGroup {...args}>
       <IressField label="First name" htmlFor="firstName">
         <IressInput id="firstName" />
       </IressField>
@@ -168,117 +169,34 @@ export const Inline: Story = {
 };
 
 export const InlineSink: Story = {
-  ...Default,
-  args: {
-    ...Default.args,
-    inline: true,
+  render: (args) => <FieldGroupInlineSink {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(FieldGroupInlineSinkSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
-  render: (args) => (
-    <form>
-      <IressFieldGroup {...{ ...args, inputs: undefined }}>
-        <IressField label="Emoji" htmlFor="emoji">
-          <IressSelect
-            width="2"
-            id="emoji"
-            options={[
-              { label: '🐶', value: 'dog' },
-              { label: '🐱', value: 'cat' },
-              { label: '🐭', value: 'mouse' },
-            ]}
-            container={document.body}
-          />
-        </IressField>
-
-        <IressField label="Title" htmlFor="title">
-          <IressSelect
-            native
-            width="2"
-            id="title"
-            options={[
-              { label: 'Mr', value: 'mr' },
-              { label: 'Mrs', value: 'mrs' },
-              { label: 'Miss', value: 'miss' },
-            ]}
-          />
-        </IressField>
-
-        <IressField label="First name" htmlFor="firstName" required>
-          <IressInput id="firstName" required />
-        </IressField>
-
-        <IressField label="Last name" htmlFor="lastName" required>
-          <IressInput id="lastName" required />
-        </IressField>
-
-        <IressButton type="submit">Submit</IressButton>
-
-        <IressPopover
-          activator={
-            <IressButton>
-              <IressIcon name="cog" />
-            </IressButton>
-          }
-        >
-          Settings goes here
-        </IressPopover>
-      </IressFieldGroup>
-    </form>
-  ),
 };
 
 export const InlineAndReadonly: Story = {
-  ...Default,
-  args: {
-    ...Default.args,
-    inline: true,
+  render: (args) => <FieldGroupInlineAndReadonly {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(FieldGroupInlineAndReadonlySource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
-  render: (args) => (
-    <form>
-      <IressFieldGroup {...{ ...args, inputs: undefined }}>
-        <IressField label="Title" htmlFor="title">
-          <IressSelect
-            width="2"
-            id="title"
-            options={[
-              { label: 'Mr', value: 'mr' },
-              { label: 'Mrs', value: 'mrs' },
-              { label: 'Miss', value: 'miss' },
-            ]}
-          />
-        </IressField>
-
-        <IressField label="First name" htmlFor="firstName" required>
-          <IressInput id="firstName" required />
-        </IressField>
-
-        <IressField label="Last name" htmlFor="lastName">
-          <IressReadonly id="lastName" value="Skywalker" />
-        </IressField>
-
-        <IressButton type="submit">Submit</IressButton>
-
-        <IressPopover
-          activator={
-            <IressButton>
-              <IressIcon name="cog" />
-            </IressButton>
-          }
-        >
-          Settings goes here
-        </IressPopover>
-      </IressFieldGroup>
-    </form>
-  ),
 };
 
 export const Join: Story = {
-  ...Default,
   args: {
-    ...Default.args,
+    label: 'Full name',
     join: true,
   },
-  render: (_args) => (
-    <IressFieldGroup label="Full name" join>
+  render: (args) => (
+    <IressFieldGroup {...args}>
       <IressField label="First name" htmlFor="firstName">
         <IressInput id="firstName" />
       </IressField>
@@ -290,39 +208,14 @@ export const Join: Story = {
 };
 
 export const JoinSink: Story = {
-  ...InlineSink,
-  args: {
-    ...InlineSink.args,
-    join: true,
+  render: (args) => <FieldGroupJoinSink {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(FieldGroupJoinSinkSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
-  render: (_args) => (
-    <form>
-      <IressFieldGroup label="Full name" inline join>
-        <IressField label="Emoji" htmlFor="emoji">
-          <IressSelect
-            width="2"
-            id="emoji"
-            options={[
-              { label: '🐶', value: 'dog' },
-              { label: '🐱', value: 'cat' },
-              { label: '🐭', value: 'mouse' },
-            ]}
-            container={document.body}
-          />
-        </IressField>
-
-        <IressField label="First name" htmlFor="firstName" required>
-          <IressInput id="firstName" required />
-        </IressField>
-
-        <IressField label="Last name" htmlFor="lastName" required>
-          <IressInput id="lastName" required />
-        </IressField>
-
-        <IressButton type="submit">Submit</IressButton>
-      </IressFieldGroup>
-    </form>
-  ),
 };
 
 export const JoinAndReadonly: Story = {

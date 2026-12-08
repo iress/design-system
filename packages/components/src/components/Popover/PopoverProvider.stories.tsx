@@ -1,5 +1,5 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { IressPopoverProvider, type IressPopoverProviderProps } from '.';
+import { IressPopoverProvider } from '.';
 import { App as AppWithPopoverProvider } from './mocks/AppWithPopoverProvider';
 import AppWithPopoverProviderSource from './mocks/AppWithPopoverProvider.tsx?raw';
 import {
@@ -9,7 +9,8 @@ import {
 } from '@iress-oss/ids-storybook-config';
 import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
 
-type Story = StoryObj<IressPopoverProviderProps>;
+// The story renders a mock with no props, so its args are not component props
+type Story = StoryObj<Record<string, unknown>>;
 
 const testMeta: TestComponentMeta[] = [
   {
@@ -42,7 +43,7 @@ export default {
 } as Meta<typeof IressPopoverProvider>;
 
 export const Provider: Story = {
-  render: (_args) => <AppWithPopoverProvider />,
+  render: (args) => <AppWithPopoverProvider {...args} />,
   parameters: {
     controls: { disable: true },
     ...withSource(AppWithPopoverProviderSource, { stripImports: true }),

@@ -7,7 +7,7 @@ import {
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
-type Story = StoryObj<typeof SearchSelectionDecisionTree>;
+type Story = StoryObj<Record<string, unknown>>;
 
 export default {
   title: 'Patterns/Search & Selection',
@@ -26,7 +26,7 @@ export default {
 } as Meta<typeof SearchSelectionDecisionTree>;
 
 export const DecisionTree: Story = {
-  render: (_args) => <SearchSelectionDecisionTree />,
+  render: (args) => <SearchSelectionDecisionTree {...args} />,
   parameters: {
     controls: { disable: true },
     ...withSource(SearchSelectionDecisionTreeSource, { stripImports: true }),

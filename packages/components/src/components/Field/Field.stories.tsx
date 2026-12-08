@@ -68,9 +68,7 @@ export const Default: Story = {
 };
 
 export const Label: Story = {
-  ...Default,
   args: {
-    ...Default.args,
     label: (
       <>
         <IressIcon name="home" /> Find your address
@@ -80,69 +78,32 @@ export const Label: Story = {
   argTypes: {
     ...disableArgTypes(['label']),
   },
-  render: (_args) => (
-    <IressField
-      label={
-        <>
-          <IressIcon name="home" /> Find your address
-        </>
-      }
-    >
+  render: (args) => (
+    <IressField {...args}>
       <IressInput id="address" name="address" />
     </IressField>
   ),
 };
 
 export const Hint: Story = {
-  ...Default,
   args: {
-    ...Default.args,
-    hint: 'For us to be able to contact you in the future',
     label: 'Email address',
-    input: {
-      id: 'email',
-      name: 'email',
-      required: true,
-      type: 'email',
-    },
+    hint: 'For us to be able to contact you in the future',
   },
-  render: (_args) => (
-    <IressField
-      label="Email address"
-      hint="For us to be able to contact you in the future"
-    >
+  render: (args) => (
+    <IressField {...args}>
       <IressInput id="email" name="email" required type="email" />
     </IressField>
   ),
 };
 
 export const ErrorMessage: Story = {
-  ...Default,
   args: {
-    ...Default.args,
     label: 'Error message',
-    errorMessages: [
-      {
-        message: 'This field is required',
-      },
-    ],
-    input: {
-      id: 'name',
-      name: 'name',
-      required: true,
-      actions: [
-        {
-          icon: 'visibility',
-          children: 'Show',
-        },
-      ],
-    },
+    errorMessages: [{ message: 'This field is required' }],
   },
-  render: (_args) => (
-    <IressField
-      label="Error message"
-      errorMessages={[{ message: 'This field is required' }]}
-    >
+  render: (args) => (
+    <IressField {...args}>
       <IressInput id="name" name="name" required />
     </IressField>
   ),

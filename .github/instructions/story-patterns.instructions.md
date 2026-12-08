@@ -42,7 +42,7 @@ Rules:
 - Presentational mocks (no hooks): use `{ stripImports: true, stripExportFunction: true }`
 - Stateful mocks (uses `useState`, `useEffect`, etc.): use `{ stripImports: true }` only — the function wrapper must remain visible
 - All P2 stories MUST have `controls: { disable: true }` on the individual story
-- All P2 stories MUST pass args: `render: (args) => <Mock {...args} />`
+- All P2 stories MUST pass args: `render: (args) => <Mock {...args} />`, never `(_args) =>`
 - Mock files import from `@/main`, not `@iress-oss/ids-components`
 - Mock files export a named function (no default export, no args parameter)
 
@@ -104,17 +104,18 @@ These determine which tab the story appears in:
 
 ## Disallowed — never use these
 
-| Pattern                                                | Reason                                                |
-| ------------------------------------------------------ | ----------------------------------------------------- |
-| `withCustomSource(...)`                                | Replaced by `withSource`                              |
-| `withTransformedRawSource(...)`                        | Replaced by `withSource`                              |
-| `<CurrentBreakpoint />`                                | Replaced by `withBreakpointLabel()` decorator         |
-| `render: () => <Mock />` (no args)                     | Code panel won't show; always use `render: (args) =>` |
-| `controls: { disable: true }` on meta/default export   | Only on individual gallery stories                    |
-| Separate `*Recipes.stories.tsx` files                  | Merge into main file with `tags: ['recipe']`          |
-| `internalArgs`                                         | Removed helper                                        |
-| `stripInternalPropsFromSource`                         | Removed helper                                        |
-| `supportedCardSlots` or external variable refs in args | Inline JSX directly                                   |
+| Pattern                                                | Reason                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `withCustomSource(...)`                                | Replaced by `withSource`                                                              |
+| `withTransformedRawSource(...)`                        | Replaced by `withSource`                                                              |
+| `<CurrentBreakpoint />`                                | Replaced by `withBreakpointLabel()` decorator                                         |
+| `render: () => <Mock />` (no args)                     | Code panel won't show; always use `render: (args) =>`                                 |
+| `render: (_args) => …` (args ignored)                  | Spread `{...args}` into the component or mock; the code panel and translation need it |
+| `controls: { disable: true }` on meta/default export   | Only on individual gallery stories                                                    |
+| Separate `*Recipes.stories.tsx` files                  | Merge into main file with `tags: ['recipe']`                                          |
+| `internalArgs`                                         | Removed helper                                                                        |
+| `stripInternalPropsFromSource`                         | Removed helper                                                                        |
+| `supportedCardSlots` or external variable refs in args | Inline JSX directly                                                                   |
 
 ## Imports
 
@@ -143,7 +144,7 @@ The `scripts/translate.ts` pipeline extracts code examples from stories for `.ai
 
 ### P3 stories (inline render)
 
-- Use `(args) =>` with `{...args}` spread — the translator inlines arg values
+- Use `(args) =>` with `{...args}` spread into the component — the translator inlines arg values. Put the story's values in `args`, not hard-coded on the element, unless they are the point of the story
 - Do NOT use `.map()` over constants — use explicit repeated elements
 - Do NOT use `{args.propName ? ... : ...}` ternaries — Storybook control logic that confuses translation
 - Do NOT destructure args like `({ messages, ...args })` unless necessary — the translator excludes destructured params from inlining
