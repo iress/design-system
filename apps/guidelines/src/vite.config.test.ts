@@ -2,9 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('node:child_process', async (importOriginal) => {
   const original = await importOriginal<typeof import('node:child_process')>();
+  const execSync = () => 'feat/guidelines\n';
+  // Named imports of Node builtins resolve through the default export, so
+  // mock both.
   return {
     ...original,
-    execSync: () => 'feat/guidelines\n',
+    default: { ...original, execSync },
+    execSync,
   };
 });
 
@@ -43,7 +47,10 @@ describe('toStorybookBranch', () => {
 describe('build-branch.txt', () => {
   it('records the branch the site was built from', async () => {
     vi.resetModules();
+    // CI sets VITE_STORYBOOK_BRANCH, so clear it to read the mocked git branch.
+    vi.stubEnv('VITE_STORYBOOK_BRANCH', undefined);
     const { default: config } = await import('../vite.config');
+    vi.unstubAllEnvs();
     const plugin = config.plugins
       ?.flat()
       .find(

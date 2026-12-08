@@ -1836,8 +1836,10 @@ describe('useAutocompleteSearch', () => {
           resolveSecond!([{ label: 'Second Result', value: '2' }]);
         });
 
-        await waitFor(() => expect(hook.result.current.loading).toBe(false));
-        expect(hook.result.current.results[0]?.label).toBe('Second Result');
+        // Wait on the results: loading is already false before the loading delay
+        await waitFor(() =>
+          expect(hook.result.current.results[0]?.label).toBe('Second Result'),
+        );
 
         // Resolve first search (should be ignored due to race condition protection)
         act(() => {
