@@ -186,18 +186,14 @@ export const PillStatus: Story = {
   },
 };
 
+/**
+ * Toggle the pill on the active tab to see the active indicator resize and reposition automatically. This demonstrates that `ResizeObserver` correctly tracks tab size changes at runtime.
+ */
 export const DynamicBadge: Story = {
   render: (args) => <TabsWithDynamicBadge {...args} />,
   parameters: {
     controls: { disable: true },
-    docs: {
-      description: {
-        story:
-          'Toggle the pill on the active tab to see the active indicator resize and reposition automatically. This demonstrates that `ResizeObserver` correctly tracks tab size changes at runtime.',
-      },
-      ...(withSource(TabsWithDynamicBadgeSource, { stripImports: true })
-        .docs as object),
-    },
+    ...withSource(TabsWithDynamicBadgeSource, { stripImports: true }),
   },
 };
 
