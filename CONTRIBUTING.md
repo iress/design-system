@@ -109,11 +109,9 @@ Content...
 yarn workspace @iress/ids-guidelines run dev
 ```
 
-`yarn workspace @iress/ids-guidelines run build` writes the committed `docs/`
-site. Its story embeds and Storybook links point at `main`, because `docs/` is
-served from `main`. The dev server follows the current branch instead. Set
-`VITE_STORYBOOK_BRANCH` to build for another branch. The pre-push hook checks
-`docs/` was built for the branch you're pushing to (or for `main`).
+CI publishes the site for every branch you push, at
+`https://iress.github.io/design-system/preview/<branch>/`, and comments the
+link on its pull request. You don't need to build or commit the site.
 
 ### How Content Becomes .ai/ Docs
 

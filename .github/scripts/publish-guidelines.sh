@@ -11,14 +11,15 @@
 #   publish-guidelines.sh comment <branch>            # comments the preview link
 #
 # Run it from a checkout of this repository that can push (in CI, the
-# workflow's GITHUB_TOKEN). publish and remove print `changed=true|false`, and
-# publish also prints `url=<url>`. Both are appended to $GITHUB_OUTPUT when it
-# is set.
+# workflow's GITHUB_TOKEN). publish and remove print `changed=true|false`.
+# publish also prints `current=true|false` (gh-pages has this build, whether
+# it just changed or was already there) and `url=<url>`. All are appended to
+# $GITHUB_OUTPUT when it is set.
 #
 # Pushes made with GITHUB_TOKEN don't trigger a Pages build, so the workflow
 # requests one when changed=true.
 #
-# publish skips (changed=false) when SOURCE_SHA is set and <branch> no longer
+# publish skips (changed=false, current=false) when SOURCE_SHA is set and <branch> no longer
 # points at it: the branch has moved on, so a newer run will publish, or the
 # branch was deleted, so its preview shouldn't come back.
 #
@@ -179,6 +180,7 @@ apply_change() {
 }
 
 CHANGED=false
+CURRENT=false
 ATTEMPT=1
 while :; do
   # Checked on every attempt, so a retry never publishes an old build.
@@ -192,6 +194,7 @@ while :; do
 
   if [ -n "$LEASE" ] && git -C "$WORK" diff --cached --quiet "$LEASE"; then
     echo "gh-pages already up to date for $BRANCH"
+    CURRENT=true
     break
   fi
   if [ -z "$LEASE" ] && [ "$ACTION" = "remove" ]; then
@@ -207,6 +210,7 @@ while :; do
     origin "$COMMIT:refs/heads/$PAGES_BRANCH"; then
     echo "✅ $PAGES_BRANCH updated: $ACTION ${TARGET:-main site}"
     CHANGED=true
+    CURRENT=true
     break
   fi
 
@@ -220,5 +224,8 @@ while :; do
 done
 
 output "changed=$CHANGED"
-if [ "$ACTION" = "publish" ]; then output "url=$URL"; fi
+if [ "$ACTION" = "publish" ]; then
+  output "current=$CURRENT"
+  output "url=$URL"
+fi
 exit 0
