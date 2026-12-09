@@ -47,12 +47,19 @@ const docsOverridesSource = {
   message:
     'A `docs` key next to `...withSource()` replaces its source, so the code panel shows generated code. Use `...mergeStorybookConfig(withSource(Source), { docs: { … } })`.',
 };
+const renderFunctionWithoutSource = {
+  selector:
+    'ObjectExpression:not(:has(CallExpression[callee.name=/^(withJsxTransformer|withSource|withRenderSnippet)$/])) > Property[key.name="render"] JSXAttribute > JSXExpressionContainer > :matches(ArrowFunctionExpression, FunctionExpression)',
+  message:
+    'The code panel shows inline functions as `function Mye(){}`. Add `...withJsxTransformer({ showFunctions: true })` to the story parameters, or move the example to a P2 mock.',
+};
 const storyPatternSelectors = [
   renderWithoutArgs,
   renderIgnoringArgs,
   metaControlsDisabled,
   p1ArgsSpread,
   docsOverridesSource,
+  renderFunctionWithoutSource,
 ];
 
 // Intro and landing pages render a whole docs page, not a component, so they
