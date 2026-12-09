@@ -148,6 +148,9 @@ export const useDynamicFontSubsetting = ({
 
   const mergeLoadedIcons = useCallback((iconsToMerge: string[]) => {
     setLoadedIcons((prevLoaded) => {
+      // Keep the same Set when nothing is new. `loadedIcons` is an effect dependency, so a new
+      // Set would re-run the effect and could re-check the font in an endless loop.
+      if (iconsToMerge.every((icon) => prevLoaded.has(icon))) return prevLoaded;
       const newLoaded = new Set(prevLoaded);
       iconsToMerge.forEach((icon) => newLoaded.add(icon));
       return newLoaded;
@@ -228,7 +231,16 @@ export const useDynamicFontSubsetting = ({
     // @font-face wins). Detect this case and skip subset creation — the full-font link
     // already covers all icons.
     if (isFullFontAlreadyActive(noSubsetting, dataAttribute, ownLink)) {
-      checkFontReady(null, iconsArray);
+      if (
+        shouldRecheckReadiness(
+          noSubsetting,
+          fullyLoaded,
+          iconsArray,
+          loadedIcons,
+        )
+      ) {
+        checkFontReady(null, iconsArray);
+      }
       return;
     }
 

@@ -852,6 +852,36 @@ describe('useDynamicFontSubsetting', () => {
       );
     });
 
+    it('subsetting provider stops checking the font once a full-font link has loaded its icons', async () => {
+      const fullFontLink = document.createElement('link');
+      fullFontLink.rel = 'stylesheet';
+      fullFontLink.setAttribute('data-test-font', 'full-font-instance');
+      fullFontLink.setAttribute('data-url', 'https://fonts.test/full-font');
+      document.head.appendChild(fullFontLink);
+
+      const icons = new Set(['icon3', 'icon4']);
+
+      const { result } = renderHook(() =>
+        useDynamicFontSubsetting({
+          icons,
+          buildUrl: (icons) => `https://fonts.test/${icons.join(',')}`,
+          dataAttribute: 'test-font',
+          fontFamily: 'Test Font',
+        }),
+      );
+
+      await waitFor(() => {
+        expect(result.current.isIconLoaded('icon3')).toBe(true);
+      });
+
+      // Let any further effect runs settle, then check the font is not re-checked in a loop
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      });
+
+      expect(mockDocumentFonts.load).toHaveBeenCalledTimes(1);
+    });
+
     it('subsetting provider still creates link if no full-font link exists', () => {
       // Another subsetting provider's link (has data-icons)
       const subsetLink = document.createElement('link');
