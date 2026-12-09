@@ -285,29 +285,17 @@ When a `ResponsiveSizing` object is passed into the `offset` prop, the offset wi
 For example, if you specify an offset for `md`, it will apply to `lg`, `xl` and `xxl` as well. If you want to change the offset at a specific breakpoint, you can pass in an object with the breakpoint as the key and the offset as the value.
 
 ```tsx
-import {
-  IressCol,
-  IressPlaceholder,
-  IressRow,
-  IressStack,
-  IressText,
-} from '@iress-oss/ids-components';
-
-export function ColResponsiveOffset() {
-  return (
-    <IressStack gap="spacing.4">
-      <IressRow>
-        <IressCol offset={{ md: 5, lg: 2 }}>
-          <IressPlaceholder>
-            <IressText textAlign="center">
-              offset: {'{'} md: 5, lg: 2 {'}'}
-            </IressText>
-          </IressPlaceholder>
-        </IressCol>
-      </IressRow>
-    </IressStack>
-  );
-}
+<IressStack gap="spacing.4">
+  <IressRow>
+    <IressCol offset={{ md: 5, lg: 2 }}>
+      <IressPlaceholder>
+        <IressText textAlign="center">
+          offset: {'{'} md: 5, lg: 2 {'}'}
+        </IressText>
+      </IressPlaceholder>
+    </IressCol>
+  </IressRow>
+</IressStack>;
 ```
 
 #### Align self

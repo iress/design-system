@@ -5,6 +5,7 @@ import { ColResponsiveSpan } from './mocks/ColResponsiveSpan';
 import ColResponsiveSpanSource from './mocks/ColResponsiveSpan.tsx?raw';
 import { IressRow, type IressRowProps } from '../Row';
 import { IressStack } from '../Stack';
+import { IressText } from '../Text';
 import { IressContainer } from '../Container';
 import {
   componentStoryMeta,
@@ -17,8 +18,6 @@ import {
   withSource,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
-import { ColResponsiveOffset } from './mocks/ColResponsiveOffset';
-import ColResponsiveOffsetSource from './mocks/ColResponsiveOffset.tsx?raw';
 
 type ColWithCustomArgs = React.ComponentProps<typeof IressCol> & {
   numberOfColumns?: number;
@@ -259,18 +258,25 @@ export const Offset: Story = {
 };
 
 export const ResponsiveOffset: Story = {
+  ...Default,
+  args: {},
   argTypes: {
     ...removeArgTypes(['numberOfColumns', 'offset']),
   },
   decorators: [withBreakpointLabel()],
-  render: (args) => <ColResponsiveOffset {...args} />,
-  parameters: {
-    controls: { disable: true },
-    ...withSource(ColResponsiveOffsetSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
-  },
+  render: (args) => (
+    <IressStack gap="spacing.4">
+      <IressRow>
+        <IressCol {...args} offset={{ md: 5, lg: 2 }}>
+          <IressPlaceholder>
+            <IressText textAlign="center">
+              offset: {'{'} md: 5, lg: 2 {'}'}
+            </IressText>
+          </IressPlaceholder>
+        </IressCol>
+      </IressRow>
+    </IressStack>
+  ),
 };
 
 export const AlignSelf: Story = {
