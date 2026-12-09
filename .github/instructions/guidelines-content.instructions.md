@@ -73,12 +73,6 @@ Also:
 - Run `yarn translate`, check there are no warnings, and commit the `.ai/`
   changes with the source change. The pre-push hook and the CI `ai-docs-check`
   job fail when the committed `.ai/` output differs from a fresh translate.
-- Guidelines source changes also need `docs/` rebuilt:
-  `yarn workspace @iress/ids-guidelines run build`.
-  The build points story embeds, Storybook links and raw GitHub links at
-  `main`, because `docs/` is served from `main` (`yarn dev` uses the current
-  branch, and `VITE_STORYBOOK_BRANCH` overrides both). It records the
-  branch in `docs/build-branch.txt`, and the `docs-check` CI job rebuilds with
-  that branch. The pre-push
-  hook (`.husky/check-docs-branch.sh`) blocks a push to `main` whose `docs/`
-  isn't built for `main`, and a push of `docs/` built for another branch.
+- Don't build or commit the site. CI publishes each branch's site to
+  `https://iress.github.io/design-system/preview/<branch>/` and comments the
+  link on its pull request.

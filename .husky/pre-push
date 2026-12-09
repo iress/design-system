@@ -2,7 +2,7 @@
 
 # Git passes the refs being pushed on stdin ("<local ref> <local sha> <remote
 # ref> <remote sha>" per line). Read them once, before anything else can consume
-# or replace stdin; the docs/ branch check and ggshield both use them.
+# or replace stdin; ggshield uses them.
 PUSH_REFS=$(cat)
 
 # shellcheck disable=SC1091
@@ -88,24 +88,6 @@ if [ -n "$AI_RELEVANT" ]; then
   fi
   echo "✅ .ai/ docs are up to date"
 fi
-
-# Check docs/ has been rebuilt when guidelines source changes
-GUIDELINES_CHANGED=$(echo "$CHANGED_FILES" | grep -E '^apps/guidelines/' || true)
-DOCS_CHANGED=$(echo "$CHANGED_FILES" | grep -E '^docs/' || true)
-if [ -n "$GUIDELINES_CHANGED" ] && [ -z "$DOCS_CHANGED" ]; then
-  echo ""
-  echo "❌ apps/guidelines/ has changes but docs/ has not been updated."
-  echo "   Run 'yarn workspace @iress/ids-guidelines run build' and commit docs/."
-  echo ""
-  exit 1
-fi
-if [ -n "$GUIDELINES_CHANGED" ] && [ -n "$DOCS_CHANGED" ]; then
-  echo "✅ docs/ has been updated alongside guidelines changes"
-fi
-
-# Check docs/ links point at the right branch (see check-docs-branch.sh)
-DOCS_PUSHED=$(echo "$CHANGED_FILES" | grep -E '^docs/' || true)
-printf '%s\n' "$PUSH_REFS" | DOCS_PUSHED="$DOCS_PUSHED" sh "$(dirname "$0")/check-docs-branch.sh" || exit 1
 
 # Check there are no commits with secrets before pushing
 printf '%s\n' "$PUSH_REFS" | ggshield secret scan pre-push "$@"

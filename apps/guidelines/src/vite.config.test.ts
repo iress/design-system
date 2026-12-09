@@ -58,30 +58,3 @@ describe('toStorybookBranch', () => {
     expect(toStorybookBranch(branch)).toBe(expected);
   });
 });
-
-describe('build-branch.txt', () => {
-  it.each([
-    [undefined, 'main\n'],
-    ['feat/guidelines', 'feat/guidelines\n'],
-  ])('with VITE_STORYBOOK_BRANCH=%s records %j', async (branch, source) => {
-    const config = await loadConfig('build', branch);
-    const plugin = config.plugins
-      ?.flat()
-      .find(
-        (p): p is { name: string; generateBundle: () => void } =>
-          typeof p === 'object' &&
-          p !== null &&
-          'name' in p &&
-          p.name === 'build-branch',
-      );
-    const emitFile = vi.fn();
-
-    plugin?.generateBundle.call({ emitFile });
-
-    expect(emitFile).toHaveBeenCalledWith({
-      type: 'asset',
-      fileName: 'build-branch.txt',
-      source,
-    });
-  });
-});

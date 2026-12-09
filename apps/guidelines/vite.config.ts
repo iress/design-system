@@ -38,10 +38,10 @@ export function toStorybookBranch(branch: string) {
 
 /**
  * The branch that story embeds, Storybook links and raw GitHub links point at.
- * Builds default to main: the build is committed to docs/ and served from main,
- * so links to a PR branch would break once that branch is deleted. The dev
- * server uses the current branch, so you see your branch's stories while you
- * work. VITE_STORYBOOK_BRANCH overrides both.
+ * Builds default to main, which is served at the site root. CI sets
+ * VITE_STORYBOOK_BRANCH to the branch being built, so each branch preview
+ * links to its own stories. The dev server uses the current branch, so you see
+ * your branch's stories while you work. VITE_STORYBOOK_BRANCH overrides both.
  */
 export function getBuildBranch(command: 'build' | 'serve') {
   return (
@@ -58,8 +58,6 @@ const idsVersion: string = JSON.parse(
 ).version;
 
 export default defineConfig(({ command }) => {
-  // The branch is written to `build-branch.txt` so the docs-check CI job can
-  // rebuild with the same branch and compare content only.
   const buildBranch = getBuildBranch(command);
   const storybookBranch = toStorybookBranch(buildBranch);
 
@@ -78,16 +76,6 @@ export default defineConfig(({ command }) => {
         providerImportSource: '@mdx-js/react',
       }),
       react(),
-      {
-        name: 'build-branch',
-        generateBundle() {
-          this.emitFile({
-            type: 'asset',
-            fileName: 'build-branch.txt',
-            source: `${toGitBranch(buildBranch)}\n`,
-          });
-        },
-      },
       aiFilesPlugin({
         repoRoot: resolve(__dirname, '../..'),
         branch: toGitBranch(buildBranch),

@@ -109,16 +109,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check:
-          [
-            lint,
-            typecheck,
-            test:ci,
-            lint:mermaid,
-            size,
-            docs-check,
-            ai-docs-check,
-          ]
+        check: [lint, typecheck, test:ci, lint:mermaid, size, ai-docs-check]
     steps:
       - uses: actions/checkout@v7
       - name: Setup Node.js
@@ -174,20 +165,6 @@ jobs:
                 ATTEMPT=$((ATTEMPT + 1))
               fi
             done
-          elif [ "${{ matrix.check }}" = "docs-check" ]; then
-            # Verify docs/ is up to date with the guidelines build. Rebuild with the
-            # branch docs/ was built from, so this checks content, not which branch
-            # the links point at (it differs on main and in the merge queue).
-            BUILD_BRANCH="$(cat docs/build-branch.txt 2>/dev/null || echo main)"
-            VITE_STORYBOOK_BRANCH="$BUILD_BRANCH" yarn workspace @iress/ids-guidelines run build
-            # Pagefind ships platform-specific vendor WASM; compare the site and search index, not those binaries.
-            DOCS_PATHS=(docs/ ':!docs/pagefind/wasm.en.pagefind' ':!docs/pagefind/wasm.unknown.pagefind')
-            if [ -n "$(git diff --name-only -- "${DOCS_PATHS[@]}")" ] || [ -n "$(git ls-files --others --exclude-standard -- "${DOCS_PATHS[@]}")" ]; then
-              echo "❌ docs/ is out of date. Run 'yarn workspace @iress/ids-guidelines run build' and commit docs/."
-              git diff --stat -- "${DOCS_PATHS[@]}"
-              exit 1
-            fi
-            echo "✅ docs/ is up to date."
           elif [ "${{ matrix.check }}" = "ai-docs-check" ]; then
             # Verify the committed .ai/ docs and llms.txt match a fresh full translate.
             # The committed docs link to the main Storybook, so override the branch

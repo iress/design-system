@@ -85,7 +85,7 @@ yarn workspace @iress/ids-guidelines run dev
 yarn workspace @iress/ids-guidelines run preview
 ```
 
-The site is deployed to GitHub Pages at https://iress.github.io/design-system/. Build output is committed to `docs/` on the main branch.
+The site is deployed to GitHub Pages at https://iress.github.io/design-system/ from the `gh-pages` branch. CI publishes `main` there on every merge, and every other branch to `https://iress.github.io/design-system/preview/<branch>/`, with the link commented on its pull request.
 
 ## Agent Skills
 
@@ -102,7 +102,7 @@ This repository provides **agent skills** that give AI coding assistants context
 | `token-usage`       | Guide on correctly using IDS design tokens in React components and CSS |
 | `ui-doctor`         | Audit and validate IDS component usage and compliance                  |
 | `ui-translation`    | Translate natural language UI descriptions into IDS component code     |
-| `version-migration` | Migrate applications between IDS major versions (v4→v5, v5→v6, OUI→v6)|
+| `version-migration` | Migrate applications between IDS major versions (v4→v5, v5→v6, OUI→v6) |
 
 ### Figma Integration
 

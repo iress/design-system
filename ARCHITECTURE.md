@@ -206,13 +206,12 @@ flowchart LR
         TypeCheck["typecheck"]
         Test["test:ci"]
         Size["size"]
-        Docs["docs-check"]
     end
 
     Matrix --> Publish["Publish<br/>(on main only)"]
 ```
 
-The `docs-check` job rebuilds the guidelines site and fails if `docs/` is stale vs the committed version.
+The guidelines site isn't committed. The `Deploy Guidelines` job publishes it to the `gh-pages` branch: `main` at the site root, and every other branch at `preview/<branch>/`.
 
 ## Story Patterns (P1/P2/P3)
 
