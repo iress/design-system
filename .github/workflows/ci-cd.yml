@@ -599,7 +599,8 @@ jobs:
   # Publishes the site to the gh-pages branch from the iress-actions-runners
   # group, which is on the organisation's IP allow list (standard GitHub-hosted
   # runners get a 403, see #1141). Needs Settings > Pages to serve the gh-pages
-  # branch. Branch previews are removed by guidelines-preview-cleanup.yml.
+  # branch. guidelines-preview.yml posts links for new pull requests and removes
+  # previews when a branch is deleted or its pull request closes.
   deploy-guidelines:
     name: Deploy Guidelines
     needs: guidelines-site
@@ -608,6 +609,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      pages: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
@@ -621,28 +623,19 @@ jobs:
         env:
           BRANCH: ${{ github.ref_name }}
           SITE_DIR: ${{ runner.temp }}/guidelines-site
+          # Skips the publish if the branch has moved on or been deleted, so an
+          # older or retired build never overwrites a newer one.
+          SOURCE_SHA: ${{ github.sha }}
         run: .github/scripts/publish-guidelines.sh publish "$BRANCH" "$SITE_DIR"
+      # Pushes made with GITHUB_TOKEN don't trigger a Pages build.
+      - name: Request a Pages build
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
       - name: Comment the preview link on the pull request
-        if: github.ref_name != 'main'
+        if: steps.publish.outputs.changed == 'true' && github.ref_name != 'main'
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
-          URL: ${{ steps.publish.outputs.url }}
-        run: |
-          PR=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
-          if [ -z "$PR" ]; then
-            echo "No open pull request for $BRANCH, preview at $URL"
-            exit 0
-          fi
-          MARKER='<!-- guidelines-preview -->'
-          BODY="${MARKER}
-          📘 **Guidelines preview:** ${URL}
-
-          Updated for ${GITHUB_SHA:0:7}. GitHub Pages can take a minute or two to show a new build."
-          COMMENT_ID=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
-            -q ".[] | select(.body | startswith(\"${MARKER}\")) | .id" | head -1)
-          if [ -n "$COMMENT_ID" ]; then
-            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${COMMENT_ID}" -f body="$BODY" >/dev/null
-          else
-            gh pr comment "$PR" --body "$BODY"
-          fi
+        run: .github/scripts/publish-guidelines.sh comment "$BRANCH"

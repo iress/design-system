@@ -7,10 +7,23 @@
 #   publish-guidelines.sh base <branch>               # prints the site's base path
 #   publish-guidelines.sh publish <branch> <site-dir> # adds or replaces a site
 #   publish-guidelines.sh remove <branch>             # removes a branch preview
+#   publish-guidelines.sh exists <branch>             # prints true or false
+#   publish-guidelines.sh comment <branch>            # comments the preview link
 #
 # Run it from a checkout of this repository that can push (in CI, the
-# workflow's GITHUB_TOKEN). publish prints the site URL as `url=<url>`, and
-# appends it to $GITHUB_OUTPUT when that is set.
+# workflow's GITHUB_TOKEN). publish and remove print `changed=true|false`, and
+# publish also prints `url=<url>`. Both are appended to $GITHUB_OUTPUT when it
+# is set.
+#
+# Pushes made with GITHUB_TOKEN don't trigger a Pages build, so the workflow
+# requests one when changed=true.
+#
+# publish skips (changed=false) when SOURCE_SHA is set and <branch> no longer
+# points at it: the branch has moved on, so a newer run will publish, or the
+# branch was deleted, so its preview shouldn't come back.
+#
+# comment needs GH_TOKEN and GITHUB_REPOSITORY. It adds or updates one comment
+# on the branch's open pull request.
 #
 # gh-pages is kept to a single commit, so old builds don't pile up in the
 # repository. Each update replaces that commit with --force-with-lease, and
@@ -21,6 +34,7 @@ set -euo pipefail
 PAGES_BRANCH=${PAGES_BRANCH:-gh-pages}
 SITE_URL=${SITE_URL:-https://iress.github.io/design-system}
 BASE_PATH=/design-system
+MARKER='<!-- guidelines-preview -->'
 MAX_ATTEMPTS=5
 
 ACTION=${1:-}
@@ -28,7 +42,7 @@ BRANCH=${2:-}
 SITE_DIR=${3:-}
 
 usage() {
-  sed -n '7,9p' "$0" | sed 's/^# *//' >&2
+  sed -n '7,11p' "$0" | sed 's/^# *//' >&2
   exit 2
 }
 
@@ -44,10 +58,50 @@ if [ "$BRANCH" = "main" ]; then
 else
   TARGET="preview/$(slug "$BRANCH")"
 fi
+URL="${SITE_URL}/${TARGET:+$TARGET/}"
+
+output() {
+  echo "$1"
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "$1" >>"$GITHUB_OUTPUT"; fi
+}
 
 case "$ACTION" in
   base)
     echo "${BASE_PATH}/${TARGET:+$TARGET/}"
+    exit 0
+    ;;
+  exists)
+    if git fetch --quiet --no-tags --depth=1 origin "$PAGES_BRANCH" 2>/dev/null &&
+      [ -n "$(git ls-tree FETCH_HEAD -- "${TARGET:-index.html}")" ]; then
+      echo true
+    else
+      echo false
+    fi
+    exit 0
+    ;;
+  comment)
+    [ -n "$TARGET" ] || exit 0
+    PR=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open \
+      --json number -q '.[0].number')
+    if [ -z "$PR" ]; then
+      echo "No open pull request for $BRANCH, preview at $URL"
+      exit 0
+    fi
+    SHA=${SOURCE_SHA:-${GITHUB_SHA:-}}
+    BODY="${MARKER}
+📘 **Guidelines preview:** ${URL}
+
+Updated for ${SHA:0:7}. GitHub Pages can take a minute or two to show a new build."
+    COMMENT_ID=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
+      --paginate -q ".[] | select(.body | startswith(\"${MARKER}\")) | .id" |
+      head -1)
+    if [ -n "$COMMENT_ID" ]; then
+      gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${COMMENT_ID}" \
+        -f body="$BODY" >/dev/null
+      echo "Updated the preview comment on #$PR"
+    else
+      gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+    fi
     exit 0
     ;;
   publish)
@@ -67,6 +121,18 @@ case "$ACTION" in
     usage
     ;;
 esac
+
+# True when this publish is for an old commit of <branch>, or a deleted branch.
+is_stale() {
+  [ "$ACTION" = "publish" ] && [ -n "${SOURCE_SHA:-}" ] || return 1
+  local tip
+  tip=$(git ls-remote --heads origin "refs/heads/$BRANCH" | cut -f1)
+  if [ "$tip" != "$SOURCE_SHA" ]; then
+    echo "Skipping: $BRANCH is now at '${tip:-deleted}', not $SOURCE_SHA"
+    return 0
+  fi
+  return 1
+}
 
 WORK=$(mktemp -d)
 cleanup() {
@@ -112,8 +178,14 @@ apply_change() {
   touch "$WORK/.nojekyll"
 }
 
+CHANGED=false
 ATTEMPT=1
 while :; do
+  # Checked on every attempt, so a retry never publishes an old build.
+  if is_stale; then
+    break
+  fi
+
   checkout_pages
   apply_change
   git -C "$WORK" add -A
@@ -122,14 +194,19 @@ while :; do
     echo "gh-pages already up to date for $BRANCH"
     break
   fi
+  if [ -z "$LEASE" ] && [ "$ACTION" = "remove" ]; then
+    echo "No gh-pages branch yet, nothing to remove"
+    break
+  fi
 
   TREE=$(git -C "$WORK" write-tree)
   COMMIT=$(git -C "$WORK" commit-tree "$TREE" \
-    -m "Guidelines: $ACTION ${TARGET:-main site} ($BRANCH @ ${GITHUB_SHA:-local})")
+    -m "Guidelines: $ACTION ${TARGET:-main site} ($BRANCH @ ${SOURCE_SHA:-${GITHUB_SHA:-local}})")
 
   if git push --quiet --force-with-lease="refs/heads/$PAGES_BRANCH:$LEASE" \
     origin "$COMMIT:refs/heads/$PAGES_BRANCH"; then
     echo "✅ $PAGES_BRANCH updated: $ACTION ${TARGET:-main site}"
+    CHANGED=true
     break
   fi
 
@@ -142,9 +219,6 @@ while :; do
   sleep $((ATTEMPT * 2))
 done
 
-if [ "$ACTION" = "publish" ]; then
-  URL="${SITE_URL}/${TARGET:+$TARGET/}"
-  echo "url=$URL"
-  [ -n "${GITHUB_OUTPUT:-}" ] && echo "url=$URL" >>"$GITHUB_OUTPUT"
-fi
+output "changed=$CHANGED"
+if [ "$ACTION" = "publish" ]; then output "url=$URL"; fi
 exit 0

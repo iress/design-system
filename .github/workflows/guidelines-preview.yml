@@ -1,0 +1,94 @@
+name: Guidelines preview
+
+# Looks after each branch's guidelines preview (preview/<branch>/ on gh-pages)
+# around its pull request. ci-cd.yml builds and publishes the previews; see
+# .github/scripts/publish-guidelines.sh.
+#
+# - Pull request opened: comments the preview link if the preview is already
+#   published. If it's still building, the deploy job comments when it's done.
+# - Pull request reopened: closing removed the preview, so runs ci-cd.yml for
+#   the branch with deploy_guidelines to publish it again.
+# - Pull request closed or branch deleted: removes the preview.
+#
+# Every job runs on the iress-actions-runners group, because the organisation's
+# IP allow list blocks git pushes and API calls from standard GitHub-hosted
+# runners.
+on:
+  delete:
+  pull_request:
+    types: [opened, reopened, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  link:
+    name: Link guidelines preview
+    if: >-
+      github.repository_owner == 'iress' &&
+      github.event_name == 'pull_request' &&
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on:
+      group: iress-actions-runners
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Comment the link, or publish the preview again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ github.event.action }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$ACTION" = "reopened" ]; then
+            echo "Publishing the preview for $BRANCH again"
+            gh workflow run ci-cd.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" \
+              -f deploy_guidelines=true
+          elif [ "$(.github/scripts/publish-guidelines.sh exists "$BRANCH")" = "true" ]; then
+            .github/scripts/publish-guidelines.sh comment "$BRANCH"
+          else
+            echo "No preview for $BRANCH yet. The deploy job comments when it's published."
+          fi
+
+  cleanup:
+    name: Remove guidelines preview
+    if: >-
+      github.repository_owner == 'iress' &&
+      (github.event_name == 'delete' && github.event.ref_type == 'branch' ||
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on:
+      group: iress-actions-runners
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Remove preview
+        id: remove
+        env:
+          BRANCH: ${{ github.event_name == 'delete' && github.event.ref || github.event.pull_request.head.ref }}
+        run: |
+          if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "5.x" ]; then
+            echo "Not removing $BRANCH"
+            echo "changed=false" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          .github/scripts/publish-guidelines.sh remove "$BRANCH"
+      # Pushes made with GITHUB_TOKEN don't trigger a Pages build.
+      - name: Request a Pages build
+        if: steps.remove.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
