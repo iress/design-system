@@ -9,14 +9,14 @@ The Iress Design System (IDS) is built with responsive design principles in mind
 - Provide appropriate component variants for different screen sizes
 - Consider content priority and progressive disclosure on smaller screens
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen widths | Media query | Container max width | Margin | Active viewport | Max columns |
+|------------|---------------|-------------|---------------------|--------|-----------------|-------------|
+| `xs` | 0 - 575px | `(min-width: 0) and (max-width: 575px)` | 100% | `spacing.4` | 360px width | 4 |
+| `sm` | 576px - 767px | `(min-width: 576px) and (max-width: 767px)` | 100% | `spacing.4` | 767px width | 4 |
+| `md` | 768px - 1023px | `(min-width: 768px) and (max-width: 1023px)` | 100% | `spacing.6` | 1022px width | 4 |
+| `lg` | 1024px - 1279px | `(min-width: 1024px) and (max-width: 1279px)` | 100% | `spacing.6` | 1278px width | 6 |
+| `xl` | 1280px - 1599px | `(min-width: 1280px) and (max-width: 1599px)` | 1440px | `spacing.6` | 1440 + 64px width | 12 |
+| `xxl` | 1600px and above | `(min-width: 1600px)` | 1690px | `spacing.6` | 1690 + 64px width | 12 |
 
 ### Extra-small screens (`xs`)
 

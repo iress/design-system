@@ -4,10 +4,9 @@ import {
   componentStoryMeta,
   reactNodeArgType,
   withBreakpointLabel,
-  withSource,
 } from '@iress-oss/ids-storybook-config';
-import { ContainerBreakpointTable } from './mocks/ContainerBreakpointTable';
-import ContainerBreakpointTableSource from './mocks/ContainerBreakpointTable.tsx?raw';
+import { IressTable } from '../Table';
+import { BREAKPOINT_DETAILS, BREAKPOINTS } from '@/constants';
 import componentMeta from './meta';
 
 type Story = StoryObj<typeof IressContainer>;
@@ -51,10 +50,16 @@ export const Fluid: Story = {
 };
 
 export const BreakpointTable: Story = {
-  render: (args) => <ContainerBreakpointTable {...args} />,
-  parameters: {
-    controls: { disable: true },
-    ...withSource(ContainerBreakpointTableSource, { stripImports: true }),
-  },
+  render: (args) => (
+    <IressTable
+      {...args}
+      caption="Container breakpoints"
+      rows={BREAKPOINTS.map((breakpoint) => ({
+        breakpoint,
+        screenWidths: BREAKPOINT_DETAILS[breakpoint].screenWidthRange,
+        maxWidth: BREAKPOINT_DETAILS[breakpoint].containerMaxWidth,
+      }))}
+    />
+  ),
   tags: ['reference'],
 };
