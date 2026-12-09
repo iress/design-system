@@ -10,7 +10,8 @@ import {
 } from '@iress-oss/ids-storybook-config';
 import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
 
-type Story = StoryObj<typeof IressProvider>;
+// The story renders a mock with no props, so its args are not component props
+type Story = StoryObj<Record<string, unknown>>;
 
 const testMeta: TestComponentMeta[] = [
   {
@@ -40,7 +41,7 @@ export default {
 } as Meta<typeof IressProvider>;
 
 export const Default: Story = {
-  render: (_args) => <AppWithProvider />,
+  render: (args) => <AppWithProvider {...args} />,
   parameters: {
     controls: { disable: true },
     ...withSource(AppWithProviderSource, { stripImports: true }),

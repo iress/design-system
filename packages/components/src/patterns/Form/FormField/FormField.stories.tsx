@@ -16,6 +16,7 @@ import {
 import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
 import { FormFieldSupplementary } from './mocks/FormFieldSupplementary';
 import FormFieldSupplementarySource from './mocks/FormFieldSupplementary.tsx?raw';
+import { withRenderSnippet } from '../mocks/supportedFormFields';
 
 type Story = StoryObj<typeof IressFormField>;
 
@@ -38,11 +39,14 @@ export default {
   component: IressFormField,
   parameters: {
     idsConfig: { testMeta },
+    ...withRenderSnippet(),
   },
   args: {
     label: 'Label',
     name: 'field',
-    render: (controlledProps) => <IressInput {...controlledProps} />,
+    render: (controlledProps) => (
+      <IressInput {...controlledProps} data-component="IressInput" />
+    ),
   },
   argTypes: {
     ...mergeStorybookConfig(

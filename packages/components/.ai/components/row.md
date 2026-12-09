@@ -413,11 +413,11 @@ const row = screen.getByTestId('my-row');
 
 A CSS grid row container. Supports `gutter`, `horizontalAlign`, and `verticalAlign` props with responsive object values.
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen widths | Media query | Max columns |
+|------------|---------------|-------------|-------------|
+| `xs` | 0 - 575px | `(min-width: 0) and (max-width: 575px)` | 4 |
+| `sm` | 576px - 767px | `(min-width: 576px) and (max-width: 767px)` | 4 |
+| `md` | 768px - 1023px | `(min-width: 768px) and (max-width: 1023px)` | 4 |
+| `lg` | 1024px - 1279px | `(min-width: 1024px) and (max-width: 1279px)` | 6 |
+| `xl` | 1280px - 1599px | `(min-width: 1280px) and (max-width: 1599px)` | 12 |
+| `xxl` | 1600px and above | `(min-width: 1600px)` | 12 |

@@ -9,7 +9,7 @@ The `alignSelf` prop allows you to override the alignItems value set by a parent
 ```tsx
 <IressStack gap="md" horizontalAlign="center">
   <IressPanel bg="alt">First panel (no alignSelf)</IressPanel>
-  <IressPanel bg="colour.primary.surface" alignSelf={alignSelf}>
+  <IressPanel bg="colour.primary.surface" alignSelf="end">
     Panel with alignSelf prop
   </IressPanel>
   <IressPanel bg="alt">Third panel (no alignSelf)</IressPanel>
@@ -24,10 +24,12 @@ Note: We only allow `1` as a value to maintain design consistency.
 
 ```tsx
 <IressStack gap="md" horizontalAlign="center" style={{ height: 400 }}>
-      <IressPanel bg="alt">First panel (no flex)</IressPanel>
-      <IressPanel bg="alt" flex="1">
-        {children ?? (
-          <></>
+  <IressPanel bg="alt">First panel (no flex)</IressPanel>
+  <IressPanel bg="alt" flex="1">
+    Panel with flex set to 1, so it will fill the available space.
+  </IressPanel>
+  <IressPanel bg="alt">Third panel (no flex)</IressPanel>
+</IressStack>;
 ```
 
 ## `hideFrom` and `hideBelow`
@@ -90,7 +92,7 @@ The `stretch` prop is used to stretch a component to fill the available space. I
 <IressContainer bg="alt" py="xl" px="xl" borderRadius="none" fluid>
   <IressRow gutter="xl" verticalAlign="stretch">
     <IressCol>
-      <IressPanel stretch stretch>
+      <IressPanel stretch>
         Panel is set to stretch, so it will fill the available space.
       </IressPanel>
     </IressCol>

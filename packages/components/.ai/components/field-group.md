@@ -124,55 +124,69 @@ Fields arranged horizontally within the group.
 Inline fields with error messages that sink below without disrupting layout.
 
 ```tsx
-<form>
-  <IressFieldGroup {...{ ...args, inputs: undefined }}>
-    <IressField label="Emoji" htmlFor="emoji">
-      <IressSelect
-        width="2"
-        id="emoji"
-        options={[
-          { label: '🐶', value: 'dog' },
-          { label: '🐱', value: 'cat' },
-          { label: '🐭', value: 'mouse' },
-        ]}
-        container={document.body}
-      />
-    </IressField>
+import {
+  IressButton,
+  IressField,
+  IressFieldGroup,
+  IressIcon,
+  IressInput,
+  IressPopover,
+  IressSelect,
+} from '@iress-oss/ids-components';
 
-    <IressField label="Title" htmlFor="title">
-      <IressSelect
-        native
-        width="2"
-        id="title"
-        options={[
-          { label: 'Mr', value: 'mr' },
-          { label: 'Mrs', value: 'mrs' },
-          { label: 'Miss', value: 'miss' },
-        ]}
-      />
-    </IressField>
+export function FieldGroupInlineSink() {
+  return (
+    <form>
+      <IressFieldGroup label="Full name" inline>
+        <IressField label="Emoji" htmlFor="emoji">
+          <IressSelect
+            width="2"
+            id="emoji"
+            options={[
+              { label: '🐶', value: 'dog' },
+              { label: '🐱', value: 'cat' },
+              { label: '🐭', value: 'mouse' },
+            ]}
+            container={document.body}
+          />
+        </IressField>
 
-    <IressField label="First name" htmlFor="firstName" required>
-      <IressInput id="firstName" required />
-    </IressField>
+        <IressField label="Title" htmlFor="title">
+          <IressSelect
+            native
+            width="2"
+            id="title"
+            options={[
+              { label: 'Mr', value: 'mr' },
+              { label: 'Mrs', value: 'mrs' },
+              { label: 'Miss', value: 'miss' },
+            ]}
+          />
+        </IressField>
 
-    <IressField label="Last name" htmlFor="lastName" required>
-      <IressInput id="lastName" required />
-    </IressField>
+        <IressField label="First name" htmlFor="firstName" required>
+          <IressInput id="firstName" required />
+        </IressField>
 
-    <IressButton type="submit">Submit</IressButton>
+        <IressField label="Last name" htmlFor="lastName" required>
+          <IressInput id="lastName" required />
+        </IressField>
 
-    <IressPopover
-      activator={
-        <IressButton>
-          <IressIcon name="cog" />
-        </IressButton>
-      }
-    >
-      Settings goes here
-    </IressPopover>
-  </IressFieldGroup>
-</form>;
+        <IressButton type="submit">Submit</IressButton>
+
+        <IressPopover
+          activator={
+            <IressButton>
+              <IressIcon name="cog" />
+            </IressButton>
+          }
+        >
+          Settings goes here
+        </IressPopover>
+      </IressFieldGroup>
+    </form>
+  );
+}
 ```
 
 #### Joined
@@ -195,32 +209,44 @@ Visually connected fields that form a single value.
 Joined fields with error sink behaviour.
 
 ```tsx
-<form>
-  <IressFieldGroup label="Full name" inline join>
-    <IressField label="Emoji" htmlFor="emoji">
-      <IressSelect
-        width="2"
-        id="emoji"
-        options={[
-          { label: '🐶', value: 'dog' },
-          { label: '🐱', value: 'cat' },
-          { label: '🐭', value: 'mouse' },
-        ]}
-        container={document.body}
-      />
-    </IressField>
+import {
+  IressButton,
+  IressField,
+  IressFieldGroup,
+  IressInput,
+  IressSelect,
+} from '@iress-oss/ids-components';
 
-    <IressField label="First name" htmlFor="firstName" required>
-      <IressInput id="firstName" required />
-    </IressField>
+export function FieldGroupJoinSink() {
+  return (
+    <form>
+      <IressFieldGroup label="Full name" inline join>
+        <IressField label="Emoji" htmlFor="emoji">
+          <IressSelect
+            width="2"
+            id="emoji"
+            options={[
+              { label: '🐶', value: 'dog' },
+              { label: '🐱', value: 'cat' },
+              { label: '🐭', value: 'mouse' },
+            ]}
+            container={document.body}
+          />
+        </IressField>
 
-    <IressField label="Last name" htmlFor="lastName" required>
-      <IressInput id="lastName" required />
-    </IressField>
+        <IressField label="First name" htmlFor="firstName" required>
+          <IressInput id="firstName" required />
+        </IressField>
 
-    <IressButton type="submit">Submit</IressButton>
-  </IressFieldGroup>
-</form>;
+        <IressField label="Last name" htmlFor="lastName" required>
+          <IressInput id="lastName" required />
+        </IressField>
+
+        <IressButton type="submit">Submit</IressButton>
+      </IressFieldGroup>
+    </form>
+  );
+}
 ```
 
 ### Testing

@@ -668,7 +668,6 @@ import {
   IressSelectSearch,
   IressSelectSearchInput,
 } from '@iress-oss/ids-components';
-import { toArray } from '@helpers/formatting/toArray';
 import { useId, useRef } from 'react';
 
 const FREQUENTLY_SELECTED = [
@@ -685,6 +684,7 @@ const OPTIONS = [
 ];
 
 const WithNewOption: IressSelectProps<true>['renderOptions'] = ({
+  close,
   loading,
   debouncedQuery,
   query,
@@ -693,7 +693,7 @@ const WithNewOption: IressSelectProps<true>['renderOptions'] = ({
   setValue,
   value,
 }) => {
-  const selectedArray = toArray(value);
+  const selectedArray = [value ?? []].flat();
   const simpleSelected = selectedArray.map(
     (selectedItem: FormattedLabelValueMeta) => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars -- We only need the unformatted object keys when displaying the selected value

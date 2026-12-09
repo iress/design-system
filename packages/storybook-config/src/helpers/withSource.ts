@@ -85,8 +85,11 @@ function transformSource(source: string, options?: WithSourceOptions): string {
 
   // Strip import statements if requested
   if (options?.stripImports) {
-    // eslint-disable-next-line sonarjs/slow-regex
-    code = code.replace(/^import\s+.*;\s*\n/gm, '');
+    // Single-line and multi-line imports, and side-effect imports
+    code = code.replace(
+      /^import\s(?:[^;'"]*?\sfrom\s)?\s*['"][^'"]+['"];?[ \t]*(?:\n|$)/gm,
+      '',
+    );
   }
 
   // Extract just the return JSX from export function

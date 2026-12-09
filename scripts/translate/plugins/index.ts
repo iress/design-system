@@ -33,7 +33,8 @@ function propsFromRaw(raw: string): string {
     if (!match) continue;
     const [, key, value] = match;
     if (value === 'true') props.push(key);
-    else if (/^['"].*['"]$/.test(value)) props.push(`${key}=${value.replace(/^'|'$/g, '"')}`);
+    else if (/^['"].*['"]$/.test(value))
+      props.push(`${key}=${value.replace(/^'|'$/g, '"')}`);
     else props.push(`${key}={${value}}`);
   }
 
@@ -63,13 +64,29 @@ function splitTopLevel(str: string): string[] {
 
 /** Storybook control keys that are not real content */
 const CHILDREN_CONTROL_KEYS = new Set([
-  'text', 'paragraphs', 'story', 'even', 'uneven', 'none',
-  'basic', 'hello', 'details', 'menu',
-  'inlineChildren', 'list',
+  'text',
+  'paragraphs',
+  'story',
+  'even',
+  'uneven',
+  'none',
+  'basic',
+  'hello',
+  'details',
+  'menu',
+  'inlineChildren',
+  'list',
 ]);
 
 const childrenMappingPlugin: StoryPlugin = {
-  components: ['IressPanel', 'IressInline', 'IressStack', 'IressCard', 'IressPopover', 'IressForm'],
+  components: [
+    'IressPanel',
+    'IressInline',
+    'IressStack',
+    'IressCard',
+    'IressPopover',
+    'IressForm',
+  ],
   transformChildren(children) {
     if (CHILDREN_CONTROL_KEYS.has(children)) {
       return '<p>Content goes here.</p>';
@@ -111,7 +128,11 @@ const fieldGroupPlugin: StoryPlugin = {
 
 // --- Registry ---
 
-const plugins: StoryPlugin[] = [childrenMappingPlugin, fieldPlugin, fieldGroupPlugin];
+const plugins: StoryPlugin[] = [
+  childrenMappingPlugin,
+  fieldPlugin,
+  fieldGroupPlugin,
+];
 
 const pluginMap = new Map<string, StoryPlugin>();
 for (const plugin of plugins) {
@@ -133,6 +154,7 @@ const ROOT = join(import.meta.dirname, '../../..');
 
 const breakpointTablePlugin: StoryOverridePlugin = {
   stories: [
+    'components-container--breakpoint-table',
     'components-hide--breakpoint-table',
     'foundations--col-breakpoints',
     'foundations--container-breakpoints',
@@ -145,52 +167,124 @@ const breakpointTablePlugin: StoryOverridePlugin = {
     'foundations--xxl',
   ],
   render(storyId: string) {
-    const source = readFileSync(join(ROOT, 'packages/theme-preset/src/constants.ts'), 'utf-8');
+    const source = readFileSync(
+      join(ROOT, 'packages/theme-preset/src/constants.ts'),
+      'utf-8',
+    );
 
     // Per-breakpoint detail (e.g. foundations--xs)
     const bpMatch = storyId.match(/^foundations--(\w+)$/);
     if (bpMatch) {
       const bp = bpMatch[1];
-      const bpRegex = new RegExp(`${bp}:\\s*\\{([^}]*(?:\\{[^}]*\\}[^}]*)*)\\}`, 's');
+      const bpRegex = new RegExp(
+        `${bp}:\\s*\\{([^}]*(?:\\{[^}]*\\}[^}]*)*)\\}`,
+        's',
+      );
       const detail = source.match(bpRegex);
       if (detail) {
         const body = detail[1];
-        const get = (key: string) => body.match(new RegExp(`${key}:\\s*'([^']+)'`))?.[1] ?? '';
+        const get = (key: string) =>
+          body.match(new RegExp(`${key}:\\s*'([^']+)'`))?.[1] ?? '';
         return [
           `| Property | Value |`,
           `|----------|-------|`,
           `| Screen widths | ${get('screenWidthRange')} |`,
           `| Min screen width | ${get('minScreenWidth')} |`,
-          get('maxScreenWidth') ? `| Max screen width | ${get('maxScreenWidth')} |` : null,
+          get('maxScreenWidth')
+            ? `| Max screen width | ${get('maxScreenWidth')} |`
+            : null,
           `| Container max width | ${get('containerMaxWidth')} |`,
           `| Margin | \`${get('margin')}\` |`,
-        ].filter(Boolean).join('\n');
+        ]
+          .filter(Boolean)
+          .join('\n');
       }
     }
 
-    // Full breakpoint table
-    const rows: string[] = [];
-    const regex = /(\w+):\s*\{[^}]*screenWidthRange:\s*'([^']+)'/g;
+    // Full breakpoint table, with the same columns as the Storybook table
+    const gridSize = source.match(/GRID_SIZE\s*=\s*(\d+)/)?.[1] ?? '';
+    const breakpoints: Array<Record<string, string>> = [];
+    const regex = /(\w+):\s*\{([^}]*screenWidthRange:[^}]*)\}/g;
     let m;
     while ((m = regex.exec(source)) !== null) {
-      rows.push(`| \`${m[1]}\` | ${m[2]} |`);
+      const body = m[2];
+      const get = (key: string) =>
+        body.match(new RegExp(`${key}:\\s*'?([^',\\n]+)'?`))?.[1].trim() ?? '';
+      breakpoints.push({
+        name: `\`${m[1]}\``,
+        screenWidthRange: get('screenWidthRange'),
+        mediaQuery: `\`${get('mediaQuery')}\``,
+        containerMaxWidth: get('containerMaxWidth'),
+        margin: `\`${get('margin')}\``,
+        viewportWidth: `${get('viewportWidth')}px width`,
+        maxColumns: get('maxColumns') || gridSize,
+      });
     }
-    if (rows.length === 0) return '';
-    return ['| Breakpoint | Screen Widths |', '|------------|---------------|', ...rows].join('\n');
+    if (breakpoints.length === 0) return '';
+    const columnsByStory: Record<string, Array<[string, string]>> = {
+      'components-container--breakpoint-table': [
+        ['Breakpoint', 'name'],
+        ['Screen widths', 'screenWidthRange'],
+        ['Container max width', 'containerMaxWidth'],
+      ],
+      'foundations--container-breakpoints': [
+        ['Breakpoint', 'name'],
+        ['Screen widths', 'screenWidthRange'],
+        ['Media query', 'mediaQuery'],
+        ['Container max width', 'containerMaxWidth'],
+        ['Margin', 'margin'],
+      ],
+      'foundations--col-breakpoints': [
+        ['Breakpoint', 'name'],
+        ['Screen widths', 'screenWidthRange'],
+        ['Media query', 'mediaQuery'],
+        ['Max columns', 'maxColumns'],
+      ],
+      'foundations--designer-breakpoints': [
+        ['Breakpoint', 'name'],
+        ['Screen widths', 'screenWidthRange'],
+        ['Media query', 'mediaQuery'],
+        ['Container max width', 'containerMaxWidth'],
+        ['Margin', 'margin'],
+        ['Active viewport', 'viewportWidth'],
+        ['Max columns', 'maxColumns'],
+      ],
+    };
+    const columns = columnsByStory[storyId] ?? [
+      ['Breakpoint', 'name'],
+      ['Screen Widths', 'screenWidthRange'],
+    ];
+    return [
+      `| ${columns.map(([label]) => label).join(' | ')} |`,
+      `|${columns.map(([label]) => '-'.repeat(label.length + 2)).join('|')}|`,
+      ...breakpoints.map(
+        (bp) => `| ${columns.map(([, key]) => bp[key]).join(' | ')} |`,
+      ),
+    ].join('\n');
   },
 };
 
 const faMigrationPlugin: StoryOverridePlugin = {
   stories: ['components-icon--font-awesome-to-material-migration'],
   render(_storyId: string) {
-    const source = readFileSync(join(ROOT, 'packages/components/src/components/Icon/helpers/iconMapping.ts'), 'utf-8');
+    const source = readFileSync(
+      join(
+        ROOT,
+        'packages/components/src/components/Icon/helpers/iconMapping.ts',
+      ),
+      'utf-8',
+    );
     const rows: string[] = [];
     const regex = /'([^']+)':\s*'([^']+)'/g;
     let m;
     while ((m = regex.exec(source)) !== null) {
       if (m[1] !== m[2]) rows.push(`| \`${m[1]}\` | \`${m[2]}\` |`);
     }
-    return ['| Font Awesome | Material Symbol |', '|-------------|-----------------|', ...rows].join('\n');
+    return [
+      '| Font Awesome | Material Symbol |',
+      '|-------------|-----------------|',
+      ...rows,
+    ].join('\n');
   },
 };
 
@@ -214,8 +308,14 @@ const iconBrowserPlugin: StoryOverridePlugin = {
 const zIndexPlugin: StoryOverridePlugin = {
   stories: ['foundations--z-index'],
   render(_storyId: string) {
-    const source = readFileSync(join(ROOT, 'packages/theme-preset/src/constants.ts'), 'utf-8');
-    const storySource = readFileSync(join(ROOT, 'packages/components/src/Foundation.stories.tsx'), 'utf-8');
+    const source = readFileSync(
+      join(ROOT, 'packages/theme-preset/src/constants.ts'),
+      'utf-8',
+    );
+    const storySource = readFileSync(
+      join(ROOT, 'packages/components/src/Foundation.stories.tsx'),
+      'utf-8',
+    );
 
     // Extract Z_INDEX values
     const zMatch = source.match(/Z_INDEX = \{([\s\S]*?)\};/);
@@ -237,10 +337,14 @@ const zIndexPlugin: StoryOverridePlugin = {
       }
     }
 
-    const rows = entries.map(([name, value]) =>
-      `| \`${name}\` | ${usageMap[name] ?? ''} | ${value} |`
+    const rows = entries.map(
+      ([name, value]) => `| \`${name}\` | ${usageMap[name] ?? ''} | ${value} |`,
     );
-    return ['| Name | Usage | Value |', '|------|-------|-------|', ...rows].join('\n');
+    return [
+      '| Name | Usage | Value |',
+      '|------|-------|-------|',
+      ...rows,
+    ].join('\n');
   },
 };
 
@@ -252,7 +356,7 @@ const feedbackPlugin: StoryOverridePlugin = {
       '',
       '| Scenario | Component | Example |',
       '|----------|-----------|---------|',
-      '| Brief confirmation (auto-dismisses) | Toast | `success({ content: \'Record saved\' })` |',
+      "| Brief confirmation (auto-dismisses) | Toast | `success({ content: 'Record saved' })` |",
       '| Persistent page-level info | Alert | `<IressAlert status="info">Session info</IressAlert>` |',
       '| Blocking decision required | Modal | `<IressModal heading="Confirm">Are you sure?</IressModal>` |',
       '| Inline field-level error | ValidationMessage | `<IressValidationMessage status="danger">Required</IressValidationMessage>` |',
@@ -284,13 +388,13 @@ const formPlugin: StoryOverridePlugin = {
         '  <IressFormField',
         '    name="name"',
         '    label="Name"',
-        '    rules={{ required: \'Name is required\' }}',
+        "    rules={{ required: 'Name is required' }}",
         '    render={(controlledProps) => <IressInput {...controlledProps} />}',
         '  />',
         '  <IressFormField',
         '    name="email"',
         '    label="Email"',
-        '    rules={{ required: \'Email is required\' }}',
+        "    rules={{ required: 'Email is required' }}",
         '    render={(controlledProps) => <IressInput {...controlledProps} type="email" />}',
         '  />',
         '</IressForm>',
@@ -299,7 +403,10 @@ const formPlugin: StoryOverridePlugin = {
     }
     // fields — generate from supportedFormFields.tsx source of truth
     const source = readFileSync(
-      join(ROOT, 'packages/components/src/patterns/Form/mocks/supportedFormFields.tsx'),
+      join(
+        ROOT,
+        'packages/components/src/patterns/Form/mocks/supportedFormFields.tsx',
+      ),
       'utf-8',
     );
     const rows: string[] = [];
@@ -308,7 +415,9 @@ const formPlugin: StoryOverridePlugin = {
     while ((m = regex.exec(source)) !== null) {
       const component = m[1];
       const snippet = m[2].replace(/\n\s*/g, ' ').trim();
-      const usesFieldset = source.slice(Math.max(0, m.index - 200), m.index + m[0].length).includes('IressFormFieldset');
+      const usesFieldset = source
+        .slice(Math.max(0, m.index - 200), m.index + m[0].length)
+        .includes('IressFormFieldset');
       const wrapper = usesFieldset ? '`IressFormFieldset`' : '`IressFormField`';
       rows.push(`| \`${component}\` | ${wrapper} | \`render={${snippet}}\` |`);
     }
@@ -349,11 +458,15 @@ const stylingPropsReferencePlugin: StoryOverridePlugin = {
   stories: ['styling-props-reference--reference'],
   render(_storyId: string) {
     const source = readFileSync(
-      join(ROOT, 'packages/components/src/styling-props/stylingPropsReference.ts'),
+      join(
+        ROOT,
+        'packages/components/src/styling-props/stylingPropsReference.ts',
+      ),
       'utf-8',
     );
     const rows: string[] = [];
-    const regex = /jsxProp:\s*'([^']+)'[\s\S]*?cssProperty:\s*'([^']+)'[\s\S]*?tokenMapping:\s*(?:'([^']+)'|\[([^\]]+)\])[\s\S]*?responsive:\s*(true|false)/g;
+    const regex =
+      /jsxProp:\s*'([^']+)'[\s\S]*?cssProperty:\s*'([^']+)'[\s\S]*?tokenMapping:\s*(?:'([^']+)'|\[([^\]]+)\])[\s\S]*?responsive:\s*(true|false)/g;
     let m;
     while ((m = regex.exec(source)) !== null) {
       const prop = m[1];
@@ -362,7 +475,11 @@ const stylingPropsReferencePlugin: StoryOverridePlugin = {
       const responsive = m[5] === 'true' ? '✓' : '';
       rows.push(`| \`${prop}\` | \`${css}\` | ${token} | ${responsive} |`);
     }
-    return ['| Prop | CSS Property | Token | Responsive |', '|------|-------------|-------|------------|', ...rows].join('\n');
+    return [
+      '| Prop | CSS Property | Token | Responsive |',
+      '|------|-------------|-------|------------|',
+      ...rows,
+    ].join('\n');
   },
 };
 
@@ -400,9 +517,10 @@ const tokenStoriesPlugin: StoryOverridePlugin = {
     // Determine heading level (## = 2, ### = 3)
     const level = sectionHeading.startsWith('### ') ? 3 : 2;
     // Stop at any heading at the same level or higher (fewer #'s)
-    const nextHeadingRegex = level === 3
-      ? /\n#{2,3} \S/  // Stop at ## or ###
-      : /\n## \S/;      // Stop at ##
+    const nextHeadingRegex =
+      level === 3
+        ? /\n#{2,3} \S/ // Stop at ## or ###
+        : /\n## \S/; // Stop at ##
 
     const startIdx = source.indexOf(sectionHeading);
     if (startIdx === -1) return '';
@@ -410,9 +528,10 @@ const tokenStoriesPlugin: StoryOverridePlugin = {
     // Find the end: next heading at same or higher level, or end of file
     const afterHeading = source.slice(startIdx + sectionHeading.length);
     const endMatch = afterHeading.search(nextHeadingRegex);
-    const section = endMatch === -1
-      ? afterHeading.trim()
-      : afterHeading.slice(0, endMatch).trim();
+    const section =
+      endMatch === -1
+        ? afterHeading.trim()
+        : afterHeading.slice(0, endMatch).trim();
 
     // For the introduction--reference, just return the first section
     if (storyId === 'introduction--reference') {
@@ -424,7 +543,9 @@ const tokenStoriesPlugin: StoryOverridePlugin = {
       const bodyStart = source.indexOf('### Body — Small');
       const codeStart = source.indexOf('### Code');
       if (bodyStart !== -1 && codeStart !== -1) {
-        return source.slice(bodyStart + '### Body — Small'.length, codeStart).trim();
+        return source
+          .slice(bodyStart + '### Body — Small'.length, codeStart)
+          .trim();
       }
     }
 
@@ -444,11 +565,13 @@ function getComponentTable(): string {
   try {
     // Read all meta exports from the built dist to generate a listing
     const metaDir = join(ROOT, 'packages/components/dist/components');
-    if (!existsSync(metaDir)) return 'Browse the individual component docs in this directory.';
+    if (!existsSync(metaDir))
+      return 'Browse the individual component docs in this directory.';
 
     // Dynamically import can't be used here synchronously, so read from the source meta files
     const metaSrcDir = join(ROOT, 'packages/components/src');
-    const components: { name: string; description: string; slug: string }[] = [];
+    const components: { name: string; description: string; slug: string }[] =
+      [];
 
     // Scan component meta dirs
     const componentsDir = join(metaSrcDir, 'components');
@@ -459,8 +582,15 @@ function getComponentTable(): string {
       const headingMatch = content.match(/heading:\s*['"]([^'"]+)['"]/);
       const descMatch = content.match(/description:\s*['"]([^'"]+)['"]/);
       if (headingMatch && descMatch) {
-        const slug = dir.replace(/([A-Z])/g, (_, c, i) => (i ? '-' : '') + c.toLowerCase());
-        components.push({ name: headingMatch[1], description: descMatch[1], slug });
+        const slug = dir.replace(
+          /([A-Z])/g,
+          (_, c, i) => (i ? '-' : '') + c.toLowerCase(),
+        );
+        components.push({
+          name: headingMatch[1],
+          description: descMatch[1],
+          slug,
+        });
       }
     }
 
@@ -473,8 +603,15 @@ function getComponentTable(): string {
       const headingMatch = content.match(/heading:\s*['"]([^'"]+)['"]/);
       const descMatch = content.match(/description:\s*['"]([^'"]+)['"]/);
       if (headingMatch && descMatch) {
-        const slug = dir.replace(/([A-Z])/g, (_, c, i) => (i ? '-' : '') + c.toLowerCase());
-        components.push({ name: headingMatch[1], description: descMatch[1], slug: `../patterns/${slug}` });
+        const slug = dir.replace(
+          /([A-Z])/g,
+          (_, c, i) => (i ? '-' : '') + c.toLowerCase(),
+        );
+        components.push({
+          name: headingMatch[1],
+          description: descMatch[1],
+          slug: `../patterns/${slug}`,
+        });
       }
     }
 
@@ -485,7 +622,11 @@ function getComponentTable(): string {
       return `| [Iress${c.name}](${path}) | ${c.description} |`;
     });
 
-    _componentTable = ['| Component | Description |', '|-----------|-------------|', ...rows].join('\n');
+    _componentTable = [
+      '| Component | Description |',
+      '|-----------|-------------|',
+      ...rows,
+    ].join('\n');
     return _componentTable;
   } catch {
     return 'Browse the individual component docs in this directory.';
@@ -493,10 +634,7 @@ function getComponentTable(): string {
 }
 
 const introductionPlugin: StoryOverridePlugin = {
-  stories: [
-    'components-introduction--docs',
-    'patterns-introduction--docs',
-  ],
+  stories: ['components-introduction--docs', 'patterns-introduction--docs'],
   render: (storyId) => {
     if (storyId === 'patterns-introduction--docs') {
       return [
@@ -514,7 +652,18 @@ const introductionPlugin: StoryOverridePlugin = {
   },
 };
 
-const overridePlugins: StoryOverridePlugin[] = [breakpointTablePlugin, faMigrationPlugin, iconBrowserPlugin, zIndexPlugin, feedbackPlugin, formPlugin, searchSelectionPlugin, stylingPropsReferencePlugin, tokenStoriesPlugin, introductionPlugin];
+const overridePlugins: StoryOverridePlugin[] = [
+  breakpointTablePlugin,
+  faMigrationPlugin,
+  iconBrowserPlugin,
+  zIndexPlugin,
+  feedbackPlugin,
+  formPlugin,
+  searchSelectionPlugin,
+  stylingPropsReferencePlugin,
+  tokenStoriesPlugin,
+  introductionPlugin,
+];
 
 const overrideMap = new Map<string, StoryOverridePlugin>();
 for (const plugin of overridePlugins) {
@@ -523,6 +672,8 @@ for (const plugin of overridePlugins) {
   }
 }
 
-export function getOverridePlugin(storyId: string): StoryOverridePlugin | undefined {
+export function getOverridePlugin(
+  storyId: string,
+): StoryOverridePlugin | undefined {
   return overrideMap.get(storyId);
 }

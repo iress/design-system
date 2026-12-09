@@ -4,12 +4,12 @@ import {
   IressForm,
   IressFormField,
   IressInputCurrency,
+  IressLoadingSuspense,
   IressPanel,
   IressText,
 } from '@/main';
 import { use, useDeferredValue, useEffect, useState } from 'react';
 import retirementGraph from './retirement-graph.png';
-import { IressLoadingSuspense } from '../LoadingSuspense';
 
 interface PageProps {
   setPage: (page: number) => void;

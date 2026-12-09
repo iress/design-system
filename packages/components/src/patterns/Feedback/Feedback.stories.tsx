@@ -7,7 +7,7 @@ import {
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
-type Story = StoryObj<typeof FeedbackDecisionTree>;
+type Story = StoryObj<Record<string, unknown>>;
 
 export default {
   title: 'Patterns/Feedback',
@@ -21,16 +21,14 @@ export default {
       chromatic: {
         disableSnapshot: true,
       },
-      controls: {
-        disable: true,
-      },
     },
   }),
 } as Meta<typeof FeedbackDecisionTree>;
 
 export const DecisionTree: Story = {
-  render: (_args) => <FeedbackDecisionTree />,
+  render: (args) => <FeedbackDecisionTree {...args} />,
   parameters: {
+    controls: { disable: true },
     ...withSource(FeedbackDecisionTreeSource, { stripImports: true }),
   },
 };

@@ -186,18 +186,14 @@ export const PillStatus: Story = {
   },
 };
 
+/**
+ * Toggle the pill on the active tab to see the active indicator resize and reposition automatically. This demonstrates that `ResizeObserver` correctly tracks tab size changes at runtime.
+ */
 export const DynamicBadge: Story = {
   render: (args) => <TabsWithDynamicBadge {...args} />,
   parameters: {
     controls: { disable: true },
-    docs: {
-      description: {
-        story:
-          'Toggle the pill on the active tab to see the active indicator resize and reposition automatically. This demonstrates that `ResizeObserver` correctly tracks tab size changes at runtime.',
-      },
-      ...(withSource(TabsWithDynamicBadgeSource, { stripImports: true })
-        .docs as object),
-    },
+    ...withSource(TabsWithDynamicBadgeSource, { stripImports: true }),
   },
 };
 
@@ -221,10 +217,12 @@ export const DynamicLabels: Story = {
   render: (args) => <TabSetDynamicLabels {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TabSetDynamicLabelsSource, { stripImports: true }),
-    docs: {
-      description: {
-        story: `
+    ...mergeStorybookConfig(
+      withSource(TabSetDynamicLabelsSource, { stripImports: true }),
+      {
+        docs: {
+          description: {
+            story: `
 [#1078](https://github.com/iress/design-system/issues/1078) — hidden QA story for manual verification.
 
 **Expected behaviour:** When a tab's label changes on selection (e.g. a currency
@@ -234,8 +232,10 @@ tab — no split-colour appearance.
 **How to test:** Click Summary or Details and keep the pointer over the tab. The
 indicators should align with the full label, including the currency suffix.
         `,
+          },
+        },
       },
-    },
+    ),
   },
 };
 

@@ -71,9 +71,7 @@ export const Controlled: Story = {
   render: (args) => <AutocompleteUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AutocompleteUsingStateSource, {
-      stripImports: true,
-    }),
+    ...withSource(AutocompleteUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -93,10 +91,7 @@ export const AsyncOptions: Story = {
   render: (args) => <AutocompleteUsingAsync {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AutocompleteUsingAsyncSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withSource(AutocompleteUsingAsyncSource, { stripImports: true }),
   },
 };
 
@@ -106,7 +101,6 @@ export const AsyncOptionsMinSearchLength: Story = {
     controls: { disable: true },
     ...withSource(AutocompleteUsingAsyncMinSearchSource, {
       stripImports: true,
-      stripExportFunction: true,
     }),
   },
 };
@@ -253,8 +247,6 @@ export const SearchTable: Story = {
   render: (args) => <AutocompleteSearchTable {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AutocompleteSearchTableSource, {
-      stripImports: true,
-    }),
+    ...withSource(AutocompleteSearchTableSource, { stripImports: true }),
   },
 };

@@ -29,36 +29,22 @@ export const Default: Story = {
 export const MaxWidth: Story = {
   ...Default,
   args: {
-    ...Default.args,
+    src: 'https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp',
+    alt: 'Placeholder image',
   },
-  render: () => (
+  render: (args) => (
     <IressStack gap="md">
       <IressText element="h3">70</IressText>
-      <IressImage
-        src="https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp"
-        alt="Placeholder image"
-        maxWidth={70}
-      />
+      <IressImage {...args} maxWidth={70} />
 
       <IressText element="h3">250px</IressText>
-      <IressImage
-        src="https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp"
-        alt="Placeholder image"
-        maxWidth="250px"
-      />
+      <IressImage {...args} maxWidth="250px" />
 
       <IressText element="h3">50%</IressText>
-      <IressImage
-        src="https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp"
-        alt="Placeholder image"
-        maxWidth="50%"
-      />
+      <IressImage {...args} maxWidth="50%" />
 
       <IressText element="h3">undefined</IressText>
-      <IressImage
-        src="https://www.fdcbuilding.com.au/wp-content/webp-express/webp-images/uploads/2020/01/4-1.jpg.webp"
-        alt="Placeholder image"
-      />
+      <IressImage {...args} />
     </IressStack>
   ),
 };

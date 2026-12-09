@@ -20,7 +20,7 @@ const basePreview = getPreview({
   },
   sandboxConfig: {
     dependencies: {
-      '@iress-oss/ids-components': 'beta',
+      '@iress-oss/ids-components': 'latest',
       'react-hook-form': 'latest',
     },
   },

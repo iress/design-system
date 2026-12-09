@@ -36,31 +36,32 @@ export const Default: Story = {
 
 export const HiddenOn: Story = {
   ...Default,
+  args: {},
   argTypes: {
     ...disableArgTypes(['children', 'hiddenOn']),
   },
   decorators: [withBreakpointLabel()],
-  render: () => (
+  render: (args) => (
     <IressStack gap="spacing.1">
-      <IressHide hiddenOn={{ xs: true }}>
+      <IressHide {...args} hiddenOn={{ xs: true }}>
         <IressText>This text is hidden on xs screens and above.</IressText>
       </IressHide>
-      <IressHide hiddenOn={{ md: true }}>
+      <IressHide {...args} hiddenOn={{ md: true }}>
         <IressText color="colour.system.success.text">
           This text is hidden on md screens and above.
         </IressText>
       </IressHide>
-      <IressHide hiddenOn={{ xs: true, lg: false }}>
+      <IressHide {...args} hiddenOn={{ xs: true, lg: false }}>
         <IressText color="colour.system.danger.text">
           This text is hidden on md screens and below.
         </IressText>
       </IressHide>
-      <IressHide hiddenOn={{ xs: true, sm: false }}>
+      <IressHide {...args} hiddenOn={{ xs: true, sm: false }}>
         <IressText color="colour.system.info.text">
           This text is hidden on xs screens only.
         </IressText>
       </IressHide>
-      <IressHide hiddenOn={{ xl: true, xxl: false }}>
+      <IressHide {...args} hiddenOn={{ xl: true, xxl: false }}>
         <IressText color="colour.neutral.70">
           This text is hidden on xl screens only.
         </IressText>
@@ -74,14 +75,14 @@ export const VisuallyHidden: Story = {
   args: {
     visuallyHidden: true,
   },
-  render: () => (
+  render: (args) => (
     <IressStack gap="spacing.1">
-      <IressHide visuallyHidden hiddenOn={{ xs: true }}>
+      <IressHide {...args} hiddenOn={{ xs: true }}>
         <IressText>
           This text is visually hidden on xs screens and above.
         </IressText>
       </IressHide>
-      <IressHide visuallyHidden hiddenOn={{ md: true }}>
+      <IressHide {...args} hiddenOn={{ md: true }}>
         <IressText color="colour.system.success.text">
           This text is visually hidden on md screens and above.
         </IressText>

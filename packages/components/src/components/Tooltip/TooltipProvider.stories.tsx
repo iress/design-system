@@ -1,5 +1,5 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { IressTooltipProvider, type IressTooltipProviderProps } from '.';
+import { IressTooltipProvider } from '.';
 import { App as AppWithTooltipProvider } from './mocks/AppWithTooltipProvider';
 import AppWithTooltipProviderSource from './mocks/AppWithTooltipProvider.tsx?raw';
 import {
@@ -9,7 +9,8 @@ import {
 } from '@iress-oss/ids-storybook-config';
 import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
 
-type Story = StoryObj<IressTooltipProviderProps>;
+// The story renders a mock with no props, so its args are not component props
+type Story = StoryObj<Record<string, unknown>>;
 
 const testMeta: TestComponentMeta[] = [
   {
@@ -42,11 +43,9 @@ export default {
 } as Meta<typeof IressTooltipProvider>;
 
 export const Provider: Story = {
-  render: (_args) => <AppWithTooltipProvider />,
+  render: (args) => <AppWithTooltipProvider {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(AppWithTooltipProviderSource, {
-      stripImports: true,
-    }),
+    ...withSource(AppWithTooltipProviderSource, { stripImports: true }),
   },
 };

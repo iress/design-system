@@ -55,7 +55,7 @@ Follow `.github/instructions/story-patterns.instructions.md`. QA story rules:
   `@/main`, no args param), import it plus `?raw` source, and render with
   `render: (args) => <Mock {...args} />` + `controls: { disable: true }` +
   `withSource(Source, { stripImports: true })`.
-- **Stateless stories ≤10 lines / ≤3 components** may use the P3 inline render pattern.
+- **Stateless stories with plain JSX (about 20 lines / ≤3 components as a guide)** may use the P3 inline render pattern.
 
 **Template — P3 (stateless) QA story:**
 

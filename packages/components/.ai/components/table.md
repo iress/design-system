@@ -453,8 +453,7 @@ export function TableSortingFn() {
 Enable with `filter: true` on a column, or pass a `TableColumnFilter` object for control over default values, custom filter functions, and explicit option lists.
 
 ```tsx
-import { IressTable } from '@iress-oss/ids-components';
-import { IressPill } from '@iress-oss/ids-components';
+import { IressPill, IressTable } from '@iress-oss/ids-components';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {
@@ -552,9 +551,7 @@ Set `filterFn: false` to disable client-side filtering. Use `onChange` to fetch 
 
 ```tsx
 import { useState, useCallback, useRef } from 'react';
-import { IressTable } from '@iress-oss/ids-components';
-import { IressPill } from '@iress-oss/ids-components';
-import { IressLoading } from '@/patterns/Loading';
+import { IressLoading, IressPill, IressTable } from '@iress-oss/ids-components';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {
@@ -941,6 +938,7 @@ Use the `empty` prop to display content when there is no row data. Requires `col
 
 ```tsx
 <IressTable
+  caption="My investments"
   columns={[
     {
       key: 'investment_name',
@@ -1033,7 +1031,7 @@ Customise rows with `rowProps` — pass an object or a function receiving the ro
       totalPercentage: 26.2,
     },
   ]}
-  rowProps={(row: Row<{ cost?: number }>) => ({
+  rowProps={(row: { original: { cost?: number } }) => ({
     bg:
       row.original.cost && row.original.cost > 30000
         ? 'colour.neutral.10'
@@ -1493,9 +1491,7 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ```tsx
 import { useState, useCallback, useRef } from 'react';
-import { IressTable } from '@iress-oss/ids-components';
-import { IressPill } from '@/components/Pill';
-import { IressLoading } from '@/patterns/Loading';
+import { IressLoading, IressPill, IressTable } from '@iress-oss/ids-components';
 
 const STATUS_MODES: Record<string, 'success' | 'info' | 'warning' | 'danger'> =
   {

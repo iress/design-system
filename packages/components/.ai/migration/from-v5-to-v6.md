@@ -38,11 +38,11 @@ Utility classes (e.g. `iress-hide--sm`) and internal component tokens (e.g. `--i
 <IressPanel p={{ base: 'sm', xl: 'lg' }} bg="alt" />
 ```
 
-Utility classes for components have been changed to functions:
+Utility classes for components have been changed to functions. Components with several parts, such as `card`, return a class for each part:
 
 ```tsx
 // Apply Panel styling to a native div
-<div className={panel()} />;
+<div className={card().root} />;
 ```
 
 > **Note:** Styling props only accept design token values. For custom values, use standard CSS. Not every internal component token has a matching styling prop — only those needed for rebranding.
@@ -412,17 +412,17 @@ New component for rendering a standalone radio mark indicator (similar to `Iress
 
 ### Select
 
-| Change                                 | Details                                                                                                                     |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Renamed from `IressRichSelect`         | Now uses `LabelValueMeta` via `options`                                                                                     |
-| `readonly` → `readOnly`                | —                                                                                                                           |
-| `defaultValue`/`onChange`/`value`      | Type-aware based on `multiSelect` — arrays when `true`, single value when `false`                                           |
-| `value`/`defaultValue` accepts strings | Now also accepts a plain string or `FormControlValue` that resolves to the matching option automatically                    |
-| New `multiSelectLimit` prop            | Limits visible selected tags before collapsing to "+N more" summary (default `5`). Display only — does not limit selections |
-| New `native` prop                      | Renders a browser-native select (replaces the old `IressSelect`)                                                             |
+| Change                                 | Details                                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Renamed from `IressRichSelect`         | Now uses `LabelValueMeta` via `options`                                                                                         |
+| `readonly` → `readOnly`                | —                                                                                                                               |
+| `defaultValue`/`onChange`/`value`      | Type-aware based on `multiSelect` — arrays when `true`, single value when `false`                                               |
+| `value`/`defaultValue` accepts strings | Now also accepts a plain string or `FormControlValue` that resolves to the matching option automatically                        |
+| New `multiSelectLimit` prop            | Limits visible selected tags before collapsing to "+N more" summary (default `5`). Display only — does not limit selections     |
+| New `native` prop                      | Renders a browser-native select (replaces the old `IressSelect`)                                                                |
 | `onChange` signature                   | `onChange(event, value, labelValue)` — `value` is the primitive (`FormControlValue`), `labelValue` is the full `LabelValueMeta` |
-| Grouped items                          | Now supported                                                                                                               |
-| New hover and focus states             | —                                                                                                                           |
+| Grouped items                          | Now supported                                                                                                                   |
+| New hover and focus states             | —                                                                                                                               |
 
 The v5 native `IressSelect` with `children` (option elements) is replaced by `IressSelect` with the `native` prop:
 

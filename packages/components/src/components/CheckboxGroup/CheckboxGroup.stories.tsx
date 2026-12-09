@@ -1,4 +1,8 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { CheckboxGroupCustomLayout } from './mocks/CheckboxGroupCustomLayout';
+import CheckboxGroupCustomLayoutSource from './mocks/CheckboxGroupCustomLayout.tsx?raw';
+import { CheckboxGroupHiddenCheckboxes } from './mocks/CheckboxGroupHiddenCheckboxes';
+import CheckboxGroupHiddenCheckboxesSource from './mocks/CheckboxGroupHiddenCheckboxes.tsx?raw';
 import { IressCheckboxGroup } from '.';
 import { CheckboxGroupUsingState } from './mocks/CheckboxGroupUsingState';
 import CheckboxGroupUsingStateSource from './mocks/CheckboxGroupUsingState.tsx?raw';
@@ -6,11 +10,6 @@ import { CheckboxGroupLayout } from './mocks/CheckboxGroupLayout';
 import CheckboxGroupLayoutSource from './mocks/CheckboxGroupLayout.tsx?raw';
 import { CheckboxGroupTable } from './mocks/CheckboxGroupTable';
 import CheckboxGroupTableSource from './mocks/CheckboxGroupTable.tsx?raw';
-import { IressField } from '../Field';
-import {
-  getFinancialReviewCheckboxes,
-  getFinancialReviewManyCheckboxes,
-} from './mocks/checkboxGroupChildren';
 import { IressCheckbox } from '../Checkbox/Checkbox';
 import {
   componentStoryMeta,
@@ -104,55 +103,19 @@ export const Layout: Story = {
 };
 
 export const HiddenCheckboxes: Story = {
-  args: {
-    defaultValue: ['home'],
-    variant: 'card',
-    name: 'financial-review',
-    layout: 'inline',
-    children: getFinancialReviewCheckboxes(),
+  render: (args) => <CheckboxGroupHiddenCheckboxes {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(CheckboxGroupHiddenCheckboxesSource, { stripImports: true }),
   },
-  render: ({ children, ...args }) => (
-    <IressField
-      label="I'd like to discuss the following with my financial adviser:"
-      hint="Select all that apply"
-    >
-      <IressCheckboxGroup {...args}>{children}</IressCheckboxGroup>
-    </IressField>
-  ),
 };
 
 export const CustomCheckboxGroupLayout: Story = {
-  args: {
-    defaultValue: ['home'],
-    variant: 'card',
-    name: 'financial-review',
-    layout: 'block',
-    children: getFinancialReviewManyCheckboxes(),
+  render: (args) => <CheckboxGroupCustomLayout {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(CheckboxGroupCustomLayoutSource, { stripImports: true }),
   },
-  render: ({ children, ...args }) => (
-    <IressField
-      label="I'd like to discuss the following with my financial adviser:"
-      hint="Select all that apply"
-    >
-      <IressCheckboxGroup {...args}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gridAutoRows: '1fr',
-            gridGap: '16px',
-            width: '100%',
-            padding: '0.5rem',
-            border: '1px dashed hsl(43deg 100% 45%)',
-            resize: 'horizontal',
-            overflow: 'auto',
-          }}
-        >
-          {children}
-        </div>
-      </IressCheckboxGroup>
-    </IressField>
-  ),
 };
 
 export const ReadOnly: Story = {
@@ -201,9 +164,6 @@ export const Table: Story = {
   render: (args) => <CheckboxGroupTable {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(CheckboxGroupTableSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withSource(CheckboxGroupTableSource, { stripImports: true }),
   },
 };

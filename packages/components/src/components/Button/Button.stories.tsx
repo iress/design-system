@@ -229,9 +229,7 @@ export const Element: ButtonStory = {
   render: (args) => <RoutingButton {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(RoutingButtonSource, {
-      stripImports: true,
-    }),
+    ...withSource(RoutingButtonSource, { stripImports: true }),
   },
   tags: ['recipe'],
 };

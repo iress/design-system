@@ -628,20 +628,19 @@ When resetting fields that accept non-string values (like `IressSelect`), you sh
 const { resetField } = useFormContext();
 
 resetField('rich-select', {
-  label: '',
-  value: '',
+  defaultValue: { label: '', value: '' },
 });
 ```
 
 In this case, it will look like it cleared the field, but actually it has not. This is obvious with a `placeholder` set, as it will not show the placeholder.
 
 **Solution:**
-Override the `onChange` handler to pass the actual value as a second parameter:
+Reset the field to `null` (or `undefined`) instead:
 
 ```tsx
 const { resetField } = useFormContext();
 
-resetField('rich-select', null); // or undefined
+resetField('rich-select', { defaultValue: null }); // or undefined
 ```
 
 This will properly reset the field to null and clear the field value.

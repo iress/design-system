@@ -51,9 +51,10 @@ Provider is a component that sets up the Iress Design System for your applicatio
 ### Quick Start
 
 ```tsx
+import { createRoot } from 'react-dom/client';
 import { IressProvider } from '@iress-oss/ids-components';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!).render(
   <IressProvider>
     <App />
   </IressProvider>,

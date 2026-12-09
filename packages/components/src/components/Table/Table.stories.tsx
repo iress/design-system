@@ -18,7 +18,6 @@ import TableVirtualisedSource from './mocks/TableVirtualised.tsx?raw';
 import { TableCompact } from './mocks/TableCompact';
 import TableCompactSource from './mocks/TableCompact.tsx?raw';
 import { TableColumnReference } from './mocks/TableColumnReference';
-import { type Row } from '@tanstack/react-table';
 import {
   componentStoryMeta,
   withJsxTransformer,
@@ -443,6 +442,7 @@ export const RichRows: Story = {
 
 export const EmptyState: Story = {
   args: {
+    caption: 'My investments',
     columns: [
       {
         key: 'investment_name',
@@ -530,7 +530,7 @@ export const RowProps: Story = {
         totalPercentage: 26.2,
       },
     ],
-    rowProps: (row: Row<{ cost?: number }>) => ({
+    rowProps: (row: { original: { cost?: number } }) => ({
       bg:
         row.original.cost && row.original.cost > 30000
           ? 'colour.neutral.10'
@@ -572,7 +572,7 @@ export const Virtualised: Story = {
 
 export const ColumnAPI: Story = {
   tags: ['reference'],
-  render: (_args) => <TableColumnReference />,
+  render: (args) => <TableColumnReference {...args} />,
   parameters: {
     controls: { disable: true },
   },

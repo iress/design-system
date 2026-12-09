@@ -75,16 +75,14 @@ import { IressContainer } from '@iress-oss/ids-components';
 
 The `IressContainer` snaps to fixed max widths at different breakpoints:
 
-```tsx
-<IressTable
-  caption="Container breakpoints"
-  rows={BREAKPOINTS.map((breakpoint) => ({
-    breakpoint,
-    screenWidths: BREAKPOINT_DETAILS[breakpoint].screenWidthRange,
-    maxWidth: BREAKPOINT_DETAILS[breakpoint].containerMaxWidth,
-  }))}
-/>;
-```
+| Breakpoint | Screen widths | Container max width |
+|------------|---------------|---------------------|
+| `xs` | 0 - 575px | 100% |
+| `sm` | 576px - 767px | 100% |
+| `md` | 768px - 1023px | 100% |
+| `lg` | 1024px - 1279px | 100% |
+| `xl` | 1280px - 1599px | 1440px |
+| `xxl` | 1600px and above | 1690px |
 
 #### Fluid
 
@@ -122,11 +120,11 @@ const container = screen.getByTestId('my-container');
 
 Centres content with horizontal padding. Snaps to fixed max-widths at each breakpoint unless `fluid` is set.
 
-| Breakpoint | Screen Widths |
-|------------|---------------|
-| `xs` | 0 - 575px |
-| `sm` | 576px - 767px |
-| `md` | 768px - 1023px |
-| `lg` | 1024px - 1279px |
-| `xl` | 1280px - 1599px |
-| `xxl` | 1600px and above |
+| Breakpoint | Screen widths | Media query | Container max width | Margin |
+|------------|---------------|-------------|---------------------|--------|
+| `xs` | 0 - 575px | `(min-width: 0) and (max-width: 575px)` | 100% | `spacing.4` |
+| `sm` | 576px - 767px | `(min-width: 576px) and (max-width: 767px)` | 100% | `spacing.4` |
+| `md` | 768px - 1023px | `(min-width: 768px) and (max-width: 1023px)` | 100% | `spacing.6` |
+| `lg` | 1024px - 1279px | `(min-width: 1024px) and (max-width: 1279px)` | 100% | `spacing.6` |
+| `xl` | 1280px - 1599px | `(min-width: 1280px) and (max-width: 1599px)` | 1440px | `spacing.6` |
+| `xxl` | 1600px and above | `(min-width: 1600px)` | 1690px | `spacing.6` |

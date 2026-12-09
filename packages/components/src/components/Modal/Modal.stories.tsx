@@ -120,9 +120,7 @@ export const Default: Story = {
   render: (args) => <ModalWithButton {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalWithButtonSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalWithButtonSource, { stripImports: true }),
   },
 };
 
@@ -140,9 +138,7 @@ export const ShowWithState: Story = {
   render: (args) => <ModalUsingState {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalUsingStateSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalUsingStateSource, { stripImports: true }),
   },
 };
 
@@ -192,9 +188,7 @@ export const Size: Story = {
   render: (args) => <ModalSizes {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalSizesSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalSizesSource, { stripImports: true }),
   },
 };
 
@@ -221,9 +215,7 @@ export const Status: StatusStory = {
   render: (args) => <ModalStatuses {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(ModalStatusesSource, {
-      stripImports: true,
-    }),
+    ...withSource(ModalStatusesSource, { stripImports: true }),
   },
 };
 

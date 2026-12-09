@@ -27,7 +27,7 @@ There are seven props you can use to customise the padding of any component. It 
 ```
 
 ```tsx
-<IressButton px={px} mode="primary">
+<IressButton px="xl" mode="primary">
   Submit
 </IressButton>;
 ```
@@ -151,7 +151,7 @@ The spacing scale provides convenient aliases (`xs`, `sm`, `md`, `lg`, `xl`) tha
 ```tsx
 // ✅ CORRECT - Using aliases
 <IressPanel p="xl">Extra large padding (48px)</IressPanel>
-<IressStack spacing="md">Medium gap between items (16px)</IressStack>
+<IressStack gap="md">Medium gap between items (16px)</IressStack>
 ```
 
 ### ✅ DO: Use full token names
@@ -161,7 +161,7 @@ You can also use the full token names (e.g., `spacing.4`) for the same effect as
 ```tsx
 // ✅ CORRECT - Using full token names
 <IressPanel p="spacing.10">Same as xl (48px)</IressPanel>
-<IressStack spacing="spacing.4">Same as md (16px)</IressStack>
+<IressStack gap="spacing.4">Same as md (16px)</IressStack>
 ```
 
 ### ✅ DO: Use directional props for precise control

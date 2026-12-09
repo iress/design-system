@@ -70,10 +70,13 @@ export const InputModesStory: Story = {
 };
 
 export const FileType: Story = {
-  render: () => <InputFileType />,
+  render: (args) => <InputFileType {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(InputFileTypeSource, { stripImports: true }),
+    ...withSource(InputFileTypeSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
 
@@ -125,6 +128,9 @@ export const Actions: Story = {
       },
     ],
     placeholder: 'Input with action button',
+  },
+  parameters: {
+    ...withJsxTransformer({ showFunctions: true }),
   },
 };
 

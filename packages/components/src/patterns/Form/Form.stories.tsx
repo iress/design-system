@@ -130,14 +130,18 @@ export const Default: Story = {
         name="name"
         label="Name"
         rules={{ required: 'Name is required' }}
-        render={(controlledProps) => <IressInput {...controlledProps} />}
+        render={(controlledProps) => (
+          <IressInput {...controlledProps} data-component="IressInput" />
+        )}
       />,
       <IressFormField
         key="email"
         name="email"
         label="Email address"
         rules={{ required: 'Email is required' }}
-        render={(controlledProps) => <IressInput {...controlledProps} />}
+        render={(controlledProps) => (
+          <IressInput {...controlledProps} data-component="IressInput" />
+        )}
       />,
     ],
   },
@@ -240,9 +244,7 @@ export const Values: Story = {
   },
   render: (args) => <ControlledForm {...args} />,
   parameters: {
-    ...withSource(ControlledFormSource, {
-      stripImports: true,
-    }),
+    ...withSource(ControlledFormSource, { stripImports: true }),
   },
 };
 
@@ -301,9 +303,7 @@ export const WithReadonlyData: Story = {
   tags: ['recipe'],
   render: (args) => <WithReadonlyDataForm {...args} />,
   parameters: {
-    ...withSource(WithReadonlyDataFormSource, {
-      stripImports: true,
-    }),
+    ...withSource(WithReadonlyDataFormSource, { stripImports: true }),
   },
 };
 
@@ -311,9 +311,7 @@ export const SwitchEditReadonly: Story = {
   tags: ['recipe'],
   render: (args) => <SwitchEditReadonlyForm {...args} />,
   parameters: {
-    ...withSource(SwitchEditReadonlyFormSource, {
-      stripImports: true,
-    }),
+    ...withSource(SwitchEditReadonlyFormSource, { stripImports: true }),
   },
 };
 
@@ -321,9 +319,7 @@ export const NativeValidation: Story = {
   tags: ['recipe'],
   render: (args) => <NativeValidationForm {...args} />,
   parameters: {
-    ...withSource(NativeValidationFormSource, {
-      stripImports: true,
-    }),
+    ...withSource(NativeValidationFormSource, { stripImports: true }),
   },
 };
 
@@ -403,9 +399,7 @@ export const Required: Story = {
   render: (args) => <FormRuleRequired {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleRequiredSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleRequiredSource, { stripImports: true }),
   },
 };
 
@@ -414,9 +408,7 @@ export const MaxLength: Story = {
   render: (args) => <FormRuleMaxLength {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleMaxLengthSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleMaxLengthSource, { stripImports: true }),
   },
 };
 
@@ -425,9 +417,7 @@ export const MinLength: Story = {
   render: (args) => <FormRuleMinLength {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleMinLengthSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleMinLengthSource, { stripImports: true }),
   },
 };
 
@@ -436,9 +426,7 @@ export const Max: Story = {
   render: (args) => <FormRuleMax {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleMaxSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleMaxSource, { stripImports: true }),
   },
 };
 
@@ -447,9 +435,7 @@ export const Min: Story = {
   render: (args) => <FormRuleMin {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleMinSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleMinSource, { stripImports: true }),
   },
 };
 
@@ -458,9 +444,7 @@ export const Pattern: Story = {
   render: (args) => <FormRulePattern {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRulePatternSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRulePatternSource, { stripImports: true }),
   },
 };
 
@@ -469,9 +453,7 @@ export const MinDate: Story = {
   render: (args) => <FormRuleMinDate {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleMinDateSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleMinDateSource, { stripImports: true }),
   },
 };
 
@@ -480,9 +462,7 @@ export const MaxDate: Story = {
   render: (args) => <FormRuleMaxDate {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleMaxDateSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleMaxDateSource, { stripImports: true }),
   },
 };
 
@@ -491,9 +471,7 @@ export const Email: Story = {
   render: (args) => <FormRuleEmail {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleEmailSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleEmailSource, { stripImports: true }),
   },
 };
 
@@ -502,9 +480,7 @@ export const Validate: Story = {
   render: (args) => <FormRuleValidate {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormRuleValidateSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormRuleValidateSource, { stripImports: true }),
   },
 };
 
@@ -515,9 +491,7 @@ export const Short: Story = {
   render: (args) => <FormPatternShort {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormPatternShortSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormPatternShortSource, { stripImports: true }),
   },
 };
 
@@ -526,8 +500,6 @@ export const Long: Story = {
   render: (args) => <FormPatternLong {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(FormPatternLongSource, {
-      stripImports: true,
-    }),
+    ...withSource(FormPatternLongSource, { stripImports: true }),
   },
 };

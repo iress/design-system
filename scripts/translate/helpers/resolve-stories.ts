@@ -227,17 +227,20 @@ function resolveStoryToCode(
     const componentMatch = source.match(/component:\s*(\w+)/);
     const componentName = componentMatch?.[1] ?? 'Component';
 
-    // Extract the full args block using brace-matching
-    const argsRaw = extractArgsBlock(storyBody);
-    if (!argsRaw) {
+    // Resolve the args (following ...OtherStory.args spreads)
+    const resolved = resolveArgPairs(storyBody, source);
+    if (resolved.size === 0) {
       // Empty story (no args) — just render the component
       return { code: `<${componentName} />`, name: exportName };
     }
+    const argsRaw = [...resolved].map(([k, v]) => `${k}: ${v},`).join('\n');
 
     // Convert args object to JSX props, excluding known render-helper args
     const jsx = argsToJsx(componentName, argsRaw, RENDER_HELPER_ARGS);
-    if (jsx) return { code: jsx, name: exportName };
-    return { code: `<${componentName} />`, name: exportName };
+    return {
+      code: includeModuleConstants(jsx ?? `<${componentName} />`, source),
+      name: exportName,
+    };
   }
 
   // P3: Inline render — resolve {...args} and strip destructured arg spreads
@@ -263,14 +266,14 @@ function resolveStoryToCode(
   if (multiLineRender) {
     let jsx = multiLineRender[1].trim();
     jsx = inlineArgsIntoJsx(jsx, storyBody, source, destructuredParams);
-    return { code: jsx, name: exportName };
+    return { code: includeModuleConstants(jsx, source), name: exportName };
   }
 
   const singleLineRender = storyBody.match(/render:\s*\([^)]*\)\s*=>\s*(<.+)/);
   if (singleLineRender) {
     let jsx = singleLineRender[1].trim().replace(/,\s*$/, '');
     jsx = inlineArgsIntoJsx(jsx, storyBody, source, destructuredParams);
-    return { code: jsx, name: exportName };
+    return { code: includeModuleConstants(jsx, source), name: exportName };
   }
 
   // P3: Block-body render — extract return (...) JSX
@@ -280,10 +283,173 @@ function resolveStoryToCode(
   if (blockRender) {
     let jsx = blockRender[1].trim();
     jsx = inlineArgsIntoJsx(jsx, storyBody, source, destructuredParams);
-    return { code: jsx, name: exportName };
+    return { code: includeModuleConstants(jsx, source), name: exportName };
   }
 
   return null;
+}
+
+/** Finds the body of `export const Name = { ... };` in a stories file. */
+function findStoryBody(source: string, name: string): string | null {
+  const match = new RegExp(
+    `export const ${name}[^=]*=\\s*\\{([\\s\\S]*?)\\n?\\};`,
+    'm',
+  ).exec(source);
+  return match?.[1] ?? null;
+}
+
+/** Splits a raw args block into `[key, value]` pairs, keeping `...X.args` spreads as `['...', 'X']`. */
+function parseArgPairs(argsRaw: string): Array<[string, string]> {
+  const pairs: Array<[string, string]> = [];
+  let i = 0;
+  while (i < argsRaw.length) {
+    while (i < argsRaw.length && /[\s,]/.test(argsRaw[i])) i++;
+    if (i >= argsRaw.length) break;
+    if (argsRaw.slice(i).startsWith('...')) {
+      const end = findValueEnd(argsRaw, i + 3);
+      const spread = argsRaw.slice(i + 3, end).trim();
+      const ref = /^(\w+)\.args$/.exec(spread)?.[1];
+      if (ref) pairs.push(['...', ref]);
+      i = end + 1;
+      continue;
+    }
+    const keyMatch = /^(\w+)\s*:\s*/.exec(argsRaw.slice(i));
+    if (!keyMatch) break;
+    i += keyMatch[0].length;
+    const valueStart = i;
+    i = findValueEnd(argsRaw, i);
+    pairs.push([keyMatch[1], argsRaw.slice(valueStart, i).trim()]);
+  }
+  return pairs;
+}
+
+/**
+ * Resolves a story's args to raw `[key, value]` pairs, following
+ * `...OtherStory.args` spreads and, when the story has no args of its own,
+ * a top-level `...OtherStory` spread. Later keys override earlier ones.
+ */
+function resolveArgPairs(
+  storyBody: string,
+  source: string,
+  depth = 0,
+): Map<string, string> {
+  const result = new Map<string, string>();
+  if (depth > 5) return result;
+  const argsRaw = extractArgsBlock(storyBody);
+  if (argsRaw === null) {
+    const storySpread = /^\s{0,2}\.\.\.(\w+),/m.exec(storyBody)?.[1];
+    const refBody = storySpread && findStoryBody(source, storySpread);
+    return refBody ? resolveArgPairs(refBody, source, depth + 1) : result;
+  }
+  for (const [key, value] of parseArgPairs(argsRaw)) {
+    if (key === '...') {
+      const refBody = findStoryBody(source, value);
+      if (refBody) {
+        for (const [k, v] of resolveArgPairs(refBody, source, depth + 1)) {
+          result.delete(k);
+          result.set(k, v);
+        }
+      }
+      continue;
+    }
+    result.delete(key);
+    result.set(key, value);
+  }
+  return result;
+}
+
+/** Formats a raw arg value as a JSX attribute. */
+function formatProp(key: string, value: string): string {
+  if (value === 'true') return key;
+  if (value === 'false') return `${key}={false}`;
+  if (/^'[^']*'$|^"[^"]*"$/.test(value)) {
+    const text = value.slice(1, -1);
+    return text.includes('"') ? `${key}={${value}}` : `${key}="${text}"`;
+  }
+  return `${key}={${value}}`;
+}
+
+/** Names of the attributes written on the JSX opening tag that contains `index`. */
+function explicitAttributes(jsx: string, index: number): Set<string> {
+  const start = jsx.lastIndexOf('<', index);
+  if (start === -1) return new Set();
+  let depth = 0;
+  let end = start;
+  for (; end < jsx.length; end++) {
+    const ch = jsx[end];
+    if (ch === '{') depth++;
+    else if (ch === '}') depth--;
+    else if (ch === '>' && depth === 0) break;
+  }
+  let flat = '';
+  depth = 0;
+  for (const ch of jsx.slice(start + 1, end)) {
+    if (ch === '{') depth++;
+    if (depth === 0) flat += ch;
+    if (ch === '}') depth--;
+  }
+  const names = [...flat.matchAll(/\s([A-Za-z][\w-]*)(?==|\s|\/|$)/g)].map(
+    (m) => m[1],
+  );
+  return new Set(names);
+}
+
+/**
+ * Story files sometimes keep values in module constants (`const MODAL_ID =
+ * 'storybook-modal'`). Inline string and number constants, and prepend the
+ * declarations of other constants the example uses, so the example is
+ * complete when copied.
+ */
+function includeModuleConstants(code: string, source: string): string {
+  const sf = source;
+  const decls = new Map<string, string>();
+  for (const m of sf.matchAll(/^const (\w+)(?::[^=\n]+)?\s*=\s*/gm)) {
+    const valueStart = (m.index ?? 0) + m[0].length;
+    let end = valueStart;
+    let depth = 0;
+    let quote = '';
+    for (; end < sf.length; end++) {
+      const ch = sf[end];
+      if (quote) {
+        if (ch === quote && sf[end - 1] !== '\\') quote = '';
+        continue;
+      }
+      if (ch === "'" || ch === '"' || ch === '`') quote = ch;
+      else if ('([{'.includes(ch)) depth++;
+      else if (')]}'.includes(ch)) depth--;
+      else if (ch === ';' && depth === 0) break;
+    }
+    decls.set(m[1], sf.slice(m.index ?? 0, end + 1));
+  }
+  const prepend: string[] = [];
+  const seen = new Set<string>();
+  const visit = (text: string) => {
+    for (const [name, decl] of decls) {
+      if (seen.has(name) || !new RegExp(`\\b${name}\\b`).test(text)) continue;
+      seen.add(name);
+      const value = decl
+        .replace(/^const \w+(?::[^=\n]+)?\s*=\s*/, '')
+        .replace(/;$/, '')
+        .trim();
+      if (/^'[^']*'$|^"[^"]*"$/.test(value)) {
+        code = code
+          .replace(
+            new RegExp(`=\\{${name}\\}`, 'g'),
+            `="${value.slice(1, -1)}"`,
+          )
+          .replace(new RegExp(`\\b${name}\\b`, 'g'), value);
+        continue;
+      }
+      if (/^-?\d+(\.\d+)?$/.test(value)) {
+        code = code.replace(new RegExp(`\\b${name}\\b`, 'g'), value);
+        continue;
+      }
+      visit(decl);
+      prepend.push(decl);
+    }
+  };
+  visit(code);
+  return prepend.length ? `${prepend.join('\n\n')}\n\n${code}` : code;
 }
 
 /**
@@ -322,15 +488,49 @@ function resolveArgs(
 }
 
 /**
- * Replaces {...args} in JSX with resolved prop attributes from the story's args block.
- * Also removes {args.X ? ...} ternaries and replaces {args.propName} references.
+ * Replaces {...args} in JSX with resolved prop attributes from the story's args.
+ * Substitutes destructured args used as `{name}`, removes {args.X ? ...}
+ * ternaries and replaces {args.propName} references.
  */
 function inlineArgsIntoJsx(
   jsx: string,
   storyBody: string,
-  _fullSource: string,
+  fullSource: string,
   excludeParams?: Set<string>,
 ): string {
+  const resolved = resolveArgPairs(storyBody, fullSource);
+  const argPairs = [...resolved].filter(
+    ([key]) => !RENDER_HELPER_ARGS.has(key) && !excludeParams?.has(key),
+  );
+
+  // Destructured args used directly, e.g. ({ px }) => <X px={px} />
+  for (const name of excludeParams ?? []) {
+    const value = resolved.get(name);
+    if (value === undefined || RENDER_HELPER_ARGS.has(name)) continue;
+    jsx = jsx.replace(
+      new RegExp(`(\\s)(\\w+)=\\{${name}\\}`, 'g'),
+      (_, space: string, prop: string) => space + formatProp(prop, value),
+    );
+    jsx = jsx.replace(new RegExp(`\\{${name}\\}`, 'g'), () => {
+      if (/^'[^']*'$|^"[^"]*"$/.test(value)) return value.slice(1, -1);
+      if (value.startsWith('(')) {
+        const inner = value.slice(1, -1).trim();
+        return inner.startsWith('<>')
+          ? inner.slice(2, inner.lastIndexOf('</>')).trim()
+          : inner;
+      }
+      if (value.startsWith('<')) return value;
+      if (value.startsWith('[')) {
+        return value
+          .slice(1, -1)
+          .trim()
+          .replace(/,\s*$/, '')
+          .replace(/(\/>|<\/[\w.]+>),\s*\n/g, '$1\n');
+      }
+      return `{${value}}`;
+    });
+  }
+
   if (
     !jsx.includes('{...args}') &&
     !jsx.includes('{...') &&
@@ -338,70 +538,41 @@ function inlineArgsIntoJsx(
   )
     return jsx;
 
-  // Extract args from the story body
-  const argsRaw = extractArgsBlock(storyBody);
-  if (!argsRaw) {
-    // No args block — just strip spreads
-    return jsx.replace(/\s*\{\.\.\.\w+\}/g, '');
-  }
-
-  // Parse args into key-value pairs (raw source values)
-  const argPairs: Array<[string, string]> = [];
-  let i = 0;
-  while (i < argsRaw.length) {
-    while (i < argsRaw.length && /[\s,]/.test(argsRaw[i])) i++;
-    if (i >= argsRaw.length) break;
-    if (argsRaw.slice(i).startsWith('...')) {
-      const end = argsRaw.indexOf(',', i);
-      i = end === -1 ? argsRaw.length : end + 1;
-      continue;
+  // Replace {...args} with inlined props (skipping props the element already
+  // sets), strip destructured param spreads, keep others
+  jsx = jsx.replace(/\s*\{\.\.\.\w+\}/g, (match, offset: number) => {
+    if (match.includes('{...args}')) {
+      const explicit = explicitAttributes(jsx, offset);
+      const propsStr = argPairs
+        .filter(([k]) => k !== 'children' && !explicit.has(k))
+        .map(([k, v]) => formatProp(k, v))
+        .join(' ');
+      return propsStr ? ' ' + propsStr : '';
     }
-    const keyMatch = argsRaw.slice(i).match(/^(\w+)\s*:\s*/);
-    if (!keyMatch) break;
-    const key = keyMatch[1];
-    i += keyMatch[0].length;
-    const valueStart = i;
-    i = findValueEnd(argsRaw, i);
-    const value = argsRaw.slice(valueStart, i).trim();
-    // Skip render-helper args and destructured render params
-    if (!RENDER_HELPER_ARGS.has(key) && !excludeParams?.has(key)) {
-      argPairs.push([key, value]);
-    }
-  }
-
-  // Build props string from args
-  const propsStr = argPairs
-    .filter(([k]) => k !== 'children')
-    .map(([k, v]) => {
-      if (v === 'true') return k;
-      if (v === 'false') return `${k}={false}`;
-      if (/^['"].*['"]$/.test(v)) return `${k}=${v.replace(/^'|'$/g, '"')}`;
-      return `${k}={${v}}`;
-    })
-    .join(' ');
-
-  // Replace {...args} with inlined props, strip destructured param spreads, keep others
-  jsx = jsx.replace(/\s*\{\.\.\.\w+\}/g, (match) => {
-    if (match.includes('{...args}')) return propsStr ? ' ' + propsStr : '';
-    // Strip spreads of destructured render params (e.g. {...row}, {...column})
-    const varName = match.match(/\{\.\.\.(\w+)\}/)?.[1];
+    const varName = /\{\.\.\.(\w+)\}/.exec(match)?.[1];
     if (varName && excludeParams?.has(varName)) return '';
     return match; // Keep other spreads (e.g. {...controlledProps})
   });
 
-  // Replace {args.propName} with the value
+  // Replace prop={args.propName} with the formatted prop
   const argMap = new Map(argPairs);
-  jsx = jsx.replace(/\{args\.(\w+)\}/g, (_, prop) => {
+  jsx = jsx.replace(
+    /(\s)([\w-]+)=\{args\.(\w+)\}/g,
+    (_match, space: string, prop: string, arg: string) => {
+      const val = argMap.get(arg);
+      return val === undefined ? '' : space + formatProp(prop, val);
+    },
+  );
+
+  // Replace {args.propName} with the value
+  jsx = jsx.replace(/\{args\.(\w+)\}/g, (_, prop: string) => {
     let val = argMap.get(prop);
     if (!val) return '';
     if (/^['"].*['"]$/.test(val)) return val.replace(/^['"]|['"]$/g, '');
-    // Unwrap parenthesized fragments: (\n<>...</>)\n → the inner content
     if (val.startsWith('(')) {
       val = val.slice(1, -1).trim();
-      // Strip fragment wrapper <> ... </>
       if (val.startsWith('<>')) {
-        val = val.slice(2, val.lastIndexOf('</>')).trim();
-        return val;
+        return val.slice(2, val.lastIndexOf('</>')).trim();
       }
       if (val.startsWith('<')) return val;
     }
@@ -528,18 +699,7 @@ function argsToJsx(
         if (transformed !== rawKey) children = transformed ?? '';
       }
     } else {
-      // Format as JSX prop
-      if (value === 'true') {
-        props.push(key);
-      } else if (value === 'false') {
-        props.push(`${key}={false}`);
-      } else if (/^['"].*['"]$/.test(value)) {
-        // String literal — use as attribute value
-        props.push(`${key}=${value.replace(/^'|'$/g, '"')}`);
-      } else {
-        // Expression (array, object, number, variable, JSX)
-        props.push(`${key}={${value}}`);
-      }
+      props.push(formatProp(key, value));
     }
   }
 

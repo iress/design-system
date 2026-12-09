@@ -9,7 +9,8 @@ import {
 import { TableFormattedValueExample } from './mocks/TableFormattedValueExample';
 import TableFormattedValueExampleSource from './mocks/TableFormattedValueExample.tsx?raw';
 
-type Story = StoryObj<typeof IressTableFormattedValue<object, string>>;
+// The story renders a mock with no props, so its args are not component props
+type Story = StoryObj<Record<string, unknown>>;
 
 const testMeta: TestComponentMeta[] = [
   {
@@ -36,9 +37,12 @@ const fourDaysAgo = new Date();
 fourDaysAgo.setDate(fourDaysAgo.getDate() - 4);
 
 export const FormattedValue: Story = {
-  render: () => <TableFormattedValueExample />,
+  render: (args) => <TableFormattedValueExample {...args} />,
   parameters: {
     controls: { disable: true },
-    ...withSource(TableFormattedValueExampleSource, { stripImports: true }),
+    ...withSource(TableFormattedValueExampleSource, {
+      stripImports: true,
+      stripExportFunction: true,
+    }),
   },
 };
