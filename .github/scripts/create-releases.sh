@@ -108,7 +108,7 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     echo "$OUTPUT"
     FAILED+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
     if echo "$OUTPUT" | grep -q "IP allow list"; then
-      echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Set the RELEASE_RUNNER repository variable to an allowed runner, or create the release from an allowed machine (see the job summary)."
+      echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
     else
       echo "::error::Failed to create the release for $TAG_NAME."
     fi
