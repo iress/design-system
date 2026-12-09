@@ -176,6 +176,8 @@ The guidelines freshness check compares the built site and search index with
 
 Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above).
 
+The guidelines site is published to the `gh-pages` branch by the `Deploy Guidelines` job: `main` at the site root, and every other branch at `preview/<branch>/`, with the link commented on the branch's pull request. `.github/workflows/guidelines-preview-cleanup.yml` removes a preview when its branch is deleted or its pull request closes. Jobs that call the GitHub API or push must run on the `iress-actions-runners` runner group, because the organisation's IP allow list blocks standard GitHub-hosted runners.
+
 ## Security
 
 - Never commit secrets or API keys
