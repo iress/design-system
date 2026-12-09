@@ -38,11 +38,11 @@ Utility classes (e.g. `iress-hide--sm`) and internal component tokens (e.g. `--i
 <IressPanel p={{ base: 'sm', xl: 'lg' }} bg="alt" />
 ```
 
-Utility classes for components have been changed to functions:
+Utility classes for components have been changed to functions. Components with several parts, such as `card`, return a class for each part:
 
 ```tsx
 // Apply Panel styling to a native div
-<div className={panel()} />;
+<div className={card().root} />;
 ```
 
 > **Note:** Styling props only accept design token values. For custom values, use standard CSS. Not every internal component token has a matching styling prop — only those needed for rebranding.
