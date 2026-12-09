@@ -35,7 +35,7 @@ Rules:
 - Presentational mocks (no hooks): use `{ stripImports: true, stripExportFunction: true }`
 - Stateful mocks (uses `useState`, `useEffect`, etc.): use `{ stripImports: true }` only — the function wrapper must remain visible
 - All P2 stories MUST have `controls: { disable: true }` on the individual story
-- Function props (`onClick`, `overflowLabel={(count) => …}`) go in a P2 mock, not in `args` — args-generated source shows them as minified `function Mye(){}`
+- Function args and multi-line functions go in a P2 mock — args-generated source shows them as minified `function Mye(){}`
 - All P2 stories MUST pass args: `render: (args) => <Mock {...args} />`, never `(_args) =>`
 - Mock files import from `@/main`, not `@iress-oss/ids-components`
 - Mock files export a named function (no default export, no args parameter)
@@ -49,6 +49,8 @@ export const Download: Story = {
 ```
 
 Use for adding 1–2 extra props/wrappers. Must be ≤10 lines and use ≤3 component types (a Stack with three Buttons is 2 types). Beyond that → use P2.
+
+A one-line inline function prop (e.g. ``overflowLabel={(count) => `+${count} more`}``) needs `...withJsxTransformer({ showFunctions: true })` in the story's `parameters`, or the code panel shows `function Mye(){}` (lint enforces this). The production build renames its parameters (`count` shows as `e`), so keep it to one line; anything longer → P2.
 
 ## Modifiers (apply to any pattern)
 
