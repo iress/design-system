@@ -172,7 +172,8 @@ The guidelines build publishes `/llms.txt`, an index linking to the package `.ai
 GitHub Actions workflow in `.github/workflows/ci-cd.yml`. Runs on all pushes and merge groups. Supports canary releases via workflow_dispatch.
 
 The guidelines freshness check compares the built site and search index with
-`docs/`, excluding Pagefind's platform-specific vendor WASM binaries.
+`docs/`, excluding Pagefind's platform-specific vendor WASM binaries. It only
+runs when `apps/guidelines/` or `docs/` changed compared with `main`.
 
 Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above).
 

@@ -111,6 +111,9 @@ jobs:
           ]
     steps:
       - uses: actions/checkout@v7
+        with:
+          # docs-check compares the branch with main to see whether guidelines files changed.
+          fetch-depth: ${{ matrix.check == 'docs-check' && 0 || 1 }}
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -140,6 +143,8 @@ jobs:
         env:
           PUPPETEER_EXECUTABLE_PATH: '/usr/bin/chromium-browser'
           PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+          EVENT_NAME: ${{ github.event_name }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
         run: |
           if [ "${{ matrix.check }}" = "test:ci" ]; then
             # Tests with retry logic for flaky tests
@@ -165,6 +170,18 @@ jobs:
               fi
             done
           elif [ "${{ matrix.check }}" = "docs-check" ]; then
+            # TODO(#1141): remove this check and docs/ once the deploy-guidelines job is re-enabled.
+            # Only check docs/ when the guidelines app or docs/ changed. Component changes also
+            # change the built site, so docs/ can fall behind until the next guidelines change.
+            if [ "$EVENT_NAME" = "merge_group" ]; then
+              BASE_SHA="$MERGE_GROUP_BASE_SHA"
+            else
+              BASE_SHA="$(git merge-base HEAD origin/main 2>/dev/null || true)"
+            fi
+            if [ -n "$BASE_SHA" ] && [ -z "$(git diff --name-only "$BASE_SHA" HEAD -- apps/guidelines/ docs/)" ]; then
+              echo "⏭️ No changes in apps/guidelines/ or docs/, skipping docs-check."
+              exit 0
+            fi
             # Verify docs/ is up to date with the guidelines build. Rebuild with the
             # branch docs/ was built from, so this checks content, not which branch
             # the links point at (it differs on main and in the merge queue).
