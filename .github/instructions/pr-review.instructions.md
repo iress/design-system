@@ -16,7 +16,7 @@ When reviewing a PR, always verify that AI-facing documentation stays in sync wi
 
 **What to verify:**
 
-- IDS v6 sandbox examples use the current prerelease tag: `@iress-oss/ids-components: 'beta'` and `@iress-oss/ids-tokens: 'beta'` when tokens are installed directly.
+- IDS v6 sandbox examples use the `latest` tag: `@iress-oss/ids-components: 'latest'` and `@iress-oss/ids-tokens: 'latest'` when tokens are installed directly.
 - Review generated sandbox dependencies in Storybook previews, sandbox stories, mock stories, helper utilities, and README/MDX examples — not just the visible docs page.
 - Flag any use of `alpha` for IDS sandbox dependencies unless the PR explicitly documents a temporary rollback and explains why.
 
@@ -81,12 +81,12 @@ When reviewing a PR, always verify that AI-facing documentation stays in sync wi
 
 **Files to review:**
 
-| File | Review when… |
-|---|---|
-| `AGENTS.md` (root) | Setup steps, monorepo structure, cross-package commands, code style, CI/CD, or long-running command list changes |
-| `packages/components/AGENTS.md` | Components package scripts, source layout, build dependencies, or styling approach changes |
-| `packages/tokens/AGENTS.md` | Tokens package scripts, source layout, exports, or build pipeline changes |
-| `packages/theme-preset/AGENTS.md` | Theme preset scripts, exports, or dependency changes |
+| File                              | Review when…                                                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md` (root)                | Setup steps, monorepo structure, cross-package commands, code style, CI/CD, or long-running command list changes |
+| `packages/components/AGENTS.md`   | Components package scripts, source layout, build dependencies, or styling approach changes                       |
+| `packages/tokens/AGENTS.md`       | Tokens package scripts, source layout, exports, or build pipeline changes                                        |
+| `packages/theme-preset/AGENTS.md` | Theme preset scripts, exports, or dependency changes                                                             |
 
 **What to verify:**
 

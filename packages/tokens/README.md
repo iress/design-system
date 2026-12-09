@@ -7,9 +7,9 @@ IDS Tokens are a single source of truth to name and store Iress design decisions
 > **Note:** IDS v6 is currently in beta. Install with the `@beta` tag:
 
 ```bash
-yarn add @iress-oss/ids-tokens@beta
+yarn add @iress-oss/ids-tokens
 # If also using IDS React components:
-yarn add @iress-oss/ids-components@beta
+yarn add @iress-oss/ids-components
 ```
 
 ## Using the design tokens in your application

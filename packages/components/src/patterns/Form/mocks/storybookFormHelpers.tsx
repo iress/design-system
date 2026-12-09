@@ -172,7 +172,7 @@ export const formParameters = {
   ...withRenderSnippet(),
   IDS_Sandbox: {
     dependencies: {
-      '@iress-oss/ids-components': 'beta',
+      '@iress-oss/ids-components': 'latest',
       'react-hook-form': 'latest',
     },
   } as AddonConfig,

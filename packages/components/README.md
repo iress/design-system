@@ -10,7 +10,7 @@ This is the component library for the Iress Design System (IDS). You can use thi
 
 ## Set up the component library
 
-1. Install using: `yarn add @iress-oss/ids-components@beta`
+1. Install using: `yarn add @iress-oss/ids-components`
 2. Import the styles: `import '@iress-oss/ids-components/dist/style.css'`
 3. Import the components: `import { IressButton, IressText } from '@iress-oss/ids-components'`
 4. Use the components: `<IressButton>Click me</IressButton>`
@@ -20,7 +20,7 @@ This is the component library for the Iress Design System (IDS). You can use thi
 > If you need to use design tokens directly in your application code (for custom CSS or inline styles), also install the tokens package:
 >
 > ```bash
-> yarn add @iress-oss/ids-tokens@beta
+> yarn add @iress-oss/ids-tokens
 > ```
 >
 > Then import the CSS variables stylesheet and use `cssVars` in your code:

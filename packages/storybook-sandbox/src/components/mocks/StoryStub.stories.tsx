@@ -31,7 +31,7 @@ export const Library = {
   parameters: {
     IDS_Sandbox: {
       dependencies: {
-        '@iress-oss/ids-components': 'beta',
+        '@iress-oss/ids-components': 'latest',
       },
       html: IDSStubHTML,
       template: IDSStubTemplate,
