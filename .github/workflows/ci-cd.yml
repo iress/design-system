@@ -33,7 +33,7 @@ on:
         type: string
         default: ''
       deploy_guidelines:
-        description: 'Deploy the guidelines site to GitHub Pages'
+        description: 'Deploy the guidelines site (main to the site root, other branches to a preview)'
         required: false
         type: boolean
         default: false
@@ -543,49 +543,99 @@ jobs:
           fi
           echo "✅ Canary release published successfully!"
 
-  # Builds the Pages artifact on a standard runner: the job caches come from x64
-  # runners, and the iress-actions-runners group is ARM.
-  guidelines-artifact:
-    name: Guidelines Artifact
-    if: github.repository_owner == 'iress' && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' && inputs.deploy_guidelines)
+  # Builds the guidelines site on a standard runner, because the job caches
+  # come from x64 runners and the iress-actions-runners group is ARM. main is
+  # served at the site root and every other branch at preview/<branch>/
+  # (see .github/scripts/publish-guidelines.sh).
+  guidelines-site:
+    name: Guidelines Site
+    if: >-
+      github.repository_owner == 'iress' && github.actor != 'dependabot[bot]' &&
+      (github.event_name == 'push' && github.ref != 'refs/heads/5.x' ||
+      github.event_name == 'workflow_dispatch' && inputs.deploy_guidelines)
     runs-on: ubuntu-latest
-    needs: [validated]
-    timeout-minutes: 10
+    needs: setup
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Restore Yarn dependencies
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.INSTALL_CACHE_PATHS }}
+          key: yarn-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
+          fail-on-cache-miss: true
       - name: Restore build outputs
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.BUILD_CACHE_PATHS }}
           key: yarn-${{ runner.os }}-${{ github.run_id }}
           fail-on-cache-miss: true
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Install dependencies if needed
+        run: yarn install --immutable
+      - name: Build site
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          BASE=$(.github/scripts/publish-guidelines.sh base "$BRANCH")
+          echo "Building the guidelines site for $BRANCH at $BASE"
+          yarn workspace @iress/ids-guidelines exec vite build --base "$BASE"
+          yarn workspace @iress/ids-guidelines exec tsx scripts/build-search-index.ts
+      - name: Upload site
+        uses: actions/upload-artifact@v4
         with:
+          name: guidelines-site
           path: apps/guidelines/dist
+          include-hidden-files: true
+          retention-days: 1
 
-  # Deploys from the iress-actions-runners group, which is on the organisation's
-  # IP allow list (standard GitHub-hosted runners get a 403, see #1141). Needs the
-  # repository's Pages source set to "GitHub Actions"; the github-pages environment
-  # limits which branches can deploy.
+  # Publishes the site to the gh-pages branch from the iress-actions-runners
+  # group, which is on the organisation's IP allow list (standard GitHub-hosted
+  # runners get a 403, see #1141). Needs Settings > Pages to serve the gh-pages
+  # branch. guidelines-preview.yml posts links for new pull requests and removes
+  # previews when a branch is deleted or its pull request closes.
   deploy-guidelines:
     name: Deploy Guidelines
-    needs: [guidelines-artifact]
+    needs: guidelines-site
     runs-on:
       group: iress-actions-runners
     timeout-minutes: 15
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pull-requests: write
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v7
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: guidelines-site
+          path: ${{ runner.temp }}/guidelines-site
+      - name: Publish to gh-pages
+        id: publish
+        env:
+          BRANCH: ${{ github.ref_name }}
+          SITE_DIR: ${{ runner.temp }}/guidelines-site
+          # Skips the publish if the branch has moved on or been deleted, so an
+          # older or retired build never overwrites a newer one.
+          SOURCE_SHA: ${{ github.sha }}
+        run: .github/scripts/publish-guidelines.sh publish "$BRANCH" "$SITE_DIR"
+      # Pushes made with GITHUB_TOKEN don't trigger a Pages build.
+      - name: Request a Pages build
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+      - name: Comment the preview link on the pull request
+        if: steps.publish.outputs.changed == 'true' && github.ref_name != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: .github/scripts/publish-guidelines.sh comment "$BRANCH"
