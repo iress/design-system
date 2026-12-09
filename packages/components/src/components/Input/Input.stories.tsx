@@ -14,8 +14,6 @@ import InputTypesSource from './mocks/InputTypes.tsx?raw';
 import { InputModes } from './mocks/InputModes';
 import { InputFileType } from './mocks/InputFileType';
 import InputFileTypeSource from './mocks/InputFileType.tsx?raw';
-import { InputActions } from './mocks/InputActions';
-import InputActionsSource from './mocks/InputActions.tsx?raw';
 import InputModesSource from './mocks/InputModes.tsx?raw';
 import { InputSizing } from './mocks/InputSizing';
 import InputSizingSource from './mocks/InputSizing.tsx?raw';
@@ -119,13 +117,20 @@ export const Slots: Story = {
 };
 
 export const Actions: Story = {
-  render: (args) => <InputActions {...args} />,
+  args: {
+    actions: [
+      {
+        icon: 'content_copy',
+        children: 'Copy to clipboard',
+        onClick: () => {
+          void navigator.clipboard.writeText('Copied text!');
+        },
+      },
+    ],
+    placeholder: 'Input with action button',
+  },
   parameters: {
-    controls: { disable: true },
-    ...withSource(InputActionsSource, {
-      stripImports: true,
-      stripExportFunction: true,
-    }),
+    ...withJsxTransformer({ showFunctions: true }),
   },
 };
 
