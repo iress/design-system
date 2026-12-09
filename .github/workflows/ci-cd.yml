@@ -610,8 +610,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+      # Runs whenever gh-pages has this build, so a re-run or a push that
+      # doesn't change the site still posts the link.
       - name: Comment the preview link on the pull request
-        if: steps.publish.outputs.changed == 'true' && github.ref_name != 'main'
+        if: steps.publish.outputs.current == 'true' && github.ref_name != 'main'
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
