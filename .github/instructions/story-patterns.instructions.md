@@ -48,7 +48,7 @@ export const Download: Story = {
 };
 ```
 
-Use for adding 1–2 extra props/wrappers. Must be ≤10 lines and use ≤3 component types (a Stack with three Buttons is 2 types). Beyond that → use P2.
+Use for plain JSX: no `.map()`, hooks, ternaries, locals or helper calls (see the AI Translate Pipeline rules below). As a guide, keep it to about 20 lines and ≤3 component types (a Stack with three Buttons is 2 types). Beyond that, consider P2 — mocks suit composed examples such as a whole form.
 
 A one-line inline function prop (e.g. ``overflowLabel={(count) => `+${count} more`}``) needs `...withJsxTransformer({ showFunctions: true })` in the story's `parameters`, or the code panel shows `function Mye(){}` (lint enforces this). The production build renames its parameters (`count` shows as `e`), so keep it to one line; anything longer → P2.
 

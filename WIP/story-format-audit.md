@@ -40,6 +40,7 @@ from the fixes listed below.
   whole loop. Both are now explicit JSX. `DynamicBadge` uses a JSDoc
   description and a plain `...withSource`.
 - The P3 limit now reads "≤3 component types".
+- The P3 line and component-type limits are now a guide (about 20 lines), not a rule. Only plain JSX matters, so the "over 10 lines" and "more than 3 component types" findings below no longer need fixing. Col `ResponsiveOffset`, Hide `HiddenOn` and `VisuallyHidden`, and Image `MaxWidth` are back inline.
 
 ## Findings by fix
 
