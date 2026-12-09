@@ -25,6 +25,8 @@ export const input = sva({
       display: 'flex',
       alignItems: 'stretch',
       flexGrow: '1',
+      // Allow the wrapper to shrink below its content's intrinsic width, so inputs fit inside narrow flex parents such as IressCol
+      minWidth: '[0]',
       borderRadius: 'radius.system.form',
       backgroundColor: 'colour.neutral.10',
       minHeight: 'input.innerHeight',
@@ -74,6 +76,8 @@ export const input = sva({
       boxSizing: 'border-box',
       flex: 'auto',
       maxWidth: '12/12',
+      // Native inputs have an intrinsic width (~20 characters) that stops them shrinking inside a flex container
+      minWidth: '[0]',
       minHeight: 'input.innerHeight',
       lineHeight: 1,
       bg: 'transparent',
