@@ -41,7 +41,8 @@ for (const width of VIEWPORT_WIDTHS) {
         const contentRight = colRect.right - parseFloat(style.paddingRight);
 
         return Array.from(col.querySelectorAll('input')).map((input) => {
-          const wrapper = input.parentElement?.parentElement ?? input;
+          // The bordered wrapper is the input's immediate parent.
+          const wrapper = input.parentElement ?? input;
           return {
             placeholder: input.placeholder,
             colRight: contentRight,
