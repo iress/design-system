@@ -195,23 +195,94 @@ flowchart LR
 
 ## CI/CD Pipeline
 
-```mermaid
-flowchart LR
-    Push["Push / Merge Group"] --> Setup["Setup<br/>(Node, Yarn, Cache)"]
-    Setup --> Build["Build<br/>(topological)"]
-    Build --> Matrix["Validation Matrix"]
+`.github/workflows/ci-cd.yml` runs on every push, every merge group and manual runs (`workflow_dispatch`).
 
-    subgraph Matrix
+```mermaid
+flowchart TD
+    Push["Push / merge group / manual run"] --> Setup["Setup<br/>(install, build, cache)"]
+
+    Setup --> Validate
+    Setup --> Build["Build"]
+    Setup --> Chromatic["Chromatic<br/>(Storybook publish, UI tests)"]
+    Setup --> Site["Guidelines Site<br/>(build for this branch)"]
+
+    subgraph Validate["Validate (matrix)"]
         Lint["lint"]
         TypeCheck["typecheck"]
         Test["test:ci"]
+        Mermaid["lint:mermaid"]
         Size["size"]
+        AiDocs["ai-docs-check"]
     end
 
-    Matrix --> Publish["Publish<br/>(on main only)"]
+    Validate --> Validated["Validated<br/>(required check)"]
+    Chromatic --> Validated
+
+    Validated --> Stable["Stable Release<br/>(npm, main and 5.x)"]
+    Build --> Stable
+    Stable --> Releases["GitHub Releases<br/>(tags and release notes)"]
+
+    Validated --> Canary["Canary Release<br/>(npm, opt-in)"]
+    Build --> Canary
+
+    Site --> Deploy["Deploy Guidelines"]
+    Deploy --> Pages[("gh-pages branch")]
+
+    classDef allowList stroke-dasharray: 5 5
+    class Releases,Deploy allowList
 ```
 
-The guidelines site isn't committed. The `Deploy Guidelines` job publishes it to the `gh-pages` branch: `main` at the site root, and every other branch at `preview/<branch>/`.
+Dashed jobs run on the `iress-actions-runners` runner group (see [Runner group](#runner-group)).
+
+| Job               | When it runs                                                                     | What it does                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Setup             | Every run                                                                        | Installs dependencies, builds every package, and caches both for the other jobs                   |
+| Validate          | Every run                                                                        | `lint`, `typecheck`, `test:ci`, `lint:mermaid`, `size` and `ai-docs-check`                        |
+| Chromatic         | Every run except Dependabot                                                      | Publishes Storybook and runs the UI tests                                                         |
+| Validated         | After Validate and Chromatic                                                     | The required status check for merging                                                             |
+| Stable Release    | Pushes to `main` and `5.x`                                                       | Publishes each package whose version changed to npm                                               |
+| GitHub Releases   | After Stable Release, or a manual run with `release_info`                        | Creates a tag and release for each published version. Skips releases that already exist           |
+| Canary Release    | Other branches, with `[canary]` or `[canary:<package>]` in the commit message    | Publishes `<version>-canary-<timestamp>-<sha>` to the `canary` npm tag. Also a manual run option  |
+| Guidelines Site   | Every push except `5.x` and Dependabot, or a manual run with `deploy_guidelines` | Builds the guidelines site with the branch's base path                                            |
+| Deploy Guidelines | After Guidelines Site                                                            | Publishes the site to `gh-pages`, requests a Pages build, and comments the preview link on the PR |
+
+Merging needs the `Validated` and GitGuardian checks and one approval from someone other than the last pusher. Pull requests merge through the merge queue (squash only), which runs CI again first.
+
+### Guidelines site and branch previews
+
+The guidelines site isn't committed. `.github/scripts/publish-guidelines.sh` keeps it on the `gh-pages` branch, which GitHub Pages serves: `main` at the site root, and every other branch at `preview/<branch>/`.
+
+```mermaid
+flowchart LR
+    BranchPush["Push to a branch"] --> Deploy["Deploy Guidelines"]
+    Deploy --> Preview[("preview/&lt;branch&gt;/<br/>on gh-pages")]
+    Deploy --> Comment["Preview link<br/>on the PR"]
+
+    Opened["PR opened"] --> Link["guidelines-preview.yml"]
+    Reopened["PR reopened"] --> Link
+    Link -->|preview already published| Comment
+    Link -->|reopened: runs ci-cd.yml| Deploy
+
+    Closed["PR closed or branch deleted"] --> Cleanup["guidelines-preview.yml"]
+    Cleanup -->|removes| Preview
+```
+
+- `gh-pages` is kept to one commit, so old builds don't pile up in the repository. Each update uses `--force-with-lease` and retries if another job updated it first.
+- A deploy skips publishing if its branch has moved on or been deleted, so an older build never overwrites a newer one and a deleted branch's preview doesn't come back.
+- Pushes made with `GITHUB_TOKEN` don't trigger a Pages build, so the deploy and clean-up jobs request one when `gh-pages` changes.
+
+### Runner group
+
+The `iress` organisation's IP allow list blocks GitHub API calls and git pushes from standard GitHub-hosted runners. Jobs that do either run on the `iress-actions-runners` group: GitHub Releases, Deploy Guidelines and both `guidelines-preview.yml` jobs. Its runners are ARM, while the job caches come from x64 runners, so builds stay on `ubuntu-latest` and pass their output to the runner-group job as an artifact.
+
+### Other workflows
+
+| Workflow                  | When it runs                                                                                                              | What it does                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `guidelines-preview.yml`  | Pull requests opened, reopened or closed, and branch deletion                                                             | Comments, republishes or removes branch previews (see above)                                  |
+| `cross-browser.yml`       | Pull requests that change component, theme or token source, `e2e/cross-browser` or the workflow, nightly, and manual runs | Playwright checks in Chromium, Firefox and WebKit on Windows, macOS and Ubuntu. Informational |
+| `assign-copilot.yml`      | Issues labelled `copilot-fix`                                                                                             | Assigns the issue to Copilot                                                                  |
+| `copilot-setup-steps.yml` | Copilot coding agent sessions, manual runs, and pushes that change the workflow                                           | Prepares the environment for the Copilot coding agent                                         |
 
 ## Story Patterns (P1/P2/P3)
 
@@ -247,3 +318,5 @@ Stories follow three strict patterns to ensure the translate pipeline can extrac
 | Component prefix (`Iress*`)       | Avoids collisions with HTML elements and third-party libraries                     |
 | Committed `.ai/` folder           | Ships in npm package; AI tools can read docs without build step                    |
 | `llms.txt` in package root        | Standard discovery mechanism for AI agents to find component docs                  |
+| Guidelines site on `gh-pages`     | One Pages site per repo; branch previews need every build side by side             |
+| `iress-actions-runners` group     | The org IP allow list blocks API calls and pushes from standard runners            |
