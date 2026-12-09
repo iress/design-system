@@ -1,3 +1,4 @@
+import type { ConfigEnv, UserConfig } from 'vite';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('node:child_process', async (importOriginal) => {
@@ -12,22 +13,36 @@ vi.mock('node:child_process', async (importOriginal) => {
   };
 });
 
+// Loads the config for a vite command, with VITE_STORYBOOK_BRANCH set to
+// `branch` (undefined clears it, as CI sets it).
+const loadConfig = async (
+  command: ConfigEnv['command'],
+  branch?: string,
+): Promise<UserConfig> => {
+  vi.resetModules();
+  vi.stubEnv('VITE_STORYBOOK_BRANCH', branch);
+  try {
+    const { default: config } = await import('../vite.config');
+    return config({ command, mode: 'test' });
+  } finally {
+    vi.unstubAllEnvs();
+  }
+};
+
 describe('Storybook build branch', () => {
-  it.each([undefined, 'feat/guidelines'])(
-    'uses the same branch slug with VITE_STORYBOOK_BRANCH=%s',
-    async (branch) => {
-      vi.resetModules();
-      vi.stubEnv('VITE_STORYBOOK_BRANCH', branch);
+  it.each([
+    ['build', undefined, 'main'],
+    ['serve', undefined, 'feat-guidelines'],
+    ['build', 'feat/guidelines', 'feat-guidelines'],
+    ['serve', 'main', 'main'],
+  ] as const)(
+    'vite %s with VITE_STORYBOOK_BRANCH=%s uses %s',
+    async (command, branch, expected) => {
+      const config = await loadConfig(command, branch);
 
-      try {
-        const { default: config } = await import('../vite.config');
-
-        expect(config.define?.__STORYBOOK_BRANCH__).toBe(
-          JSON.stringify('feat-guidelines'),
-        );
-      } finally {
-        vi.unstubAllEnvs();
-      }
+      expect(config.define?.__STORYBOOK_BRANCH__).toBe(
+        JSON.stringify(expected),
+      );
     },
   );
 });
@@ -45,12 +60,11 @@ describe('toStorybookBranch', () => {
 });
 
 describe('build-branch.txt', () => {
-  it('records the branch the site was built from', async () => {
-    vi.resetModules();
-    // CI sets VITE_STORYBOOK_BRANCH, so clear it to read the mocked git branch.
-    vi.stubEnv('VITE_STORYBOOK_BRANCH', undefined);
-    const { default: config } = await import('../vite.config');
-    vi.unstubAllEnvs();
+  it.each([
+    [undefined, 'main\n'],
+    ['feat/guidelines', 'feat/guidelines\n'],
+  ])('with VITE_STORYBOOK_BRANCH=%s records %j', async (branch, source) => {
+    const config = await loadConfig('build', branch);
     const plugin = config.plugins
       ?.flat()
       .find(
@@ -67,7 +81,7 @@ describe('build-branch.txt', () => {
     expect(emitFile).toHaveBeenCalledWith({
       type: 'asset',
       fileName: 'build-branch.txt',
-      source: 'feat/guidelines\n',
+      source,
     });
   });
 });

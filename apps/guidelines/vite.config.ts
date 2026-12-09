@@ -36,12 +36,19 @@ export function toStorybookBranch(branch: string) {
   );
 }
 
-// Story embeds, Storybook links and raw GitHub links point at the branch the
-// site is built from, so a PR's docs/ shows that PR's stories. The branch is
-// written to `build-branch.txt` so the docs-check CI job can rebuild with the
-// same branch and compare content only.
-const buildBranch = process.env.VITE_STORYBOOK_BRANCH || getCurrentBranch();
-const storybookBranch = toStorybookBranch(buildBranch);
+/**
+ * The branch that story embeds, Storybook links and raw GitHub links point at.
+ * Builds default to main: the build is committed to docs/ and served from main,
+ * so links to a PR branch would break once that branch is deleted. The dev
+ * server uses the current branch, so you see your branch's stories while you
+ * work. VITE_STORYBOOK_BRANCH overrides both.
+ */
+export function getBuildBranch(command: 'build' | 'serve') {
+  return (
+    process.env.VITE_STORYBOOK_BRANCH ||
+    (command === 'serve' ? getCurrentBranch() : 'main')
+  );
+}
 
 const idsVersion: string = JSON.parse(
   readFileSync(
@@ -50,52 +57,59 @@ const idsVersion: string = JSON.parse(
   ),
 ).version;
 
-export default defineConfig({
-  plugins: [
-    tanstackRouter(),
-    mdx({
-      remarkPlugins: [remarkGfm],
-      rehypePlugins: [
-        rehypeSlug,
-        rehypeTabSections,
-        rehypePageHeading,
-        [rehypePrism, { ignoreMissing: true }],
-        [rehypeStorybookBranch, { branch: storybookBranch }],
-      ],
-      providerImportSource: '@mdx-js/react',
-    }),
-    react(),
-    {
-      name: 'build-branch',
-      generateBundle() {
-        this.emitFile({
-          type: 'asset',
-          fileName: 'build-branch.txt',
-          source: `${toGitBranch(buildBranch)}\n`,
-        });
+export default defineConfig(({ command }) => {
+  // The branch is written to `build-branch.txt` so the docs-check CI job can
+  // rebuild with the same branch and compare content only.
+  const buildBranch = getBuildBranch(command);
+  const storybookBranch = toStorybookBranch(buildBranch);
+
+  return {
+    plugins: [
+      tanstackRouter(),
+      mdx({
+        remarkPlugins: [remarkGfm],
+        rehypePlugins: [
+          rehypeSlug,
+          rehypeTabSections,
+          rehypePageHeading,
+          [rehypePrism, { ignoreMissing: true }],
+          [rehypeStorybookBranch, { branch: storybookBranch }],
+        ],
+        providerImportSource: '@mdx-js/react',
+      }),
+      react(),
+      {
+        name: 'build-branch',
+        generateBundle() {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'build-branch.txt',
+            source: `${toGitBranch(buildBranch)}\n`,
+          });
+        },
+      },
+      aiFilesPlugin({
+        repoRoot: resolve(__dirname, '../..'),
+        branch: toGitBranch(buildBranch),
+      }),
+    ],
+    base: '/design-system/',
+    define: {
+      __STORYBOOK_BRANCH__: JSON.stringify(storybookBranch),
+      __IDS_VERSION__: JSON.stringify(idsVersion),
+    },
+    resolve: {
+      alias: {
+        '@': resolve(__dirname, 'src'),
+        '@ai-docs': resolve(__dirname, '../../packages/components/.ai'),
       },
     },
-    aiFilesPlugin({
-      repoRoot: resolve(__dirname, '../..'),
-      branch: toGitBranch(buildBranch),
-    }),
-  ],
-  base: '/design-system/',
-  define: {
-    __STORYBOOK_BRANCH__: JSON.stringify(storybookBranch),
-    __IDS_VERSION__: JSON.stringify(idsVersion),
-  },
-  resolve: {
-    alias: {
-      '@': resolve(__dirname, 'src'),
-      '@ai-docs': resolve(__dirname, '../../packages/components/.ai'),
+    build: {
+      outDir: 'dist',
     },
-  },
-  build: {
-    outDir: 'dist',
-  },
-  server: {
-    port: 5555,
-    strictPort: true,
-  },
+    server: {
+      port: 5555,
+      strictPort: true,
+    },
+  };
 });
