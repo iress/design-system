@@ -140,6 +140,29 @@ yarn workspace @iress-oss/ids-components run test:coverage Button.test.tsx
 - PR titles: concise, under 70 characters
 - Follow [Conventional Commits](https://www.conventionalcommits.org/) where possible
 
+## CI and Releases
+
+Every push runs `.github/workflows/ci-cd.yml`. See
+[ARCHITECTURE.md](ARCHITECTURE.md#cicd-pipeline) for the full job graph.
+
+- Your pull request gets lint, typecheck, tests, bundle size, the `.ai/` docs
+  check and Chromatic. Changes to component, theme or token source also run the
+  cross-browser checks.
+- Every branch gets a guidelines site preview, linked in a comment on its pull
+  request.
+- To merge, you need the `Validated` and GitGuardian checks and an approval
+  from someone other than the last pusher. Pull requests merge through the
+  merge queue.
+- To release a package, bump its version with
+  `yarn workspace <package-name> version patch` (or `minor`, `major`). Merging
+  to `main` publishes it to npm and creates its GitHub release.
+- To publish a canary build from a branch, put `[canary]` or
+  `[canary:<package-name>]` in the commit message, or run the CI/CD workflow
+  with `publish_canary`.
+- Jobs that call the GitHub API or push to the repository must run on the
+  `iress-actions-runners` runner group, because the organisation's IP allow
+  list blocks standard GitHub-hosted runners.
+
 ## AI Artifacts and Skills
 
 ### .ai/ Folders
@@ -189,3 +212,4 @@ Each package `.ai/` folder has an `index.json` manifest:
 | `.agents/skills/`        | AI agent skills (figma-to-ids, ui-translation, ui-doctor, etc.) |
 | `scripts/translate.ts`   | Documentation generation pipeline                               |
 | `scripts/dev-watcher.ts` | Auto-regenerates .ai/ on content/story changes                  |
+| `.github/workflows/`     | CI/CD, guidelines previews and cross-browser checks             |
