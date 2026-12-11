@@ -60,6 +60,37 @@ export const Heading: Story = {
   },
 };
 
+export const LongHeading: Story = {
+  name: 'QA: Long heading wraps (#1162)',
+  tags: ['!autodocs'],
+  args: {
+    status: 'danger',
+    heading: 'Unable to load your verification method',
+    children: 'Please try again. If the problem persists, contact support.',
+    actions: [{ children: 'Try again' }],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: `
+[#1162](https://github.com/iress/design-system/issues/1162) — hidden QA story for manual verification.
+
+**Expected behaviour:** A long heading wraps onto multiple lines and stays inside the alert, and the content below it stays aligned.
+
+**How to test:**
+1. Resize the preview (or use a mobile viewport) so the alert is about 300px wide.
+2. Check the heading wraps and nothing is clipped at the right edge of the alert.
+        `,
+      },
+    },
+  },
+  render: (args) => (
+    <div style={{ maxWidth: '300px' }}>
+      <IressAlert {...args} />
+    </div>
+  ),
+};
+
 export const Actions: Story = {
   render: (args) => <AlertFooter {...args} />,
   parameters: {
