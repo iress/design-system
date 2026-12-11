@@ -7,7 +7,7 @@ The IressText component allows you to set typographic styles either on one eleme
 
 <Metadata meta={textMeta} />
 
-<StoryEmbed id="components-text--element"/>
+<StoryEmbed id="components-text--element" />
 
 ## Design
 
@@ -26,12 +26,12 @@ The IressText component allows you to set typographic styles either on one eleme
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `element` to set the correct semantic element | Rely solely on `textStyle` for document structure |
+| ✅ Do                                                             | ❌ Don't                                                                                                        |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Use `element` to set the correct semantic element                 | Rely solely on `textStyle` for document structure                                                               |
 | Only add `textStyle` when overriding the default visual treatment | Add redundant `textStyle` matching the element's default (e.g. `element="h1" textStyle="typography.heading.1"`) |
-| Use `color` for semantic text colouring | Use inline styles for text colour |
-| Maintain heading hierarchy in the document | Skip heading levels for visual reasons without using `textStyle` |
+| Use `color` for semantic text colouring                           | Use inline styles for text colour                                                                               |
+| Maintain heading hierarchy in the document                        | Skip heading levels for visual reasons without using `textStyle`                                                |
 
 ### Content guidelines
 
@@ -52,10 +52,15 @@ The IressText component allows you to set typographic styles either on one eleme
 ```tsx
 import { IressText } from '@iress-oss/ids-components';
 
-<IressText element="h1">Page Title</IressText>
+<IressText element="h1">Page Title</IressText>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-text--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-text--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### The `element` prop
 
@@ -63,7 +68,7 @@ With the `element` prop you can select which HTML element you would like the tex
 
 It renders as a `div` by default, but can also be set to any standard typography element.
 
-<StoryEmbed id="components-text--element"/>
+<StoryEmbed id="components-text--element" />
 
 ### The `textStyle` prop
 
@@ -73,25 +78,25 @@ For example, in order to maintain the semantic structure of headings, you may ne
 
 > ⚠️ **Do not add `textStyle` when the `element` already provides the correct styling.** For example, `element="h1"` already renders with `typography.heading.1` styling — adding `textStyle="typography.heading.1"` is redundant. Only use `textStyle` to intentionally override the default visual treatment (e.g. `element="h2" textStyle="typography.heading.4"` to make an h2 visually smaller), or when a designer has specified a different visual hierarchy in a Figma file.
 
-<StoryEmbed id="components-text--variant"/>
+<StoryEmbed id="components-text--variant" />
 
 ### The `color` prop
 
 The `color` prop (previously `mode`) can be used to set the colour of the text to these predefined mode colours: Body, Muted, Primary, Info, Success, Warning, Danger, Positive and Negative.
 
-<StoryEmbed id="components-text--mode"/>
+<StoryEmbed id="components-text--mode" />
 
 ### The `textAlign` prop
 
 The `textAlign` prop (previously `align`) can be used to set the text's alignment.
 
-<StoryEmbed id="components-text--align"/>
+<StoryEmbed id="components-text--align" />
 
 ### Block of typographic content
 
 If you just need to style a block of typography content, you can just wrap the entire block of HTML with the text component.
 
-<StoryEmbed id="components-text--typographic-block"/>
+<StoryEmbed id="components-text--typographic-block" />
 
 ### Testing
 
@@ -108,18 +113,23 @@ const paragraph = screen.getByText('Some content');
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-text--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-text--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as `<div>` with inherited typography styles |
-| With `element` | Renders as the specified semantic HTML element |
-| With `textStyle` | Overrides the element's default visual styling |
-| With `color` | Applies the specified semantic colour token |
+| State            | Behaviour                                           |
+| ---------------- | --------------------------------------------------- |
+| Default          | Renders as `<div>` with inherited typography styles |
+| With `element`   | Renders as the specified semantic HTML element      |
+| With `textStyle` | Overrides the element's default visual styling      |
+| With `color`     | Applies the specified semantic colour token         |
 
 ### Accessibility
 
@@ -139,4 +149,9 @@ Text is not interactive. When content within text is interactive, those elements
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-text--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-text--docs"
+>
+  View in Storybook
+</IressButton>

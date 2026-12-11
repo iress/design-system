@@ -82,21 +82,21 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Field (IressField)
 
-| v5 prop         | v6 prop             | Notes                                  |
-| --------------- | ------------------- | -------------------------------------- |
-| `label`         | `label`             | Unchanged                              |
-| `hiddenLabel`   | `hiddenLabel`       | Unchanged                              |
-| `hint`          | `hint`              | Unchanged                              |
-| `error`         | `error`             | Unchanged                              |
-| `errorMessages` | `errorMessages`     | Unchanged                              |
-| `optional`      | removed             | Use `required={false}` instead         |
-| `required`      | `required`          | Unchanged                              |
+| v5 prop         | v6 prop             | Notes                                                                                            |
+| --------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `label`         | `label`             | Unchanged                                                                                        |
+| `hiddenLabel`   | `hiddenLabel`       | Unchanged                                                                                        |
+| `hint`          | `hint`              | Unchanged                                                                                        |
+| `error`         | `error`             | Unchanged                                                                                        |
+| `errorMessages` | `errorMessages`     | Unchanged                                                                                        |
+| `optional`      | removed             | Use `required={false}` instead                                                                   |
+| `required`      | `required`          | Unchanged                                                                                        |
 | `readOnly`      | `readOnly`          | Now accepts `boolean \| 'locked'`. Use `'locked'` when the field is read-only due to permissions |
-| `htmlFor`       | `htmlFor`           | Unchanged                              |
-| —               | `horizontal`        | New: inline label/input layout         |
-| —               | `labelWidth`        | New: label width in horizontal mode    |
-| —               | `removeErrorMargin` | New: removes reserved error space      |
-| —               | `supplementary`     | New: content below field when no error |
+| `htmlFor`       | `htmlFor`           | Unchanged                                                                                        |
+| —               | `horizontal`        | New: inline label/input layout                                                                   |
+| —               | `labelWidth`        | New: label width in horizontal mode                                                              |
+| —               | `removeErrorMargin` | New: removes reserved error space                                                                |
+| —               | `supplementary`     | New: content below field when no error                                                           |
 
 ### Modal
 
@@ -123,15 +123,15 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Select (was RichSelect)
 
-| v5 prop       | v6 prop            | Notes                                                                                  |
-| ------------- | ------------------ | -------------------------------------------------------------------------------------- |
-| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                             |
-| `options`     | `options`          | Unchanged                                                                              |
-| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option)    |
-| `multiSelect` | `multiSelect`      | Unchanged                                                                              |
-| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection                |
-| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)         |
-| —             | `native`           | New: renders native `<select>` element                                                 |
+| v5 prop       | v6 prop            | Notes                                                                               |
+| ------------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                          |
+| `options`     | `options`          | Unchanged                                                                           |
+| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option) |
+| `multiSelect` | `multiSelect`      | Unchanged                                                                           |
+| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection             |
+| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)      |
+| —             | `native`           | New: renders native `<select>` element                                              |
 
 ### Filter → DropdownMenu
 
@@ -145,17 +145,17 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Popover
 
-| v5 prop        | v6 prop        | Notes                                                                                                |
-| -------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| `contentStyle` | `contentStyle` | Unchanged                                                                                            |
+| v5 prop        | v6 prop        | Notes                                                                                                                                                                       |
+| -------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contentStyle` | `contentStyle` | Unchanged                                                                                                                                                                   |
 | —              | —              | ⚠️ **Breaking:** Popover content now has default `padding: spacing.4`. Override with `contentStyle={{ padding: 'spacing.0' }}` if you were providing your own inner padding |
 
 ### Readonly
 
-| v5 prop | v6 prop   | Notes                                                                                                |
-| ------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)            |
-| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions      |
+| v5 prop | v6 prop   | Notes                                                                                                                                                                                     |
+| ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)                                                                                                 |
+| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions                                                                                           |
 | —       | —         | ⚠️ **Breaking:** DOM structure changed — inner content is now wrapped in an additional `wrapper` div inside `root`. CSS selectors targeting direct children of the root may need updating |
 
 ## Styling Changes

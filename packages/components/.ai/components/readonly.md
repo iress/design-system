@@ -64,11 +64,11 @@ Readonly displays a value that cannot be edited by the user. It renders a hidden
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `variant="locked"` for permission-restricted values | Use readonly for fields the user will later edit |
+| ✅ Do                                                      | ❌ Don't                                                  |
+| ---------------------------------------------------------- | --------------------------------------------------------- |
+| Use `variant="locked"` for permission-restricted values    | Use readonly for fields the user will later edit          |
 | Provide `actions` for copy-to-clipboard or related actions | Add edit actions that navigate away from the current view |
-| Use `children` for rich content that represents the value | Put interactive form controls inside a readonly field |
+| Use `children` for rich content that represents the value  | Put interactive form controls inside a readonly field     |
 
 ### Content guidelines
 
@@ -216,13 +216,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Displays the `value` as plain text with a hidden `<input>` for form submission |
-| Rich content | Displays `children` visually while submitting the `value` via hidden input |
-| Inline | Prepend/append elements are positioned closer to the content |
-| Locked | Greyed out styling with `not-allowed` cursor; not focusable |
-| With actions | Displays action buttons adjacent to the readonly value |
+| State        | Behaviour                                                                      |
+| ------------ | ------------------------------------------------------------------------------ |
+| Default      | Displays the `value` as plain text with a hidden `<input>` for form submission |
+| Rich content | Displays `children` visually while submitting the `value` via hidden input     |
+| Inline       | Prepend/append elements are positioned closer to the content                   |
+| Locked       | Greyed out styling with `not-allowed` cursor; not focusable                    |
+| With actions | Displays action buttons adjacent to the readonly value                         |
 
 ### Accessibility
 
@@ -233,8 +233,8 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                                                      |
+| ----- | --------------------------------------------------------------------------- |
 | `Tab` | Moves focus to action buttons (if present); skips the readonly value itself |
 
 ### Edge cases

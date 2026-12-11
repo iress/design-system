@@ -10,7 +10,7 @@ license: Apache-2.0
 compatibility: React 18+, TypeScript, @iress-oss/ids-components
 metadata:
   author: iress
-  version: "1.0"
+  version: '1.0'
 ---
 
 # Skill: UI Translation
@@ -259,9 +259,7 @@ function Dashboard() {
   const [navOpen, setNavOpen] = useState(false);
 
   const nav = (
-    <IressCard heading={<h3>Navigation</h3>}>
-      Menu items here
-    </IressCard>
+    <IressCard heading={<h3>Navigation</h3>}>Menu items here</IressCard>
   );
 
   return isMobile ? (
@@ -345,10 +343,12 @@ The most common mistake is wrapping children in `IressInline` or `IressStack` wh
 ```
 
 **When to use layout wrappers:**
+
 - `IressStack` — when you have 2+ block-level siblings that need vertical spacing between them
 - `IressInline` — when you have 2+ elements that need to sit side-by-side (e.g. buttons in a card `footer`, action bars)
 
 **When NOT to use them:**
+
 - The parent component already handles layout (modal `actions` prop, button group)
 - There's only one child — a wrapper around a single child adds nothing
 - You're nesting `IressInline` inside `IressInline` or `IressStack` inside `IressStack` without changing gap/alignment — flatten instead

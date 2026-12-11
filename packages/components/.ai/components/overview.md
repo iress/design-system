@@ -75,25 +75,25 @@ so product teams can focus on business logic rather than UI plumbing.
 
 Every component page in this documentation follows the same format:
 
-| Section | What it covers |
-|---------|---------------|
-| **Design** | When to use, when not to use, do's and don'ts, content guidelines, and related patterns. |
-| **Develop** | Quick start code, prop highlights, usage examples with live Storybook embeds, and testing guidance. |
-| **Specifications** | Behaviour states, WCAG compliance, keyboard interaction, and edge cases. |
+| Section            | What it covers                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| **Design**         | When to use, when not to use, do's and don'ts, content guidelines, and related patterns.            |
+| **Develop**        | Quick start code, prop highlights, usage examples with live Storybook embeds, and testing guidance. |
+| **Specifications** | Behaviour states, WCAG compliance, keyboard interaction, and edge cases.                            |
 
 ## Component categories
 
-| Category | Components | Purpose |
-|----------|-----------|---------|
-| **Layout** | Container, Row, Col, Stack, Inline, Hide | Structure and position content on the page. |
-| **Typography** | Text, Label | Render text with correct tokens and semantic elements. |
-| **Forms** | Input, InputCurrency, Select, Checkbox, Radio, Toggle, Slider, TagInput, Field, FieldGroup, ValidationMessage | Collect and validate user input. |
-| **Actions** | Button, ButtonGroup, Link | Trigger actions or navigate. |
-| **Feedback** | Alert, Toaster, Spinner, Progress, Skeleton, Placeholder | Communicate status, loading, and errors. |
-| **Overlays** | Modal, Slideout, Popover, Tooltip | Surface content above the page. |
-| **Navigation** | Menu, TabSet, SkipLink | Move between views or sections. |
-| **Data display** | Table, Tag, Pill, Readonly, Icon, Image, Divider | Present and organise information. |
-| **Utilities** | Provider, Styled, Panel, Expander | App-level setup, style escape hatches, and content grouping. |
+| Category         | Components                                                                                                    | Purpose                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Layout**       | Container, Row, Col, Stack, Inline, Hide                                                                      | Structure and position content on the page.                  |
+| **Typography**   | Text, Label                                                                                                   | Render text with correct tokens and semantic elements.       |
+| **Forms**        | Input, InputCurrency, Select, Checkbox, Radio, Toggle, Slider, TagInput, Field, FieldGroup, ValidationMessage | Collect and validate user input.                             |
+| **Actions**      | Button, ButtonGroup, Link                                                                                     | Trigger actions or navigate.                                 |
+| **Feedback**     | Alert, Toaster, Spinner, Progress, Skeleton, Placeholder                                                      | Communicate status, loading, and errors.                     |
+| **Overlays**     | Modal, Slideout, Popover, Tooltip                                                                             | Surface content above the page.                              |
+| **Navigation**   | Menu, TabSet, SkipLink                                                                                        | Move between views or sections.                              |
+| **Data display** | Table, Tag, Pill, Readonly, Icon, Image, Divider                                                              | Present and organise information.                            |
+| **Utilities**    | Provider, Styled, Panel, Expander                                                                             | App-level setup, style escape hatches, and content grouping. |
 
 ## Choosing a component
 

@@ -70,12 +70,12 @@ Inputs allow a user to input and interact with data. This component should be us
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use appropriate `type` for the data (email, tel, url) | Default everything to `type="text"` |
-| Set `inputmode` for mobile keyboard hints | Rely on `type="number"` for all numeric input |
-| Use `sizing` to hint at expected input length | Make all inputs the same width regardless of content |
-| Wrap in `IressFormField` for label and validation | Use a standalone input without an accessible label |
+| ✅ Do                                                 | ❌ Don't                                             |
+| ----------------------------------------------------- | ---------------------------------------------------- |
+| Use appropriate `type` for the data (email, tel, url) | Default everything to `type="text"`                  |
+| Set `inputmode` for mobile keyboard hints             | Rely on `type="number"` for all numeric input        |
+| Use `sizing` to hint at expected input length         | Make all inputs the same width regardless of content |
+| Wrap in `IressFormField` for label and validation     | Use a standalone input without an accessible label   |
 
 ### Content guidelines
 
@@ -424,14 +424,14 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Input accepts text entry and fires `onChange`/`onInput` events |
-| Focused with formatter | Shows raw value; type reverts to original |
-| Blurred with formatter | Shows formatted value; type becomes `text` |
-| Read only | Renders as plain text with hidden input for form value |
-| Clearable | Clear button appears when input has a value |
-| Auto-grow textarea | Height expands as user types more lines |
+| State                  | Behaviour                                                      |
+| ---------------------- | -------------------------------------------------------------- |
+| Default                | Input accepts text entry and fires `onChange`/`onInput` events |
+| Focused with formatter | Shows raw value; type reverts to original                      |
+| Blurred with formatter | Shows formatted value; type becomes `text`                     |
+| Read only              | Renders as plain text with hidden input for form value         |
+| Clearable              | Clear button appears when input has a value                    |
+| Auto-grow textarea     | Height expands as user types more lines                        |
 
 ### Accessibility
 
@@ -443,11 +443,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus in/out of the input |
-| `Escape` | Clears input when `clearable` is set (after clear button focus) |
-| Standard text keys | Input characters as expected |
+| Key                | Action                                                          |
+| ------------------ | --------------------------------------------------------------- |
+| `Tab`              | Moves focus in/out of the input                                 |
+| `Escape`           | Clears input when `clearable` is set (after clear button focus) |
+| Standard text keys | Input characters as expected                                    |
 
 ### Edge cases
 

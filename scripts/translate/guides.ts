@@ -3,7 +3,13 @@
  * stripping MDX syntax to produce clean markdown.
  */
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import {
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+} from 'fs';
 import { join, relative } from 'path';
 import { stripMdx } from './helpers/strip-mdx';
 import { resolveStoryEmbeds } from './helpers/resolve-stories';
@@ -20,7 +26,10 @@ const GUIDE_DIRS: Record<string, string> = {
   'styling-props': 'styling-props',
 };
 
-async function copyGuideDir(sourceDir: string, outputSubdir: string): Promise<number> {
+async function copyGuideDir(
+  sourceDir: string,
+  outputSubdir: string,
+): Promise<number> {
   const srcPath = join(GUIDELINES_DIR, sourceDir);
   const outPath = join(OUTPUT_DIR, outputSubdir);
 

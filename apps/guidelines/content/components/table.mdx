@@ -7,7 +7,7 @@ Data driven component for displaying tabular data.
 
 <Metadata meta={tableMeta} />
 
-<StoryEmbed id="components-table--automatic-columns"/>
+<StoryEmbed id="components-table--automatic-columns" />
 
 ## Design
 
@@ -26,11 +26,11 @@ Data driven component for displaying tabular data.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide a `caption` for accessibility | Omit captions — screen readers need them |
-| Use appropriate column formats (currency, date, etc.) | Display raw unformatted data |
-| Enable sorting on columns where comparison matters | Enable sorting on every column by default |
+| ✅ Do                                                  | ❌ Don't                                        |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| Always provide a `caption` for accessibility           | Omit captions — screen readers need them        |
+| Use appropriate column formats (currency, date, etc.)  | Display raw unformatted data                    |
+| Enable sorting on columns where comparison matters     | Enable sorting on every column by default       |
 | Use virtualisation for large datasets (hundreds+ rows) | Render thousands of rows without virtualisation |
 
 ### Content guidelines
@@ -52,10 +52,15 @@ Data driven component for displaying tabular data.
 ```tsx
 import { IressTable } from '@iress-oss/ids-components';
 
-<IressTable caption="Data table" rows={[{ name: 'Alice', age: 30 }]} />
+<IressTable caption="Data table" rows={[{ name: 'Alice', age: 30 }]} />;
 ```
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs#api-props" mode="secondary">View all props</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs#api-props"
+  mode="secondary"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -63,121 +68,121 @@ import { IressTable } from '@iress-oss/ids-components';
 
 Only `caption` and `rows` are required. Columns are derived from the keys of the first row object.
 
-<StoryEmbed id="components-table--automatic-columns"/>
+<StoryEmbed id="components-table--automatic-columns" />
 
 #### Custom columns
 
 Use the `columns` prop for full control over which columns display and how.
 
-<StoryEmbed id="components-table--custom-columns"/>
+<StoryEmbed id="components-table--custom-columns" />
 
 #### Formats
 
 Built-in formatters: `date`, `currency`, `percent`, `number`, `shortDate`, `isoDateTime`, `relativeTime`. Or pass a custom function returning a ReactNode.
 
-<StoryEmbed id="components-table--formats"/>
+<StoryEmbed id="components-table--formats" />
 
 #### Sorting
 
 Enable with `sort: true` on a column. Set to `asc` or `desc` for initial sort direction.
 
-<StoryEmbed id="components-table--sorting"/>
+<StoryEmbed id="components-table--sorting" />
 
 #### Custom sorting logic
 
 Use `sortFn` for custom sort — pass a built-in name or a custom comparison function.
 
-<StoryEmbed id="components-table--custom-sorting-logic"/>
+<StoryEmbed id="components-table--custom-sorting-logic" />
 
 #### Filtering
 
 Enable with `filter: true` on a column, or pass a `TableColumnFilter` object for control over default values, custom filter functions, and explicit option lists.
 
-<StoryEmbed id="components-table--filtering"/>
+<StoryEmbed id="components-table--filtering" />
 
 #### Server-side filtering
 
 Set `filterFn: false` to disable client-side filtering. Use `onChange` to fetch new data and `values` for explicit options.
 
-<StoryEmbed id="components-table--server-side-filtering"/>
+<StoryEmbed id="components-table--server-side-filtering" />
 
 #### Width
 
 Control column width via the `width` property. Horizontal scrollbar appears when the table exceeds container width.
 
-<StoryEmbed id="components-table--width"/>
+<StoryEmbed id="components-table--width" />
 
 #### Alignment
 
 Columns can be aligned `left`, `right`, or `center`. Currency/number formats auto-align right.
 
-<StoryEmbed id="components-table--alignment"/>
+<StoryEmbed id="components-table--alignment" />
 
 #### Dividers
 
 Set `divider: true` on a column to add a vertical border after it.
 
-<StoryEmbed id="components-table--dividers"/>
+<StoryEmbed id="components-table--dividers" />
 
 #### Highlight on hover
 
 Enable row highlighting on hover with the `hover` prop.
 
-<StoryEmbed id="components-table--highlight-on-hover"/>
+<StoryEmbed id="components-table--highlight-on-hover" />
 
 #### Hidden header
 
 Use `hiddenHeader` to visually hide the table header for simple data.
 
-<StoryEmbed id="components-table--hidden-header"/>
+<StoryEmbed id="components-table--hidden-header" />
 
 #### Rich rows (JSX)
 
 Use ReactNodes as cell values for links, buttons, or icons.
 
-<StoryEmbed id="components-table--rich-rows"/>
+<StoryEmbed id="components-table--rich-rows" />
 
 #### Empty state
 
 Use the `empty` prop to display content when there is no row data. Requires `columns` prop.
 
-<StoryEmbed id="components-table--empty-state"/>
+<StoryEmbed id="components-table--empty-state" />
 
 #### Static table
 
 Use `children` for a styled table without data-driven features. Only `caption`, `hiddenCaption`, `hiddenHeader`, and `hover` props are supported.
 
-<StoryEmbed id="components-table--static"/>
+<StoryEmbed id="components-table--static" />
 
 #### Row props
 
 Customise rows with `rowProps` — pass an object or a function receiving the row data.
 
-<StoryEmbed id="components-table--row-props"/>
+<StoryEmbed id="components-table--row-props" />
 
 #### Compact
 
 The `compact` prop reduces padding and font size for dense data display.
 
-<StoryEmbed id="components-table--compact"/>
+<StoryEmbed id="components-table--compact" />
 
 #### Virtualisation
 
 For large datasets, `virtualise` renders only visible rows. Accepts `true` or `{ height, overscan, estimateSize }`.
 
-<StoryEmbed id="components-table--virtualised"/>
+<StoryEmbed id="components-table--virtualised" />
 
 ### Tables with grouped rows
 
 For tables with multiple groups of rows sharing the same columns.
 
-<StoryEmbed id="components-table-body--body"/>
+<StoryEmbed id="components-table-body--body" />
 
 ### Formatted values
 
 Exposed component for formatting values the same way the table does.
 
-<StoryEmbed id="components-table-formatted-value--formatted-value"/>
+<StoryEmbed id="components-table-formatted-value--formatted-value" />
 
 ### Testing
 
@@ -187,7 +192,12 @@ Query the table by its role:
 const table = screen.getByRole('table', { name: 'Users' });
 ```
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs#testing" mode="secondary">View test IDs</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs#testing"
+  mode="secondary"
+>
+  View test IDs
+</IressButton>
 
 ---
 
@@ -195,20 +205,22 @@ const table = screen.getByRole('table', { name: 'Users' });
 
 Storybook provides an interactive playground for testing different prop combinations, more complex recipes, all prop details, and accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders table with auto-generated or custom columns |
-| Sorted | Column sorted ascending or descending, indicated visually and to screen readers |
-| Filtered | Rows filtered by selected column values via popover checkboxes |
-| Virtualised | Only visible rows rendered to DOM; scrolling loads more |
-| Empty | Displays empty state content when no rows match |
-| Compact | Reduced padding and font size for dense layouts |
+| State       | Behaviour                                                                       |
+| ----------- | ------------------------------------------------------------------------------- |
+| Default     | Renders table with auto-generated or custom columns                             |
+| Sorted      | Column sorted ascending or descending, indicated visually and to screen readers |
+| Filtered    | Rows filtered by selected column values via popover checkboxes                  |
+| Virtualised | Only visible rows rendered to DOM; scrolling loads more                         |
+| Empty       | Displays empty state content when no rows match                                 |
+| Compact     | Reduced padding and font size for dense layouts                                 |
 
 ### Accessibility
 
@@ -220,20 +232,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA attributes:**
 
-| Element | Attribute | Description |
-|---------|-----------|-------------|
-| Table | `aria-rowcount` | Total row count (virtualised tables) |
-| Row | `aria-rowindex` | Row position (virtualised tables) |
-| Sort header | `aria-sort` | Current sort direction |
-| Column header | `scope="col"` or `scope="row"` | Identifies header scope |
+| Element       | Attribute                      | Description                          |
+| ------------- | ------------------------------ | ------------------------------------ |
+| Table         | `aria-rowcount`                | Total row count (virtualised tables) |
+| Row           | `aria-rowindex`                | Row position (virtualised tables)    |
+| Sort header   | `aria-sort`                    | Current sort direction               |
+| Column header | `scope="col"` or `scope="row"` | Identifies header scope              |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Activates sort button or filter button in column header |
-| `Tab` | Moves focus between interactive elements (sort/filter buttons) |
-| `Escape` | Closes filter popover |
+| Key               | Action                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `Enter` / `Space` | Activates sort button or filter button in column header        |
+| `Tab`             | Moves focus between interactive elements (sort/filter buttons) |
+| `Escape`          | Closes filter popover                                          |
 
 ### Edge cases
 
@@ -248,4 +260,6 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-table--docs">
+  View in Storybook
+</IressButton>

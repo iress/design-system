@@ -7,7 +7,7 @@ The shadow pattern allows you to wrap your content in the shadow DOM, allowing y
 
 <Metadata meta={shadowMeta} />
 
-<StoryEmbed id="patterns-shadow--shadow"/>
+<StoryEmbed id="patterns-shadow--shadow" />
 
 ## Design
 
@@ -24,11 +24,11 @@ The shadow pattern allows you to wrap your content in the shadow DOM, allowing y
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for style isolation in microfrontends | Use when you control the full page styles |
-| Ensure font faces are loaded in the document head | Assume shadow DOM will isolate JavaScript state |
-| Match provider configuration with the host app | Apply multiple nested `IressShadow` wrappers on the same element |
+| ✅ Do                                             | ❌ Don't                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------- |
+| Use for style isolation in microfrontends         | Use when you control the full page styles                        |
+| Ensure font faces are loaded in the document head | Assume shadow DOM will isolate JavaScript state                  |
+| Match provider configuration with the host app    | Apply multiple nested `IressShadow` wrappers on the same element |
 
 ### Related patterns
 
@@ -43,9 +43,7 @@ The shadow pattern allows you to wrap your content in the shadow DOM, allowing y
 ```tsx
 import { IressShadow } from '@iress-oss/ids-components';
 
-<IressShadow>
-    {/* Your content here */}
-</IressShadow>
+<IressShadow>{/* Your content here */}</IressShadow>;
 ```
 
 ### Usage
@@ -71,4 +69,9 @@ Agents see "Shadow" in `IressShadow` and incorrectly assume the application uses
 
 ---
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-shadow--docs">View in Storybook →</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-shadow--docs"
+>
+  View in Storybook →
+</IressButton>

@@ -67,12 +67,12 @@ For a full comparison of feedback components, see the [Feedback pattern](../patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for transient confirmations of completed actions | Use toasts for persistent information that must remain visible |
-| Keep toast messages concise (under 60 characters) | Include complex actions or forms inside toasts |
-| Use consistent positioning throughout the application | Change toast position based on context |
-| Use appropriate status for the severity | Stack multiple toasts for the same action |
+| ✅ Do                                                 | ❌ Don't                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------------- |
+| Use for transient confirmations of completed actions  | Use toasts for persistent information that must remain visible |
+| Keep toast messages concise (under 60 characters)     | Include complex actions or forms inside toasts                 |
+| Use consistent positioning throughout the application | Change toast position based on context                         |
+| Use appropriate status for the severity               | Stack multiple toasts for the same action                      |
 
 ### Content guidelines
 
@@ -447,13 +447,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Visible | Toast appears in the configured position with enter animation |
-| Auto-dismiss | Toast animates out after timeout (default 6 seconds) |
-| Manual dismiss | User clicks dismiss button; toast animates out immediately |
-| Programmatic close | `close(id)` removes the toast by ID |
-| Multiple toasts | Stack vertically in the configured position |
+| State              | Behaviour                                                     |
+| ------------------ | ------------------------------------------------------------- |
+| Visible            | Toast appears in the configured position with enter animation |
+| Auto-dismiss       | Toast animates out after timeout (default 6 seconds)          |
+| Manual dismiss     | User clicks dismiss button; toast animates out immediately    |
+| Programmatic close | `close(id)` removes the toast by ID                           |
+| Multiple toasts    | Stack vertically in the configured position                   |
 
 ### Accessibility
 
@@ -465,10 +465,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the dismiss button within the toast |
-| `Enter` / `Space` | Activates the dismiss button |
+| Key               | Action                                             |
+| ----------------- | -------------------------------------------------- |
+| `Tab`             | Moves focus to the dismiss button within the toast |
+| `Enter` / `Space` | Activates the dismiss button                       |
 
 ### Edge cases
 

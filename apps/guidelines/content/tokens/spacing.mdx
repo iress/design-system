@@ -1,6 +1,7 @@
 export const meta = {
   title: 'Spacing Tokens',
-  description: 'The spacing scale based on a 4px (0.25rem) base unit, used for gaps, padding, and margins.',
+  description:
+    'The spacing scale based on a 4px (0.25rem) base unit, used for gaps, padding, and margins.',
 };
 
 # Spacing Tokens
@@ -24,12 +25,14 @@ import { IressStack, IressText } from '@iress-oss/ids-components';
 
 <IressStack gap="spacing.4" p="spacing.6">
   <IressText>Spaced content</IressText>
-</IressStack>
+</IressStack>;
 
-{/* Or use aliases */}
+{
+  /* Or use aliases */
+}
 <IressStack gap="md" p="lg">
   <IressText>Spaced content</IressText>
-</IressStack>
+</IressStack>;
 ```
 
 ### Responsive spacing
@@ -39,12 +42,14 @@ import { IressStack } from '@iress-oss/ids-components';
 
 <IressStack gap={{ base: 'sm', md: 'md', lg: 'lg' }}>
   Responsive gaps
-</IressStack>
+</IressStack>;
 ```
 
 ### Via CSS variables
 
 ```css
-.card { padding: var(--spacing-4); gap: var(--spacing-2); }
+.card {
+  padding: var(--spacing-4);
+  gap: var(--spacing-2);
+}
 ```
-

@@ -84,11 +84,11 @@ Data driven component for displaying tabular data.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide a `caption` for accessibility | Omit captions — screen readers need them |
-| Use appropriate column formats (currency, date, etc.) | Display raw unformatted data |
-| Enable sorting on columns where comparison matters | Enable sorting on every column by default |
+| ✅ Do                                                  | ❌ Don't                                        |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| Always provide a `caption` for accessibility           | Omit captions — screen readers need them        |
+| Use appropriate column formats (currency, date, etc.)  | Display raw unformatted data                    |
+| Enable sorting on columns where comparison matters     | Enable sorting on every column by default       |
 | Use virtualisation for large datasets (hundreds+ rows) | Render thousands of rows without virtualisation |
 
 ### Content guidelines
@@ -1436,14 +1436,14 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders table with auto-generated or custom columns |
-| Sorted | Column sorted ascending or descending, indicated visually and to screen readers |
-| Filtered | Rows filtered by selected column values via popover checkboxes |
-| Virtualised | Only visible rows rendered to DOM; scrolling loads more |
-| Empty | Displays empty state content when no rows match |
-| Compact | Reduced padding and font size for dense layouts |
+| State       | Behaviour                                                                       |
+| ----------- | ------------------------------------------------------------------------------- |
+| Default     | Renders table with auto-generated or custom columns                             |
+| Sorted      | Column sorted ascending or descending, indicated visually and to screen readers |
+| Filtered    | Rows filtered by selected column values via popover checkboxes                  |
+| Virtualised | Only visible rows rendered to DOM; scrolling loads more                         |
+| Empty       | Displays empty state content when no rows match                                 |
+| Compact     | Reduced padding and font size for dense layouts                                 |
 
 ### Accessibility
 
@@ -1455,20 +1455,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA attributes:**
 
-| Element | Attribute | Description |
-|---------|-----------|-------------|
-| Table | `aria-rowcount` | Total row count (virtualised tables) |
-| Row | `aria-rowindex` | Row position (virtualised tables) |
-| Sort header | `aria-sort` | Current sort direction |
-| Column header | `scope="col"` or `scope="row"` | Identifies header scope |
+| Element       | Attribute                      | Description                          |
+| ------------- | ------------------------------ | ------------------------------------ |
+| Table         | `aria-rowcount`                | Total row count (virtualised tables) |
+| Row           | `aria-rowindex`                | Row position (virtualised tables)    |
+| Sort header   | `aria-sort`                    | Current sort direction               |
+| Column header | `scope="col"` or `scope="row"` | Identifies header scope              |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Activates sort button or filter button in column header |
-| `Tab` | Moves focus between interactive elements (sort/filter buttons) |
-| `Escape` | Closes filter popover |
+| Key               | Action                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `Enter` / `Space` | Activates sort button or filter button in column header        |
+| `Tab`             | Moves focus between interactive elements (sort/filter buttons) |
+| `Escape`          | Closes filter popover                                          |
 
 ### Edge cases
 

@@ -6,10 +6,16 @@
 import { join, dirname } from 'path';
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { fileURLToPath } from 'url';
-import { withCompilerOptions, type ComponentDoc } from 'react-docgen-typescript';
+import {
+  withCompilerOptions,
+  type ComponentDoc,
+} from 'react-docgen-typescript';
 import ts from 'typescript';
 
-const __dirname = typeof import.meta.dirname === 'string' ? import.meta.dirname : dirname(fileURLToPath(import.meta.url));
+const __dirname =
+  typeof import.meta.dirname === 'string'
+    ? import.meta.dirname
+    : dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '../../..');
 const COMPONENTS_SRC = join(ROOT, 'packages/components/src');
 const DIST = join(ROOT, 'packages/components/dist');
@@ -24,10 +30,37 @@ export interface PropEntry {
 
 /** Styling props — documented in the styling-props section, excluded from component props tables */
 const STYLING_PROPS = new Set([
-  'alignSelf', 'bg', 'borderRadius', 'color', 'focusable', 'flex', 'hideFrom',
-  'hideBelow', 'maxWidth', 'm', 'my', 'mx', 'mb', 'ml', 'mr', 'mt', 'noGutter',
-  'p', 'py', 'px', 'pb', 'pl', 'pr', 'pt', 'scrollable', 'srOnly', 'stretch',
-  'textAlign', 'textStyle', 'width', 'minWidth',
+  'alignSelf',
+  'bg',
+  'borderRadius',
+  'color',
+  'focusable',
+  'flex',
+  'hideFrom',
+  'hideBelow',
+  'maxWidth',
+  'm',
+  'my',
+  'mx',
+  'mb',
+  'ml',
+  'mr',
+  'mt',
+  'noGutter',
+  'p',
+  'py',
+  'px',
+  'pb',
+  'pl',
+  'pr',
+  'pt',
+  'scrollable',
+  'srOnly',
+  'stretch',
+  'textAlign',
+  'textStyle',
+  'width',
+  'minWidth',
 ]);
 
 const parser = withCompilerOptions(
@@ -47,14 +80,18 @@ const parser = withCompilerOptions(
     shouldExtractLiteralValuesFromEnum: true,
     shouldRemoveUndefinedFromOptional: true,
     propFilter: (prop) => {
-      if (prop.declarations?.some((d) => d.fileName.includes('node_modules'))) return false;
+      if (prop.declarations?.some((d) => d.fileName.includes('node_modules')))
+        return false;
       if (prop.name.startsWith('_')) return false;
       if (prop.name === 'ref') return false;
       // Only filter styling props if they come from IressCSSProps/IressStyledProps (shared)
       // Keep them if they're declared directly on the component's own interface
       if (STYLING_PROPS.has(prop.name)) {
         const isFromStylingInterface = prop.declarations?.every(
-          (d) => d.fileName.includes('types') || d.fileName.includes('interfaces') || d.fileName.includes('styled-system')
+          (d) =>
+            d.fileName.includes('types') ||
+            d.fileName.includes('interfaces') ||
+            d.fileName.includes('styled-system'),
         );
         if (isFromStylingInterface) return false;
       }
@@ -89,7 +126,12 @@ function buildCache(): Map<string, PropEntry[]> {
         if (existsSync(subFile)) files.push(subFile);
         // Also pick up sibling component files (e.g. FormFieldset.tsx in FormField/)
         for (const sibling of readdirSync(subPath)) {
-          if (sibling.endsWith('.tsx') && !sibling.includes('.stories.') && !sibling.includes('.test.') && sibling !== `${sub}.tsx`) {
+          if (
+            sibling.endsWith('.tsx') &&
+            !sibling.includes('.stories.') &&
+            !sibling.includes('.test.') &&
+            sibling !== `${sub}.tsx`
+          ) {
             files.push(join(subPath, sibling));
           }
         }
@@ -104,7 +146,11 @@ function buildCache(): Map<string, PropEntry[]> {
     if (!doc.displayName.startsWith('Iress')) continue;
     const propEntries: PropEntry[] = Object.values(doc.props).map((p) => ({
       name: p.name,
-      type: simplifyType(p.type.name === 'enum' ? ((p.type as any).raw ?? p.type.name) : p.type.name),
+      type: simplifyType(
+        p.type.name === 'enum'
+          ? ((p.type as any).raw ?? p.type.name)
+          : p.type.name,
+      ),
       required: p.required,
       description: p.description,
       defaultValue: p.defaultValue?.value,
@@ -121,7 +167,10 @@ function buildCache(): Map<string, PropEntry[]> {
  * Extracts props for a component. First call triggers full parse.
  * Falls back to individual parsing for components the batch misses.
  */
-export function extractProps(componentName: string, _type: 'components' | 'patterns'): PropEntry[] | null {
+export function extractProps(
+  componentName: string,
+  _type: 'components' | 'patterns',
+): PropEntry[] | null {
   if (!propsCache) {
     propsCache = buildCache();
   }
@@ -139,7 +188,11 @@ export function extractProps(componentName: string, _type: 'components' | 'patte
         if (doc && Object.keys(doc.props).length > 1) {
           const props: PropEntry[] = Object.values(doc.props).map((p) => ({
             name: p.name,
-            type: simplifyType(p.type.name === 'enum' ? ((p.type as any).raw ?? p.type.name) : p.type.name),
+            type: simplifyType(
+              p.type.name === 'enum'
+                ? ((p.type as any).raw ?? p.type.name)
+                : p.type.name,
+            ),
             required: p.required,
             description: p.description,
             defaultValue: p.defaultValue?.value,
@@ -147,7 +200,9 @@ export function extractProps(componentName: string, _type: 'components' | 'patte
           propsCache.set(componentName, props);
           return props;
         }
-      } catch { /* continue */ }
+      } catch {
+        /* continue */
+      }
     }
 
     // Final fallback: parse from .d.ts file directly
@@ -184,7 +239,12 @@ function simplifyType(type: string): string {
   }
   type = result;
   // Sort union values alphabetically (only for simple unions, not generics)
-  if (type.includes(', ') && !type.includes('=>') && !type.startsWith('((') && !type.includes('<')) {
+  if (
+    type.includes(', ') &&
+    !type.includes('=>') &&
+    !type.startsWith('((') &&
+    !type.includes('<')
+  ) {
     const parts = type.split(', ');
     type = parts.sort((a, b) => a.localeCompare(b)).join(', ');
   }
@@ -194,9 +254,16 @@ function simplifyType(type: string): string {
   }
   // Detect MaterialSymbol unions (huge icon name lists) and simplify
   const commaCount = type.split(',').length;
-  if (commaCount > 15 && (type.includes('translate') || type.includes('home') || type.includes('settings'))) {
+  if (
+    commaCount > 15 &&
+    (type.includes('translate') ||
+      type.includes('home') ||
+      type.includes('settings'))
+  ) {
     const hasFalse = type.startsWith('false');
-    return hasFalse ? '`false`, [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)' : '[MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)';
+    return hasFalse
+      ? '`false`, [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)'
+      : '[MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols)';
   }
   // Wrap each string literal value in backticks (skip for generic types to preserve structure)
   if (!type.includes('<')) {
@@ -223,13 +290,20 @@ function simplifyType(type: string): string {
 /**
  * Renders props as a markdown table.
  */
-export function renderPropsTable(props: PropEntry[], componentName?: string, type?: string): string {
+export function renderPropsTable(
+  props: PropEntry[],
+  componentName?: string,
+  type?: string,
+): string {
   const dirName = componentName?.replace(/^Iress/, '') ?? '';
-  const dtsRelPath = type && dirName ? `../../dist/${type}/${dirName}/${dirName}.d.ts` : '';
+  const dtsRelPath =
+    type && dirName ? `../../dist/${type}/${dirName}/${dirName}.d.ts` : '';
 
   const rows = props.map((p) => {
     const name = p.required ? `**${p.name}**` : p.name;
-    const def = p.defaultValue ? `\`${p.defaultValue.replace(/\n\s*/g, ' ').trim()}\`` : '—';
+    const def = p.defaultValue
+      ? `\`${p.defaultValue.replace(/\n\s*/g, ' ').trim()}\``
+      : '—';
     const desc = p.description.replace(/\|/g, '\\|').replace(/\n/g, ' ');
     // Link custom types to their .d.ts source
     const typeStr = linkCustomTypes(p.type, type, componentName);
@@ -242,7 +316,9 @@ export function renderPropsTable(props: PropEntry[], componentName?: string, typ
     ...rows,
   ].join('\n');
 
-  const dtsLink = dtsRelPath ? `\n\n📄 [Full type definition](${dtsRelPath})` : '';
+  const dtsLink = dtsRelPath
+    ? `\n\n📄 [Full type definition](${dtsRelPath})`
+    : '';
 
   return table + dtsLink;
 }
@@ -266,36 +342,55 @@ const SHARED_TYPE_PATHS: Record<string, string> = {
 /**
  * Wraps custom type references with relative links to .d.ts files.
  */
-function linkCustomTypes(typeStr: string, componentType?: string, componentName?: string): string {
+function linkCustomTypes(
+  typeStr: string,
+  componentType?: string,
+  componentName?: string,
+): string {
   if (!componentType) return typeStr;
 
   // Link Iress* types to their component .d.ts (both backtick-wrapped and inside expressions)
-  typeStr = typeStr.replace(/\b(Iress\w+?)(\[\])?\b/g, (match, typeName, arraySuffix) => {
-    // Skip if already inside a markdown link
-    if (typeStr.includes(`[${match}]`)) return match;
-    // Skip if it's a shared type (handled below)
-    if (SHARED_TYPE_PATHS[typeName]) return match;
-    // Derive component directory by stripping Iress prefix and common suffixes
-    const stripped = typeName.replace(/^Iress/, '').replace(/(Props|Variants|Options|Config)$/, '');
-    if (stripped) {
-      const suffix = arraySuffix ?? '';
-      // Check if the derived path exists in the same type dir, then try components/
-      const derivedPath = join(DIST, componentType ?? '', stripped, `${stripped}.d.ts`);
-      const componentsPath = join(DIST, 'components', stripped, `${stripped}.d.ts`);
-      if (existsSync(derivedPath)) {
-        return `[${typeName}${suffix}](../../dist/${componentType}/${stripped}/${stripped}.d.ts)`;
+  typeStr = typeStr.replace(
+    /\b(Iress\w+?)(\[\])?\b/g,
+    (match, typeName, arraySuffix) => {
+      // Skip if already inside a markdown link
+      if (typeStr.includes(`[${match}]`)) return match;
+      // Skip if it's a shared type (handled below)
+      if (SHARED_TYPE_PATHS[typeName]) return match;
+      // Derive component directory by stripping Iress prefix and common suffixes
+      const stripped = typeName
+        .replace(/^Iress/, '')
+        .replace(/(Props|Variants|Options|Config)$/, '');
+      if (stripped) {
+        const suffix = arraySuffix ?? '';
+        // Check if the derived path exists in the same type dir, then try components/
+        const derivedPath = join(
+          DIST,
+          componentType ?? '',
+          stripped,
+          `${stripped}.d.ts`,
+        );
+        const componentsPath = join(
+          DIST,
+          'components',
+          stripped,
+          `${stripped}.d.ts`,
+        );
+        if (existsSync(derivedPath)) {
+          return `[${typeName}${suffix}](../../dist/${componentType}/${stripped}/${stripped}.d.ts)`;
+        }
+        if (existsSync(componentsPath)) {
+          return `[${typeName}${suffix}](../../dist/components/${stripped}/${stripped}.d.ts)`;
+        }
+        // Fallback: type might be defined in the current component's file
+        const parentDir = componentName?.replace(/^Iress/, '') ?? '';
+        if (parentDir) {
+          return `[${typeName}${suffix}](../../dist/${componentType}/${parentDir}/${parentDir}.d.ts)`;
+        }
       }
-      if (existsSync(componentsPath)) {
-        return `[${typeName}${suffix}](../../dist/components/${stripped}/${stripped}.d.ts)`;
-      }
-      // Fallback: type might be defined in the current component's file
-      const parentDir = componentName?.replace(/^Iress/, '') ?? '';
-      if (parentDir) {
-        return `[${typeName}${suffix}](../../dist/${componentType}/${parentDir}/${parentDir}.d.ts)`;
-      }
-    }
-    return match;
-  });
+      return match;
+    },
+  );
 
   // Link shared types to their definition files
   for (const [typeName, filePath] of Object.entries(SHARED_TYPE_PATHS)) {
@@ -310,12 +405,17 @@ function linkCustomTypes(typeStr: string, componentType?: string, componentName?
  * Fallback: parse props directly from the .d.ts file when react-docgen-typescript fails.
  * Less accurate (won't resolve inherited types) but catches the directly-declared props.
  */
-function parsePropsFromDts(dtsPath: string, componentName: string): PropEntry[] | null {
+function parsePropsFromDts(
+  dtsPath: string,
+  componentName: string,
+): PropEntry[] | null {
   const source = readFileSync(dtsPath, 'utf-8');
 
   // Find the Props interface matching the component
   const propsName = `${componentName}Props`;
-  const propsRegex = new RegExp(`(?:export\\s+)?interface\\s+${propsName}[^{]*\\{([\\s\\S]*?)\\n\\}`);
+  const propsRegex = new RegExp(
+    `(?:export\\s+)?interface\\s+${propsName}[^{]*\\{([\\s\\S]*?)\\n\\}`,
+  );
   const propsMatch = source.match(propsRegex);
   if (!propsMatch) return null;
 

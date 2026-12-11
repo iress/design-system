@@ -147,12 +147,12 @@ export function CardAllSlots() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep card content focused on a single topic | Overload cards with too much information |
-| Use consistent card sizes in a grid | Mix different card heights in the same row |
-| Use `stretch` prop to fill available height | Manually set fixed heights |
-| Use slots (heading, footer, prepend) for structure | Use arbitrary nested markup for layout |
+| ✅ Do                                              | ❌ Don't                                   |
+| -------------------------------------------------- | ------------------------------------------ |
+| Keep card content focused on a single topic        | Overload cards with too much information   |
+| Use consistent card sizes in a grid                | Mix different card heights in the same row |
+| Use `stretch` prop to fill available height        | Manually set fixed heights                 |
+| Use slots (heading, footer, prepend) for structure | Use arbitrary nested markup for layout     |
 
 ### Content guidelines
 
@@ -257,13 +257,13 @@ const card = screen.getByTestId('my-card');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Static container with optional heading/footer slots |
-| Clickable heading | Heading renders as a link or button |
-| Clickable card | Entire card is interactive |
-| Selected | Visual highlight applied via `selected` prop |
-| Stretch | Card fills available height in a flex/grid container |
+| State             | Behaviour                                            |
+| ----------------- | ---------------------------------------------------- |
+| Default           | Static container with optional heading/footer slots  |
+| Clickable heading | Heading renders as a link or button                  |
+| Clickable card    | Entire card is interactive                           |
+| Selected          | Visual highlight applied via `selected` prop         |
+| Stretch           | Card fills available height in a flex/grid container |
 
 ### Accessibility
 
@@ -273,10 +273,10 @@ const card = screen.getByTestId('my-card');
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key               | Action                                   |
+| ----------------- | ---------------------------------------- |
 | `Enter` / `Space` | Activates clickable card or heading link |
-| `Tab` | Moves focus to next interactive element |
+| `Tab`             | Moves focus to next interactive element  |
 
 ---
 

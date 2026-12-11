@@ -14,14 +14,14 @@ categories. Each links to the full component documentation for details.
 
 Buttons are the primary way users take action. Use mode to signal priority:
 
-| Mode | Role | Rule |
-|------|------|------|
-| **Primary** | The main call-to-action | One per view. If you have two primary buttons competing, one should be secondary. |
-| **Secondary** | Supporting actions | Use alongside or below the primary action. |
-| **Tertiary** | Low-emphasis alternative | Extra affordance when secondary isn't distinct enough. |
-| **Muted** | Minimal chrome | Toolbars, inline with headings, icon-only actions. |
-| **Danger** | Destructive actions | Always pair with a confirmation step (Modal or inline). |
-| **Positive/Negative** | Financial transactions | Buy/sell contexts only. |
+| Mode                  | Role                     | Rule                                                                              |
+| --------------------- | ------------------------ | --------------------------------------------------------------------------------- |
+| **Primary**           | The main call-to-action  | One per view. If you have two primary buttons competing, one should be secondary. |
+| **Secondary**         | Supporting actions       | Use alongside or below the primary action.                                        |
+| **Tertiary**          | Low-emphasis alternative | Extra affordance when secondary isn't distinct enough.                            |
+| **Muted**             | Minimal chrome           | Toolbars, inline with headings, icon-only actions.                                |
+| **Danger**            | Destructive actions      | Always pair with a confirmation step (Modal or inline).                           |
+| **Positive/Negative** | Financial transactions   | Buy/sell contexts only.                                                           |
 
 Avoid `disabled` — keep buttons enabled and use validation or loading states
 instead. See [Button](../components/button.md) and

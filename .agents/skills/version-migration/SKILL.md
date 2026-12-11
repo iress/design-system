@@ -11,7 +11,7 @@ compatibility: React 18+, TypeScript, @iress-oss/ids-components
 allowed-tools: Bash(grep:*) Bash(sed:*) Bash(find:*) Bash(scripts/*:*)
 metadata:
   author: iress
-  version: "1.0"
+  version: '1.0'
 ---
 
 # Skill: IDS Version Migration

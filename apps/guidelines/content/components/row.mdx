@@ -7,7 +7,7 @@ Used in conjunction with the IressCol component to lay out page content.
 
 <Metadata meta={rowMeta} />
 
-<StoryEmbed id="components-row--default"/>
+<StoryEmbed id="components-row--default" />
 
 ## Design
 
@@ -37,10 +37,15 @@ import { IressRow, IressCol } from '@iress-oss/ids-components';
 <IressRow>
   <IressCol span="6">Left</IressCol>
   <IressCol span="6">Right</IressCol>
-</IressRow>
+</IressRow>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-row--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-row--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -54,25 +59,25 @@ The spacing between columns is controlled by the `gutter` prop. To change the sp
 
 Note: The `gutter` prop only works with `IressCol` components. If you are using other components, please use the `IressInline` component instead.
 
-<StoryEmbed id="components-row--gutter"/>
+<StoryEmbed id="components-row--gutter" />
 
 #### Responsive Gutter
 
 The `gutter` prop can take an object that takes five key/value pairs that correlate with the IDS breakpoints.
 
-<StoryEmbed id="components-row--responsive-gutter"/>
+<StoryEmbed id="components-row--responsive-gutter" />
 
 #### Horizontal alignment
 
 `IressRow` can be set to align horizontally using the `horizontalAlign` prop.
 
-<StoryEmbed id="components-row--horizontal-alignment"/>
+<StoryEmbed id="components-row--horizontal-alignment" />
 
 #### Vertical alignment
 
 `IressRow` can be set to align vertically using the `verticalAlign` prop.
 
-<StoryEmbed id="components-row--vertical-alignment"/>
+<StoryEmbed id="components-row--vertical-alignment" />
 
 ### Testing
 
@@ -87,7 +92,12 @@ const row = screen.getByTestId('my-row');
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-row--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-row--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
@@ -95,5 +105,4 @@ const row = screen.getByTestId('my-row');
 
 A CSS grid row container. Supports `gutter`, `horizontalAlign`, and `verticalAlign` props with responsive object values.
 
-<StoryEmbed id="foundations--col-breakpoints" controls={false}/>
-
+<StoryEmbed id="foundations--col-breakpoints" controls={false} />

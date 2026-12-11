@@ -293,11 +293,11 @@ const group = screen.getByRole('group', { name: 'Alignment' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Single-select mode — one button active at a time |
-| Multi-select | Multiple buttons can be active simultaneously |
-| onChange | Emits selected value(s) when selection changes |
+| State        | Behaviour                                        |
+| ------------ | ------------------------------------------------ |
+| Default      | Single-select mode — one button active at a time |
+| Multi-select | Multiple buttons can be active simultaneously    |
+| onChange     | Emits selected value(s) when selection changes   |
 
 ### Accessibility
 
@@ -307,7 +307,7 @@ const group = screen.getByRole('group', { name: 'Alignment' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus into/out of the group |
-| `Enter` / `Space` | Activates the focused button |
+| Key               | Action                            |
+| ----------------- | --------------------------------- |
+| `Tab`             | Moves focus into/out of the group |
+| `Enter` / `Space` | Activates the focused button      |

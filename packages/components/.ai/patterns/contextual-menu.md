@@ -77,11 +77,11 @@ A compact overflow action pattern that surfaces contextual actions in a popover 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep action labels short and verb-based | Use more than 7 items in a single menu |
-| Group related actions together | Nest menus more than one level deep |
-| Place destructive actions at the end | Use for primary navigation |
+| ✅ Do                                      | ❌ Don't                                        |
+| ------------------------------------------ | ----------------------------------------------- |
+| Keep action labels short and verb-based    | Use more than 7 items in a single menu          |
+| Group related actions together             | Nest menus more than one level deep             |
+| Place destructive actions at the end       | Use for primary navigation                      |
 | Provide a clear trigger (e.g. "more" icon) | Hide critical actions only in a contextual menu |
 
 ### Content guidelines
@@ -342,12 +342,12 @@ Use `theme="dark"` on panels using `colour.neutral.20` or darker backgrounds.
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Opens the menu or activates the focused item |
-| `Escape` | Closes the menu and returns focus to the trigger |
-| `ArrowDown` | Moves focus to the next menu item |
-| `ArrowUp` | Moves focus to the previous menu item |
+| Key               | Action                                           |
+| ----------------- | ------------------------------------------------ |
+| `Enter` / `Space` | Opens the menu or activates the focused item     |
+| `Escape`          | Closes the menu and returns focus to the trigger |
+| `ArrowDown`       | Moves focus to the next menu item                |
+| `ArrowUp`         | Moves focus to the previous menu item            |
 
 ---
 

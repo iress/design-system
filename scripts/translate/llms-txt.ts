@@ -59,7 +59,9 @@ export async function generateLlmsTxt() {
     if (existsSync(skillsDir)) {
       lines.push('## Skills');
       lines.push('');
-      for (const file of readdirSync(skillsDir).filter((f) => f.endsWith('.md'))) {
+      for (const file of readdirSync(skillsDir).filter((f) =>
+        f.endsWith('.md'),
+      )) {
         const name = file.replace('.md', '');
         lines.push(`- [${name}](.ai/skills/${file})`);
       }
@@ -92,7 +94,9 @@ export async function generateLlmsTxt() {
     if (existsSync(tokensContentDir)) {
       lines.push('## Token Guides');
       lines.push('');
-      for (const file of readdirSync(tokensContentDir).filter((f) => f.endsWith('.md') && f !== 'tokens-reference.md')) {
+      for (const file of readdirSync(tokensContentDir).filter(
+        (f) => f.endsWith('.md') && f !== 'tokens-reference.md',
+      )) {
         const name = file.replace('.md', '');
         const label = name.charAt(0).toUpperCase() + name.slice(1);
         lines.push(`- [${label}](.ai/tokens/${file})`);
@@ -104,7 +108,9 @@ export async function generateLlmsTxt() {
     if (existsSync(skillsDir)) {
       lines.push('## Skills');
       lines.push('');
-      for (const file of readdirSync(skillsDir).filter((f) => f.endsWith('.md'))) {
+      for (const file of readdirSync(skillsDir).filter((f) =>
+        f.endsWith('.md'),
+      )) {
         const name = file.replace('.md', '');
         lines.push(`- [${name}](.ai/skills/${file})`);
       }

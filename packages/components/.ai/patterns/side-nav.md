@@ -125,11 +125,11 @@ export function SideNavDefault() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Limit to 7 top-level navigation items | Exceed 7 top-level items — it overwhelms users |
-| Use icons consistently across all rail items | Mix items with and without icons in the rail |
-| Highlight the active section clearly | Use SideNav for temporary or contextual actions |
+| ✅ Do                                        | ❌ Don't                                        |
+| -------------------------------------------- | ----------------------------------------------- |
+| Limit to 7 top-level navigation items        | Exceed 7 top-level items — it overwhelms users  |
+| Use icons consistently across all rail items | Mix items with and without icons in the rail    |
+| Highlight the active section clearly         | Use SideNav for temporary or contextual actions |
 
 ### Content guidelines
 
@@ -693,12 +693,12 @@ const activeSection = useLocation().pathname.split('/')[1];
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus between rail items and side panel items |
+| Key               | Action                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `Tab`             | Moves focus between rail items and side panel items            |
 | `Enter` / `Space` | Activates the focused rail item or expands/collapses the panel |
-| `ArrowDown` | Moves focus to the next item in the rail or side panel |
-| `ArrowUp` | Moves focus to the previous item in the rail or side panel |
+| `ArrowDown`       | Moves focus to the next item in the rail or side panel         |
+| `ArrowUp`         | Moves focus to the previous item in the rail or side panel     |
 
 ---
 

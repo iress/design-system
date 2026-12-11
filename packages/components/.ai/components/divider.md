@@ -47,11 +47,11 @@ A divider is a UI element that separates content in lists and layouts.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use within `IressStack` or `IressInline` layouts | Add dividers between every single element in a list |
-| Use vertical dividers in horizontal layouts | Use dividers as decorative elements without semantic purpose |
-| Let dividers inherit spacing from parent layout | Override gutter on every divider when layout spacing suffices |
+| ✅ Do                                            | ❌ Don't                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------- |
+| Use within `IressStack` or `IressInline` layouts | Add dividers between every single element in a list           |
+| Use vertical dividers in horizontal layouts      | Use dividers as decorative elements without semantic purpose  |
+| Let dividers inherit spacing from parent layout  | Override gutter on every divider when layout spacing suffices |
 
 ### Related patterns
 
@@ -179,11 +179,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Horizontal (default) | Renders a full-width horizontal line |
-| Vertical | Renders a full-height vertical line |
-| With gutter | Adds vertical (`my`) or horizontal (`mx`) spacing around the divider |
+| State                | Behaviour                                                            |
+| -------------------- | -------------------------------------------------------------------- |
+| Horizontal (default) | Renders a full-width horizontal line                                 |
+| Vertical             | Renders a full-height vertical line                                  |
+| With gutter          | Adds vertical (`my`) or horizontal (`mx`) spacing around the divider |
 
 ### Accessibility
 

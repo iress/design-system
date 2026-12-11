@@ -54,11 +54,11 @@ A progress component is used to indicate to a user the completion of a set of ta
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Set `min` and `max` to match your data range | Leave default 0–100 when your values differ |
-| Use `sectionTitle` with tokens for screen readers | Display a progress bar without context for the user |
-| Update progress in meaningful increments | Animate progress too frequently (causes layout thrashing) |
+| ✅ Do                                             | ❌ Don't                                                  |
+| ------------------------------------------------- | --------------------------------------------------------- |
+| Set `min` and `max` to match your data range      | Leave default 0–100 when your values differ               |
+| Use `sectionTitle` with tokens for screen readers | Display a progress bar without context for the user       |
+| Update progress in meaningful increments          | Animate progress too frequently (causes layout thrashing) |
 
 ### Content guidelines
 
@@ -173,12 +173,12 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders a horizontal bar filled to the calculated percentage |
-| Value below min | Clamped to `min` value |
-| Value above max | Clamped to `max` value |
-| With section title | Assistive technologies announce contextual progress message |
+| State              | Behaviour                                                    |
+| ------------------ | ------------------------------------------------------------ |
+| Default            | Renders a horizontal bar filled to the calculated percentage |
+| Value below min    | Clamped to `min` value                                       |
+| Value above max    | Clamped to `max` value                                       |
+| With section title | Assistive technologies announce contextual progress message  |
 
 ### Accessibility
 

@@ -58,14 +58,14 @@ A popover is a panel that is toggled on/off by an activator button or text input
 
 Most popover use cases are already covered by higher-level components. Use `IressPopover` directly only when none of these fit:
 
-| Need | Use instead |
-|------|-------------|
+| Need                    | Use instead                                 |
+| ----------------------- | ------------------------------------------- |
 | Action menu on a button | [ContextualMenu](../patterns/contextual-menu.md) |
-| Filterable dropdown | [DropdownMenu](../patterns/dropdown-menu.md) |
-| Select from options | [Select](../components/select.md) |
-| Search with suggestions | [Autocomplete](../components/autocomplete.md) |
-| Overflow navigation | [Breadcrumbs](../patterns/breadcrumbs.md) |
-| Brief hover hint | [Tooltip](../components/tooltip.md) |
+| Filterable dropdown     | [DropdownMenu](../patterns/dropdown-menu.md)     |
+| Select from options     | [Select](../components/select.md)                |
+| Search with suggestions | [Autocomplete](../components/autocomplete.md)    |
+| Overflow navigation     | [Breadcrumbs](../patterns/breadcrumbs.md)        |
+| Brief hover hint        | [Tooltip](../components/tooltip.md)              |
 
 Use raw `IressPopover` for **custom floating content** that doesn't fit the patterns above (e.g. colour pickers, date pickers, custom filter panels).
 
@@ -77,11 +77,11 @@ Use raw `IressPopover` for **custom floating content** that doesn't fit the patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep popover content focused and concise | Put complex multi-step forms inside a popover |
-| Use an `IressButton` as the activator | Use non-interactive elements as activators |
-| Allow the popover to close on outside click | Prevent all dismissal methods without clear reason |
+| ✅ Do                                                         | ❌ Don't                                              |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| Keep popover content focused and concise                      | Put complex multi-step forms inside a popover         |
+| Use an `IressButton` as the activator                         | Use non-interactive elements as activators            |
+| Allow the popover to close on outside click                   | Prevent all dismissal methods without clear reason    |
 | Consider mobile viewports — popovers reposition automatically | Assume a fixed position will work on all screen sizes |
 
 ### Content guidelines
@@ -451,13 +451,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Closed | Popover panel is hidden |
-| Opened | Panel appears positioned relative to activator, focus moves to content |
-| Activator pressed while open | Popover closes |
-| Focus lost | Popover closes when panel loses focus |
-| Input popover | Opens when input meets `minLength`, uses virtual focus |
+| State                        | Behaviour                                                              |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Closed                       | Popover panel is hidden                                                |
+| Opened                       | Panel appears positioned relative to activator, focus moves to content |
+| Activator pressed while open | Popover closes                                                         |
+| Focus lost                   | Popover closes when panel loses focus                                  |
+| Input popover                | Opens when input meets `minLength`, uses virtual focus                 |
 
 ### Accessibility
 
@@ -469,20 +469,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA attributes:**
 
-| Element | Attribute | Description |
-|---------|-----------|-------------|
-| Activator | `aria-expanded` | Indicates whether the popover is open |
-| Activator | `aria-controls` | References the popover content panel |
-| Content (input popover) | `aria-activedescendant` | Points to the virtually focused item |
+| Element                 | Attribute               | Description                           |
+| ----------------------- | ----------------------- | ------------------------------------- |
+| Activator               | `aria-expanded`         | Indicates whether the popover is open |
+| Activator               | `aria-controls`         | References the popover content panel  |
+| Content (input popover) | `aria-activedescendant` | Points to the virtually focused item  |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Opens/closes the popover via the activator |
-| `Escape` | Closes the popover |
-| `Tab` | Moves focus through focusable content inside the popover |
-| `ArrowDown` / `ArrowUp` | Navigates items in menu/listbox popovers |
+| Key                     | Action                                                   |
+| ----------------------- | -------------------------------------------------------- |
+| `Enter` / `Space`       | Opens/closes the popover via the activator               |
+| `Escape`                | Closes the popover                                       |
+| `Tab`                   | Moves focus through focusable content inside the popover |
+| `ArrowDown` / `ArrowUp` | Navigates items in menu/listbox popovers                 |
 
 ### Edge cases
 

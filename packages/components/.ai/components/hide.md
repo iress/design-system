@@ -76,11 +76,11 @@ Makes it easier to create adaptive designs that show or hide content based on sc
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Hide supplementary content on mobile | Hide primary content or navigation on any screen size |
-| Use `visuallyHidden` for screen reader labels | Use `display: none` directly — it removes from accessibility tree |
-| Specify both hide and show breakpoints clearly | Assume content is only viewed on desktop |
+| ✅ Do                                          | ❌ Don't                                                          |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| Hide supplementary content on mobile           | Hide primary content or navigation on any screen size             |
+| Use `visuallyHidden` for screen reader labels  | Use `display: none` directly — it removes from accessibility tree |
+| Specify both hide and show breakpoints clearly | Assume content is only viewed on desktop                          |
 
 ### Related patterns
 
@@ -178,11 +178,11 @@ const srContent = screen.getByText('Screen reader only');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| `hiddenOn` breakpoint active | Content removed from DOM (not rendered) |
-| `hiddenOn` breakpoint inactive | Content rendered normally |
-| `visuallyHidden` | Content rendered but positioned off-screen; accessible to screen readers |
+| State                          | Behaviour                                                                |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `hiddenOn` breakpoint active   | Content removed from DOM (not rendered)                                  |
+| `hiddenOn` breakpoint inactive | Content rendered normally                                                |
+| `visuallyHidden`               | Content rendered but positioned off-screen; accessible to screen readers |
 
 | Breakpoint | Screen Widths |
 |------------|---------------|

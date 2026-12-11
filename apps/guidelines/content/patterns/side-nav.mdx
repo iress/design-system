@@ -27,11 +27,11 @@ A side navigation pattern that combines a rail (icon-only bar) with an expandabl
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Limit to 7 top-level navigation items | Exceed 7 top-level items — it overwhelms users |
-| Use icons consistently across all rail items | Mix items with and without icons in the rail |
-| Highlight the active section clearly | Use SideNav for temporary or contextual actions |
+| ✅ Do                                        | ❌ Don't                                        |
+| -------------------------------------------- | ----------------------------------------------- |
+| Limit to 7 top-level navigation items        | Exceed 7 top-level items — it overwhelms users  |
+| Use icons consistently across all rail items | Mix items with and without icons in the rail    |
+| Highlight the active section clearly         | Use SideNav for temporary or contextual actions |
 
 ### Content guidelines
 
@@ -52,8 +52,8 @@ A side navigation pattern that combines a rail (icon-only bar) with an expandabl
 ```tsx
 import { IressSideNav } from '@iress-oss/ids-components';
 
-<IressSideNav 
-  activeItemKey="hubs" 
+<IressSideNav
+  activeItemKey="hubs"
   items={[
     {
       key: 'hubs',
@@ -68,11 +68,16 @@ import { IressSideNav } from '@iress-oss/ids-components';
         },
       ],
     },
-  ]} 
-/>
+  ]}
+/>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-sidenav--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-sidenav--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -86,31 +91,47 @@ The `activeItemKey` prop controls which rail item is currently selected — typi
 
 The `header` and `footer` props accept any `ReactNode`, allowing you to place a search bar, branding, version info, or other content in the expanded panel.
 
-<StoryEmbed id="patterns-sidenav--with-header-footer" autoHeight={false} height={400}/>
+<StoryEmbed
+  id="patterns-sidenav--with-header-footer"
+  autoHeight={false}
+  height={400}
+/>
 
 #### Grouped children
 
 If your navigation has logical groupings, you can use the `children` property on child items to visually separate them in the side panel.
 
-<StoryEmbed id="patterns-sidenav--grouped-children" autoHeight={false} height={400}/>
+<StoryEmbed
+  id="patterns-sidenav--grouped-children"
+  autoHeight={false}
+  height={400}
+/>
 
 #### Controlled state
 
 Manage `expanded` and `activeItemKey` externally for full control over the navigation state.
 
-<StoryEmbed id="patterns-sidenav--controlled" autoHeight={false} height={300}/>
+<StoryEmbed id="patterns-sidenav--controlled" autoHeight={false} height={300} />
 
 #### Dynamic side menu
 
 Use the `sideMenuItems` prop to override the side panel content with dynamically fetched or context-dependent sub-items.
 
-<StoryEmbed id="patterns-sidenav--dynamic-side-menu" autoHeight={false} height={400}/>
+<StoryEmbed
+  id="patterns-sidenav--dynamic-side-menu"
+  autoHeight={false}
+  height={400}
+/>
 
 #### Custom routing
 
 Use the `element` prop on each item for integration with third-party routing libraries like React Router or Next.js.
 
-<StoryEmbed id="patterns-sidenav--custom-routing" autoHeight={false} height={300}/>
+<StoryEmbed
+  id="patterns-sidenav--custom-routing"
+  autoHeight={false}
+  height={300}
+/>
 
 ##### Integration with routing
 
@@ -155,13 +176,18 @@ const activeSection = useLocation().pathname.split('/')[1];
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus between rail items and side panel items |
+| Key               | Action                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `Tab`             | Moves focus between rail items and side panel items            |
 | `Enter` / `Space` | Activates the focused rail item or expands/collapses the panel |
-| `ArrowDown` | Moves focus to the next item in the rail or side panel |
-| `ArrowUp` | Moves focus to the previous item in the rail or side panel |
+| `ArrowDown`       | Moves focus to the next item in the rail or side panel         |
+| `ArrowUp`         | Moves focus to the previous item in the rail or side panel     |
 
 ---
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-sidenav--docs">View in Storybook →</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-sidenav--docs"
+>
+  View in Storybook →
+</IressButton>

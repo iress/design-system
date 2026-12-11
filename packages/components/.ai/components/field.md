@@ -67,12 +67,12 @@ The field component is used to place label, hint and error information around fo
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide a `label` prop | Leave form controls without a label |
-| Use `hint` for supplementary guidance | Put lengthy instructions in the label |
-| Use `errorMessages` for validation feedback | Use `disabled` fields — keep enabled and validate on interaction |
-| Use `required` to show the asterisk indicator | Hide required indicators from users |
+| ✅ Do                                         | ❌ Don't                                                         |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| Always provide a `label` prop                 | Leave form controls without a label                              |
+| Use `hint` for supplementary guidance         | Put lengthy instructions in the label                            |
+| Use `errorMessages` for validation feedback   | Use `disabled` fields — keep enabled and validate on interaction |
+| Use `required` to show the asterisk indicator | Hide required indicators from users                              |
 
 ### Content guidelines
 
@@ -423,15 +423,15 @@ expect(input).toBeInTheDocument();
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Label and input displayed vertically with reserved error space |
-| Label click | Clicking the label focuses its associated form control |
-| With hint | Hint text appears below the label |
-| With error | Error messages appear below the input; supplementary is hidden |
-| Horizontal | Label and input on the same line; hint shown as tooltip |
-| Read only | Displays value as text; removes form control appearance |
-| Required | Asterisk prepended to label |
+| State       | Behaviour                                                      |
+| ----------- | -------------------------------------------------------------- |
+| Default     | Label and input displayed vertically with reserved error space |
+| Label click | Clicking the label focuses its associated form control         |
+| With hint   | Hint text appears below the label                              |
+| With error  | Error messages appear below the input; supplementary is hidden |
+| Horizontal  | Label and input on the same line; hint shown as tooltip        |
+| Read only   | Displays value as text; removes form control appearance        |
+| Required    | Asterisk prepended to label                                    |
 
 ### Accessibility
 
@@ -443,8 +443,8 @@ expect(input).toBeInTheDocument();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                          |
+| ----- | ----------------------------------------------- |
 | `Tab` | Move focus to the form control within the field |
 
 ### Edge cases

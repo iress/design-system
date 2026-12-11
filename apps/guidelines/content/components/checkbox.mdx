@@ -7,7 +7,7 @@ Checkboxes are used to let a user select one or more options for a limited numbe
 
 <Metadata meta={checkboxMeta} />
 
-<StoryEmbed id="components-checkbox--default"/>
+<StoryEmbed id="components-checkbox--default" />
 
 ## Design
 
@@ -26,12 +26,12 @@ Checkboxes are used to let a user select one or more options for a limited numbe
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use a visible label for every checkbox | Hide labels without providing `hiddenLabel` for accessibility |
-| Group related checkboxes in a CheckboxGroup | Use standalone checkboxes for related multi-select options |
-| Use `indeterminate` only as a visual indicator of partial selection | Rely on `indeterminate` as a third state in form logic |
-| Use `readOnly` for confirmed/locked selections | Use `disabled` to prevent interaction without explanation |
+| ✅ Do                                                               | ❌ Don't                                                      |
+| ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Use a visible label for every checkbox                              | Hide labels without providing `hiddenLabel` for accessibility |
+| Group related checkboxes in a CheckboxGroup                         | Use standalone checkboxes for related multi-select options    |
+| Use `indeterminate` only as a visual indicator of partial selection | Rely on `indeterminate` as a third state in form logic        |
+| Use `readOnly` for confirmed/locked selections                      | Use `disabled` to prevent interaction without explanation     |
 
 ### Content guidelines
 
@@ -52,10 +52,15 @@ Checkboxes are used to let a user select one or more options for a limited numbe
 ```tsx
 import { IressCheckbox } from '@iress-oss/ids-components';
 
-<IressCheckbox>A checkbox</IressCheckbox>
+<IressCheckbox>A checkbox</IressCheckbox>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -65,31 +70,31 @@ For single checkboxes in controlled mode the `checked` prop sets the checked sta
 
 When used as part of an `IressCheckboxGroup`, the `checked` prop will be ignored. Instead, the `value` prop on the `IressCheckboxGroup` will determine the checked state of each checkbox.
 
-<StoryEmbed id="components-checkbox--controlled"/>
+<StoryEmbed id="components-checkbox--controlled" />
 
 #### Default Checked
 
 For single checkboxes in uncontrolled mode the `defaultChecked` prop sets the default checked state.
 
-<StoryEmbed id="components-checkbox--default-checked"/>
+<StoryEmbed id="components-checkbox--default-checked" />
 
 #### Indeterminate
 
 The `indeterminate` prop sets the checkbox appearance to an indeterminate dash until it is clicked. It has no impact on the checkbox behavior beyond this purely visual indicator.
 
-<StoryEmbed id="components-checkbox--indeterminate"/>
+<StoryEmbed id="components-checkbox--indeterminate" />
 
 #### Hidden Label
 
 When using a checkbox without a visible label, you must supply a label and apply the `hiddenLabel` property to still be accessible by screen readers.
 
-<StoryEmbed id="components-checkbox--with-table-data"/>
+<StoryEmbed id="components-checkbox--with-table-data" />
 
 #### Read only
 
 The `readOnly` prop changes how the checkbox is rendered. It will only render if the checkbox is checked (alongside a hidden input that contains the `value` if it was set), otherwise it will not be rendered.
 
-<StoryEmbed id="components-checkbox--read-only"/>
+<StoryEmbed id="components-checkbox--read-only" />
 
 #### Variants
 
@@ -98,7 +103,7 @@ The checkbox component has multiple variants that can be used to change the appe
 - `card` variant is used to display the checkbox as a card, which is useful when the checkbox needs to contain more information than just a label.
 - `touch` variant is used to display the checkbox with a larger touch target, which is useful for mobile devices.
 
-<StoryEmbed id="components-checkbox--variants"/>
+<StoryEmbed id="components-checkbox--variants" />
 
 ### Testing
 
@@ -116,7 +121,12 @@ const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
 - **indeterminate state**: An indeterminate checkbox starts unchecked
   (`not.toBeChecked()`). Clicking it transitions to checked.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs#testing">View test roles/IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs#testing"
+>
+  View test roles/IDs
+</IressButton>
 
 ---
 
@@ -124,19 +134,24 @@ const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
 
 Storybook provides an interactive playground for testing different prop combinations, more complex recipes, all prop details, and accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Unchecked | Checkbox is empty, clicking toggles to checked |
-| Checked | Checkbox shows a tick mark, clicking toggles to unchecked |
-| Indeterminate | Checkbox shows a dash (visual only), clicking transitions to checked |
-| Read only (checked) | Renders label text and hidden input only |
-| Read only (unchecked) | Renders nothing |
+| State                 | Behaviour                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| Unchecked             | Checkbox is empty, clicking toggles to checked                       |
+| Checked               | Checkbox shows a tick mark, clicking toggles to unchecked            |
+| Indeterminate         | Checkbox shows a dash (visual only), clicking transitions to checked |
+| Read only (checked)   | Renders label text and hidden input only                             |
+| Read only (unchecked) | Renders nothing                                                      |
 
 ### Accessibility
 
@@ -148,10 +163,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggles the checkbox checked state |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Space` | Toggles the checkbox checked state        |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 
@@ -166,4 +181,9 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-checkbox--docs"
+>
+  View in Storybook
+</IressButton>

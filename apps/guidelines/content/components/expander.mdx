@@ -7,7 +7,7 @@ Expanders are commonly used to reveal more information or details about an eleme
 
 <Metadata meta={expanderMeta} />
 
-<StoryEmbed id="components-expander--mode"/>
+<StoryEmbed id="components-expander--mode" />
 
 ## Design
 
@@ -26,11 +26,11 @@ Expanders are commonly used to reveal more information or details about an eleme
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use descriptive activator labels | Use vague labels like "Click here" |
-| Use `section` mode for large content blocks | Hide form fields inside expanders |
-| Use `link` mode for brief additional context | Nest expanders within expanders |
+| ✅ Do                                        | ❌ Don't                                            |
+| -------------------------------------------- | --------------------------------------------------- |
+| Use descriptive activator labels             | Use vague labels like "Click here"                  |
+| Use `section` mode for large content blocks  | Hide form fields inside expanders                   |
+| Use `link` mode for brief additional context | Nest expanders within expanders                     |
 | Manage accordion state for exclusive opening | Leave all expanders open by default in an accordion |
 
 ### Content guidelines
@@ -52,10 +52,15 @@ import { IressExpander } from '@iress-oss/ids-components';
 
 <IressExpander activator="Expander activator">
   Expander content will go here
-</IressExpander>
+</IressExpander>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -66,19 +71,19 @@ The `mode` prop controls display style:
 - `section` (default): for larger sections of rich content
 - `link`: for small inline expansions
 
-<StoryEmbed id="components-expander--mode"/>
+<StoryEmbed id="components-expander--mode" />
 
 #### Open
 
 The `open` prop controls the expanded state programmatically.
 
-<StoryEmbed id="components-expander--open"/>
+<StoryEmbed id="components-expander--open" />
 
 #### Multiple expanders (accordion)
 
 Use multiple expanders with controlled state for accordion behaviour.
 
-<StoryEmbed id="components-expander--accordion"/>
+<StoryEmbed id="components-expander--accordion" />
 
 #### Custom activator layout
 
@@ -86,7 +91,7 @@ The `activator` can contain layout components such as `IressInline`, for example
 
 The chevron is aligned to the top of the activator. To vertically centre the `IressInline` against the chevron, set `alignSelf="center"` on it.
 
-<StoryEmbed id="components-expander--inline-activator"/>
+<StoryEmbed id="components-expander--inline-activator" />
 
 ### Testing
 
@@ -99,24 +104,31 @@ expect(trigger).toHaveAttribute('aria-expanded', 'true');
 expect(screen.getByText('Expanded content')).toBeVisible();
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-expander--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Collapsed | Only the activator is visible; content is hidden |
-| Expanded | Content is visible below the activator |
-| Controlled | Open state driven by `open` prop |
-| Accordion | Multiple expanders managed via state so only one is open at a time |
+| State      | Behaviour                                                          |
+| ---------- | ------------------------------------------------------------------ |
+| Collapsed  | Only the activator is visible; content is hidden                   |
+| Expanded   | Content is visible below the activator                             |
+| Controlled | Open state driven by `open` prop                                   |
+| Accordion  | Multiple expanders managed via state so only one is open at a time |
 
 ### Accessibility
 
@@ -130,10 +142,10 @@ expect(screen.getByText('Expanded content')).toBeVisible();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Toggle the expander open/closed |
-| `Tab` | Move focus to/from the activator |
+| Key               | Action                           |
+| ----------------- | -------------------------------- |
+| `Enter` / `Space` | Toggle the expander open/closed  |
+| `Tab`             | Move focus to/from the activator |
 
 ### Edge cases
 

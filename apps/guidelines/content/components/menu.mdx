@@ -7,7 +7,7 @@ A menu can display grouped action buttons, navigation items or headings.
 
 <Metadata meta={menuMeta} />
 
-<StoryEmbed id="components-menu--basic"/>
+<StoryEmbed id="components-menu--basic" />
 
 ## Design
 
@@ -15,13 +15,13 @@ A menu can display grouped action buttons, navigation items or headings.
 
 Most menu use cases are already covered by higher-level patterns. Use `IressMenu` directly only when these don't fit:
 
-| Need | Use instead |
-|------|-------------|
-| Action menu on a button click | [ContextualMenu](/patterns/contextual-menu) |
-| Filterable option list in a dropdown | [DropdownMenu](/patterns/dropdown-menu) |
-| Select from a list of options | [Select](/components/select) |
-| Sidebar navigation with sections | [SideNav](/patterns/side-nav) |
-| Overflow items in breadcrumbs | [Breadcrumbs](/patterns/breadcrumbs) |
+| Need                                 | Use instead                                 |
+| ------------------------------------ | ------------------------------------------- |
+| Action menu on a button click        | [ContextualMenu](/patterns/contextual-menu) |
+| Filterable option list in a dropdown | [DropdownMenu](/patterns/dropdown-menu)     |
+| Select from a list of options        | [Select](/components/select)                |
+| Sidebar navigation with sections     | [SideNav](/patterns/side-nav)               |
+| Overflow items in breadcrumbs        | [Breadcrumbs](/patterns/breadcrumbs)        |
 
 Use raw `IressMenu` for:
 
@@ -37,12 +37,12 @@ Use raw `IressMenu` for:
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Set the correct `role` for the menu's purpose | Mix navigation links and action buttons in the same menu |
-| Wrap navigation menus in a `<nav>` element | Use `slot` attributes on children (legacy v4 pattern) |
-| Use `IressMenuDivider` to separate logical groups | Stack too many items without headings or dividers |
-| Use `prepend` and `append` props for icons | Place complex interactive content inside menu items |
+| ✅ Do                                             | ❌ Don't                                                 |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| Set the correct `role` for the menu's purpose     | Mix navigation links and action buttons in the same menu |
+| Wrap navigation menus in a `<nav>` element        | Use `slot` attributes on children (legacy v4 pattern)    |
+| Use `IressMenuDivider` to separate logical groups | Stack too many items without headings or dividers        |
+| Use `prepend` and `append` props for icons        | Place complex interactive content inside menu items      |
 
 ### Content guidelines
 
@@ -69,10 +69,15 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
 <IressMenu>
   <IressMenuItem>Action one</IressMenuItem>
   <IressMenuItem>Action two</IressMenuItem>
-</IressMenu>
+</IressMenu>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -80,55 +85,55 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
 
 `IressMenuDivider`, `IressMenuHeading`, `IressMenuItem` and `IressMenuText` are supplied as children of the menu.
 
-<StoryEmbed id="components-menu--basic"/>
+<StoryEmbed id="components-menu--basic" />
 
 #### Complex
 
 `IressMenuItem`, `IressMenuHeading` and `IressMenuText` support `prepend`, `divider` and `append` props.
 
-<StoryEmbed id="components-menu--complex"/>
+<StoryEmbed id="components-menu--complex" />
 
 #### Secondary navigation
 
 When `href` is set on `IressMenuItem`, it renders as a link. Wrap in a `<nav>` and set `role` to `list`.
 
-<StoryEmbed id="components-menu--secondary-navigation"/>
+<StoryEmbed id="components-menu--secondary-navigation" />
 
 #### Headings
 
 Use `IressMenuHeading` with the `element` or `textStyle` prop for heading levels.
 
-<StoryEmbed id="components-menu--headings"/>
+<StoryEmbed id="components-menu--headings" />
 
 #### Dividers
 
 Use `IressMenuDivider` or the `divider` prop on items for visual separation.
 
-<StoryEmbed id="components-menu--dividers"/>
+<StoryEmbed id="components-menu--dividers" />
 
 #### Fluid menus
 
 Set `fluid` to stretch the menu to its container width.
 
-<StoryEmbed id="components-menu--fluid"/>
+<StoryEmbed id="components-menu--fluid" />
 
 #### Layout
 
 The `layout` prop supports `stack` (default), `inline`, and `inline-equal-width`.
 
-<StoryEmbed id="components-menu--layout"/>
+<StoryEmbed id="components-menu--layout" />
 
 #### Text wrapping
 
 Use `noWrap` to prevent menu item text from wrapping.
 
-<StoryEmbed id="components-menu--no-wrap"/>
+<StoryEmbed id="components-menu--no-wrap" />
 
 #### Prepend & Append
 
 Use `prepend` and `append` props to position content before or after item text.
 
-<StoryEmbed id="components-menu--slot-props"/>
+<StoryEmbed id="components-menu--slot-props" />
 
 #### Roles
 
@@ -138,7 +143,7 @@ The `role` prop changes both the ARIA role and interaction model:
 - `menu`: navigated with arrow keys
 - `listbox`: selectable items, navigated with arrow keys
 
-<StoryEmbed id="components-menu--roles"/>
+<StoryEmbed id="components-menu--roles" />
 
 #### Variants
 
@@ -146,13 +151,13 @@ The `role` prop changes both the ARIA role and interaction model:
 - `subdraw` — adds arrow icons for sub-menu navigation
 - `radio` — radio mark style (single select listbox only)
 
-<StoryEmbed id="components-menu--variants"/>
+<StoryEmbed id="components-menu--variants" />
 
 ### Menu Group
 
 `IressMenuGroup` groups related items under a common label.
 
-<StoryEmbed id="components-menu-menugroup--multiple-groups"/>
+<StoryEmbed id="components-menu-menugroup--multiple-groups" />
 
 ### Menu Item
 
@@ -164,26 +169,31 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
 <IressMenu>
   <IressMenuItem value="edit">Edit</IressMenuItem>
   <IressMenuItem href="/settings">Settings</IressMenuItem>
-</IressMenu>
+</IressMenu>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu-menuitem--docs#api-props">View MenuItem props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu-menuitem--docs#api-props"
+>
+  View MenuItem props
+</IressButton>
 
 #### Selected
 
-<StoryEmbed id="components-menu-menuitem--selected"/>
+<StoryEmbed id="components-menu-menuitem--selected" />
 
 #### canToggle
 
-<StoryEmbed id="components-menu-menuitem--can-toggle"/>
+<StoryEmbed id="components-menu-menuitem--can-toggle" />
 
 #### Prepend and append
 
-<StoryEmbed id="components-menu-menuitem--prepend-and-append"/>
+<StoryEmbed id="components-menu-menuitem--prepend-and-append" />
 
 #### Element (custom routing)
 
-<StoryEmbed id="components-menu-menuitem--element"/>
+<StoryEmbed id="components-menu-menuitem--element" />
 
 ### Testing
 
@@ -193,25 +203,32 @@ Query menu items by their role:
 const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-menu--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| List role | Items navigated with `Tab`, rendered as `listitem` |
-| Menu role | Items navigated with arrow keys, rendered as `menuitem` |
-| Listbox role | Items are selectable, rendered as `option` |
-| Fluid | Menu stretches to container width |
-| Subdraw variant | Group labels open fly-over submenus on click |
+| State           | Behaviour                                               |
+| --------------- | ------------------------------------------------------- |
+| List role       | Items navigated with `Tab`, rendered as `listitem`      |
+| Menu role       | Items navigated with arrow keys, rendered as `menuitem` |
+| Listbox role    | Items are selectable, rendered as `option`              |
+| Fluid           | Menu stretches to container width                       |
+| Subdraw variant | Group labels open fly-over submenus on click            |
 
 ### Accessibility
 
@@ -223,13 +240,13 @@ const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Navigate items (list role) |
-| `Arrow Up` / `Arrow Down` | Navigate items (menu/listbox role) |
-| `Enter` / `Space` | Activate focused item or toggle selection |
-| `Escape` | Close subdraw menus |
-| `Home` / `End` | Jump to first/last item (menu/listbox role) |
+| Key                       | Action                                      |
+| ------------------------- | ------------------------------------------- |
+| `Tab`                     | Navigate items (list role)                  |
+| `Arrow Up` / `Arrow Down` | Navigate items (menu/listbox role)          |
+| `Enter` / `Space`         | Activate focused item or toggle selection   |
+| `Escape`                  | Close subdraw menus                         |
+| `Home` / `End`            | Jump to first/last item (menu/listbox role) |
 
 ### Edge cases
 

@@ -7,7 +7,7 @@ A progress component is used to indicate to a user the completion of a set of ta
 
 <Metadata meta={progressMeta} />
 
-<StoryEmbed id="components-progress--default"/>
+<StoryEmbed id="components-progress--default" />
 
 ## Design
 
@@ -27,11 +27,11 @@ A progress component is used to indicate to a user the completion of a set of ta
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Set `min` and `max` to match your data range | Leave default 0–100 when your values differ |
-| Use `sectionTitle` with tokens for screen readers | Display a progress bar without context for the user |
-| Update progress in meaningful increments | Animate progress too frequently (causes layout thrashing) |
+| ✅ Do                                             | ❌ Don't                                                  |
+| ------------------------------------------------- | --------------------------------------------------------- |
+| Set `min` and `max` to match your data range      | Leave default 0–100 when your values differ               |
+| Use `sectionTitle` with tokens for screen readers | Display a progress bar without context for the user       |
+| Update progress in meaningful increments          | Animate progress too frequently (causes layout thrashing) |
 
 ### Content guidelines
 
@@ -51,10 +51,15 @@ A progress component is used to indicate to a user the completion of a set of ta
 ```tsx
 import { IressProgress } from '@iress-oss/ids-components';
 
-<IressProgress min={0} max={100} value={50} />
+<IressProgress min={0} max={100} value={50} />;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-progress--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-progress--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -63,7 +68,7 @@ Progress shows how far through a task or operation you are in a graphical way. T
 #### Calculation to convert value into width
 
 ```tsx
-Math.round(((this.value - this.min) / (this.max - this.min)) * 100)
+Math.round(((this.value - this.min) / (this.max - this.min)) * 100);
 ```
 
 This caters for those scenarios where the `min` or `max` values change.
@@ -93,7 +98,7 @@ The following examples demonstrate different ways to use the Progress component:
 - **With section title**: Uses the `sectionTitle` prop with tokens to display "Step X of Y"
 - **With background image**: Demonstrates using a custom background image for visual interest
 
-<StoryEmbed id="components-progress--progress-examples-story"/>
+<StoryEmbed id="components-progress--progress-examples-story" />
 
 ### Testing
 
@@ -110,18 +115,23 @@ expect(progress).toHaveValue(75);
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-progress--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-progress--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders a horizontal bar filled to the calculated percentage |
-| Value below min | Clamped to `min` value |
-| Value above max | Clamped to `max` value |
-| With section title | Assistive technologies announce contextual progress message |
+| State              | Behaviour                                                    |
+| ------------------ | ------------------------------------------------------------ |
+| Default            | Renders a horizontal bar filled to the calculated percentage |
+| Value below min    | Clamped to `min` value                                       |
+| Value above max    | Clamped to `max` value                                       |
+| With section title | Assistive technologies announce contextual progress message  |
 
 ### Accessibility
 
@@ -146,4 +156,9 @@ Progress bars are not interactive and do not receive focus.
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-progress--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-progress--docs"
+>
+  View in Storybook
+</IressButton>

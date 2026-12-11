@@ -74,12 +74,12 @@ export function TextElement() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `element` to set the correct semantic element | Rely solely on `textStyle` for document structure |
+| ✅ Do                                                             | ❌ Don't                                                                                                        |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Use `element` to set the correct semantic element                 | Rely solely on `textStyle` for document structure                                                               |
 | Only add `textStyle` when overriding the default visual treatment | Add redundant `textStyle` matching the element's default (e.g. `element="h1" textStyle="typography.heading.1"`) |
-| Use `color` for semantic text colouring | Use inline styles for text colour |
-| Maintain heading hierarchy in the document | Skip heading levels for visual reasons without using `textStyle` |
+| Use `color` for semantic text colouring                           | Use inline styles for text colour                                                                               |
+| Maintain heading hierarchy in the document                        | Skip heading levels for visual reasons without using `textStyle`                                                |
 
 ### Content guidelines
 
@@ -297,12 +297,12 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as `<div>` with inherited typography styles |
-| With `element` | Renders as the specified semantic HTML element |
-| With `textStyle` | Overrides the element's default visual styling |
-| With `color` | Applies the specified semantic colour token |
+| State            | Behaviour                                           |
+| ---------------- | --------------------------------------------------- |
+| Default          | Renders as `<div>` with inherited typography styles |
+| With `element`   | Renders as the specified semantic HTML element      |
+| With `textStyle` | Overrides the element's default visual styling      |
+| With `color`     | Applies the specified semantic colour token         |
 
 ### Accessibility
 

@@ -160,10 +160,10 @@ const pill = screen.getByText('Active');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders an inline badge with text content |
-| Mode | Colour controlled by `mode` prop (data palette or status colours) |
+| State   | Behaviour                                                         |
+| ------- | ----------------------------------------------------------------- |
+| Default | Renders an inline badge with text content                         |
+| Mode    | Colour controlled by `mode` prop (data palette or status colours) |
 
 ### Accessibility
 

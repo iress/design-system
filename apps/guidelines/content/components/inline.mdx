@@ -7,7 +7,7 @@ IressInline renders a set of components in a row with equal spacing around them,
 
 <Metadata meta={inlineMeta} />
 
-<StoryEmbed id="components-inline--default"/>
+<StoryEmbed id="components-inline--default" />
 
 ## Design
 
@@ -37,10 +37,15 @@ import { IressInline } from '@iress-oss/ids-components';
 <IressInline gap="spacing.4">
   <span>Item 1</span>
   <span>Item 2</span>
-</IressInline>
+</IressInline>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-inline--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-inline--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -56,13 +61,13 @@ The previous `gutter` prop has been replaced by `gap`, which uses the latest set
 
 The existing `gutter` values are still supported, as they are now aliases for the spacing tokens.
 
-<StoryEmbed id="components-inline--gap"/>
+<StoryEmbed id="components-inline--gap" />
 
 #### Responsive gap
 
 The `gap` prop can take an object that takes five key/value pairs that correlate with the IDS breakpoints.
 
-<StoryEmbed id="components-inline--responsive-gap"/>
+<StoryEmbed id="components-inline--responsive-gap" />
 
 #### Horizontal align
 
@@ -75,7 +80,7 @@ Horizontal alignment of the children is controlled by the `horizontalAlign` prop
 - `left` - children are aligned left, similar to `text-align: left`.
 - `right` - children are aligned right, similar to `text-align: right`.
 
-<StoryEmbed id="components-inline--horizontal-align"/>
+<StoryEmbed id="components-inline--horizontal-align" />
 
 #### Vertical align
 
@@ -86,13 +91,13 @@ Vertical alignment of the children is controlled by the `verticalAlign` prop. It
 - `stretch` - each direct child stretches to the full height of the inline container.
 - `top` - children are aligned to the top of the container.
 
-<StoryEmbed id="components-inline--vertical-align"/>
+<StoryEmbed id="components-inline--vertical-align" />
 
 #### No wrap
 
 The `IressInline` component automatically wraps children. There may be some scenarios where you do not require children to be wrapped. For this you can use the `noWrap` prop.
 
-<StoryEmbed id="components-inline--no-wrap"/>
+<StoryEmbed id="components-inline--no-wrap" />
 
 ### Testing
 
@@ -107,11 +112,15 @@ const inline = screen.getByTestId('my-inline');
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-inline--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-inline--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
 A CSS flexbox row wrapper with configurable gap, alignment, and wrapping behaviour.
-

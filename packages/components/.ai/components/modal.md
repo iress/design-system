@@ -66,11 +66,11 @@ Use modals sparingly — only when the task has a **direct relationship** to the
 
 #### Choosing a size
 
-| Size | Use case | Example |
-|------|----------|---------|
-| **Small** | Communicate the outcome of an irreversible action. Concise, single action, optionally one input field. | Terms acceptance, delete confirmation, simple acknowledgement |
-| **Medium** | Provide optional supporting information or context. May contain a single action and larger inputs like a textarea. | Help content, detailed descriptions, feedback forms |
-| **Large** | Facilitate sub-flows within a primary flow. Used when the action impacts the underlying screen but doesn't warrant a separate page. | CSV upload wizard, multi-step forms, bulk operations |
+| Size       | Use case                                                                                                                            | Example                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Small**  | Communicate the outcome of an irreversible action. Concise, single action, optionally one input field.                              | Terms acceptance, delete confirmation, simple acknowledgement |
+| **Medium** | Provide optional supporting information or context. May contain a single action and larger inputs like a textarea.                  | Help content, detailed descriptions, feedback forms           |
+| **Large**  | Facilitate sub-flows within a primary flow. Used when the action impacts the underlying screen but doesn't warrant a separate page. | CSV upload wizard, multi-step forms, bulk operations          |
 
 ### When not to use
 
@@ -93,12 +93,12 @@ For a full comparison of feedback components, see the [Feedback pattern](../patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                                                  | ❌ Don't                                                      |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Provide a clear way to dismiss the modal (close button, cancel action) | Remove all dismissal methods without providing an alternative |
-| Use status modals for confirmations and alerts | Use modals for transient success messages |
-| Keep modal content focused on a single task | Nest modals inside other modals |
-| Use appropriate size for the content | Use large modals for short confirmation messages |
+| Use status modals for confirmations and alerts                         | Use modals for transient success messages                     |
+| Keep modal content focused on a single task                            | Nest modals inside other modals                               |
+| Use appropriate size for the content                                   | Use large modals for short confirmation messages              |
 
 ### Content guidelines
 
@@ -872,13 +872,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Modal is hidden until `show` is `true` or opened via `useModal` |
-| Active | Backdrop covers page, body scroll is disabled, focus is trapped inside |
-| Dismissed | Clicking backdrop, pressing Escape, or clicking close button hides the modal |
-| Fixed footer | Footer stays pinned to bottom, content scrolls above it |
-| Status | Shows contextual icon in header, restricts size to `sm`/`md` |
+| State        | Behaviour                                                                    |
+| ------------ | ---------------------------------------------------------------------------- |
+| Default      | Modal is hidden until `show` is `true` or opened via `useModal`              |
+| Active       | Backdrop covers page, body scroll is disabled, focus is trapped inside       |
+| Dismissed    | Clicking backdrop, pressing Escape, or clicking close button hides the modal |
+| Fixed footer | Footer stays pinned to bottom, content scrolls above it                      |
+| Status       | Shows contextual icon in header, restricts size to `sm`/`md`                 |
 
 ### Accessibility
 
@@ -890,19 +890,19 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Modal container | `dialog` | Identifies the modal as a dialog |
-| Heading | referenced via `aria-labelledby` | Provides accessible name |
+| Element         | Role                             | Description                      |
+| --------------- | -------------------------------- | -------------------------------- |
+| Modal container | `dialog`                         | Identifies the modal as a dialog |
+| Heading         | referenced via `aria-labelledby` | Provides accessible name         |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Escape` | Closes the modal (unless disabled) |
-| `Tab` | Moves focus to next focusable element within the modal |
-| `Shift+Tab` | Moves focus to previous focusable element within the modal |
-| `Enter` / `Space` | Activates focused button |
+| Key               | Action                                                     |
+| ----------------- | ---------------------------------------------------------- |
+| `Escape`          | Closes the modal (unless disabled)                         |
+| `Tab`             | Moves focus to next focusable element within the modal     |
+| `Shift+Tab`       | Moves focus to previous focusable element within the modal |
+| `Enter` / `Space` | Activates focused button                                   |
 
 ### Edge cases
 

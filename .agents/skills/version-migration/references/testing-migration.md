@@ -8,10 +8,10 @@ v4 provided `@iress/ids-react-test-utils` with custom helpers for testing Stenci
 
 ```ts
 // ❌ Remove v4 test utils
-import { 
-  idsFireEvent, 
+import {
+  idsFireEvent,
   mockLazyLoadedComponents,
-  componentLoad 
+  componentLoad,
 } from '@iress/ids-react-test-utils';
 
 // ✅ Use standard RTL
@@ -23,17 +23,17 @@ import userEvent from '@testing-library/user-event';
 
 v4's `idsFireEvent` was needed to fire custom Stencil events. v6 uses standard React events.
 
-| v4 `idsFireEvent` method             | v6 Replacement                                       |
-| ------------------------------------ | ---------------------------------------------------- |
-| `idsFireEvent.click(el)`             | `await userEvent.click(el)`                          |
+| v4 `idsFireEvent` method                         | v6 Replacement                                                                     |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `idsFireEvent.click(el)`                         | `await userEvent.click(el)`                                                        |
 | `idsFireEvent.change(el, { target: { value } })` | `await userEvent.type(el, value)` or `fireEvent.change(el, { target: { value } })` |
-| `idsFireEvent.blur(el)`              | `await userEvent.tab()` or `fireEvent.blur(el)`      |
-| `idsFireEvent.focus(el)`             | `await userEvent.click(el)` or `fireEvent.focus(el)` |
-| `idsFireEvent.entered(modal)`        | Wait for `onEntered` callback or use `waitFor`       |
-| `idsFireEvent.exited(modal)`         | Wait for `onExited` callback or use `waitFor`        |
-| `idsFireEvent.select(el, detail)`    | Use `onChange` callback testing                      |
-| `idsFireEvent.submit(form, data)`    | `await userEvent.click(submitButton)`                |
-| `idsFireEvent.error(form, messages)` | Test validation via form submission                  |
+| `idsFireEvent.blur(el)`                          | `await userEvent.tab()` or `fireEvent.blur(el)`                                    |
+| `idsFireEvent.focus(el)`                         | `await userEvent.click(el)` or `fireEvent.focus(el)`                               |
+| `idsFireEvent.entered(modal)`                    | Wait for `onEntered` callback or use `waitFor`                                     |
+| `idsFireEvent.exited(modal)`                     | Wait for `onExited` callback or use `waitFor`                                      |
+| `idsFireEvent.select(el, detail)`                | Use `onChange` callback testing                                                    |
+| `idsFireEvent.submit(form, data)`                | `await userEvent.click(submitButton)`                                              |
+| `idsFireEvent.error(form, messages)`             | Test validation via form submission                                                |
 
 ### Before/After Examples
 
@@ -82,13 +82,13 @@ beforeEach(() => {
 
 ## Test pattern changes
 
-| v4 pattern                           | v6 pattern                                           |
-| ------------------------------------ | ---------------------------------------------------- |
-| `idsFireEvent.click(el)`             | `await userEvent.click(el)`                          |
-| `await findByTestId('x__button')`    | `getByRole('button', { name: 'X' })`                 |
-| `mockLazyLoadedComponents()`         | Remove — components load synchronously               |
-| Async `findBy*` for component render | Synchronous `getBy*` in most cases                   |
-| `componentLoad()`                    | Remove — not needed                                  |
+| v4 pattern                           | v6 pattern                             |
+| ------------------------------------ | -------------------------------------- |
+| `idsFireEvent.click(el)`             | `await userEvent.click(el)`            |
+| `await findByTestId('x__button')`    | `getByRole('button', { name: 'X' })`   |
+| `mockLazyLoadedComponents()`         | Remove — components load synchronously |
+| Async `findBy*` for component render | Synchronous `getBy*` in most cases     |
+| `componentLoad()`                    | Remove — not needed                    |
 
 ## Prefer accessibility queries
 
@@ -124,7 +124,7 @@ render(
       <IressInput name="name" />
     </IressField>
     <IressButton type="submit">Submit</IressButton>
-  </IressForm>
+  </IressForm>,
 );
 
 const input = screen.getByLabelText('Name');

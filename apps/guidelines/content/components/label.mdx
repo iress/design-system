@@ -7,7 +7,7 @@ Use the IressLabel component when building bespoke form inputs and IressField is
 
 <Metadata meta={labelMeta} />
 
-<StoryEmbed id="components-label--required"/>
+<StoryEmbed id="components-label--required" />
 
 ## Design
 
@@ -24,11 +24,11 @@ Use the IressLabel component when building bespoke form inputs and IressField is
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Pair with a form control using `htmlFor` | Place interactive elements (links, buttons) inside the label |
-| Use `hiddenLabel` for visually hidden but accessible labels | Omit labels entirely — screen readers need them |
-| Use `readOnly="locked"` for permission-based read-only | Use a label without any associated content |
+| ✅ Do                                                       | ❌ Don't                                                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| Pair with a form control using `htmlFor`                    | Place interactive elements (links, buttons) inside the label |
+| Use `hiddenLabel` for visually hidden but accessible labels | Omit labels entirely — screen readers need them              |
+| Use `readOnly="locked"` for permission-based read-only      | Use a label without any associated content                   |
 
 ### Content guidelines
 
@@ -46,10 +46,15 @@ Use the IressLabel component when building bespoke form inputs and IressField is
 ```tsx
 import { IressLabel } from '@iress-oss/ids-components';
 
-<IressLabel>This is a label</IressLabel>
+<IressLabel>This is a label</IressLabel>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -57,25 +62,25 @@ import { IressLabel } from '@iress-oss/ids-components';
 
 Use the `required` prop to distinguish the label with an asterisk.
 
-<StoryEmbed id="components-label--required"/>
+<StoryEmbed id="components-label--required" />
 
 #### Hidden label
 
 Set `hiddenLabel` to visually hide the label while keeping it accessible.
 
-<StoryEmbed id="components-label--hidden-label"/>
+<StoryEmbed id="components-label--hidden-label" />
 
 #### Rich content
 
 Render custom content into the label.
 
-<StoryEmbed id="components-label--rich-content"/>
+<StoryEmbed id="components-label--rich-content" />
 
 #### Locked readonly
 
 Use `readOnly="locked"` when the field is read-only due to permissions. Adds a lock indicator.
 
-<StoryEmbed id="components-label--locked-readonly"/>
+<StoryEmbed id="components-label--locked-readonly" />
 
 ### Testing
 
@@ -85,25 +90,32 @@ Labels are typically queried indirectly through the form control they describe:
 const input = screen.getByLabelText('Email address');
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-label--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as a `<label>` element associated via `htmlFor` |
+| State             | Behaviour                                                   |
+| ----------------- | ----------------------------------------------------------- |
+| Default           | Renders as a `<label>` element associated via `htmlFor`     |
 | Without `htmlFor` | Renders as a `<strong>` element for non-interactive content |
-| Required | Displays an asterisk before the label text |
-| Hidden | Visually hidden but remains in the accessibility tree |
-| Locked readonly | Displays a lock icon indicator |
+| Required          | Displays an asterisk before the label text                  |
+| Hidden            | Visually hidden but remains in the accessibility tree       |
+| Locked readonly   | Displays a lock icon indicator                              |
 
 ### Accessibility
 
@@ -116,8 +128,8 @@ const input = screen.getByLabelText('Email address');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key            | Action                              |
+| -------------- | ----------------------------------- |
 | Click on label | Focuses the associated form control |
 
 ### Edge cases

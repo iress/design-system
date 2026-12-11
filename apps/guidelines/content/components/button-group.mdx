@@ -7,7 +7,7 @@ ButtonGroup allows users to switch between two or more possible states. ButtonGr
 
 <Metadata meta={buttonGroupMeta} />
 
-<StoryEmbed id="components-buttongroup--button-children"/>
+<StoryEmbed id="components-buttongroup--button-children" />
 
 ## Design
 
@@ -44,10 +44,15 @@ import { IressButtonGroup, IressButton } from '@iress-oss/ids-components';
 <IressButtonGroup label="Options">
   <IressButton>Option A</IressButton>
   <IressButton>Option B</IressButton>
-</IressButtonGroup>
+</IressButtonGroup>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -62,7 +67,7 @@ You can use the `onChange` prop to watch when a button is clicked.
 - The `options` props, originally used to map a set of strings to `IressButton`, has been deprecated. Instead, you can use array.map to map the options to `IressButton` in your own application.
 - The `mode` prop on `IressButton` is not supported when used inside an `IressButtonGroup`.
 
-<StoryEmbed id="components-buttongroup--button-children"/>
+<StoryEmbed id="components-buttongroup--button-children" />
 
 #### Rich buttons
 
@@ -70,13 +75,13 @@ By passing the buttons as children you have more control over the display of the
 
 **Note:** In this case, please set the `value` prop on the `IressButton` component to ensure the correct value is used when the button is clicked.
 
-<StoryEmbed id="components-buttongroup--rich-buttons"/>
+<StoryEmbed id="components-buttongroup--rich-buttons" />
 
 #### Multi-select
 
 By default, only one button in the group can be selected at a time. By setting the `multiple` prop, multiple buttons can be selected.
 
-<StoryEmbed id="components-buttongroup--multi-select"/>
+<StoryEmbed id="components-buttongroup--multi-select" />
 
 #### Pre-selecting buttons
 
@@ -86,20 +91,20 @@ If the button group is in its default single select mode, these props expects a 
 
 In multi-select mode, these props expects an array of matching strings.
 
-<StoryEmbed id="components-buttongroup--selected-single"/>
-<StoryEmbed id="components-buttongroup--selected-multiple"/>
+<StoryEmbed id="components-buttongroup--selected-single" />
+<StoryEmbed id="components-buttongroup--selected-multiple" />
 
 #### `onChange` event
 
 The Button Group emits an event when any of the selected buttons change. The event detail (`ButtonGroupChange`) consist of a string or an array of strings (depending on if it's in single or multi select mode) that represents the selected button(s).
 
-<StoryEmbed id="components-buttongroup--on-change"/>
+<StoryEmbed id="components-buttongroup--on-change" />
 
 #### Hidden label
 
 If you would like to visually hide the label, you can use the `hiddenLabel` prop.
 
-<StoryEmbed id="components-buttongroup--hidden-label"/>
+<StoryEmbed id="components-buttongroup--hidden-label" />
 
 #### Compact (segmented control)
 
@@ -109,13 +114,13 @@ The selected option is shown as a pill on a subtle track, and the child `IressBu
 
 **Note:** The segmented control styling is applied to every `IressButton` inside a compact `IressButtonGroup`. Setting `compact={false}` on an individual child button is not supported and will not restore its default size.
 
-<StoryEmbed id="components-buttongroup--compact"/>
+<StoryEmbed id="components-buttongroup--compact" />
 
 #### Headings as labels
 
 For semantic reasons, you may need the label to be rendered as a heading. In this case, you can pass the element directly to the `label` prop. The component will automatically add the `id` required to connect the button group to its label.
 
-<StoryEmbed id="components-buttongroup--heading-label"/>
+<StoryEmbed id="components-buttongroup--heading-label" />
 
 ### Testing
 
@@ -125,23 +130,33 @@ Query the button group by its `group` role:
 const group = screen.getByRole('group', { name: 'Alignment' });
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-buttongroup--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Single-select mode — one button active at a time |
-| Multi-select | Multiple buttons can be active simultaneously |
-| onChange | Emits selected value(s) when selection changes |
+| State        | Behaviour                                        |
+| ------------ | ------------------------------------------------ |
+| Default      | Single-select mode — one button active at a time |
+| Multi-select | Multiple buttons can be active simultaneously    |
+| onChange     | Emits selected value(s) when selection changes   |
 
 ### Accessibility
 
@@ -151,7 +166,7 @@ const group = screen.getByRole('group', { name: 'Alignment' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus into/out of the group |
-| `Enter` / `Space` | Activates the focused button |
+| Key               | Action                            |
+| ----------------- | --------------------------------- |
+| `Tab`             | Moves focus into/out of the group |
+| `Enter` / `Space` | Activates the focused button      |

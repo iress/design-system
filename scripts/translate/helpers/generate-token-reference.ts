@@ -74,14 +74,17 @@ function resolveDisplayValue(value: unknown): string {
     // Composite typography
     const v = value as Record<string, unknown>;
     const resolveRef = (s: unknown) =>
-      String(s ?? '').replace(/\{[^|]+\|\|\s*([^}]+)\}/g, '$1').trim();
+      String(s ?? '')
+        .replace(/\{[^|]+\|\|\s*([^}]+)\}/g, '$1')
+        .trim();
     if ('fontFamily' in v && 'fontSize' in v) {
       const parts: string[] = [];
       if (v.fontWeight) parts.push(resolveRef(v.fontWeight));
       if (v.fontStyle && v.fontStyle !== 'normal')
         parts.push(resolveRef(v.fontStyle));
       if (v.fontSize) parts.push(resolveRef(v.fontSize));
-      if (v.lineHeight) parts[parts.length - 1] += `/${resolveRef(v.lineHeight)}`;
+      if (v.lineHeight)
+        parts[parts.length - 1] += `/${resolveRef(v.lineHeight)}`;
       if (v.fontFamily) parts.push(resolveRef(v.fontFamily));
       return parts.join(' ');
     }
@@ -93,7 +96,9 @@ function resolveDisplayValue(value: unknown): string {
       'bottomRight' in v
     ) {
       const resolveRef = (s: unknown) =>
-        String(s ?? '0').replace(/\{[^|]+\|\|\s*([^}]+)\}/g, '$1').trim();
+        String(s ?? '0')
+          .replace(/\{[^|]+\|\|\s*([^}]+)\}/g, '$1')
+          .trim();
       const corners = [v.topLeft, v.topRight, v.bottomRight, v.bottomLeft]
         .map(resolveRef)
         .join(' ');
@@ -510,5 +515,3 @@ export async function generateTokenReference() {
     console.log('\n(dry run — no files written)');
   }
 }
-
-
