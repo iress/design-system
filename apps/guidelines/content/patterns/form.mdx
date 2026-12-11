@@ -389,6 +389,47 @@ You can pass a callback function as the argument to validate, or you can pass an
 
 <StoryEmbed id="patterns-form--validate" />
 
+#### Schema validation
+
+Instead of `rules`, you can validate the whole form with a schema. Pass it to the `schema` prop on `IressForm`. It accepts a schema from any library that implements [Standard Schema](https://standardschema.dev), such as Zod, Valibot, ArkType or Yup. Install the library you use; IDS does not include one.
+
+- Fields show the required indicator automatically, read from the schema. Optional, nullable and defaulted fields have no indicator, and neither do fields inside an optional object.
+- `onSubmit` receives the schema's output, so transforms and defaults are applied. `defaultValues` and the form methods use the schema's input.
+- Define the schema outside your component, so it is only created once.
+- `schema` and `resolver` cannot be used together.
+- When there is a schema, field `rules` do not run and do not decide the indicator. Put all validation in the schema.
+
+<StoryEmbed id="patterns-form--schema-validation" />
+
+Required indicators need a schema that can describe itself as JSON Schema ([Standard JSON Schema](https://standardschema.dev/json-schema)). Zod 4.2 and later and ArkType 2.1.28 and later do this directly. For Valibot, wrap the schema with `toStandardJsonSchema()` from `@valibot/to-json-schema`. Other schemas still validate, but fields show no indicator unless you set `showAsRequired`.
+
+##### `showAsRequired`
+
+Some requirements cannot be read from a schema, such as a field that is only required when another field has a value (eg. a `superRefine` across fields). Use `showAsRequired` on `IressFormField` or `IressFormFieldset` to show or hide the indicator yourself. It changes the layout only, **not validation**, so keep the requirement in your schema too.
+
+```tsx
+<IressFormField
+  label="Company name"
+  name="companyName"
+  showAsRequired={accountType === 'business'}
+  render={(controlledProps) => <IressInput {...controlledProps} />}
+/>
+```
+
+`showAsRequired` also works without a schema, where it overrides `rules.required`.
+
+##### With `IressHookForm`
+
+If you create the form yourself with `useForm` and a resolver, IDS cannot see the schema inside the resolver. Pass the same schema to `IressHookForm` as well, so fields show required indicators. Validation stays with the resolver.
+
+```tsx
+const form = useForm({ resolver: zodResolver(schema) });
+
+<IressHookForm form={form} schema={schema} onSubmit={onSubmit}>
+  ...
+</IressHookForm>;
+```
+
 #### Handling submission
 
 When the form passes validation (if not disabled), the `onSubmit` event is emitted. Its event details contain a map of the field names and the data entered by the user.

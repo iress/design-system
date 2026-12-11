@@ -1,6 +1,5 @@
 import { type ReactNode, useContext, useEffect, useMemo } from 'react';
 import {
-  type Control,
   type FieldPath,
   type FieldPathValue,
   type FieldValues,
@@ -22,23 +21,25 @@ import {
 } from './helpers/transformCustomRulesToValidateRule';
 import { type FormFieldRenderProps } from './FormField';
 import { useFieldRenderProps } from './hooks/useFieldRenderProps';
+import { getRequiredIndicator } from './helpers/getRequiredIndicator';
 
 export interface IressFormFieldsetProps<
   T extends FieldValues = FieldValues,
   TName extends FieldPath<T> = FieldPath<T>,
+  TOutput = T,
 >
   extends
     Omit<
       IressFieldGroupProps,
       'children' | 'htmlFor' | 'required' | 'join' | 'inline'
     >,
-    Omit<UseControllerProps<T, FieldPath<T>>, 'disabled'> {
+    Omit<UseControllerProps<T, FieldPath<T>, TOutput>, 'disabled'> {
   /**
    * React Hook Form control object. It is used to register the field with the form.
    * It is automatically provided when used inside an `IressForm`, but it can be overridden if you are using a custom form control.
    * @see https://react-hook-form.com/ts#Control
    */
-  control?: Control<T>;
+  control?: UseControllerProps<T, FieldPath<T>, TOutput>['control'];
 
   /**
    * A default value for the field. Although this is provided here as it is part of the React Hook Form API, it is recommended to set the default value in the form's `defaultValues` prop, to ensure the form is correctly initialised.
@@ -60,6 +61,14 @@ export interface IressFormFieldsetProps<
    * @see https://react-hook-form.com/api/useform/register
    */
   rules?: CustomRules<T>;
+
+  /**
+   * Shows or hides the required indicator on the label, overriding what the form works out.
+   * It changes the layout only, **not validation**: add the requirement to your schema or `rules` too.
+   * Use it when the requirement cannot be inferred, eg. a field only required when another field has a value.
+   * When not set, the indicator comes from the form's `schema`, or from `rules.required` when there is no schema.
+   */
+  showAsRequired?: boolean;
 
   /**
    * Input will be unregistered after unmount and defaultValues will be removed as well (it will not be stored in the form state).
@@ -88,15 +97,19 @@ export interface IressFormFieldsetProps<
  * />
  * ```
  */
-export const IressFormFieldset = <TFieldValues extends FieldValues>({
+export const IressFormFieldset = <
+  TFieldValues extends FieldValues,
+  TOutput = TFieldValues,
+>({
   control,
   defaultValue,
   name,
   render,
   rules: withCustomRules,
   shouldUnregister,
+  showAsRequired,
   ...fieldGroupProps
-}: IressFormFieldsetProps<TFieldValues>) => {
+}: IressFormFieldsetProps<TFieldValues, FieldPath<TFieldValues>, TOutput>) => {
   const form = useContext(FormContext);
 
   if (!form) {
@@ -109,7 +122,11 @@ export const IressFormFieldset = <TFieldValues extends FieldValues>({
     ? transformCustomRulesToValidateRule(withCustomRules)
     : undefined;
 
-  const { field, fieldState } = useController<TFieldValues>({
+  const { field, fieldState } = useController<
+    TFieldValues,
+    FieldPath<TFieldValues>,
+    TOutput
+  >({
     control,
     defaultValue,
     name,
@@ -138,7 +155,12 @@ export const IressFormFieldset = <TFieldValues extends FieldValues>({
   return (
     <IressFieldGroup
       errorMessages={errorMessage ? [{ message: errorMessage }] : undefined}
-      required={!!rules?.required}
+      required={getRequiredIndicator({
+        name,
+        schema: form.schema,
+        showAsRequired,
+        rules: withCustomRules,
+      })}
       {...fieldGroupProps}
     >
       {render({ ...renderField, id: `${form?.id}__${name}` })}

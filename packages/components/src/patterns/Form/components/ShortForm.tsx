@@ -14,13 +14,18 @@ import {
   IressHookForm,
   type IressHookFormProps,
 } from '../HookForm/HookForm';
+import { useSchemaResolver } from '../helpers/useSchemaResolver';
 import { cx } from '@/styled-system/css';
 import { IressText } from '@/components/Text';
 
-export interface ShortFormProps<T extends FieldValues, TContext = object>
+export interface ShortFormProps<
+  T extends FieldValues,
+  TContext = object,
+  TOutput = T,
+>
   extends
-    Omit<IressHookFormProps<T, TContext>, 'form'>,
-    FormPatternProps<T, TContext> {
+    Omit<IressHookFormProps<T, TContext, TOutput>, 'form' | 'schema'>,
+    FormPatternProps<T, TContext, TOutput> {
   /**
    * The actions to be displayed at the bottom left of the form.
    */
@@ -55,7 +60,11 @@ export interface ShortFormProps<T extends FieldValues, TContext = object>
   reValidateMode?: UseFormProps<T, TContext>['reValidateMode'];
 }
 
-const ShortFormPattern = <T extends FieldValues, TContext = object>(
+const ShortFormPattern = <
+  T extends FieldValues,
+  TContext = object,
+  TOutput = T,
+>(
   {
     actions,
     alert,
@@ -71,14 +80,16 @@ const ShortFormPattern = <T extends FieldValues, TContext = object>(
     resetOptions,
     resolver,
     reValidateMode = 'onChange',
+    schema,
     shouldUseNativeValidation,
     shouldUnregister,
     values,
     ...restProps
-  }: ShortFormProps<T, TContext>,
-  ref: ForwardedRef<FormRef<T>>,
+  }: ShortFormProps<T, TContext, TOutput>,
+  ref: ForwardedRef<FormRef<T, TContext, TOutput>>,
 ) => {
-  const reactHookForm = useForm({
+  const schemaResolver = useSchemaResolver(schema, resolver);
+  const reactHookForm = useForm<T, TContext, TOutput>({
     criteriaMode,
     context,
     defaultValues,
@@ -86,7 +97,7 @@ const ShortFormPattern = <T extends FieldValues, TContext = object>(
     mode,
     progressive,
     resetOptions,
-    resolver,
+    resolver: schemaResolver,
     reValidateMode,
     shouldFocusError: !alert,
     shouldUseNativeValidation,
@@ -109,6 +120,7 @@ const ShortFormPattern = <T extends FieldValues, TContext = object>(
   return (
     <IressHookForm
       form={reactHookForm}
+      schema={schema}
       {...restProps}
       className={cx(className, styles.root)}
       ref={ref}
@@ -124,9 +136,10 @@ const ShortFormPattern = <T extends FieldValues, TContext = object>(
 export const ShortForm = forwardRef(ShortFormPattern) as (<
   T extends FieldValues,
   TContext = object,
+  TOutput = T,
 >(
-  props: ShortFormProps<T, TContext> & {
-    ref?: Ref<FormRef<T>>;
+  props: ShortFormProps<T, TContext, TOutput> & {
+    ref?: Ref<FormRef<T, TContext, TOutput>>;
   },
 ) => ReactElement) & {
   displayName: 'ShortForm';

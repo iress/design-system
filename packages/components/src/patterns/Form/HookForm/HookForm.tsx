@@ -28,10 +28,12 @@ import { FormContext, type FormContextValue } from '../FormContext';
 import { cx } from '@/styled-system/css';
 import { GlobalCSSClass } from '@/enums';
 import { propagateTestid } from '@/helpers/utility/propagateTestid';
+import type { FormSchema } from '../helpers/formSchema';
 
 export interface IressHookFormProps<
   T extends FieldValues,
   TContext = object,
+  TOutput = T,
 > extends Omit<
   IressStyledProps<'form'>,
   'defaultChecked' | 'defaultValue' | 'onSubmit' | 'onError'
@@ -50,7 +52,7 @@ export interface IressHookFormProps<
   /**
    * React hook form instance.
    */
-  form: UseFormReturn<T, TContext>;
+  form: UseFormReturn<T, TContext, TOutput>;
 
   /**
    * Emitted when any field has an error.
@@ -65,7 +67,7 @@ export interface IressHookFormProps<
    *
    * @see https://react-hook-form.com/docs/useform/handlesubmit
    */
-  onSubmit?: (data: T) => void;
+  onSubmit?: (data: TOutput) => void;
 
   /**
    * Emitted when the form state is valid.
@@ -73,6 +75,14 @@ export interface IressHookFormProps<
    * @see https://react-hook-form.com/docs/useform/formstate
    */
   onValidChange?: (isValid: boolean) => void;
+
+  /**
+   * The schema passed to your form's resolver, so fields can show required indicators.
+   * It does not validate: validation stays with the resolver passed to `useForm`.
+   * Required indicators need a schema that can describe itself as JSON Schema (eg. Zod 4.2+).
+   * @example useForm({ resolver: zodResolver(schema) }) with <IressHookForm schema={schema} />
+   */
+  schema?: FormSchema<T, TOutput>;
 
   /**
    * If set to `true`, the summary will only update when the form is submitted, not on every field change.
@@ -87,13 +97,17 @@ export interface IressHookFormProps<
  * This is useful for cases where you need to programmatically control the form, such as submitting it from a button outside the form.
  * @param T - The type of the form values.
  */
-export interface FormRef<T extends FieldValues> {
+export interface FormRef<
+  T extends FieldValues,
+  TContext = object,
+  TOutput = T,
+> {
   /**
    * The `react-hook-form` instance, which provides methods to interact with the form.
    * This includes methods like `reset`, `setValue`, `getValues`, etc.
    * @see https://react-hook-form.com/docs/useform
    */
-  api: UseFormReturn<T>;
+  api: UseFormReturn<T, TContext, TOutput>;
 
   /**
    * The HTML form element, which can be used to access the DOM element directly.
@@ -121,8 +135,12 @@ export interface FormRef<T extends FieldValues> {
 export interface FormPatternProps<
   T extends FieldValues,
   TContext = object,
+  TOutput = T,
 > extends Partial<
-  Omit<UseFormProps<T, TContext>, 'disabled' | 'errors' | 'shouldFocusError'>
+  Omit<
+    UseFormProps<T, TContext, TOutput>,
+    'disabled' | 'errors' | 'shouldFocusError'
+  >
 > {
   /**
    * This context object is mutable and will be injected into the `resolver`'s second argument (eg. [Yup](https://github.com/jquense/yup) validation's context object).
@@ -169,9 +187,19 @@ export interface FormPatternProps<
 
   /**
    * This function allows you to use any external validation library such as Yup, Zod, Joi, Vest, Ajv and many others.
+   * If your library implements Standard Schema, use `schema` instead, so fields show required indicators automatically.
+   * Cannot be combined with `schema`.
    * @see https://react-hook-form.com/docs/useform#resolver
    */
-  resolver?: UseFormProps<T, TContext>['resolver'];
+  resolver?: UseFormProps<T, TContext, TOutput>['resolver'];
+
+  /**
+   * A schema that validates the form, from any library that implements [Standard Schema](https://standardschema.dev) (eg. Zod, Valibot, ArkType, Yup).
+   * Fields show required indicators automatically when the schema can describe itself as JSON Schema (eg. Zod 4.2+).
+   * `onSubmit` receives the schema's output, so transforms and defaults are applied.
+   * Cannot be combined with `resolver`.
+   */
+  schema?: FormSchema<T, TOutput>;
 
   /**
    * Configure validation strategy when inputs with errors get re-validated **after** a user submits the form the first time.
@@ -202,20 +230,21 @@ export interface FormPatternProps<
   values?: UseFormProps<T, TContext>['values'];
 }
 
-const HookForm = <T extends FieldValues, TContext = object>(
+const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
   {
     alert,
     children,
     className,
     'data-testid': testId,
     form: methods,
+    schema,
     onSubmit,
     onValidChange,
     onError,
     updateErrorSummaryOnSubmit,
     ...restProps
-  }: IressHookFormProps<T, TContext>,
-  ref: ForwardedRef<FormRef<T>>,
+  }: IressHookFormProps<T, TContext, TOutput>,
+  ref: ForwardedRef<FormRef<T, TContext, TOutput>>,
 ) => {
   const id = useIdIfNeeded({ id: restProps.id });
   const [errorMessages, setErrorMessages] = useState<
@@ -321,10 +350,11 @@ const HookForm = <T extends FieldValues, TContext = object>(
     () => ({
       id,
       errorMessages,
+      schema,
       setErrorMessage,
       setFocusOnError,
     }),
-    [errorMessages, id, setErrorMessage, setFocusOnError],
+    [errorMessages, id, schema, setErrorMessage, setFocusOnError],
   );
 
   return (
@@ -381,9 +411,10 @@ HookForm.displayName = 'IressHookForm';
 export const IressHookForm = forwardRef(HookForm) as (<
   T extends FieldValues,
   TContext = object,
+  TOutput = T,
 >(
-  props: IressHookFormProps<T, TContext> & {
-    ref?: Ref<FormRef<T>>;
+  props: IressHookFormProps<T, TContext, TOutput> & {
+    ref?: Ref<FormRef<T, TContext, TOutput>>;
   },
 ) => ReactElement) & {
   displayName: 'IressHookForm';

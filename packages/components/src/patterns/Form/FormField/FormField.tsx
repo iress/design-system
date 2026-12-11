@@ -1,6 +1,5 @@
 import { type ReactNode, useContext, useEffect, useMemo } from 'react';
 import {
-  type Control,
   type ControllerFieldState,
   type ControllerRenderProps,
   type FieldPath,
@@ -22,20 +21,22 @@ import {
 import { IressField, type IressFieldProps } from '@/components/Field';
 import { useFieldRenderProps } from './hooks/useFieldRenderProps';
 import { type FormControlReadOnly } from '@/types';
+import { getRequiredIndicator } from './helpers/getRequiredIndicator';
 
 export interface IressFormFieldProps<
   T extends FieldValues = FieldValues,
   TName extends FieldPath<T> = FieldPath<T>,
+  TOutput = T,
 >
   extends
     Omit<IressFieldProps, 'children' | 'htmlFor' | 'required'>,
-    Omit<UseControllerProps<T, FieldPath<T>>, 'disabled'> {
+    Omit<UseControllerProps<T, FieldPath<T>, TOutput>, 'disabled'> {
   /**
    * React Hook Form control object. It is used to register the field with the form.
    * It is automatically provided when used inside an `IressForm`, but it can be overridden if you are using a custom form control.
    * @see https://react-hook-form.com/ts#Control
    */
-  control?: Control<T>;
+  control?: UseControllerProps<T, FieldPath<T>, TOutput>['control'];
 
   /**
    * A default value for the field. Although this is provided here as it is part of the React Hook Form API, it is recommended to set the default value in the form's `defaultValues` prop, to ensure the form is correctly initialised.
@@ -72,6 +73,14 @@ export interface IressFormFieldProps<
    * @see https://react-hook-form.com/api/useform/register)
    */
   rules?: CustomRules<T>;
+
+  /**
+   * Shows or hides the required indicator on the label, overriding what the form works out.
+   * It changes the layout only, **not validation**: add the requirement to your schema or `rules` too.
+   * Use it when the requirement cannot be inferred, eg. a field only required when another field has a value.
+   * When not set, the indicator comes from the form's `schema`, or from `rules.required` when there is no schema.
+   */
+  showAsRequired?: boolean;
 
   /**
    * Input will be unregistered after unmount and defaultValues will be removed as well (it will not be stored in the form state).
@@ -136,7 +145,7 @@ export interface FormFieldRenderState<T extends FieldValues> {
  * <IressFormField name="email" label="Email" render={(props) => <IressInput {...props} />} />
  * ```
  */
-export const IressFormField = <T extends FieldValues>({
+export const IressFormField = <T extends FieldValues, TOutput = T>({
   control,
   defaultValue,
   name,
@@ -144,10 +153,11 @@ export const IressFormField = <T extends FieldValues>({
   renderSupplementary,
   rules: withCustomRules,
   shouldUnregister,
+  showAsRequired,
   supplementary,
   readOnly,
   ...fieldProps
-}: IressFormFieldProps<T>) => {
+}: IressFormFieldProps<T, FieldPath<T>, TOutput>) => {
   const form = useContext(FormContext);
 
   if (!form) {
@@ -163,7 +173,11 @@ export const IressFormField = <T extends FieldValues>({
       : undefined;
   }, [readOnly, withCustomRules]);
 
-  const { field, formState, fieldState } = useController<T>({
+  const { field, formState, fieldState } = useController<
+    T,
+    FieldPath<T>,
+    TOutput
+  >({
     control,
     defaultValue,
     name,
@@ -212,7 +226,12 @@ export const IressFormField = <T extends FieldValues>({
       errorMessages={hasError ? [{ message: errorMessage }] : undefined}
       htmlFor={`${form.id}__${name}`}
       readOnly={readOnly}
-      required={!!rules?.required}
+      required={getRequiredIndicator({
+        name,
+        schema: form.schema,
+        showAsRequired,
+        rules: withCustomRules,
+      })}
       supplementary={
         <>
           {renderSupplementary?.(controlProps, controlState)}

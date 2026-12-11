@@ -1,0 +1,145 @@
+import { z } from 'zod';
+import { type FormSchema, getSchemaRequired } from './formSchema';
+
+const createSchema = (
+  jsonSchema?: () => Record<string, unknown>,
+): FormSchema => ({
+  '~standard': {
+    version: 1,
+    vendor: 'test',
+    validate: (value) => ({ value }),
+    jsonSchema: jsonSchema && { input: jsonSchema },
+  },
+});
+
+describe('getSchemaRequired', () => {
+  describe('with a Zod schema', () => {
+    const refine = vi.fn(() => true);
+    const schema = z.object({
+      name: z.string().min(1),
+      nickname: z.string().optional(),
+      partner: z.string().nullable(),
+      category: z.string().default('customer'),
+      age: z.string().transform(Number),
+      refined: z.string().refine(refine),
+      dateOfBirth: z.date(),
+      contact: z.object({ email: z.email() }),
+      postal: z.object({ city: z.string() }).optional(),
+      contacts: z.array(z.object({ email: z.string() })),
+      get children() {
+        return z.array(schema).optional();
+      },
+    });
+
+    it.each([
+      ['name', true],
+      ['nickname', false],
+      ['partner', false],
+      ['category', false],
+      ['age', true],
+      ['refined', true],
+      ['dateOfBirth', true],
+      ['contact', true],
+      ['contact.email', true],
+      ['postal.city', false],
+      ['contacts', true],
+      ['contacts.0.email', true],
+      ['contacts[0].email', true],
+      ['children.0.name', false],
+    ])('returns %s as %s', (name, expected) => {
+      expect(getSchemaRequired(schema, name)).toBe(expected);
+    });
+
+    it('returns undefined for paths it cannot follow', () => {
+      expect(getSchemaRequired(schema, 'missing')).toBeUndefined();
+      expect(getSchemaRequired(schema, 'name.first')).toBeUndefined();
+      expect(getSchemaRequired(schema, 'contacts.first')).toBeUndefined();
+    });
+
+    it('does not run refinements', () => {
+      getSchemaRequired(schema, 'refined');
+      expect(refine).not.toHaveBeenCalled();
+    });
+
+    it('returns undefined for a union it cannot follow', () => {
+      const union = z.object({
+        contact: z.union([
+          z.object({ email: z.string() }),
+          z.object({ phone: z.string() }),
+        ]),
+      });
+      expect(getSchemaRequired(union, 'contact')).toBe(true);
+      expect(getSchemaRequired(union, 'contact.email')).toBeUndefined();
+    });
+
+    it('follows a nullable object', () => {
+      const nullable = z.object({
+        contact: z.object({ email: z.string() }).nullable(),
+      });
+      expect(getSchemaRequired(nullable, 'contact.email')).toBe(false);
+    });
+  });
+
+  describe('with any Standard JSON Schema', () => {
+    it('reads required arrays, references and tuples', () => {
+      const schema = createSchema(() => ({
+        type: 'object',
+        properties: {
+          contact: { $ref: '#/$defs/Contact' },
+          range: {
+            type: 'array',
+            prefixItems: [{ type: 'string' }, { type: ['string', 'null'] }],
+          },
+        },
+        required: ['contact', 'range'],
+        $defs: {
+          Contact: {
+            type: 'object',
+            properties: { email: { type: 'string' } },
+            required: ['email'],
+          },
+        },
+      }));
+
+      expect(getSchemaRequired(schema, 'contact.email')).toBe(true);
+      expect(getSchemaRequired(schema, 'range.0')).toBe(true);
+      expect(getSchemaRequired(schema, 'range.1')).toBe(false);
+      expect(getSchemaRequired(schema, 'range.2')).toBeUndefined();
+    });
+
+    it('converts each schema only once', () => {
+      const jsonSchema = vi.fn(() => ({
+        type: 'object',
+        properties: { name: { type: 'string' } },
+        required: ['name'],
+      }));
+      const schema = createSchema(jsonSchema);
+
+      expect(getSchemaRequired(schema, 'name')).toBe(true);
+      expect(getSchemaRequired(schema, 'name')).toBe(true);
+      expect(jsonSchema).toHaveBeenCalledTimes(1);
+    });
+
+    it('returns undefined when the schema cannot describe itself', () => {
+      expect(getSchemaRequired(createSchema(), 'name')).toBeUndefined();
+      expect(
+        getSchemaRequired(
+          createSchema(() => {
+            throw new Error('Not supported');
+          }),
+          'name',
+        ),
+      ).toBeUndefined();
+      expect(getSchemaRequired(undefined, 'name')).toBeUndefined();
+    });
+
+    it('returns undefined for references outside the schema', () => {
+      const schema = createSchema(() => ({
+        type: 'object',
+        properties: { name: { $ref: 'https://example.com/name.json' } },
+        required: ['name'],
+      }));
+      expect(getSchemaRequired(schema, 'name')).toBeUndefined();
+    });
+  });
+});
