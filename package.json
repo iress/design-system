@@ -97,7 +97,6 @@
   },
   "scripts": {
     "build": "yarn monorepo run build && yarn translate",
-    "check-coverage": "tsx ./scripts/check-coverage.ts",
     "size": "size-limit",
     "size:check": "size-limit --json",
     "dev": "concurrently \"wait-on tcp:6006 && wait-on tcp:6007 && yarn storybook\" \"yarn packages/components dev:no-open\" \"yarn packages/tokens dev:no-open\" \"yarn apps/guidelines dev:no-open\" \"yarn dev:ai\"",
@@ -112,7 +111,7 @@
     "lint:mermaid": "tsx ./scripts/lint-mermaid.ts",
     "test": "yarn monorepo run test",
     "test:coverage": "yarn monorepo run test:coverage",
-    "test:ci": "yarn test:coverage && yarn check-coverage --all",
+    "test:ci": "yarn test:coverage",
     "translate": "tsx ./scripts/translate.ts",
     "translate:components": "tsx ./scripts/translate.ts --components",
     "translate:tokens": "tsx ./scripts/translate.ts --tokens",

@@ -13,6 +13,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'html', 'json', 'json-summary'],
+      thresholds: { lines: 80 },
       include: ['src/**/*'],
       exclude: [
         'src/**/*.stories.*',

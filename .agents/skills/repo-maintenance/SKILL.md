@@ -175,7 +175,7 @@ yarn workspace @iress-oss/ids-components run test:coverage Button.test.tsx
 yarn workspace @iress-oss/ids-components exec npx eslint src/components/Button/Button.tsx --fix
 ```
 
-Note: `test:ci` = `test:coverage` + `check-coverage --all` (enforces coverage thresholds). CI retries `test:ci` up to 3 times for flaky tests.
+Note: `test:ci` = `test:coverage`, which fails when coverage is below the `coverage.thresholds` in each `vitest.config.ts`. CI retries `test:ci` up to 3 times for flaky tests.
 
 ⚠️ Never run `yarn dev`, `yarn test` (without `:coverage`), or any `watch` command in automated workflows — they never exit.
 
