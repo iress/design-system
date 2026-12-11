@@ -165,6 +165,19 @@ for (const width of [800, 1100]) {
       .evaluate((h, text) => (h.textContent = text), VERY_LONG_HEADING);
 
     const metrics = await alert.evaluate((el) => {
+      // Elements inside the alert whose box extends past its left or right edge
+      const outsideAlert = (root: Element) => {
+        const box = root.getBoundingClientRect();
+        return Array.from(root.querySelectorAll('*'))
+          .filter((node) => {
+            const rect = node.getBoundingClientRect();
+            return rect.right > box.right + 0.75 || rect.left < box.left - 0.75;
+          })
+          .map(
+            (node) =>
+              `${node.tagName.toLowerCase()}.${node.classList[0] ?? ''}`,
+          );
+      };
       const heading = el.querySelector('h2') as HTMLElement;
       const buttons = Array.from(el.querySelectorAll('button')).filter(
         (button) => button.textContent?.trim() === 'Action',
@@ -176,7 +189,9 @@ for (const width of [800, 1100]) {
       };
 
       return {
-        pageOverflowX: document.documentElement.scrollWidth - window.innerWidth,
+        // Checked against the alert rather than the page, so unrelated page
+        // content (which differs by OS and font) can't affect the result.
+        elementsOutsideAlert: outsideAlert(el),
         contentRight:
           el.getBoundingClientRect().right -
           parseFloat(getComputedStyle(el).paddingRight),
@@ -193,7 +208,10 @@ for (const width of [800, 1100]) {
       contentType: 'application/json',
     });
 
-    expect(metrics.pageOverflowX, 'page does not scroll sideways').toBe(0);
+    expect(
+      metrics.elementsOutsideAlert,
+      'nothing sticks out of the alert',
+    ).toEqual([]);
     expect(metrics.headingLines, 'heading wraps').toBeGreaterThan(1);
     expect(metrics.headingRight, 'heading right edge').toBeLessThan(
       metrics.contentRight + TOLERANCE,
@@ -233,6 +251,18 @@ test('a long heading wraps inside a narrow alert in a 1100px wide viewport', asy
   });
 
   const metrics = await alert.evaluate((el) => {
+    // Elements inside the alert whose box extends past its left or right edge
+    const outsideAlert = (root: Element) => {
+      const box = root.getBoundingClientRect();
+      return Array.from(root.querySelectorAll('*'))
+        .filter((node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.right > box.right + 0.75 || rect.left < box.left - 0.75;
+        })
+        .map(
+          (node) => `${node.tagName.toLowerCase()}.${node.classList[0] ?? ''}`,
+        );
+    };
     const heading = el.querySelector('h2') as HTMLElement;
     const buttons = Array.from(el.querySelectorAll('button')).filter(
       (button) => button.textContent?.trim() === 'Action',
@@ -244,7 +274,9 @@ test('a long heading wraps inside a narrow alert in a 1100px wide viewport', asy
     };
 
     return {
-      pageOverflowX: document.documentElement.scrollWidth - window.innerWidth,
+      // Checked against the alert rather than the page, so unrelated page
+      // content (which differs by OS and font) can't affect the result.
+      elementsOutsideAlert: outsideAlert(el),
       contentRight:
         el.getBoundingClientRect().right -
         parseFloat(getComputedStyle(el).paddingRight),
@@ -261,7 +293,10 @@ test('a long heading wraps inside a narrow alert in a 1100px wide viewport', asy
     contentType: 'application/json',
   });
 
-  expect(metrics.pageOverflowX, 'page does not scroll sideways').toBe(0);
+  expect(
+    metrics.elementsOutsideAlert,
+    'nothing sticks out of the alert',
+  ).toEqual([]);
   expect(metrics.headingLines, 'heading wraps').toBeGreaterThan(1);
   expect(metrics.headingRight, 'heading right edge').toBeLessThan(
     metrics.contentRight + TOLERANCE,
