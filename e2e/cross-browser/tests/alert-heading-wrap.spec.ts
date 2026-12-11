@@ -142,3 +142,73 @@ for (const { width, sharesRow } of [
     }
   });
 }
+
+/**
+ * A heading too long for even a desktop-width alert must wrap instead of
+ * pushing the content and actions out of the alert, and the actions must stay
+ * on one line.
+ */
+const VERY_LONG_HEADING =
+  'Unable to load your verification methods because the service did not respond in time, please check your connection, refresh the page and try again later or contact your Financial Adviser for help';
+
+for (const width of [800, 1100]) {
+  test(`a very long alert heading wraps and keeps actions on one line in a ${width}px wide viewport`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto(ACTIONS_STORY_URL);
+
+    const alert = page.locator('.ids-alert').first();
+    await expect(alert).toBeVisible();
+    await alert
+      .locator('h2')
+      .evaluate((h, text) => (h.textContent = text), VERY_LONG_HEADING);
+
+    const metrics = await alert.evaluate((el) => {
+      const heading = el.querySelector('h2') as HTMLElement;
+      const buttons = Array.from(el.querySelectorAll('button')).filter(
+        (button) => button.textContent?.trim() === 'Action',
+      );
+      const lines = (node: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getClientRects().length;
+      };
+
+      return {
+        pageOverflowX: document.documentElement.scrollWidth - window.innerWidth,
+        contentRight:
+          el.getBoundingClientRect().right -
+          parseFloat(getComputedStyle(el).paddingRight),
+        headingRight: heading.getBoundingClientRect().right,
+        headingLines: lines(heading),
+        buttonTops: buttons.map((b) => b.getBoundingClientRect().top),
+        buttonRights: buttons.map((b) => b.getBoundingClientRect().right),
+        buttonLines: buttons.map(lines),
+      };
+    });
+
+    await testInfo.attach('metrics.json', {
+      body: JSON.stringify(metrics, null, 2),
+      contentType: 'application/json',
+    });
+
+    expect(metrics.pageOverflowX, 'page does not scroll sideways').toBe(0);
+    expect(metrics.headingLines, 'heading wraps').toBeGreaterThan(1);
+    expect(metrics.headingRight, 'heading right edge').toBeLessThan(
+      metrics.contentRight + TOLERANCE,
+    );
+    expect(metrics.buttonTops[1], 'actions sit side by side').toBeCloseTo(
+      metrics.buttonTops[0],
+      0,
+    );
+    expect(metrics.buttonLines, 'action labels stay on one line').toEqual([
+      1, 1,
+    ]);
+    for (const right of metrics.buttonRights) {
+      expect(right, 'action right edge').toBeLessThan(
+        metrics.contentRight + TOLERANCE,
+      );
+    }
+  });
+}

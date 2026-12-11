@@ -40,17 +40,13 @@ export const alert = sva({
 
       md: {
         flexDirection: 'row',
-        flexWrap: 'nowrap',
-        minWidth: 'auto', // In the row layout the heading stays on one line beside the content and actions
+        flexWrap: 'wrap', // If the heading, content and actions don't fit on one row, the content and actions drop to the next row instead of being squeezed
       },
     },
     heading: {
       display: 'inline-block',
       marginRight: 'spacing.1',
       color: '[var(--alert-text)]',
-      md: {
-        whiteSpace: 'nowrap',
-      },
       _empty: {
         display: 'none',
       },
@@ -63,6 +59,10 @@ export const alert = sva({
       marginBlock: 'spacing.0',
       color: '[var(--alert-text)]',
       '& > p': { marginBlock: 'spacing.0' },
+
+      md: {
+        flex: '[1 1 12rem]', // Sits beside the heading while there is room for at least 12rem of text, otherwise wraps onto its own row
+      },
     },
     footer: {
       pt: 'spacing.1',
@@ -70,6 +70,7 @@ export const alert = sva({
       md: {
         pt: 'spacing.0',
         ml: 'auto',
+        flexShrink: 0, // Actions never shrink, so they stay on one line
       },
     },
     footerActions: {
@@ -130,12 +131,11 @@ export const alert = sva({
         wrapper: {
           md: {
             flexDirection: 'column',
-            minWidth: '[0]',
           },
         },
-        heading: {
+        children: {
           md: {
-            whiteSpace: 'normal',
+            flex: '[0 1 auto]', // Column layout: the row sizing above would otherwise set a height
           },
         },
         footer: {
