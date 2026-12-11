@@ -1,0 +1,144 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * Reported in #1162: a long IressAlert heading did not wrap. The heading had
+ * white-space: nowrap and its flex wrapper had min-width: auto, so the wrapper
+ * grew wider than the alert and the heading and actions overflowed its right
+ * edge.
+ *
+ * jsdom does no layout, so this has to run in a real browser at a narrow
+ * (mobile) width.
+ */
+const STORY_URL =
+  '/iframe.html?viewMode=story&id=components-alert--long-heading';
+
+const VIEWPORT_WIDTHS = [320, 375];
+
+// Sub-pixel tolerance for fractional layout and device scale factors.
+const TOLERANCE = 0.75;
+
+for (const width of VIEWPORT_WIDTHS) {
+  test(`alert heading wraps inside the alert in a ${width}px wide viewport`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto(STORY_URL);
+
+    // Storybook adds its own role="alert" live region, so target the component.
+    const alert = page.locator('.ids-alert');
+    await expect(alert).toBeVisible();
+
+    const metrics = await alert.evaluate((el) => {
+      const alertRect = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      const contentRight = alertRect.right - parseFloat(style.paddingRight);
+
+      const heading = el.querySelector('h2') as HTMLElement;
+      const headingRect = heading.getBoundingClientRect();
+      const lineHeight = parseFloat(getComputedStyle(heading).lineHeight);
+
+      const button = el.querySelector('button') as HTMLElement;
+
+      return {
+        contentRight,
+        headingRight: headingRect.right,
+        headingHeight: headingRect.height,
+        lineHeight,
+        buttonRight: button.getBoundingClientRect().right,
+        whiteSpace: getComputedStyle(heading).whiteSpace,
+      };
+    });
+
+    await testInfo.attach('metrics.json', {
+      body: JSON.stringify(metrics, null, 2),
+      contentType: 'application/json',
+    });
+
+    expect(metrics.whiteSpace, 'heading can wrap').not.toBe('nowrap');
+    expect(
+      metrics.headingHeight,
+      'heading wraps onto more than one line',
+    ).toBeGreaterThan(metrics.lineHeight * 1.5);
+    expect(metrics.headingRight, 'heading right edge').toBeLessThan(
+      metrics.contentRight + TOLERANCE,
+    );
+    expect(metrics.buttonRight, 'action button right edge').toBeLessThan(
+      metrics.contentRight + TOLERANCE,
+    );
+  });
+}
+
+/**
+ * Wrapping the heading must not change how actions are laid out when the alert
+ * is not multiLine: the buttons stay side by side with their labels on one
+ * line, and on larger screens the heading, content and actions share a row.
+ */
+const ACTIONS_STORY_URL =
+  '/iframe.html?viewMode=story&id=components-alert--actions';
+
+for (const { width, sharesRow } of [
+  { width: 1100, sharesRow: true },
+  { width: 375, sharesRow: false },
+]) {
+  test(`alert actions stay on one line in a ${width}px wide viewport`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto(ACTIONS_STORY_URL);
+
+    const alert = page.locator('.ids-alert').first();
+    await expect(alert).toBeVisible();
+
+    const metrics = await alert.evaluate((el) => {
+      const top = (node: Element) => node.getBoundingClientRect().top;
+      const lines = (node: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getClientRects().length;
+      };
+
+      const heading = el.querySelector('h2') as HTMLElement;
+      const buttons = Array.from(el.querySelectorAll('button')).filter(
+        (button) => button.textContent?.trim() === 'Action',
+      );
+
+      return {
+        headingLines: lines(heading),
+        headingTop: top(heading),
+        buttonTops: buttons.map(top),
+        buttonLines: buttons.map(lines),
+        buttonRights: buttons.map((b) => b.getBoundingClientRect().right),
+        contentRight:
+          el.getBoundingClientRect().right -
+          parseFloat(getComputedStyle(el).paddingRight),
+      };
+    });
+
+    await testInfo.attach('metrics.json', {
+      body: JSON.stringify(metrics, null, 2),
+      contentType: 'application/json',
+    });
+
+    expect(metrics.buttonTops.length, 'story renders two actions').toBe(2);
+    expect(metrics.buttonTops[1], 'actions sit side by side').toBeCloseTo(
+      metrics.buttonTops[0],
+      0,
+    );
+    expect(metrics.buttonLines, 'action labels stay on one line').toEqual([
+      1, 1,
+    ]);
+    for (const right of metrics.buttonRights) {
+      expect(right, 'action right edge').toBeLessThan(
+        metrics.contentRight + TOLERANCE,
+      );
+    }
+
+    if (sharesRow) {
+      expect(metrics.headingLines, 'heading stays on one line').toBe(1);
+      expect(
+        Math.abs(metrics.buttonTops[0] - metrics.headingTop),
+        'heading and actions share a row',
+      ).toBeLessThan(10);
+    }
+  });
+}

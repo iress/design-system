@@ -35,18 +35,22 @@ export const alert = sva({
       flexDirection: 'column',
       gap: 'spacing.1',
       flex: '1',
+      minWidth: '[0]', // Lets the wrapper shrink below the width of its content, so a long heading wraps instead of overflowing the alert
       noGutter: true,
 
       md: {
         flexDirection: 'row',
         flexWrap: 'nowrap',
+        minWidth: 'auto', // In the row layout the heading stays on one line beside the content and actions
       },
     },
     heading: {
       display: 'inline-block',
       marginRight: 'spacing.1',
-      whiteSpace: 'nowrap',
       color: '[var(--alert-text)]',
+      md: {
+        whiteSpace: 'nowrap',
+      },
       _empty: {
         display: 'none',
       },
@@ -126,6 +130,12 @@ export const alert = sva({
         wrapper: {
           md: {
             flexDirection: 'column',
+            minWidth: '[0]',
+          },
+        },
+        heading: {
+          md: {
+            whiteSpace: 'normal',
           },
         },
         footer: {
