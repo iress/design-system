@@ -29,7 +29,9 @@ const loadConfig = async (
   }
 };
 
-describe('Storybook build branch', () => {
+// Each case re-imports vite.config and its plugins, which can take over 5s
+// under coverage.
+describe('Storybook build branch', { timeout: 30_000 }, () => {
   it.each([
     ['build', undefined, 'main'],
     ['serve', undefined, 'feat-guidelines'],
