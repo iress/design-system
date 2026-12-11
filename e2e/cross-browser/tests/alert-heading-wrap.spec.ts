@@ -212,3 +212,68 @@ for (const width of [800, 1100]) {
     }
   });
 }
+
+/**
+ * The layout must follow the width of the alert, not just the viewport: a
+ * narrow alert (for example in a sidebar) on a wide screen must still wrap a
+ * long heading and keep its content and actions inside it.
+ */
+test('a long heading wraps inside a narrow alert in a 1100px wide viewport', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 1100, height: 700 });
+  await page.goto(ACTIONS_STORY_URL);
+
+  const alert = page.locator('.ids-alert').first();
+  await expect(alert).toBeVisible();
+  await alert.evaluate((el) => {
+    el.style.width = '300px';
+    (el.querySelector('h2') as HTMLElement).textContent =
+      'Unable to load your verification method';
+  });
+
+  const metrics = await alert.evaluate((el) => {
+    const heading = el.querySelector('h2') as HTMLElement;
+    const buttons = Array.from(el.querySelectorAll('button')).filter(
+      (button) => button.textContent?.trim() === 'Action',
+    );
+    const lines = (node: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getClientRects().length;
+    };
+
+    return {
+      pageOverflowX: document.documentElement.scrollWidth - window.innerWidth,
+      contentRight:
+        el.getBoundingClientRect().right -
+        parseFloat(getComputedStyle(el).paddingRight),
+      headingRight: heading.getBoundingClientRect().right,
+      headingLines: lines(heading),
+      buttonTops: buttons.map((b) => b.getBoundingClientRect().top),
+      buttonRights: buttons.map((b) => b.getBoundingClientRect().right),
+      buttonLines: buttons.map(lines),
+    };
+  });
+
+  await testInfo.attach('metrics.json', {
+    body: JSON.stringify(metrics, null, 2),
+    contentType: 'application/json',
+  });
+
+  expect(metrics.pageOverflowX, 'page does not scroll sideways').toBe(0);
+  expect(metrics.headingLines, 'heading wraps').toBeGreaterThan(1);
+  expect(metrics.headingRight, 'heading right edge').toBeLessThan(
+    metrics.contentRight + TOLERANCE,
+  );
+  expect(metrics.buttonTops[1], 'actions sit side by side').toBeCloseTo(
+    metrics.buttonTops[0],
+    0,
+  );
+  expect(metrics.buttonLines, 'action labels stay on one line').toEqual([1, 1]);
+  for (const right of metrics.buttonRights) {
+    expect(right, 'action right edge').toBeLessThan(
+      metrics.contentRight + TOLERANCE,
+    );
+  }
+});
