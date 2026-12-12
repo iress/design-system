@@ -1,6 +1,7 @@
 import { createContext } from 'react';
 import type { FieldValues } from 'react-hook-form';
 import type { FormSchema } from './helpers/formSchema';
+import type { FormErrorMessage } from './helpers/getUnmatchedErrors';
 
 export interface FormContextValue {
   /**
@@ -10,6 +11,13 @@ export interface FormContextValue {
    * This is used to display validation errors in the form.
    */
   errorMessages: Record<keyof FieldValues, string | undefined>;
+
+  /**
+   * Errors that no rendered field shows, eg. a schema refinement for the whole
+   * form (`root`), `setError('root.server')`, or an error for a field the form
+   * does not render. The validation summary lists them.
+   */
+  formErrors?: FormErrorMessage[];
 
   /**
    * The ID of the form.
@@ -30,6 +38,13 @@ export interface FormContextValue {
    * @param message The error message to set for the field. If `undefined`, it will remove the error for that field.
    */
   setErrorMessage: (name: keyof FieldValues, message?: string) => void;
+
+  /**
+   * Registers a field that shows its own errors, eg. `IressFormField`, while
+   * it's mounted. Errors for any other name (eg. a hidden registered input) are
+   * listed in the validation summary. Returns a function that unregisters it.
+   */
+  registerErrorField?: (name: string) => () => void;
 
   /**
    * The form's schema, used by fields to show required indicators.

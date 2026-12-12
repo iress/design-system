@@ -9,6 +9,7 @@ import {
   IressSelect,
 } from '@/main';
 import userEvent from '@testing-library/user-event';
+import { z } from 'zod';
 
 const isMarkedRequired = (label: string) =>
   within(screen.getByText(label).closest('label, legend')!).queryByText('*') !==
@@ -643,5 +644,88 @@ describe('IressFormField required indicator from rules', () => {
     );
 
     expect(isMarkedRequired('Name')).toBe(false);
+  });
+});
+
+describe('IressFormField read-only errors', () => {
+  const summary = () => screen.getByTestId('form__error-summary');
+
+  it('shows schema errors on a read-only field, which blocks submitting', async () => {
+    const onSubmit = vi.fn();
+    render(
+      <IressForm
+        data-testid="form"
+        schema={z.object({ name: z.string().min(1, 'Enter a name') })}
+        defaultValues={{ name: '' }}
+        onSubmit={onSubmit}
+      >
+        <IressFormField
+          name="name"
+          label="Name"
+          readOnly
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(await screen.findByText('Enter a name')).toBeInTheDocument();
+    expect(
+      within(summary()).getByText('Name: Enter a name'),
+    ).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('keeps a schema error when the field becomes read-only', async () => {
+    const Example = ({ readOnly }: { readOnly: boolean }) => (
+      <IressForm
+        data-testid="form"
+        schema={z.object({ name: z.string().min(1, 'Enter a name') })}
+        defaultValues={{ name: '' }}
+      >
+        <IressFormField
+          name="name"
+          label="Name"
+          readOnly={readOnly}
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>
+    );
+    const { rerender } = render(<Example readOnly={false} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Enter a name')).toBeInTheDocument();
+
+    rerender(<Example readOnly />);
+
+    expect(screen.getByText('Enter a name')).toBeInTheDocument();
+  });
+
+  it('drops an error from rules when the field becomes read-only', async () => {
+    const Example = ({ readOnly }: { readOnly: boolean }) => (
+      <IressForm data-testid="form" defaultValues={{ name: '' }}>
+        <IressFormField
+          name="name"
+          label="Name"
+          readOnly={readOnly}
+          rules={{ required: 'Enter a name' }}
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>
+    );
+    const { rerender } = render(<Example readOnly={false} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Enter a name')).toBeInTheDocument();
+
+    rerender(<Example readOnly />);
+
+    await waitFor(() =>
+      expect(screen.queryByText('Enter a name')).not.toBeInTheDocument(),
+    );
   });
 });
