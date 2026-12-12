@@ -7,5 +7,5 @@
     "allowSyntheticDefaultImports": true,
     "types": ["vitest/globals", "node", "mdx"]
   },
-  "include": ["**/*.ts", "**/*.tsx", ".storybook/**/*"]
+  "include": ["**/*.ts", "**/*.tsx", ".storybook/**/*", "../theme-preset/src"]
 }
