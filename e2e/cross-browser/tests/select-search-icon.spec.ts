@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openStory } from './helpers/openStory';
 
 /**
  * Reported by Hiroyo Horikawa: with an async IressSelect in a narrow space, the
@@ -27,7 +28,7 @@ for (const width of VIEWPORT_WIDTHS) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 500 });
-    await page.goto(STORY_URL);
+    await openStory(page, STORY_URL);
 
     await page.getByRole('button', { name: 'Single select' }).click();
 

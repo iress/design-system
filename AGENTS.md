@@ -77,6 +77,27 @@ npx playwright test          # runs once and exits
 
 `.github/workflows/cross-browser.yml` runs it on Windows, macOS and Ubuntu. It runs on pull requests that touch `packages/components/src`, `theme-preset/src`, `tokens/src` or `e2e/cross-browser`, nightly on the default branch, and via workflow_dispatch. It is informational (not a required check). Do not add test retries: a failure that passes on retry would hide the intermittent bugs this exists to catch.
 
+Specs open stories with `openStory` (`e2e/cross-browser/tests/helpers/openStory.ts`), not `page.goto`. It waits until Storybook shows the story and its layout stops moving, so a click cannot land where an element was a moment earlier.
+
+### Linux browsers with Docker
+
+To run the specs in Linux browsers, as the Ubuntu job does, without pushing to GitHub Actions, use Playwright's Docker image. Its tag must match the installed Playwright version (`npx playwright --version` in `e2e/cross-browser`).
+
+```bash
+yarn workspace @iress-oss/ids-components run build-storybook
+
+cd e2e/cross-browser
+npm ci
+docker run --rm --ipc=host -e CI=1 \
+  -v "$(git rev-parse --show-toplevel)":/repo -w /repo/e2e/cross-browser \
+  mcr.microsoft.com/playwright:v1.65.0-noble \
+  npx playwright test --project=firefox
+```
+
+- The whole repository is mounted so `serve.mjs` can find `packages/components/storybook-static`. `CI=1` applies the same settings as the workflow.
+- To chase an intermittent failure, repeat one spec: add `--repeat-each=20 --grep "120px"`. Adding `--cpus=2` to `docker run` gets closer to the runner's speed.
+- The image's fonts differ from the GitHub runner's, so specs that depend on text width can give different results. For example, the alert heading wrap at 375px fails in the image but passes in CI. Treat CI as the reference for those.
+
 ## Type checking
 
 ```bash
