@@ -3,18 +3,13 @@ import type { FieldValues } from 'react-hook-form';
 import type { FormRef } from './HookForm/HookForm';
 import { LongForm, type LongFormProps } from './components/LongForm';
 import { ShortForm, type ShortFormProps } from './components/ShortForm';
+import { withoutPattern } from '@/helpers/utility/withoutPattern';
 
 export type IressFormProps<
   T extends FieldValues,
   TContext = object,
   TOutput = T,
 > = LongFormProps<T, TContext, TOutput> | ShortFormProps<T, TContext, TOutput>;
-
-/** Removes `pattern`, which chose the form, keeping the rest of the props' type. */
-const withoutPattern = <P extends { pattern?: unknown }>({
-  pattern: _pattern,
-  ...props
-}: P) => props;
 
 const Form = <T extends FieldValues, TContext = object, TOutput = T>(
   props: IressFormProps<T, TContext, TOutput>,
