@@ -686,6 +686,36 @@ describe('IressHookForm whole-form errors', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('reports whole-form errors from zodResolver to onError under the same name', async () => {
+    const onError = vi.fn<(errors: object) => void>();
+    const schema = z
+      .object({ a: z.string(), b: z.string() })
+      .refine((v) => v.a !== v.b, 'The values must differ');
+    render(
+      <IressForm
+        resolver={zodResolver(schema)}
+        defaultValues={{ a: 'x', b: 'x' }}
+        onError={onError}
+      >
+        <IressFormField
+          name="a"
+          label="A"
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => expect(onError).toHaveBeenCalled());
+    const errors = onError.mock.calls[0]?.[0] ?? {};
+    expect(errors).toMatchObject({
+      [FORM_ERROR_NAME]: { message: 'The values must differ' },
+    });
+    expect(Object.keys(errors)).not.toContain('');
+  });
+
   // standardSchemaResolver reports whole-form errors under `root`, which React
   // Hook Form drops when submitting; zodResolver uses `''`, which it keeps.
   it.each(['standardSchemaResolver', 'zodResolver'] as const)(

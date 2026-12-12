@@ -678,6 +678,32 @@ describe('IressFormField read-only errors', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('keeps a schema error when the field becomes read-only', async () => {
+    const Example = ({ readOnly }: { readOnly: boolean }) => (
+      <IressForm
+        data-testid="form"
+        schema={z.object({ name: z.string().min(1, 'Enter a name') })}
+        defaultValues={{ name: '' }}
+      >
+        <IressFormField
+          name="name"
+          label="Name"
+          readOnly={readOnly}
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>
+    );
+    const { rerender } = render(<Example readOnly={false} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Enter a name')).toBeInTheDocument();
+
+    rerender(<Example readOnly />);
+
+    expect(screen.getByText('Enter a name')).toBeInTheDocument();
+  });
+
   it('drops an error from rules when the field becomes read-only', async () => {
     const Example = ({ readOnly }: { readOnly: boolean }) => (
       <IressForm data-testid="form" defaultValues={{ name: '' }}>

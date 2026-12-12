@@ -17,10 +17,11 @@ const wrapped = new WeakSet<object>();
 /**
  * Wraps a resolver so errors for the whole form block submitting.
  *
- * Resolvers report them under `root`, but React Hook Form removes `root` when
- * submitting (it is kept for errors set afterwards, eg. from a server) and then
- * submits the form as valid, with no values. This moves them to
- * `FORM_ERROR_NAME`, so the form stays invalid and the summary lists them.
+ * Resolvers report them under `root` or `''`. React Hook Form removes `root`
+ * when submitting (it is kept for errors set afterwards, eg. from a server)
+ * and then submits the form as valid, with no values. This moves both to
+ * `FORM_ERROR_NAME`, so the form stays invalid, `onError` can read them in one
+ * place, and the summary lists them.
  */
 export const keepFormErrors = <T extends FieldValues, TContext, TOutput>(
   resolver: Resolver<T, TContext, TOutput>,
@@ -33,14 +34,25 @@ export const keepFormErrors = <T extends FieldValues, TContext, TOutput>(
     options,
   ) => {
     const result = await resolver(values, context, options);
-    if (!('root' in result.errors) || !result.errors.root) return result;
+    // Resolvers report errors for the whole form under `root` (eg.
+    // standardSchemaResolver) or `''` (eg. zodResolver)
+    const { errors } = result;
+    const formError =
+      ('root' in errors ? errors.root : undefined) ??
+      ('' in errors ? errors[''] : undefined);
+    if (!formError) return result;
 
-    const { root, ...errors } = result.errors;
+    const keptErrors: Record<string, unknown> = {
+      ...Object.fromEntries(
+        Object.entries(errors).filter(([key]) => key !== 'root' && key !== ''),
+      ),
+      [FORM_ERROR_NAME]: formError,
+    };
     return {
       values: {},
-      // FieldErrors only has keys for fields (and `root`), and FORM_ERROR_NAME
-      // is deliberately not a field, so it can't be typed without this cast.
-      errors: { ...errors, [FORM_ERROR_NAME]: root } as FieldErrors<T>,
+      // FieldErrors<T> only has keys for fields (and `root`), and
+      // FORM_ERROR_NAME is deliberately not a field, so it needs this cast.
+      errors: keptErrors as FieldErrors<T>,
     };
   };
   wrapped.add(keeping);

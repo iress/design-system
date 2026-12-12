@@ -505,7 +505,7 @@ Some use cases:
 The summary lists:
 
 - Each field's error, prefixed with the field's label and linked to the field. Each field also shows its own error.
-- Errors no field shows, as plain messages: errors for the whole form (a schema refinement with no `path`, or `setError('root.serverError', { message })` after submitting), and errors for fields the form does not render, prefixed with the field's path.
+- Errors no field shows, as plain messages: errors for the whole form (a schema refinement with no `path`, or `setError('root.serverError', { message })` after submitting), and errors for fields with no `IressFormField`, such as hidden inputs or fields the form does not render, prefixed with the field's path.
 
 The summary added by `IressForm` is for screen readers only, because each field shows its own error. When there is an error no field shows, the summary is shown on screen as well, as there is nowhere else to see it. With `updateErrorSummaryOnSubmit`, the summary only updates when the form is submitted.
 

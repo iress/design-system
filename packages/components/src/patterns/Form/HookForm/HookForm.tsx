@@ -264,9 +264,21 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
   const { isValid, submitCount } = formState;
 
   // Errors no mounted field shows, eg. a schema refinement for the whole form
+  // Fields that show their own errors, counted as several can share a name
+  const errorFields = useRef(new Map<string, number>());
+  const registerErrorField = useCallback((name: string) => {
+    const fields = errorFields.current;
+    fields.set(name, (fields.get(name) ?? 0) + 1);
+    return () => {
+      const count = (fields.get(name) ?? 1) - 1;
+      if (count > 0) fields.set(name, count);
+      else fields.delete(name);
+    };
+  }, []);
+
   const unmatchedErrors = getUnmatchedErrors(
     formState.errors,
-    methods.control._names.mount,
+    new Set(errorFields.current.keys()),
   );
   const [formErrors, setFormErrors] = useState<FormErrorMessage[]>([]);
   const syncedSubmitCount = useRef(0);
@@ -378,11 +390,20 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
       id,
       errorMessages,
       formErrors,
+      registerErrorField,
       schema,
       setErrorMessage,
       setFocusOnError,
     }),
-    [errorMessages, formErrors, id, schema, setErrorMessage, setFocusOnError],
+    [
+      errorMessages,
+      formErrors,
+      id,
+      registerErrorField,
+      schema,
+      setErrorMessage,
+      setFocusOnError,
+    ],
   );
 
   return (

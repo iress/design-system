@@ -40,6 +40,13 @@ export interface FormContextValue {
   setErrorMessage: (name: keyof FieldValues, message?: string) => void;
 
   /**
+   * Registers a field that shows its own errors, eg. `IressFormField`, while
+   * it's mounted. Errors for any other name (eg. a hidden registered input) are
+   * listed in the validation summary. Returns a function that unregisters it.
+   */
+  registerErrorField?: (name: string) => () => void;
+
+  /**
    * The form's schema, used by fields to show required indicators.
    * When set, field `rules` no longer decide the indicator, as React Hook Form skips them when a resolver validates.
    */

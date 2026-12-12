@@ -1,5 +1,5 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
-import { useForm } from 'react-hook-form';
+import { useForm, useFormContext } from 'react-hook-form';
 import { z } from 'zod';
 import { css } from '@/styled-system/css';
 import {
@@ -253,6 +253,30 @@ describe('IressFormValidationSummary errors no field shows', () => {
     expect(
       screen.queryByText('The values must differ'),
     ).not.toBeInTheDocument();
+  });
+
+  it('shows an error for a hidden input, which cannot show it', async () => {
+    const Example = () => {
+      const { register } = useFormContext();
+      return <input type="hidden" {...register('token')} />;
+    };
+    render(
+      <IressForm
+        data-testid="form"
+        schema={z.object({ token: z.string().min(1, 'Session expired') })}
+        defaultValues={{ token: '' }}
+      >
+        <Example />
+        <button type="submit">Save</button>
+      </IressForm>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(
+      await within(summary()).findByText(/Session expired/),
+    ).toBeInTheDocument();
+    expect(summary()).not.toHaveClass(SR_ONLY);
   });
 
   it('shows an error for a field the form does not render', async () => {

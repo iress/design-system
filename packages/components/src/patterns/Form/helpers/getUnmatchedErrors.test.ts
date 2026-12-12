@@ -24,6 +24,24 @@ describe('getUnmatchedErrors', () => {
     ]);
   });
 
+  it('returns an error and the errors inside it', () => {
+    expect(
+      getUnmatchedErrors(
+        {
+          contact: {
+            type: 'custom',
+            message: 'Add a way to contact you',
+            email: { type: 'invalid', message: 'Enter an email' },
+          },
+        },
+        new Set(),
+      ),
+    ).toEqual([
+      { name: 'contact', message: 'Add a way to contact you' },
+      { name: 'contact.email', message: 'Enter an email' },
+    ]);
+  });
+
   it('returns nothing when every error has a field', () => {
     expect(
       getUnmatchedErrors(
