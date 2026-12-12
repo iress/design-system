@@ -209,7 +209,7 @@ flowchart TD
     subgraph Validate["Validate (matrix)"]
         Lint["lint"]
         TypeCheck["typecheck"]
-        Test["test:ci"]
+        Test["test:coverage"]
         Mermaid["lint:mermaid"]
         Size["size"]
         AiDocs["ai-docs-check"]
@@ -237,7 +237,7 @@ Dashed jobs run on the `iress-actions-runners` runner group (see [Runner group](
 | Job               | When it runs                                                                     | What it does                                                                                      |
 | ----------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Setup             | Every run                                                                        | Installs dependencies, builds every package, and caches both for the other jobs                   |
-| Validate          | Every run                                                                        | `lint`, `typecheck`, `test:ci`, `lint:mermaid`, `size` and `ai-docs-check`                        |
+| Validate          | Every run                                                                        | `lint`, `typecheck`, `test:coverage`, `lint:mermaid`, `size` and `ai-docs-check`                  |
 | Chromatic         | Every run except Dependabot                                                      | Publishes Storybook and runs the UI tests                                                         |
 | Validated         | After Validate and Chromatic                                                     | The required status check for merging                                                             |
 | Stable Release    | Pushes to `main` and `5.x`                                                       | Publishes each package whose version changed to npm                                               |
