@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { IressForm, IressFormField, IressFormFieldset } from '@/main';
 import userEvent from '@testing-library/user-event';
 import { FormContext } from '../FormContext';
@@ -27,8 +27,11 @@ describe('IressFormValidationSummary', () => {
 
     await userEvent.click(submit);
 
-    expect(summary).toHaveTextContent(
-      'Error: Field name: Please fill out this field',
+    // Validation and the summary update after the click resolves
+    await waitFor(() =>
+      expect(summary).toHaveTextContent(
+        'Error: Field name: Please fill out this field',
+      ),
     );
   });
 
@@ -54,8 +57,11 @@ describe('IressFormValidationSummary', () => {
 
     await userEvent.click(submit);
 
-    expect(summary).toHaveTextContent(
-      'Error: Field name: Please fill out this field',
+    // Validation and the summary update after the click resolves
+    await waitFor(() =>
+      expect(summary).toHaveTextContent(
+        'Error: Field name: Please fill out this field',
+      ),
     );
   });
 
