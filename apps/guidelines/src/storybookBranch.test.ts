@@ -50,6 +50,11 @@ describe('toStorybookBranch', () => {
     ['', 'main'],
     ['main', 'main'],
     ['feat/guidelines', 'feat-guidelines'],
+    // Chromatic shortens branch names to 37 characters
+    [
+      'feat/form-schema-required-indicators-1065',
+      'feat-form-schema-required-indicators-',
+    ],
   ])('maps %j to %j', (branch, expected) => {
     expect(toStorybookBranch(branch)).toBe(expected);
   });
