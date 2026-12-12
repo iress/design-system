@@ -8,11 +8,15 @@ export const searchLabelValues = (
   resultLimit?: number,
   all = true,
 ): FormattedLabelValueMeta[] => {
+  // fuzzysort returns every target for an empty search
+  if (!query && !all) return [];
+
   const results = fuzzysort.go(query, optionsData, {
     key: 'label',
-    limit: resultLimit,
-    threshold: -5000,
-    all,
+    // 0 is unlimited, as fuzzysort defaults to 10 results
+    limit: resultLimit ?? 0,
+    // 0 is any match, as fuzzysort defaults to good matches only (0.5)
+    threshold: 0,
   });
 
   return results.map((result) => highlightQueryInLabelValue(result.obj, query));
