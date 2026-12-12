@@ -269,9 +269,10 @@ IDS provides patterns that ensure consistent UIs. Validate usage where appropria
 **Form Pattern (`IressForm`):**
 
 - Use `IressForm` + `IressFormField` for all forms
-- `rules` prop for validation; `useWatch` for conditional fields
+- Validation with a `schema` on `IressForm` (any Standard Schema library, eg. Zod) or field `rules`, not both; `useWatch` for conditional fields
+- Required indicators come from the schema, or `rules.required` without one; `showAsRequired` overrides them when a requirement can't be inferred
 - `pattern="long"` for forms with >8 fields
-- `react-hook-form` as peer dependency
+- `react-hook-form` 7.55+ as peer dependency
 
 **Loading Pattern (`IressLoading` / `IressSkeleton`):**
 

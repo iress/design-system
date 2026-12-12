@@ -50,6 +50,8 @@ import { lazy } from 'react';
 import { IressLoadingSuspense } from '../Loading';
 import componentMeta from './meta';
 
+import { FormSchemaValidation } from './mocks/FormSchemaValidation';
+import FormSchemaValidationSource from './mocks/FormSchemaValidation.tsx?raw';
 import { FormRuleRequired } from './mocks/FormRuleRequired';
 import FormRuleRequiredSource from './mocks/FormRuleRequired.tsx?raw';
 import { FormRuleMaxLength } from './mocks/FormRuleMaxLength';
@@ -481,6 +483,21 @@ export const Validate: Story = {
   parameters: {
     controls: { disable: true },
     ...withSource(FormRuleValidateSource, { stripImports: true }),
+  },
+};
+
+export const SchemaValidation: Story = {
+  tags: ['tab:rules'],
+  render: (args) => <FormSchemaValidation {...args} />,
+  parameters: {
+    controls: { disable: true },
+    ...withSource(FormSchemaValidationSource, { stripImports: true }),
+    IDS_Sandbox: {
+      dependencies: {
+        ...formParameters.IDS_Sandbox.dependencies,
+        zod: 'latest',
+      },
+    },
   },
 };
 

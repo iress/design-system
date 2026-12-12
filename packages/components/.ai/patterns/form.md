@@ -28,19 +28,20 @@ import { IressForm } from '@iress-oss/ids-components';
 | reValidateMode | `onBlur` , `onChange` , `onSubmit` | `'onChange' 'onChange'` | Configure the validation strategy **after** a user submits the form the first time. During this phase, it is recommended to use `onChange` to provide immediate feedback on field changes so users can correct errors as they go. @see https://react-hook-form.com/docs/useform#reValidateMode @see https://react-hook-form.com/docs/useform#reValidateMode |
 | sticky | `boolean` | — | If set to `true`, the form will have a sticky header that remains at the top of the viewport when scrolling. This is useful for long forms where you want the header to always be visible. |
 | children | `ReactNode` | — | The content of the form, usually multiple `IressFormField` or `IressFormFieldset` components. |
-| onSubmit | `((data: T) => void)` | — | Handler for when the submit method on the form is called after validation is passed. @see https://react-hook-form.com/docs/useform/handlesubmit |
+| onSubmit | `((data: TOutput) => void)` | — | Handler for when the submit method on the form is called after validation is passed. @see https://react-hook-form.com/docs/useform/handlesubmit |
 | onError | `SubmitErrorHandler<T>` | — | Emitted when any field has an error. Called after the first submit if any errors are recorded, and from then on when any value changes. @see https://react-hook-form.com/docs/useform/handlesubmit |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 | alert | `ReactNode` | `<IressFormValidationSummary srOnly />` | The content of the alert section. |
 | onValidChange | `((isValid: boolean) => void)` | — | Emitted when the form state is valid. @see https://react-hook-form.com/docs/useform/formstate |
 | updateErrorSummaryOnSubmit | `boolean` | `false` | If set to `true`, the summary will only update when the form is submitted, not on every field change. This is useful for performance reasons, especially in large forms. |
-| context | `object` | — | This context object is mutable and will be injected into the `resolver`'s second argument (eg. [Yup](https://github.com/jquense/yup) validation's context object). @see https://react-hook-form.com/docs/useform#context |
+| context | `TContext` | — | This context object is mutable and will be injected into the `resolver`'s second argument (eg. [Yup](https://github.com/jquense/yup) validation's context object). @see https://react-hook-form.com/docs/useform#context |
 | criteriaMode | `CriteriaMode` | — | Display all validation errors or one at a time. @see https://react-hook-form.com/docs/useform#criteriaMode |
 | defaultValues | `((BrowserNativeObject , { [x: string]: any; }, { [x: string]: any; } , NestedValue) & FieldValues) ` | — | Default values to be passed through when an input is unset. @see https://react-hook-form.com/docs/useform#defaultValues |
 | delayError | `number` | — | Delay error from appearing instantly. @see https://react-hook-form.com/docs/useform#delayError |
 | progressive | `boolean` | — | Progressive Enhancement only applicable for SSR framework. @see https://react-hook-form.com/docs/useform |
 | resetOptions | `Partial<{ keepDirtyValues: boolean; keepErrors: boolean; keepDirty: boolean; keepValues: boolean; keepDefaultValues: boolean; keepIsSubmitted: boolean; keepIsSubmitSuccessful: boolean; keepTouched: boolean; keepIsValidating: boolean; keepIsValid: boolean; keepSubmitCount: boolean; keepFieldsRef: boolean; }> , undefi...` | — | This property is related to value update behaviors. @see https://react-hook-form.com/docs/useform#resetOptions |
-| resolver | `Resolver<T, object, T>` | — | This function allows you to use any external validation library such as Yup, Zod, Joi, Vest, Ajv and many others. @see https://react-hook-form.com/docs/useform#resolver |
+| resolver | `Resolver<T, TContext, TOutput>` | — | This function allows you to use any external validation library such as Yup, Zod, Joi, Vest, Ajv and many others. If your library implements Standard Schema, use `schema` instead, so fields show required indicators automatically. Cannot be combined with `schema`. @see https://react-hook-form.com/docs/useform#resolver |
+| schema | `FormSchema<T, TOutput>` | — | A schema that validates the form, from any library that implements [Standard Schema](https://standardschema.dev) (eg. Zod, Valibot, ArkType, Yup). Fields show required indicators automatically when the schema can describe itself as JSON Schema (eg. Zod 4.2+). `onSubmit` receives the schema's output, so transforms and defaults are applied. Cannot be combined with `resolver`. |
 | shouldUseNativeValidation | `boolean` | — | This config will enable browser native validation. It will also enable CSS selectors :valid and:invalid making styling inputs easier. @see https://react-hook-form.com/docs/useform#shouldUseNativeValidation |
 | shouldUnregister | `boolean` | — | By default, an input value will be retained when input is removed. However, you can set `shouldUnregister` to `true` to `unregister` input during unmount. @see https://react-hook-form.com/docs/useform#shouldUnregister |
 | values | `FieldValues` | — | The values prop will react to changes and update the form values, which is useful when your form needs to be updated by external state or server data. @see https://react-hook-form.com/docs/useform#values |
@@ -53,12 +54,13 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| control | `Control<T>` | — | React Hook Form control object. It is used to register the field with the form. It is automatically provided when used inside an `IressForm`, but it can be overridden if you are using a custom form control. @see https://react-hook-form.com/ts#Control |
+| control | `Control<T, any, TOutput>` | — | React Hook Form control object. It is used to register the field with the form. It is automatically provided when used inside an `IressForm`, but it can be overridden if you are using a custom form control. @see https://react-hook-form.com/ts#Control |
 | defaultValue | `any` | — | A default value for the field. Although this is provided here as it is part of the React Hook Form API, it is recommended to set the default value in the form's `defaultValues` prop, to ensure the form is correctly initialised. |
 | **name** | `string` | — | Name of the field. It is used to identify the field in the form. It must be unique within the form. |
 | **render** | `(field: FormFieldRenderProps<T>, state: FormFieldRenderState<T>) => ReactNode` | — | Render function to provide the control for the field. To ensure the field is correctly registered with the form, the control must be passed as props to the rendered component. (eg. `render={field => <IressInput {...field} />}`) |
 | renderSupplementary | `((field: FormFieldRenderProps<T>, state: FormFieldRenderState<T>) => ReactNode)` | — | Render function to allow you to render supplementary content alongside the field, with access to the field props and state. This can be useful for rendering custom components that need to interact with the form state, such as character counters, password strength meters, or custom validation messages. (eg. `renderSupplementary={{ value } => <CharCount value={value} />}`) |
 | rules | `CustomRules<T>` | — | Validation rules, including: required, min, max, minLength, maxLength, pattern, validate @see https://react-hook-form.com/api/useform/register) |
+| showAsRequired | `boolean` | — | Shows or hides the required indicator on the label, overriding what the form works out. It changes the layout only, **not validation**: add the requirement to your schema or `rules` too. Use it when the requirement cannot be inferred, eg. a field only required when another field has a value. When not set, the indicator comes from the form's `schema`, or from `rules.required` when there is no schema. |
 | shouldUnregister | `boolean` | — | Input will be unregistered after unmount and defaultValues will be removed as well (it will not be stored in the form state). @see https://react-hook-form.com/docs/usecontroller |
 | readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the field in a read-only state, replacing the input with a static display of the current value. Validation rules are skipped. Use `'locked'` when the field is read-only due to permissions. |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
@@ -79,11 +81,12 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| control | `Control<TFieldValues>` | — | React Hook Form control object. It is used to register the field with the form. It is automatically provided when used inside an `IressForm`, but it can be overridden if you are using a custom form control. @see https://react-hook-form.com/ts#Control |
+| control | `Control<TFieldValues, any, TOutput>` | — | React Hook Form control object. It is used to register the field with the form. It is automatically provided when used inside an `IressForm`, but it can be overridden if you are using a custom form control. @see https://react-hook-form.com/ts#Control |
 | defaultValue | `any` | — | A default value for the field. Although this is provided here as it is part of the React Hook Form API, it is recommended to set the default value in the form's `defaultValues` prop, to ensure the form is correctly initialised. |
 | **name** | `string` | — | Name of the field. It is used to identify the field in the form. It must be unique within the form. |
 | **render** | `(field: FormFieldRenderProps<TFieldValues>) => ReactNode` | — | Render function to provide the control for the field. |
 | rules | `CustomRules<TFieldValues>` | — | Validation rules, including: required, min, max, minLength, maxLength, pattern, validate @see https://react-hook-form.com/api/useform/register |
+| showAsRequired | `boolean` | — | Shows or hides the required indicator on the label, overriding what the form works out. It changes the layout only, **not validation**: add the requirement to your schema or `rules` too. Use it when the requirement cannot be inferred, eg. a field only required when another field has a value. When not set, the indicator comes from the form's `schema`, or from `rules.required` when there is no schema. |
 | shouldUnregister | `boolean` | — | Input will be unregistered after unmount and defaultValues will be removed as well (it will not be stored in the form state). @see https://react-hook-form.com/docs/usecontroller |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 | error | `ReactNode` | — | Validation error to be displayed above the field. |
@@ -960,6 +963,126 @@ export function FormRuleValidate() {
     </IressForm>
   );
 }
+```
+
+#### Schema validation
+
+Instead of `rules`, you can validate the whole form with a schema. Pass it to the `schema` prop on `IressForm`. It accepts a schema from any library that implements [Standard Schema](https://standardschema.dev), such as Zod, Valibot, ArkType or Yup. Install the library you use; IDS does not include one.
+
+- Fields show the required indicator automatically, read from the schema. Optional, nullable and defaulted fields have no indicator, and neither do fields inside an optional object.
+- A required string still accepts an empty value: `z.string()` passes `''`. Add `.min(1)` when the field must be filled in.
+- `onSubmit` receives the schema's output, so transforms and defaults are applied. `defaultValues` and the form methods use the schema's input.
+- Define the schema outside your component, so it is only created once.
+- `schema` and `resolver` cannot be used together.
+- When there is a schema, field `rules` do not run and do not decide the indicator. Put all validation in the schema.
+
+```tsx
+import { useState } from 'react';
+import { z } from 'zod';
+import {
+  IressButton,
+  IressCheckbox,
+  IressCheckboxGroup,
+  IressForm,
+  IressFormField,
+  IressFormFieldset,
+  IressInput,
+  IressStack,
+} from '@iress-oss/ids-components';
+
+// Define the schema outside the component, so it is only created once.
+const profileSchema = z.object({
+  name: z.string().min(1, 'Enter your name'),
+  preferredName: z.string().optional(),
+  contact: z.object({
+    email: z.email('Enter a valid email address'),
+  }),
+  interests: z.array(z.string()).min(1, 'Choose at least one interest'),
+});
+
+/**
+ * Pass a schema to `IressForm` to validate the form.
+ * Required indicators come from the schema: `preferredName` is optional, so it has none.
+ */
+export function FormSchemaValidation() {
+  const [submitted, setSubmitted] = useState<z.output<typeof profileSchema>>();
+
+  return (
+    <IressStack gap="md">
+      <IressForm
+        schema={profileSchema}
+        defaultValues={{
+          name: '',
+          preferredName: '',
+          contact: { email: '' },
+          interests: [],
+        }}
+        onSubmit={setSubmitted}
+      >
+        <IressFormField
+          label="Name"
+          name="name"
+          render={(controlledProps) => <IressInput {...controlledProps} />}
+        />
+        <IressFormField
+          label="Preferred name"
+          name="preferredName"
+          render={(controlledProps) => <IressInput {...controlledProps} />}
+        />
+        <IressFormField
+          label="Email"
+          name="contact.email"
+          render={(controlledProps) => (
+            <IressInput {...controlledProps} type="email" />
+          )}
+        />
+        <IressFormFieldset
+          label="Interests"
+          name="interests"
+          render={(controlledProps) => (
+            <IressCheckboxGroup {...controlledProps}>
+              <IressCheckbox value="investing">Investing</IressCheckbox>
+              <IressCheckbox value="retirement">Retirement</IressCheckbox>
+            </IressCheckboxGroup>
+          )}
+        />
+        <IressButton type="submit" mode="primary">
+          Save profile
+        </IressButton>
+      </IressForm>
+      {submitted && <pre>{JSON.stringify(submitted, null, 2)}</pre>}
+    </IressStack>
+  );
+}
+```
+
+Required indicators need a schema that can describe itself as JSON Schema ([Standard JSON Schema](https://standardschema.dev/json-schema)). Zod 4.2 and later and ArkType 2.1.28 and later do this directly. For Valibot, wrap the schema with `toStandardJsonSchema()` from `@valibot/to-json-schema`. Other schemas still validate, but fields show no indicator unless you set `showAsRequired`.
+
+##### `showAsRequired`
+
+Some requirements cannot be read from a schema, such as a field that is only required when another field has a value (eg. a `superRefine` across fields), or a field inside a union (eg. `z.discriminatedUnion`). Use `showAsRequired` on `IressFormField` or `IressFormFieldset` to show or hide the indicator yourself. It changes the layout only, **not validation**, so keep the requirement in your schema too.
+
+```tsx
+<IressFormField
+  label="Company name"
+  name="companyName"
+  showAsRequired={accountType === 'business'}
+  render={(controlledProps) => <IressInput {...controlledProps} />}
+/>;
+```
+
+`showAsRequired` also works without a schema, where it overrides `rules.required`.
+
+##### With `IressHookForm`
+
+If you create the form yourself with `useForm` and a resolver, IDS cannot see the schema inside the resolver. Pass the same schema to `IressHookForm` as well, so fields show required indicators. Validation stays with the resolver.
+
+```tsx
+const form = useForm({ resolver: zodResolver(schema) });
+
+<IressHookForm form={form} schema={schema} onSubmit={onSubmit}>
+  ...
+</IressHookForm>;
 ```
 
 #### Handling submission

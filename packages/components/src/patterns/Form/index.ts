@@ -6,3 +6,4 @@ export * from './FormValidationSummary/FormValidationSummary';
 
 export { IressHookForm } from './HookForm/HookForm';
 export type { IressHookFormProps, FormRef } from './HookForm/HookForm';
+export type { FormSchema } from './helpers/formSchema';

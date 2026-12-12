@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 import type { FieldValues } from 'react-hook-form';
+import type { FormSchema } from './helpers/formSchema';
 
 export interface FormContextValue {
   /**
@@ -29,6 +30,12 @@ export interface FormContextValue {
    * @param message The error message to set for the field. If `undefined`, it will remove the error for that field.
    */
   setErrorMessage: (name: keyof FieldValues, message?: string) => void;
+
+  /**
+   * The form's schema, used by fields to show required indicators.
+   * When set, field `rules` no longer decide the indicator, as React Hook Form skips them when a resolver validates.
+   */
+  schema?: FormSchema;
 }
 
 export const FormContext = createContext<FormContextValue | undefined>(

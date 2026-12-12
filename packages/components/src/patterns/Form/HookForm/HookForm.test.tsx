@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
@@ -19,6 +19,12 @@ import {
 } from 'react-hook-form';
 import { FormFieldErrorMessages } from '../FormField/helpers/getErrorTypeMessage';
 import { useRef } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+const isMarkedRequired = (label: string) =>
+  within(screen.getByText(label).closest('label, legend')!).queryByText('*') !==
+  null;
 
 describe('IressHookForm', () => {
   it('renders the component with the correct classes, roles and test ids', async () => {
@@ -589,5 +595,56 @@ describe('IressHookForm', () => {
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });
+  });
+});
+
+describe('IressHookForm with a schema', () => {
+  it('shows indicators from the schema while useForm validates', async () => {
+    const onSubmit = vi.fn();
+    const schema = z.object({
+      name: z.string().min(1, 'Enter your name'),
+      nickname: z.string().optional(),
+      age: z.string().transform(Number),
+    });
+    const Example = () => {
+      const form = useForm({
+        resolver: zodResolver(schema),
+        defaultValues: { name: '', age: '36' },
+      });
+      return (
+        <IressHookForm
+          form={form}
+          schema={schema}
+          onSubmit={(data) => {
+            expectTypeOf(data.age).toEqualTypeOf<number>();
+            onSubmit(data);
+          }}
+        >
+          <IressFormField
+            control={form.control}
+            name="name"
+            label="Name"
+            render={(field) => <input {...field} />}
+          />
+          <IressFormField
+            control={form.control}
+            name="nickname"
+            label="Nickname"
+            render={(field) => <input {...field} />}
+          />
+          <button type="submit">Save</button>
+        </IressHookForm>
+      );
+    };
+    render(<Example />);
+
+    expect(isMarkedRequired('Name')).toBe(true);
+    expect(isMarkedRequired('Nickname')).toBe(false);
+
+    await userEvent.type(screen.getByRole('textbox', { name: /Name/ }), 'Ada');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledWith({ name: 'Ada', age: 36 }),
+    );
   });
 });

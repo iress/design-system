@@ -3,22 +3,24 @@ import type { FieldValues } from 'react-hook-form';
 import type { FormRef } from './HookForm/HookForm';
 import { LongForm, type LongFormProps } from './components/LongForm';
 import { ShortForm, type ShortFormProps } from './components/ShortForm';
+import { withoutPattern } from '@/helpers/utility/withoutPattern';
 
-export type IressFormProps<T extends FieldValues, TContext = object> =
-  | LongFormProps<T, TContext>
-  | ShortFormProps<T, TContext>;
+export type IressFormProps<
+  T extends FieldValues,
+  TContext = object,
+  TOutput = T,
+> = LongFormProps<T, TContext, TOutput> | ShortFormProps<T, TContext, TOutput>;
 
-const Form = <T extends FieldValues, TContext = object>(
-  { pattern, ...restProps }: IressFormProps<T, TContext>,
-  ref: ForwardedRef<FormRef<T>>,
+const Form = <T extends FieldValues, TContext = object, TOutput = T>(
+  props: IressFormProps<T, TContext, TOutput>,
+  ref: ForwardedRef<FormRef<T, TContext, TOutput>>,
 ) => {
-  if (pattern === 'long') {
-    return (
-      <LongForm {...(restProps as LongFormProps<T, TContext>)} ref={ref} />
-    );
+  // Narrow on `pattern` before removing it, so each pattern gets its own props
+  if (props.pattern === 'long') {
+    return <LongForm {...withoutPattern(props)} ref={ref} />;
   }
 
-  return <ShortForm {...restProps} ref={ref} />;
+  return <ShortForm {...withoutPattern(props)} ref={ref} />;
 };
 
 Form.displayName = 'IressForm';
@@ -35,8 +37,14 @@ Form.displayName = 'IressForm';
  * </IressForm>
  * ```
  */
-export const IressForm = forwardRef(Form) as (<T extends FieldValues>(
-  props: IressFormProps<T> & { ref?: Ref<FormRef<T>> },
+export const IressForm = forwardRef(Form) as (<
+  T extends FieldValues,
+  TContext = object,
+  TOutput = T,
+>(
+  props: IressFormProps<T, TContext, TOutput> & {
+    ref?: Ref<FormRef<T, TContext, TOutput>>;
+  },
 ) => React.ReactElement) & {
   displayName: 'IressForm';
 };

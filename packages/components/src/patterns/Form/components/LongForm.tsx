@@ -16,13 +16,18 @@ import {
   IressHookForm,
   type IressHookFormProps,
 } from '../HookForm/HookForm';
+import { useSchemaResolver } from '../helpers/useSchemaResolver';
 import { IressPanel, type IressPanelProps } from '@/components/Panel';
 import { IressInline } from '@/components/Inline';
 
-export interface LongFormProps<T extends FieldValues, TContext = object>
+export interface LongFormProps<
+  T extends FieldValues,
+  TContext = object,
+  TOutput = T,
+>
   extends
-    Omit<IressHookFormProps<T, TContext>, 'form'>,
-    FormPatternProps<T, TContext> {
+    Omit<IressHookFormProps<T, TContext, TOutput>, 'form' | 'schema'>,
+    FormPatternProps<T, TContext, TOutput> {
   /**
    * The actions to be displayed at the top right of the form.
    */
@@ -76,7 +81,7 @@ export interface LongFormProps<T extends FieldValues, TContext = object>
   sticky?: boolean;
 }
 
-const LongFormPattern = <T extends FieldValues, TContext = object>(
+const LongFormPattern = <T extends FieldValues, TContext = object, TOutput = T>(
   {
     actions,
     alert,
@@ -96,15 +101,17 @@ const LongFormPattern = <T extends FieldValues, TContext = object>(
     resetOptions,
     resolver,
     reValidateMode = 'onChange',
+    schema,
     shouldUseNativeValidation,
     shouldUnregister,
     sticky = false,
     values,
     ...restProps
-  }: LongFormProps<T, TContext>,
-  ref: ForwardedRef<FormRef<T>>,
+  }: LongFormProps<T, TContext, TOutput>,
+  ref: ForwardedRef<FormRef<T, TContext, TOutput>>,
 ) => {
-  const reactHookForm = useForm({
+  const schemaResolver = useSchemaResolver(schema, resolver);
+  const reactHookForm = useForm<T, TContext, TOutput>({
     criteriaMode,
     context,
     defaultValues,
@@ -112,7 +119,7 @@ const LongFormPattern = <T extends FieldValues, TContext = object>(
     mode,
     progressive,
     resetOptions,
-    resolver,
+    resolver: schemaResolver,
     reValidateMode,
     shouldFocusError: !alert,
     shouldUseNativeValidation,
@@ -131,6 +138,7 @@ const LongFormPattern = <T extends FieldValues, TContext = object>(
   return (
     <IressHookForm
       form={reactHookForm}
+      schema={schema}
       {...restProps}
       className={cx(styles.root, className)}
       ref={ref}
@@ -161,9 +169,10 @@ const LongFormPattern = <T extends FieldValues, TContext = object>(
 export const LongForm = forwardRef(LongFormPattern) as (<
   T extends FieldValues,
   TContext = object,
+  TOutput = T,
 >(
-  props: LongFormProps<T, TContext> & {
-    ref?: Ref<FormRef<T>>;
+  props: LongFormProps<T, TContext, TOutput> & {
+    ref?: Ref<FormRef<T, TContext, TOutput>>;
   },
 ) => ReactElement) & {
   displayName: 'LongForm';

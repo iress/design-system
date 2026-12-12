@@ -17,6 +17,7 @@ import {
 } from './components/ComponentLoading';
 import { PageLoading, type PageLoadingProps } from './components/PageLoading';
 import { LongLoading, type LongLoadingProps } from './components/LongLoading';
+import { withoutPattern } from '@/helpers/utility/withoutPattern';
 
 export type IressLoadingProps =
   | StartUpLoadingProps
@@ -62,28 +63,31 @@ export type IressLoadingProps =
  * <IressLoading pattern="page" template="dashboard" />
  * ```
  */
-export const IressLoading = ({ pattern, ...restProps }: IressLoadingProps) => {
-  if (pattern === 'component') {
-    return <ComponentLoading {...(restProps as ComponentLoadingProps)} />;
+export const IressLoading = (props: IressLoadingProps) => {
+  // Narrow on `pattern` before removing it, so each pattern gets its own props
+  if (props.pattern === 'component') {
+    return <ComponentLoading {...withoutPattern(props)} />;
   }
 
-  if (pattern === 'long') {
-    return <LongLoading {...(restProps as LongLoadingProps)} />;
+  if (props.pattern === 'long') {
+    return <LongLoading {...withoutPattern(props)} />;
   }
 
-  if (pattern === 'page') {
-    return <PageLoading {...(restProps as PageLoadingProps)} />;
+  if (props.pattern === 'page') {
+    return <PageLoading {...withoutPattern(props)} />;
   }
 
-  if (pattern === 'start-up') {
-    return <StartUpLoading {...(restProps as StartUpLoadingProps)} />;
+  if (props.pattern === 'start-up') {
+    return <StartUpLoading {...withoutPattern(props)} />;
   }
 
-  if (pattern === 'validate') {
-    return <ValidateLoading {...(restProps as ValidateLoadingProps)} />;
+  if (props.pattern === 'validate') {
+    return <ValidateLoading {...withoutPattern(props)} />;
   }
 
-  return <DefaultLoading {...(restProps as DefaultLoadingProps)} />;
+  // Every pattern's `pattern` is optional, so without one the props can't be
+  // narrowed to DefaultLoadingProps: this is the only cast left.
+  return <DefaultLoading {...(withoutPattern(props) as DefaultLoadingProps)} />;
 };
 
 IressLoading.displayName = 'IressLoading';

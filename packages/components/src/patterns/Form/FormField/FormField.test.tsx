@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 
 import { IressFormField, IressFormFieldProps } from './FormField';
 import {
@@ -9,6 +9,10 @@ import {
   IressSelect,
 } from '@/main';
 import userEvent from '@testing-library/user-event';
+
+const isMarkedRequired = (label: string) =>
+  within(screen.getByText(label).closest('label, legend')!).queryByText('*') !==
+  null;
 
 describe('IressFormField', () => {
   it('throws an error when used outside of an IressForm', () => {
@@ -600,5 +604,44 @@ describe('IressFormField', () => {
 
       expect(onSubmit).toHaveBeenCalledWith({ email: 'test@example.com' });
     });
+  });
+});
+
+describe('IressFormField required indicator from rules', () => {
+  it.each([
+    [true, true],
+    ['Required', true],
+    [{ value: true, message: 'Required' }, true],
+    [{ value: false, message: 'Required' }, false],
+    [false, false],
+  ] as const)('shows rules.required %j as %s', (required, expected) => {
+    render(
+      <IressForm>
+        <IressFormField
+          name="name"
+          label="Name"
+          rules={{ required }}
+          render={(field) => <input {...field} />}
+        />
+      </IressForm>,
+    );
+
+    expect(isMarkedRequired('Name')).toBe(expected);
+  });
+
+  it('uses showAsRequired over rules', () => {
+    render(
+      <IressForm>
+        <IressFormField
+          name="name"
+          label="Name"
+          rules={{ required: true }}
+          showAsRequired={false}
+          render={(field) => <input {...field} />}
+        />
+      </IressForm>,
+    );
+
+    expect(isMarkedRequired('Name')).toBe(false);
   });
 });
