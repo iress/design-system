@@ -45,6 +45,7 @@
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {
+    "@hookform/resolvers": "7.0.9",
     "@iress-oss/ids-theme-preset": "^6.2.0",
     "@iress-oss/ids-tokens": "^6.0.1",
     "@pandacss/dev": "1.9.1",
@@ -92,7 +93,6 @@
   "dependencies": {
     "@floating-ui/react": "0.27.19",
     "@fortawesome/fontawesome-common-types": "0.2.36",
-    "@hookform/resolvers": "7.0.9",
     "@tanstack/react-table": "8.21.3",
     "@tanstack/react-virtual": "3.13.12",
     "@types/mdx": "^2.0.13",
