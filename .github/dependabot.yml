@@ -39,6 +39,14 @@ updates:
         patterns:
           - 'react'
           - 'react-dom'
+      # Catch-all: a dependency joins the first group it matches, so this only
+      # collects what the groups above do not. Majors stay as separate PRs.
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   # Root workspace dependencies - 5.x branch
   - package-ecosystem: 'npm'
@@ -80,6 +88,14 @@ updates:
         patterns:
           - 'react'
           - 'react-dom'
+      # Catch-all: a dependency joins the first group it matches, so this only
+      # collects what the groups above do not. Majors stay as separate PRs.
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   # Cross-browser Playwright checks (standalone npm project, not a workspace)
   - package-ecosystem: 'npm'
@@ -96,6 +112,13 @@ updates:
     commit-message:
       prefix: 'chore'
       include: 'scope'
+    groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   # GitHub Actions workflows - main branch
   - package-ecosystem: 'github-actions'
@@ -110,6 +133,13 @@ updates:
       - 'github-actions'
     commit-message:
       prefix: 'chore(ci)'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   # GitHub Actions workflows - 5.x branch
   - package-ecosystem: 'github-actions'
@@ -125,3 +155,10 @@ updates:
       - 'github-actions'
     commit-message:
       prefix: 'chore(ci)'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
