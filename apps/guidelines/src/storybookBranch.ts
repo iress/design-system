@@ -12,16 +12,23 @@ function getCurrentBranch() {
 }
 
 /**
- * Turns a branch name into the Chromatic branch slug used for story embeds.
+ * The longest branch slug in a Chromatic link. A hostname label can be at
+ * most 63 characters, and Chromatic's is `<branch>--<24-character app id>`,
+ * so it shortens longer branch names to 37 characters.
+ */
+const MAX_STORYBOOK_BRANCH_LENGTH = 37;
+
+/**
+ * Turns a branch name into the Chromatic branch slug used for story embeds,
+ * shortened as Chromatic does.
  * A detached HEAD (common in CI checkouts) reports the literal "HEAD", which
  * has no Chromatic build, so it falls back to main.
  */
 export function toStorybookBranch(branch: string) {
   const name = branch.trim();
-  return (!name || name === 'HEAD' ? 'main' : name).replace(
-    /[^a-zA-Z0-9-]/g,
-    '-',
-  );
+  return (!name || name === 'HEAD' ? 'main' : name)
+    .replace(/[^a-zA-Z0-9-]/g, '-')
+    .slice(0, MAX_STORYBOOK_BRANCH_LENGTH);
 }
 
 /**
