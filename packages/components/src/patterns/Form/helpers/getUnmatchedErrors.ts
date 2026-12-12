@@ -45,11 +45,3 @@ export const getUnmatchedErrors = (
   visit(errors, '');
   return unmatched;
 };
-
-/** Whether two lists hold the same errors, in the same order. */
-export const isSameErrors = (a: FormErrorMessage[], b: FormErrorMessage[]) =>
-  a.length === b.length &&
-  a.every(
-    (error, index) =>
-      error.name === b[index]?.name && error.message === b[index]?.message,
-  );

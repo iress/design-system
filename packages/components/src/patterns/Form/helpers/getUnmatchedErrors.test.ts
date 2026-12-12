@@ -1,5 +1,5 @@
 import type { FieldErrors } from 'react-hook-form';
-import { getUnmatchedErrors, isSameErrors } from './getUnmatchedErrors';
+import { getUnmatchedErrors } from './getUnmatchedErrors';
 
 const errors = {
   root: { type: 'custom', message: 'Must differ' },
@@ -49,16 +49,5 @@ describe('getUnmatchedErrors', () => {
         new Set(['name']),
       ),
     ).toEqual([]);
-  });
-});
-
-describe('isSameErrors', () => {
-  it('compares names and messages in order', () => {
-    const a = [{ name: 'root', message: 'Must differ' }];
-    expect(isSameErrors(a, [{ name: 'root', message: 'Must differ' }])).toBe(
-      true,
-    );
-    expect(isSameErrors(a, [{ name: 'root', message: 'Other' }])).toBe(false);
-    expect(isSameErrors(a, [])).toBe(false);
   });
 });

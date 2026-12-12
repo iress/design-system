@@ -32,7 +32,6 @@ import type { FormSchema } from '../helpers/formSchema';
 import {
   type FormErrorMessage,
   getUnmatchedErrors,
-  isSameErrors,
 } from '../helpers/getUnmatchedErrors';
 import { keepFormErrorsOnSubmit } from '../helpers/keepFormErrors';
 
@@ -276,10 +275,6 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
     };
   }, []);
 
-  const unmatchedErrors = getUnmatchedErrors(
-    formState.errors,
-    new Set(errorFields.current.keys()),
-  );
   const [formErrors, setFormErrors] = useState<FormErrorMessage[]>([]);
   const syncedSubmitCount = useRef(0);
 
@@ -373,16 +368,22 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
     }
   }, [updateErrorSummaryOnSubmit, submitCount]);
 
-  // Keep the form-level errors up to date, or update them on submit only
+  // Keep the form-level errors up to date, or update them on submit only.
+  // It runs after the fields' effects, so the fields have registered.
+  // `formState` is new whenever the form's state (including its errors) changes.
   useEffect(() => {
     if (updateErrorSummaryOnSubmit) {
       if (submitCount === syncedSubmitCount.current) return;
       syncedSubmitCount.current = submitCount;
     }
-    setFormErrors((current) =>
-      isSameErrors(current, unmatchedErrors) ? current : unmatchedErrors,
+    const next = getUnmatchedErrors(
+      formState.errors,
+      new Set(errorFields.current.keys()),
     );
-  }, [submitCount, unmatchedErrors, updateErrorSummaryOnSubmit]);
+    // Setting the same errors would still re-render the form, so compare first
+    if (JSON.stringify(next) !== JSON.stringify(formErrors))
+      setFormErrors(next);
+  }, [formErrors, formState, submitCount, updateErrorSummaryOnSubmit]);
 
   // Context for form fields to reference the form ID and error messages
   const formContext = useMemo<FormContextValue>(

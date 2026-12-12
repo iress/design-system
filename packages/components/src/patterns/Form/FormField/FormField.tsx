@@ -188,26 +188,23 @@ export const IressFormField = <T extends FieldValues, TOutput = T>({
     shouldUnregister,
   });
 
+  // A read-only field skips its rules, so an error they set while it was
+  // editable is stale (the next validation clears it) and isn't shown. With a
+  // schema or resolver, rules don't run, so errors are the resolver's and show.
+  const { control: formControl } = useFormContext<T>();
+  const hidesErrors = readOnly && !(control ?? formControl)._options.resolver;
+
   const errorMessage = useMemo(
     () =>
-      fieldState.error
+      fieldState.error && !hidesErrors
         ? getErrorTypeMessage(
             fieldState.error?.message,
             fieldState.error?.type as FormFieldErrorType,
             withCustomRules,
           )
         : '',
-    [fieldState.error, withCustomRules],
+    [fieldState.error, hidesErrors, withCustomRules],
   );
-
-  // A read-only field skips its rules, so drop an error they set while it was
-  // editable. With a schema or resolver, rules don't run and the error came
-  // from the resolver, so it stays: read-only fields show those errors.
-  const { clearErrors, control: formControl } = useFormContext<T>();
-  const hasResolver = !!(control ?? formControl)._options.resolver;
-  useEffect(() => {
-    if (readOnly && !hasResolver) clearErrors(name);
-  }, [clearErrors, hasResolver, name, readOnly]);
 
   // Tell the form this field shows its own errors
   const { registerErrorField } = form;
