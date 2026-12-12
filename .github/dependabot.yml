@@ -58,6 +58,36 @@ updates:
           - 'minor'
           - 'patch'
 
+  # Workspace manifests - main branch, security updates only
+  # Security updates only use this file for the directories it lists. Without
+  # this entry, alerts on a workspace package.json fall back to the repository
+  # grouped security setting, which opens pull requests that change the
+  # package.json but not the root yarn.lock, so `yarn install --immutable`
+  # fails. open-pull-requests-limit: 0 turns off version updates here, as the
+  # root entry above already covers every workspace.
+  - package-ecosystem: 'npm'
+    directories:
+      - '/apps/*'
+      - '/packages/*'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    reviewers:
+      - 'iress/frontend-enablement'
+    labels:
+      - 'dependencies'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
   # Root workspace dependencies - 5.x branch
   - package-ecosystem: 'npm'
     directory: '/'
