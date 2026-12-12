@@ -21,9 +21,7 @@ export interface IressInlineProps extends IressHTMLAttributes {
    * Sets the spacing between inline content.
    */
   gutter?:
-    | GutterSize
-    | GutterSizes
-    | ResponsiveSizing<GutterSize | GutterSizes>;
+    GutterSize | GutterSizes | ResponsiveSizing<GutterSize | GutterSizes>;
 
   /**
    * Sets the horizontal alignment of the inline content.

@@ -13,9 +13,7 @@ export interface IressStackProps extends IressHTMLAttributes {
    * Sets the gutter size of the stack.
    */
   gutter?:
-    | GutterSize
-    | GutterSizes
-    | ResponsiveSizing<GutterSize | GutterSizes>;
+    GutterSize | GutterSizes | ResponsiveSizing<GutterSize | GutterSizes>;
 }
 
 export enum StackCssClass {

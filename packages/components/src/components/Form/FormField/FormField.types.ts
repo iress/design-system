@@ -13,12 +13,7 @@ import {
 import { type ReactNode } from 'react';
 
 type OmittedFieldProps =
-  | 'children'
-  | 'htmlFor'
-  | 'inline'
-  | 'inputMode'
-  | 'join'
-  | 'required';
+  'children' | 'htmlFor' | 'inline' | 'inputMode' | 'join' | 'required';
 
 export interface CustomRuleWithMessage<T> {
   value: T;
