@@ -62,17 +62,15 @@ generated_notes() {
 # notes. Best effort: a pull request that can't be read is skipped with a
 # warning, so the release is still created.
 upgrade_notes() {
-  local generated=$1 number body title section
+  local generated=$1 number pr title section
   for number in $(echo "$generated" | grep -oE "/${REPOSITORY}/pull/[0-9]+" | grep -oE '[0-9]+$' | sort -n -u); do
-    if ! body=$(gh pr view "$number" --repo "$REPOSITORY" --json body --jq .body 2>&1); then
-      echo "::warning::Could not read #$number for its release notes: $body" >&2
+    # One call per pull request: the title (never multi-line), then the description
+    if ! pr=$(gh pr view "$number" --repo "$REPOSITORY" --json title,body --jq '.title + "\n" + .body' 2>&1); then
+      echo "::warning::Could not read #$number for its release notes: $pr" >&2
       continue
     fi
-    if ! title=$(gh pr view "$number" --repo "$REPOSITORY" --json title --jq .title 2>&1); then
-      echo "::warning::Could not read #$number for its release notes: $title" >&2
-      continue
-    fi
-    section=$(echo "$body" | "$SCRIPT_DIR/release-notes-section.sh")
+    title=${pr%%$'\n'*}
+    section=$(echo "${pr#*$'\n'}" | "$SCRIPT_DIR/release-notes-section.sh")
     if [ -n "$section" ]; then
       echo "### $title (#$number)"
       echo ""
