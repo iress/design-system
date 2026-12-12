@@ -3,17 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { ApiPropsTable } from './ApiPropsTable';
 
 // Mocks
-interface TableMock {
-  argTypes: Record<string, unknown>;
-  lastProps: Record<string, unknown>;
-}
-
-const table = vi.hoisted(
-  (): TableMock => ({
-    argTypes: {},
-    lastProps: {},
-  }),
-);
+const table = vi.hoisted(() => ({
+  argTypes: {},
+  lastProps: {},
+}));
 
 vi.mock('@storybook/addon-docs/blocks', () => ({
   useOf: () => ({ preparedMeta: { argTypes: table.argTypes } }),
@@ -29,8 +22,8 @@ describe('ApiPropsTable', () => {
     render(<ApiPropsTable />);
 
     expect(screen.getByText('Props table')).toBeInTheDocument();
-    expect(table.lastProps.sort).toBe('alpha');
-    expect(table.lastProps.updateArgs).toBeUndefined();
+    expect(table.lastProps).toMatchObject({ sort: 'alpha' });
+    expect(table.lastProps).not.toHaveProperty('updateArgs');
     expect(screen.queryByRole('switch')).not.toBeInTheDocument();
   });
 
@@ -42,10 +35,17 @@ describe('ApiPropsTable', () => {
     };
     render(<ApiPropsTable />);
 
-    expect(Object.keys(table.lastProps.rows as object)).toEqual(['mode', 'p']);
-    expect(table.lastProps.args).toEqual({ stylingProps: false });
+    expect(table.lastProps).toEqual(
+      expect.objectContaining({
+        rows: {
+          mode: { name: 'mode' },
+          p: { name: 'p', if: { arg: 'stylingProps' } },
+        },
+        args: { stylingProps: false },
+      }),
+    );
 
     await userEvent.click(screen.getByRole('switch'));
-    expect(table.lastProps.args).toEqual({ stylingProps: true });
+    expect(table.lastProps).toMatchObject({ args: { stylingProps: true } });
   });
 });
