@@ -18,9 +18,7 @@ export interface IressRowProps extends IressHTMLAttributes<HTMLDivElement> {
    * The amount of space between columns. If a single value is provided, this will be applied to all viewport sizes. If multiple values are provided, the first will apply to the small viewport upwards, the second to the medium viewport upwards, the third (if set) to the large viewport upwards, and the fourth (if set) to the extra large viewport.
    */
   gutter?:
-    | GutterSize
-    | GutterSizes
-    | ResponsiveSizing<GutterSize | GutterSizes>;
+    GutterSize | GutterSizes | ResponsiveSizing<GutterSize | GutterSizes>;
 
   /**
    * Horizontal alignment, follows flexbox justify-content

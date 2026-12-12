@@ -17,8 +17,7 @@ export const WatchForm = () => {
   const { watch, control } = IressForm.useForm();
   const form = IressForm.useForm();
   const insuredAtPolicyLevel = watch('insuredAtPolicyLevel') as
-    | boolean
-    | undefined;
+    boolean | undefined;
 
   return (
     <IressForm form={form}>

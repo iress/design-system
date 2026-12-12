@@ -22,9 +22,7 @@ export type Breakpoints = (typeof BREAKPOINTS)[number];
 export type DisplayModes = (typeof DISPLAY_MODES)[number];
 
 export type FloatingUIContainer =
-  | HTMLElement
-  | null
-  | React.MutableRefObject<HTMLElement | null>;
+  HTMLElement | null | React.MutableRefObject<HTMLElement | null>;
 
 export type FloatingUIAligns = (typeof FLOATING_UI_ALIGNS)[number];
 
