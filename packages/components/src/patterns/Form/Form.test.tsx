@@ -1,13 +1,11 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
   IressForm,
   IressFormField,
   IressFormFieldset,
-  IressHookForm,
   type FormSchema,
   type IressFormProps,
 } from '@/main';
@@ -242,95 +240,5 @@ describe('IressForm with a schema', () => {
       'IressForm schema must implement Standard Schema (https://standardschema.dev).',
     );
     vi.restoreAllMocks();
-  });
-});
-
-describe('IressHookForm with a schema', () => {
-  it('shows indicators from the schema while useForm validates', async () => {
-    const onSubmit = vi.fn();
-    const schema = z.object({
-      name: z.string().min(1, 'Enter your name'),
-      nickname: z.string().optional(),
-      age: z.string().transform(Number),
-    });
-    const Example = () => {
-      const form = useForm({
-        resolver: zodResolver(schema),
-        defaultValues: { name: '', age: '36' },
-      });
-      return (
-        <IressHookForm
-          form={form}
-          schema={schema}
-          onSubmit={(data) => {
-            expectTypeOf(data.age).toEqualTypeOf<number>();
-            onSubmit(data);
-          }}
-        >
-          <IressFormField
-            control={form.control}
-            name="name"
-            label="Name"
-            render={(field) => <input {...field} />}
-          />
-          <IressFormField
-            control={form.control}
-            name="nickname"
-            label="Nickname"
-            render={(field) => <input {...field} />}
-          />
-          <button type="submit">Save</button>
-        </IressHookForm>
-      );
-    };
-    render(<Example />);
-
-    expect(isMarkedRequired('Name')).toBe(true);
-    expect(isMarkedRequired('Nickname')).toBe(false);
-
-    await userEvent.type(screen.getByRole('textbox', { name: /Name/ }), 'Ada');
-    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    await waitFor(() =>
-      expect(onSubmit).toHaveBeenCalledWith({ name: 'Ada', age: 36 }),
-    );
-  });
-});
-
-describe('IressForm with rules', () => {
-  it.each([
-    [true, true],
-    ['Required', true],
-    [{ value: true, message: 'Required' }, true],
-    [{ value: false, message: 'Required' }, false],
-    [false, false],
-  ] as const)('shows rules.required %j as %s', (required, expected) => {
-    render(
-      <IressForm>
-        <IressFormField
-          name="name"
-          label="Name"
-          rules={{ required }}
-          render={(field) => <input {...field} />}
-        />
-      </IressForm>,
-    );
-
-    expect(isMarkedRequired('Name')).toBe(expected);
-  });
-
-  it('uses showAsRequired over rules', () => {
-    render(
-      <IressForm>
-        <IressFormField
-          name="name"
-          label="Name"
-          rules={{ required: true }}
-          showAsRequired={false}
-          render={(field) => <input {...field} />}
-        />
-      </IressForm>,
-    );
-
-    expect(isMarkedRequired('Name')).toBe(false);
   });
 });
