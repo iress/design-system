@@ -6,6 +6,7 @@ import type { FormSchema } from './formSchema';
 /**
  * Returns the resolver for `IressForm`: one built from `schema`, or the
  * `resolver` passed in. Throws if both are provided, as only one can validate.
+ * `IressHookForm` keeps its errors for the whole form when submitting.
  */
 export const useSchemaResolver = <
   T extends FieldValues,

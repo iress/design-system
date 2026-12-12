@@ -7,6 +7,7 @@ import {
   type FieldValues,
   useController,
   type UseControllerProps,
+  useFormContext,
   type UseFormStateReturn,
 } from 'react-hook-form';
 import {
@@ -90,8 +91,10 @@ export interface IressFormFieldProps<
 
   /**
    * Renders the field in a read-only state, replacing the input with a
-   * static display of the current value. Validation rules are skipped.
-   * Use `'locked'` when the field is read-only due to permissions.
+   * static display of the current value. The field's own `rules` are skipped.
+   * A form-level `schema` or `resolver` still validates the value, and its
+   * errors are shown; leave read-only fields out of the schema if they should
+   * not be validated. Use `'locked'` when the field is read-only due to permissions.
    */
   readOnly?: FormControlReadOnly;
 }
@@ -197,18 +200,22 @@ export const IressFormField = <T extends FieldValues, TOutput = T>({
     [fieldState.error, withCustomRules],
   );
 
+  // A read-only field skips its rules, so drop an error they set while it was
+  // editable. Errors from the form's schema or resolver return when it next
+  // validates.
+  const { clearErrors } = useFormContext<T>();
   useEffect(() => {
-    if (!readOnly) {
-      form.setErrorMessage(name, errorMessage);
-    } else {
-      form.setErrorMessage(name, '');
-    }
-  }, [errorMessage, form, name, readOnly]);
+    if (readOnly) clearErrors(name);
+  }, [clearErrors, name, readOnly]);
+
+  useEffect(() => {
+    form.setErrorMessage(name, errorMessage);
+  }, [errorMessage, form, name]);
 
   const renderField = useFieldRenderProps<T>(field);
 
   const errorId = `${form.id}__${name}-error`;
-  const hasError = !!errorMessage && !readOnly;
+  const hasError = !!errorMessage;
 
   const controlProps = {
     ...renderField,

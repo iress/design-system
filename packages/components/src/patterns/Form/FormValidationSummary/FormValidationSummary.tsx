@@ -1,5 +1,6 @@
 import { type ReactNode, useContext } from 'react';
 import { FormContext } from '../FormContext';
+import { FORM_ERROR_NAME } from '../helpers/keepFormErrors';
 import { formatObjectKey } from '@helpers/formatting/formatObjectKey';
 import {
   IressValidationSummary,
@@ -24,6 +25,10 @@ export type IressFormValidationSummaryProps = Omit<
      */
     children?: ReactNode;
   };
+
+// The whole form's errors (`root` or `FORM_ERROR_NAME`, with any sub-key) and
+// an array's own errors (`contacts.root`) are named by the path before them.
+const FORM_ERROR_PATH = new RegExp(`(^|\\.)(root|${FORM_ERROR_NAME})(\\..*)?$`);
 
 const FocusableAlert = styled(
   'div',
@@ -76,8 +81,12 @@ export const IressFormValidationSummary = ({
   const errorMessages = Object.entries(form.errorMessages).filter(
     ([, error]) => !!error,
   );
+  const formErrors = form.formErrors ?? [];
+  // Form-level errors have no field to show them, so the summary is shown even
+  // when it would otherwise be for screen readers only.
+  const isSrOnly = srOnly && formErrors.length === 0;
 
-  if (errorMessages.length === 0 || children) {
+  if ((errorMessages.length === 0 && formErrors.length === 0) || children) {
     return (
       <FocusableAlert
         data-testid={testId}
@@ -117,11 +126,21 @@ export const IressFormValidationSummary = ({
     };
   });
 
+  // Errors for the whole form, or for fields the form does not render
+  const formErrorMessages = formErrors.map(({ name, message }) => {
+    const path = name.replace(FORM_ERROR_PATH, '');
+    return {
+      message: path
+        ? `${formatObjectKey(path.replace(/\./g, ' '))}: ${message}`
+        : message,
+    };
+  });
+
   return (
     <FocusableAlert
       ref={form.setFocusOnError}
       data-testid={testId}
-      srOnly={srOnly}
+      srOnly={isSrOnly}
       {...(role !== undefined && { role })}
       {...(ariaLive !== undefined && { 'aria-live': ariaLive })}
     >
@@ -142,7 +161,7 @@ export const IressFormValidationSummary = ({
             'data-testid': propagateTestid(testId, 'error'),
             ...itemStyle,
           }}
-          messages={validationSummaryMessages}
+          messages={[...validationSummaryMessages, ...formErrorMessages]}
         />
       </IressAlert>
     </FocusableAlert>

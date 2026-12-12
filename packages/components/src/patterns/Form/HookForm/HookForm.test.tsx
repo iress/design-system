@@ -4,7 +4,9 @@ import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 import { FormRef, IressHookForm } from './HookForm';
 import {
+  FORM_ERROR_NAME,
   IressButton,
+  IressForm,
   IressFormField,
   IressFormValidationSummary,
   IressInput,
@@ -18,7 +20,8 @@ import {
   useWatch,
 } from 'react-hook-form';
 import { FormFieldErrorMessages } from '../FormField/helpers/getErrorTypeMessage';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
@@ -646,5 +649,115 @@ describe('IressHookForm with a schema', () => {
     await waitFor(() =>
       expect(onSubmit).toHaveBeenCalledWith({ name: 'Ada', age: 36 }),
     );
+  });
+});
+
+describe('IressHookForm whole-form errors', () => {
+  const summary = () => screen.getByTestId('form__error-summary');
+
+  it('blocks submitting and reports whole-form errors to onError', async () => {
+    const onSubmit = vi.fn();
+    const onError = vi.fn();
+    const schema = z
+      .object({ a: z.string(), b: z.string() })
+      .refine((v) => v.a !== v.b, 'The values must differ');
+    render(
+      <IressForm
+        schema={schema}
+        defaultValues={{ a: 'x', b: 'x' }}
+        onSubmit={onSubmit}
+        onError={onError}
+      >
+        <IressFormField
+          name="a"
+          label="A"
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => expect(onError).toHaveBeenCalled());
+    expect(onError.mock.calls[0]?.[0]).toMatchObject({
+      [FORM_ERROR_NAME]: { message: 'The values must differ' },
+    });
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  // standardSchemaResolver reports whole-form errors under `root`, which React
+  // Hook Form drops when submitting; zodResolver uses `''`, which it keeps.
+  it.each(['standardSchemaResolver', 'zodResolver'] as const)(
+    'keeps whole-form errors from a useForm %s automatically',
+    async (resolverName) => {
+      const onSubmit = vi.fn();
+      const schema = z
+        .object({ a: z.string(), b: z.string() })
+        .refine((v) => v.a !== v.b, 'The values must differ');
+      const Example = () => {
+        const [renders, setRenders] = useState(0);
+        const form = useForm({
+          resolver:
+            resolverName === 'zodResolver'
+              ? zodResolver(schema)
+              : standardSchemaResolver(schema),
+          defaultValues: { a: 'x', b: 'x' },
+        });
+        return (
+          <IressHookForm data-testid="form" form={form} onSubmit={onSubmit}>
+            <IressFormField
+              control={form.control}
+              name="a"
+              label="A"
+              render={(field) => <input {...field} />}
+            />
+            {/* useForm resets its options on every render */}
+            <button type="button" onClick={() => setRenders(renders + 1)}>
+              Re-render {renders}
+            </button>
+            <button type="submit">Save</button>
+          </IressHookForm>
+        );
+      };
+      render(<Example />);
+
+      await userEvent.click(screen.getByRole('button', { name: /Re-render/ }));
+      await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+      expect(
+        await within(summary()).findByText('The values must differ'),
+      ).toBeInTheDocument();
+      expect(onSubmit).not.toHaveBeenCalled();
+    },
+  );
+
+  it('keeps whole-form errors from the resolver prop', async () => {
+    const onSubmit = vi.fn();
+    const schema = z
+      .object({ a: z.string(), b: z.string() })
+      .refine((v) => v.a !== v.b, 'The values must differ');
+    render(
+      <IressForm
+        data-testid="form"
+        resolver={standardSchemaResolver(schema)}
+        defaultValues={{ a: 'x', b: 'x' }}
+        onSubmit={onSubmit}
+      >
+        <IressFormField
+          name="a"
+          label="A"
+          render={(field) => <input {...field} />}
+        />
+        <button type="submit">Save</button>
+      </IressForm>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(
+      await within(summary()).findByText('The values must differ'),
+    ).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });

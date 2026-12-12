@@ -62,7 +62,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 | rules | `CustomRules<T>` | — | Validation rules, including: required, min, max, minLength, maxLength, pattern, validate @see https://react-hook-form.com/api/useform/register) |
 | showAsRequired | `boolean` | — | Shows or hides the required indicator on the label, overriding what the form works out. It changes the layout only, **not validation**: add the requirement to your schema or `rules` too. Use it when the requirement cannot be inferred, eg. a field only required when another field has a value. When not set, the indicator comes from the form's `schema`, or from `rules.required` when there is no schema. |
 | shouldUnregister | `boolean` | — | Input will be unregistered after unmount and defaultValues will be removed as well (it will not be stored in the form state). @see https://react-hook-form.com/docs/usecontroller |
-| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the field in a read-only state, replacing the input with a static display of the current value. Validation rules are skipped. Use `'locked'` when the field is read-only due to permissions. |
+| readOnly | `[FormControlReadOnly](../../dist/types.d.ts)` | — | Renders the field in a read-only state, replacing the input with a static display of the current value. The field's own `rules` are skipped. A form-level `schema` or `resolver` still validates the value, and its errors are shown; leave read-only fields out of the schema if they should not be validated. Use `'locked'` when the field is read-only due to permissions. |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 | error | `ReactNode` | — | Validation error to be displayed above the field. |
 | **label** | `ReactNode` | — | Text to be displayed in the label. |
@@ -975,6 +975,8 @@ Instead of `rules`, you can validate the whole form with a schema. Pass it to th
 - Define the schema outside your component, so it is only created once.
 - `schema` and `resolver` cannot be used together.
 - When there is a schema, field `rules` do not run and do not decide the indicator. Put all validation in the schema.
+- Read-only fields are exempt from their own `rules`, as they always have been. A schema validates everything in it, read-only fields included, and their errors are shown, so a form never fails without saying why. Leave read-only fields out of the schema, or make them optional, if they should not be validated.
+- Errors for the whole form, such as a `refine` with no `path`, and errors for fields the form does not render are listed in the validation summary. The summary is then shown even if it is screen-reader-only. In `onError`, read whole-form errors as `errors[FORM_ERROR_NAME]`.
 
 ```tsx
 import { useState } from 'react';
@@ -1075,7 +1077,7 @@ Some requirements cannot be read from a schema, such as a field that is only req
 
 ##### With `IressHookForm`
 
-If you create the form yourself with `useForm` and a resolver, IDS cannot see the schema inside the resolver. Pass the same schema to `IressHookForm` as well, so fields show required indicators. Validation stays with the resolver.
+If you create the form yourself with `useForm` and a resolver, IDS cannot see the schema inside the resolver. Pass the same schema to `IressHookForm` as well, so fields show required indicators. Validation stays with the resolver. `IressHookForm` also makes sure errors for the whole form block submitting, whichever resolver you use.
 
 ```tsx
 const form = useForm({ resolver: zodResolver(schema) });
@@ -1626,6 +1628,13 @@ export const HookFormExample = () => {
 
 `IressFormValidationSummary` is the error summary component that is added to the top of the form for screen readers to announce validation errors. It is automatically added to the form when there are validation errors, but you can also use it independently to create your own error summary, usually used if you want a visible error summary at the top of the form.
 
+The summary lists:
+
+- Each field's error, prefixed with the field's label and linked to the field. Each field also shows its own error.
+- Errors no field shows, as plain messages: errors for the whole form (a schema refinement with no `path`, or `setError('root.serverError', { message })` after submitting), and errors for fields the form does not render, prefixed with the field's path.
+
+The summary added by `IressForm` is for screen readers only, because each field shows its own error. When there is an error no field shows, the summary is shown on screen as well, as there is nowhere else to see it. With `updateErrorSummaryOnSubmit`, the summary only updates when the form is submitted.
+
 ```tsx
 <IressFormValidationSummary />;
 ```
@@ -1665,6 +1674,8 @@ Pass `updateErrorSummaryOnSubmit` to `IressForm` (or `IressHookForm`) to prevent
 #### With readonly data
 
 You can use `IressForm` with readonly data by setting the `readOnly` prop to `true` on controlled elements. This will disable those form controls, but will include the values in the form submission.
+
+Setting `readOnly` on `IressFormField` exempts the field from its `rules` and hides its required indicator. A form-level `schema` or `resolver` still validates read-only fields: see [Schema validation](#schema-validation).
 
 Please take note of the following when displaying read only data.
 
