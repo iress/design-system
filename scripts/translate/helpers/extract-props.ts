@@ -252,10 +252,15 @@ function simplifyType(type: string): string {
   if (type.includes('ReactPortal') && type.includes('Iterable<ReactNode>')) {
     return '`ReactNode`';
   }
-  // Detect MaterialSymbol unions (huge icon name lists) and simplify
+  // Detect MaterialSymbol unions (huge icon name lists) and simplify.
+  // TypeScript truncates very long unions to "... N more ...", leaving few
+  // commas to count, and N changes whenever material-symbols adds icons. So
+  // the truncation marker also counts, which keeps the docs from changing on
+  // every material-symbols update.
   const commaCount = type.split(',').length;
+  const isTruncatedUnion = /\.\.\. \d+ more \.\.\./.test(type);
   if (
-    commaCount > 15 &&
+    (commaCount > 15 || isTruncatedUnion) &&
     (type.includes('translate') ||
       type.includes('home') ||
       type.includes('settings'))

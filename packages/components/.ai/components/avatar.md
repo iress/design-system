@@ -24,7 +24,7 @@ import { IressAvatar, IressAvatarGroup } from '@iress-oss/ids-components';
 | compact | `boolean` | `false` | Renders a smaller avatar, designed for stacking with negative margin. |
 | mode | `AvatarMode` | — | Colour mode from the data palette (10-90) or system status colours (danger, info, success, warning). Controls the avatar's background and text colour. |
 | tooltip | `[IressAvatarTooltip](../../dist/components/Avatar/Avatar.d.ts)` | — | Tooltip shown on hover. Displays the name prominently with optional metadata (badge and type) in muted text separated by a dot. |
-| type | ... 3931 more ... , `10k` , `10mp` , `11mp` , `123` , `360` , `height` , `key` , `security` , `style` , `title` , `translate` , `user-circle`; }, { ariaLabel: string; filled?: boolean; icon: `function` , false  | `false` | Secondary circle at the bottom-right. Pass an icon `ReactNode` to display, or `false`/`undefined` to hide. |
+| type | [MaterialSymbol](https://fonts.google.com/icons?icon.set=Material+Symbols) | `false` | Secondary circle at the bottom-right. Pass an icon `ReactNode` to display, or `false`/`undefined` to hide. |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Avatar/Avatar.d.ts)
