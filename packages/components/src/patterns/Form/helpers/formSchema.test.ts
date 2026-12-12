@@ -8,7 +8,7 @@ const createSchema = (
     version: 1,
     vendor: 'test',
     validate: (value) => ({ value }),
-    jsonSchema: jsonSchema && { input: jsonSchema },
+    jsonSchema: jsonSchema && { input: jsonSchema, output: jsonSchema },
   },
 });
 

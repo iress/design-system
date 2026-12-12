@@ -92,6 +92,7 @@
   "dependencies": {
     "@floating-ui/react": "0.27.19",
     "@fortawesome/fontawesome-common-types": "0.2.36",
+    "@standard-schema/spec": "1.1.0",
     "@tanstack/react-table": "8.21.3",
     "@tanstack/react-virtual": "3.13.12",
     "@types/mdx": "^2.0.13",

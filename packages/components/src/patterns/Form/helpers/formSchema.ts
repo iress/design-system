@@ -1,45 +1,24 @@
+import type {
+  StandardJSONSchemaV1,
+  StandardSchemaV1,
+} from '@standard-schema/spec';
+
 /**
- * A validation schema for `IressForm`, using the Standard Schema interface
- * (https://standardschema.dev), which Zod, Valibot, ArkType and Yup implement.
- *
- * The types are copied here, as the specification recommends, so IDS does not
- * depend on a schema library or on `@standard-schema/spec`.
+ * A validation schema for `IressForm`: any library that implements Standard
+ * Schema (https://standardschema.dev), such as Zod, Valibot, ArkType or Yup.
  *
  * - `validate` runs the validation.
- * - `jsonSchema` is optional (the Standard JSON Schema interface). When
- *   present, required indicators are read from it.
+ * - `jsonSchema` is optional (Standard JSON Schema). When present, required
+ *   indicators are read from it.
  */
-export interface FormSchema<TInput = unknown, TOutput = TInput> {
-  readonly '~standard': FormSchemaProps<TInput, TOutput>;
-}
-
-export interface FormSchemaProps<TInput = unknown, TOutput = TInput> {
-  readonly version: 1;
-  readonly vendor: string;
-  readonly types?: { readonly input: TInput; readonly output: TOutput };
-  readonly validate: (
-    value: unknown,
-    options?: { readonly libraryOptions?: Record<string, unknown> },
-  ) => FormSchemaResult<TOutput> | Promise<FormSchemaResult<TOutput>>;
-  readonly jsonSchema?: {
-    readonly input: (options: {
-      readonly target: string;
-      readonly libraryOptions?: Record<string, unknown>;
-    }) => Record<string, unknown>;
-  };
-}
-
-export type FormSchemaResult<TOutput> =
-  | { readonly value: TOutput; readonly issues?: never }
-  | {
-      readonly issues: readonly {
-        readonly message: string;
-        readonly path?: readonly (
-          | PropertyKey
-          | { readonly key: PropertyKey }
-        )[];
-      }[];
-    };
+export type FormSchema<TInput = unknown, TOutput = TInput> = StandardSchemaV1<
+  TInput,
+  TOutput
+> & {
+  readonly '~standard': Partial<
+    Pick<StandardJSONSchemaV1.Props<TInput, TOutput>, 'jsonSchema'>
+  >;
+};
 
 type JsonSchemaNode = Record<string, unknown>;
 
