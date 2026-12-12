@@ -113,7 +113,7 @@ yarn size:check              # same, but JSON output (useful for scripting)
 
 Budgets are defined in `.size-limit.json`. The `ci-cd.yml` workflow checks bundle sizes as part of the validation matrix on every push.
 
-The components JS budget is 420 kB gzipped, including documentation metadata and
+The components JS budget is 425 kB gzipped, including documentation metadata and
 lazy thumbnails from the `/meta` export.
 
 ## Linting

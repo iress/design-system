@@ -28,11 +28,7 @@ import { IressTooltipProvider } from '../Tooltip';
  * Does not apply to `multiSelect`, as the presence of checkboxes is determined by the `multiSelect` prop on the parent MenuItem instead to allow for more flexible combinations of single and multi select items within the same menu.
  */
 export type IressMenuVariants =
-  | 'subdraw'
-  | 'radio'
-  | 'side'
-  | 'rail'
-  | undefined;
+  'subdraw' | 'radio' | 'side' | 'rail' | undefined;
 
 /**
  * @deprecated Use `IressMenuVariants` instead. This type will be removed in a future release.

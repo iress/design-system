@@ -6,8 +6,7 @@ import { getAddonConfigForPreview } from '../hooks/useAddonConfig';
 export const isProtectedFromContext = (context: StoryObj | StoryContext) => {
   // Check story-level parameters first for disable override
   const storyConfig = context?.parameters?.[ADDON_ID] as
-    | AddonConfig
-    | undefined;
+    AddonConfig | undefined;
   if (storyConfig?.disable === true) {
     return false;
   }

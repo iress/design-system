@@ -16,8 +16,7 @@ export interface TableRowsProps<TRow extends object = never> extends Partial<
   hiddenHeader?: boolean;
   scope?: 'row' | 'col';
   rowProps?:
-    | IressStyledProps<'tr'>
-    | ((row: Row<TRow>) => IressStyledProps<'tr'>);
+    IressStyledProps<'tr'> | ((row: Row<TRow>) => IressStyledProps<'tr'>);
   tableId: string;
   testId?: string;
   virtualise?: boolean | TableVirtualiseOptions;

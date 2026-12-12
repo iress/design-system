@@ -12,9 +12,9 @@ type Widen<T> = T extends string
         : T;
 
 type DeepPartialWithMutableValue<T> = {
-  readonly [K in keyof T as K extends '$value'
-    ? never
-    : K]?: T[K] extends object ? DeepPartialWithMutableValue<T[K]> : T[K];
+  readonly [
+    K in keyof T as K extends '$value' ? never : K
+  ]?: T[K] extends object ? DeepPartialWithMutableValue<T[K]> : T[K];
 } & {
   [K in keyof T as K extends '$value' ? K : never]?: Widen<T[K]>;
 };

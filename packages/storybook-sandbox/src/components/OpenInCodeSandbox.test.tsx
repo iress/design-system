@@ -187,8 +187,7 @@ describe('OpenInCodeSandbox', () => {
 
     // Get the callback function that was registered
     const callback = mockChannel.on.mock.calls[0]?.[1] as
-      | ((code: string) => void)
-      | undefined;
+      ((code: string) => void) | undefined;
 
     // Simulate preview snippet event
     act(() => {

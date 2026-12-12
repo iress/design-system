@@ -30,12 +30,10 @@ const loaders = [
   async ({ parameters: { relativeCsfPaths, attached = true } }) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access
     const preview = (window as any).__STORYBOOK_PREVIEW__ as
-      | PreviewWeb<ReactRenderer>
-      | undefined;
+      PreviewWeb<ReactRenderer> | undefined;
     // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any
     const channel = (window as any).__STORYBOOK_ADDONS_CHANNEL__ as
-      | Channel
-      | undefined;
+      Channel | undefined;
     // __STORYBOOK_PREVIEW__ and __STORYBOOK_ADDONS_CHANNEL__ is set in the PreviewWeb constructor
     // which isn't loaded in portable stories/vitest
     if (!relativeCsfPaths || !preview || !channel) {

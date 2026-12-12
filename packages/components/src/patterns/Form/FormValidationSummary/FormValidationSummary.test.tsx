@@ -35,8 +35,11 @@ describe('IressFormValidationSummary', () => {
 
     await userEvent.click(submit);
 
-    expect(summary).toHaveTextContent(
-      'Error: Field name: Please fill out this field',
+    // Validation and the summary update after the click resolves
+    await waitFor(() =>
+      expect(summary).toHaveTextContent(
+        'Error: Field name: Please fill out this field',
+      ),
     );
   });
 
@@ -62,8 +65,11 @@ describe('IressFormValidationSummary', () => {
 
     await userEvent.click(submit);
 
-    expect(summary).toHaveTextContent(
-      'Error: Field name: Please fill out this field',
+    // Validation and the summary update after the click resolves
+    await waitFor(() =>
+      expect(summary).toHaveTextContent(
+        'Error: Field name: Please fill out this field',
+      ),
     );
   });
 

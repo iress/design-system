@@ -224,9 +224,9 @@ describe('IressForm with a schema', () => {
       resolver: zodResolver(profileSchema),
     } as unknown as IressFormProps<z.input<typeof profileSchema>>;
 
-    expect(() => render(<IressForm {...props} />)).toThrow(
-      'IressForm accepts either a schema or a resolver, not both.',
-    );
+    expect(() =>
+      render(<IressForm<z.input<typeof profileSchema>> {...props} />),
+    ).toThrow('IressForm accepts either a schema or a resolver, not both.');
     vi.restoreAllMocks();
   });
 
@@ -236,7 +236,9 @@ describe('IressForm with a schema', () => {
       schema: { parse: vi.fn() },
     } as unknown as IressFormProps<z.input<typeof profileSchema>>;
 
-    expect(() => render(<IressForm {...props} />)).toThrow(
+    expect(() =>
+      render(<IressForm<z.input<typeof profileSchema>> {...props} />),
+    ).toThrow(
       'IressForm schema must implement Standard Schema (https://standardschema.dev).',
     );
     vi.restoreAllMocks();

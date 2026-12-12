@@ -298,10 +298,21 @@ describe('IressTable', () => {
       initialRect: { width: 800, height: 400 },
     };
 
+    // @tanstack/virtual-core measures the scroll container with offsetWidth and
+    // offsetHeight in older versions and clientWidth and clientHeight in newer
+    // ones. jsdom has no layout, so mock both.
     beforeAll(() => {
       Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
         configurable: true,
         get: () => 400,
+      });
+      Object.defineProperty(HTMLElement.prototype, 'clientHeight', {
+        configurable: true,
+        get: () => 400,
+      });
+      Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+        configurable: true,
+        get: () => 800,
       });
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
         configurable: true,
@@ -315,6 +326,14 @@ describe('IressTable', () => {
         get: () => 0,
       });
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+        configurable: true,
+        get: () => 0,
+      });
+      Object.defineProperty(HTMLElement.prototype, 'clientHeight', {
+        configurable: true,
+        get: () => 0,
+      });
+      Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
         configurable: true,
         get: () => 0,
       });
