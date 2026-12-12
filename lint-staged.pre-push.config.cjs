@@ -6,47 +6,35 @@ const {
 } = require('./shared/lint-staged-base.config.cjs');
 
 /**
- * Creates a command to check coverage for specific files using the standalone script
- * @param {string} workspaceDir - Workspace directory path
- * @param {string[]} changedFiles - Array of changed file paths in the workspace
- * @returns {string} Command to verify coverage threshold
- */
-const createCoverageCheckCommand = (workspaceDir, changedFiles) => {
-  const filesArg = changedFiles.map((f) => path.basename(f)).join(',');
-  return `yarn check-coverage --workspace ${workspaceDir} --files "${filesArg}"`;
-};
-
-/**
- * Adds workspace-specific typecheck, test:coverage, and coverage check commands for affected workspaces
+ * Adds typecheck and related-test commands for each workspace with changed files.
+ *
+ * Tests run with `vitest related`, which runs only the tests that import the
+ * changed files, without coverage. Coverage thresholds are checked in CI
+ * (`yarn test:coverage`), where every test runs; a partial run cannot meet them.
+ * No coverage output also means two globs touching the same workspace cannot
+ * clash over its `coverage/` folder.
  * @param {string[]} files - Array of file paths
  * @param {string[]} commands - Array to append commands to
- * @param {boolean} excludeTestFiles - Whether to exclude test files from analysis
  */
-const addWorkspaceCommands = (files, commands, excludeTestFiles = true) => {
+const addWorkspaceCommands = (files, commands) => {
   const { patterns, regexes } = getWorkspaceConfig();
   const workspaceFiles = {};
 
-  // Filter test files if requested
-  const filesToProcess = excludeTestFiles
-    ? files.filter(
-        (file) => !file.includes('.test.') && !file.includes('.spec.'),
-      )
-    : files;
-
   // Group files by workspace
-  filesToProcess.forEach((file) => {
+  files.forEach((file) => {
     const matchedRegex = regexes.find((regex) => regex.test(file));
     if (matchedRegex) {
       const workspaceName = file.match(matchedRegex)[1];
       if (!workspaceFiles[workspaceName]) {
         workspaceFiles[workspaceName] = [];
       }
-      workspaceFiles[workspaceName].push(file);
+      // Absolute, as the command runs from the workspace directory
+      workspaceFiles[workspaceName].push(path.resolve(file));
     }
   });
 
-  // For each affected workspace, check if it has test and typecheck scripts and run them
-  Object.keys(workspaceFiles).forEach((workspaceName) => {
+  // For each affected workspace, run its typecheck and the related tests
+  Object.entries(workspaceFiles).forEach(([workspaceName, changedFiles]) => {
     for (const pattern of patterns) {
       const workspaceDir = pattern.replace('*', workspaceName);
       const packageJsonPath = path.join(workspaceDir, 'package.json');
@@ -57,21 +45,13 @@ const addWorkspaceCommands = (files, commands, excludeTestFiles = true) => {
             fs.readFileSync(packageJsonPath, 'utf8'),
           );
 
-          // Check if the workspace has a typecheck script
           if (packageJson.scripts?.typecheck && packageJson.name) {
             commands.push(`yarn workspace ${packageJson.name} run typecheck`);
           }
 
-          // Check if the workspace has a test:coverage script
           if (packageJson.scripts?.['test:coverage'] && packageJson.name) {
             commands.push(
-              `yarn workspace ${packageJson.name} run test:coverage --changed ${filesToProcess.join(' ')}`,
-            );
-
-            // Add coverage check for the changed files in this workspace
-            const workspaceChangedFiles = workspaceFiles[workspaceName];
-            commands.push(
-              createCoverageCheckCommand(workspaceDir, workspaceChangedFiles),
+              `yarn workspace ${packageJson.name} exec vitest related --run --passWithNoTests --config vitest.config.ts ${changedFiles.join(' ')}`,
             );
           }
           break;
@@ -96,9 +76,8 @@ module.exports = {
       `prettier --write ${files.join(' ')}`,
     ];
 
-    // Add targeted testing for files in workspaces that have test scripts
-    // This will also check coverage threshold for changed files
-    addWorkspaceCommands(files, commands, true);
+    // Typecheck and run the tests related to the changed files
+    addWorkspaceCommands(files, commands);
 
     return commands;
   },
@@ -118,8 +97,8 @@ module.exports = {
       `prettier --write ${files.join(' ')}`,
     ];
 
-    // Run tests for any workspace that contains changed MDX files and has test scripts
-    addWorkspaceCommands(files, commands, false);
+    // Typecheck and run the tests related to the changed MDX files
+    addWorkspaceCommands(files, commands);
 
     return commands;
   },

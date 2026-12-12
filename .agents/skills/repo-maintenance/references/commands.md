@@ -27,8 +27,7 @@ yarn workspace @iress-oss/ids-components run build
 ```bash
 yarn lint                  # ESLint all packages
 yarn typecheck             # TypeScript all packages
-yarn test:coverage         # Vitest all packages (runs once)
-yarn test:ci               # coverage + threshold check (what CI runs)
+yarn test:coverage         # Vitest all packages (runs once); what CI runs, fails below the thresholds
 yarn lint:mermaid          # validate Mermaid diagrams
 yarn size                  # bundle size budgets
 ```

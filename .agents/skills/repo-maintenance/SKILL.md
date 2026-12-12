@@ -160,12 +160,9 @@ Checklist:
 # Full validation suite (what CI runs):
 yarn lint                # ESLint across all packages
 yarn typecheck           # TypeScript strict mode
-yarn test:ci             # Vitest with coverage + coverage threshold check
+yarn test:coverage       # Vitest with coverage; fails below the coverage thresholds
 yarn lint:mermaid        # Validate Mermaid diagrams in docs
 yarn size                # Bundle size against budgets
-
-# Local development (no threshold check):
-yarn test:coverage       # Vitest with coverage (runs once, exits)
 
 # Single package:
 yarn workspace @iress-oss/ids-components run test:coverage
@@ -175,7 +172,7 @@ yarn workspace @iress-oss/ids-components run test:coverage Button.test.tsx
 yarn workspace @iress-oss/ids-components exec npx eslint src/components/Button/Button.tsx --fix
 ```
 
-Note: `test:ci` = `test:coverage` + `check-coverage --all` (enforces coverage thresholds). CI retries `test:ci` up to 3 times for flaky tests.
+Note: `test:coverage` fails when coverage is below the `coverage.thresholds` in each `vitest.config.ts`. CI retries it up to 3 times for flaky tests.
 
 ⚠️ Never run `yarn dev`, `yarn test` (without `:coverage`), or any `watch` command in automated workflows — they never exit.
 
@@ -213,7 +210,7 @@ yarn upgrade-interactive
 # After updating:
 yarn                     # reinstall
 yarn build               # verify build
-yarn lint && yarn typecheck && yarn test:ci   # full validation
+yarn lint && yarn typecheck && yarn test:coverage   # full validation
 yarn size                # check bundle impact
 ```
 
@@ -233,7 +230,7 @@ CI runs on every push via `.github/workflows/ci-cd.yml`.
 ```mermaid
 flowchart LR
     A[Push to\nany branch] --> B[setup]
-    B --> C[validate\nlint / typecheck /\ntest:ci / lint:mermaid / size]
+    B --> C[validate\nlint / typecheck /\ntest:coverage / lint:mermaid / size]
     B --> D[chromatic\nvisual regression]
     B --> E[build\nartifacts]
     C --> F[validated gate]
@@ -247,7 +244,7 @@ flowchart LR
 **Pipeline stages:**
 
 1. `setup` — install deps, build all packages (cached)
-2. `validate` — parallel matrix: `lint`, `typecheck`, `test:ci`, `lint:mermaid`, `size`
+2. `validate` — parallel matrix: `lint`, `typecheck`, `test:coverage`, `lint:mermaid`, `size`
 3. `build` — upload build artifacts
 4. `chromatic` — visual regression testing via Chromatic (root, components, tokens). Auto-accepts changes on `main` and `5.x`. On feature branches, visual diffs must be reviewed and approved in the Chromatic UI before the job passes
 5. `validated` — gate job, requires validate + chromatic to pass
@@ -311,7 +308,7 @@ flowchart TD
     A[CI failed] --> B{Which job?}
     B -->|lint| C[Run yarn lint locally\nFix errors or use --fix]
     B -->|typecheck| D[Run yarn typecheck\nFix type errors]
-    B -->|test:ci| E{Failed all\n3 retries?}
+    B -->|test:coverage| E{Failed all\n3 retries?}
     B -->|lint:mermaid| F[Fix Mermaid syntax\nin .md/.mdx files]
     B -->|size| G[Run yarn size\nUpdate budget or\nreduce bundle]
     B -->|chromatic| H{Build error or\nvisual diff?}
@@ -327,7 +324,7 @@ flowchart TD
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `lint` failed                    | Run `yarn lint` locally, fix errors. For a single file: `yarn workspace <pkg> exec npx eslint <path> --fix`          |
 | `typecheck` failed               | Run `yarn typecheck` locally. Usually a missing type import or strict mode violation                                 |
-| `test:ci` failed after 3 retries | Likely a real test failure, not flaky. Run `yarn workspace <pkg> run test:coverage <file>` locally to reproduce      |
+| `test:coverage` failed every try | Likely a real test failure, not flaky. Run `yarn workspace <pkg> run test:coverage <file>` locally to reproduce      |
 | `lint:mermaid` failed            | A Mermaid diagram in a `.md`/`.mdx` file has invalid syntax. Run `yarn lint:mermaid` locally                         |
 | `size` failed                    | Bundle budget exceeded. Run `yarn size` to see which budget. See [Bundle Size Management](#4-bundle-size-management) |
 | `chromatic` has visual changes   | Review diffs in the Chromatic UI (link in the PR check). Approve if intentional, fix if not                          |
