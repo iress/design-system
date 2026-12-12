@@ -47,6 +47,12 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+      # Security fixes get their own group (applies-to), so one PR covers every
+      # advisory in the ecosystem. No update-types: a fix may need a major.
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - '*'
 
   # Root workspace dependencies - 5.x branch
   - package-ecosystem: 'npm'
@@ -96,6 +102,12 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+      # Security fixes get their own group (applies-to), so one PR covers every
+      # advisory in the ecosystem. No update-types: a fix may need a major.
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - '*'
 
   # Cross-browser Playwright checks (standalone npm project, not a workspace)
   - package-ecosystem: 'npm'
