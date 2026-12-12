@@ -37,7 +37,9 @@ function processChanges() {
   const files = [...pending];
   pending.clear();
 
-  const contentFiles = files.filter((f) => f.includes('apps/guidelines/content'));
+  const contentFiles = files.filter((f) =>
+    f.includes('apps/guidelines/content'),
+  );
   const storyFiles = files.filter((f) => f.includes('.stories.tsx'));
   const tokenFiles = files.filter((f) => f.includes('packages/tokens/src'));
 
@@ -45,7 +47,9 @@ function processChanges() {
     ignoreChanges = true;
 
     if (tokenFiles.length > 0) {
-      console.log(`\n🎨 Token source changed — regenerating token reference...`);
+      console.log(
+        `\n🎨 Token source changed — regenerating token reference...`,
+      );
       execSync('npx tsx scripts/translate.ts --tokens --components', {
         cwd: ROOT,
         stdio: 'inherit',
@@ -58,10 +62,15 @@ function processChanges() {
       });
     } else if (storyFiles.length > 0) {
       console.log(`\n📄 Story changed — deriving all .ai/ docs...`);
-      execSync('npx tsx scripts/translate.ts --components', { cwd: ROOT, stdio: 'inherit' });
+      execSync('npx tsx scripts/translate.ts --components', {
+        cwd: ROOT,
+        stdio: 'inherit',
+      });
     }
 
-    setTimeout(() => { ignoreChanges = false; }, 1000);
+    setTimeout(() => {
+      ignoreChanges = false;
+    }, 1000);
   } catch (e: any) {
     console.error('❌ Error:', e.message);
     ignoreChanges = false;
@@ -71,12 +80,18 @@ function processChanges() {
 // ─── Main ────────────────────────────────────────────────────
 
 console.log('👀 Watching for content, story, and token changes...');
-console.log('   Paths: apps/guidelines/content/, packages/components/src/, packages/tokens/src/\n');
+console.log(
+  '   Paths: apps/guidelines/content/, packages/components/src/, packages/tokens/src/\n',
+);
 
 const watcher = watch(WATCH_PATHS, { ignoreInitial: true });
 
 function isRelevant(filePath: string): boolean {
-  return filePath.endsWith('.mdx') || filePath.endsWith('.stories.tsx') || filePath.includes('packages/tokens/src');
+  return (
+    filePath.endsWith('.mdx') ||
+    filePath.endsWith('.stories.tsx') ||
+    filePath.includes('packages/tokens/src')
+  );
 }
 
 watcher.on('change', (filePath) => {

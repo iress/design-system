@@ -7,8 +7,9 @@
     "resolveJsonModule": true,
     "strict": true,
     "strictNullChecks": true,
-    "module": "nodenext",
-    "moduleResolution": "nodenext"
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
   },
   "include": ["*.ts", "../../shared/*.ts", ".storybook/*.ts"]
 }

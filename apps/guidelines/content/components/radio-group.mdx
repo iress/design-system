@@ -7,7 +7,7 @@ A radio group is a group of radio buttons that allows the user to select one opt
 
 <Metadata meta={radioGroupMeta} />
 
-<StoryEmbed id="components-radiogroup--radio-children"/>
+<StoryEmbed id="components-radiogroup--radio-children" />
 
 ## Design
 
@@ -45,10 +45,15 @@ import { IressRadioGroup, IressRadio } from '@iress-oss/ids-components';
 <IressRadioGroup name="survey">
   <IressRadio value="a">Option A</IressRadio>
   <IressRadio value="b">Option B</IressRadio>
-</IressRadioGroup>
+</IressRadioGroup>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -56,7 +61,7 @@ Individual radio buttons can be passed directly into `IressRadioGroup`.
 
 **Note:** The `mapRadioGroupOptions` helper function, originally used to map options to `IressRadio` components, is now deprecated. Instead, you can use `array.map` to map the options to `IressRadio` components.
 
-<StoryEmbed id="components-radiogroup--radio-children"/>
+<StoryEmbed id="components-radiogroup--radio-children" />
 
 #### Selection
 
@@ -64,7 +69,7 @@ The default checked state of the radio children should always be set using the `
 
 **Note:** The `value` prop on the `IressRadioGroup` component will always override the `checked` state of the `IressRadio` children.
 
-<StoryEmbed id="components-radiogroup--radio-selection"/>
+<StoryEmbed id="components-radiogroup--radio-selection" />
 
 #### Layout
 
@@ -78,10 +83,10 @@ The layout prop controls how the radio group is displayed and can have three bas
 
 > **Note:**
 >
-> If using any of the inline* props within a `Field` component, the `Field` also
->   needs the inline prop to be set for the inline layouts to take effect.
+> If using any of the inline\* props within a `Field` component, the `Field` also
+> needs the inline prop to be set for the inline layouts to take effect.
 
-<StoryEmbed id="components-radiogroup--layout"/>
+<StoryEmbed id="components-radiogroup--layout" />
 
 #### Hidden radio buttons
 
@@ -89,7 +94,7 @@ You can use the `hiddenRadio` prop to create custom radio buttons. When enabled,
 
 When `hiddenRadio` is enabled, the label will have no padding. Padding can be added by using a Panel or utility classes.
 
-<StoryEmbed id="components-radiogroup--hidden-radio-buttons"/>
+<StoryEmbed id="components-radiogroup--hidden-radio-buttons" />
 
 #### Laying out custom radio buttons
 
@@ -97,7 +102,7 @@ The radio group's `layout` prop gives you some default options to help control t
 
 The example below uses CSS grid to give us evenly spaced / sized radio buttons, which will wrap on to new lines as the screen size reduces. The grid wrapper element is a div that wraps around the `<IressRadio />` elements, as shown by the dashed border. Use the grab handle in the bottom right-hand corner of the grid wrapper to see how the controls change size to respond to the container's width.
 
-<StoryEmbed id="components-radiogroup--custom-radio-group-layout"/>
+<StoryEmbed id="components-radiogroup--custom-radio-group-layout" />
 
 #### Read only
 
@@ -105,13 +110,13 @@ The `readOnly` prop changes how the radio group is rendered. It will only render
 
 It is understandable that this may not be the desired behavior for all use cases. If you need a radio group that is not editable, but still visible, simply do not set the `readOnly` prop and set the `value` prop instead.
 
-<StoryEmbed id="components-radiogroup--read-only"/>
+<StoryEmbed id="components-radiogroup--read-only" />
 
 #### Touch
 
 The `touch` prop adds the button-like border and padding to radio.
 
-<StoryEmbed id="components-radiogroup--touch"/>
+<StoryEmbed id="components-radiogroup--touch" />
 
 ### Testing
 
@@ -149,23 +154,33 @@ await user.click(yes);
 - **Focus behaviour**: Focusing the `radiogroup` element moves focus to the
   first radio child. The group needs `tabIndex` to be focusable programmatically.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-radiogroup--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Single-select, stack layout |
+| State     | Behaviour                                               |
+| --------- | ------------------------------------------------------- |
+| Default   | Single-select, stack layout                             |
 | Read only | Only renders the selected option as text + hidden input |
-| Touch | Adds button-like border and padding |
+| Touch     | Adds button-like border and padding                     |
 
 ### Accessibility
 
@@ -175,9 +190,9 @@ await user.click(yes);
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus into/out of the radio group |
-| `Arrow Up/Down` | Moves selection between radio options (stack layout) |
+| Key                | Action                                                |
+| ------------------ | ----------------------------------------------------- |
+| `Tab`              | Moves focus into/out of the radio group               |
+| `Arrow Up/Down`    | Moves selection between radio options (stack layout)  |
 | `Arrow Left/Right` | Moves selection between radio options (inline layout) |
-| `Space` | Selects the focused radio (if not already selected) |
+| `Space`            | Selects the focused radio (if not already selected)   |

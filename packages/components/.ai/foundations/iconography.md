@@ -19,7 +19,7 @@ errors and builds trust.
   system terminology.
 - **Be concise** — every word in the UI should earn its place. If a label can
   be two words, don't make it five.
-- **Be actionable** — error messages should explain what went wrong *and* what
+- **Be actionable** — error messages should explain what went wrong _and_ what
   to do next (e.g. "Enter a valid email address" not "Invalid input").
 - **Use sentence case** — for labels, headings, and button text. Title Case is
   reserved for proper nouns only.
@@ -28,13 +28,13 @@ errors and builds trust.
 
 ### Common patterns
 
-| Element | Guidance | Example |
-|---------|----------|---------|
-| Button label | Start with a verb, keep to 1–3 words | "Save changes", "Delete record" |
-| Error message | State the problem and the fix | "Email is required. Enter a valid email address." |
-| Empty state | Explain what belongs here and how to add it | "No transactions yet. Import a CSV or add one manually." |
-| Tooltip | One sentence max, no period | "Opens in a new tab" |
-| Confirmation | Describe the consequence | "This will permanently delete 3 records." |
+| Element       | Guidance                                    | Example                                                  |
+| ------------- | ------------------------------------------- | -------------------------------------------------------- |
+| Button label  | Start with a verb, keep to 1–3 words        | "Save changes", "Delete record"                          |
+| Error message | State the problem and the fix               | "Email is required. Enter a valid email address."        |
+| Empty state   | Explain what belongs here and how to add it | "No transactions yet. Import a CSV or add one manually." |
+| Tooltip       | One sentence max, no period                 | "Opens in a new tab"                                     |
+| Confirmation  | Describe the consequence                    | "This will permanently delete 3 records."                |
 
 ### Progressive disclosure
 

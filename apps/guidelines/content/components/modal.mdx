@@ -7,7 +7,7 @@ Modals gather information, complete a subtask, or provide additional information
 
 <Metadata meta={modalMeta} />
 
-<StoryEmbed id="components-modal--static"/>
+<StoryEmbed id="components-modal--static" />
 
 ## Design
 
@@ -22,11 +22,11 @@ Use modals sparingly — only when the task has a **direct relationship** to the
 
 #### Choosing a size
 
-| Size | Use case | Example |
-|------|----------|---------|
-| **Small** | Communicate the outcome of an irreversible action. Concise, single action, optionally one input field. | Terms acceptance, delete confirmation, simple acknowledgement |
-| **Medium** | Provide optional supporting information or context. May contain a single action and larger inputs like a textarea. | Help content, detailed descriptions, feedback forms |
-| **Large** | Facilitate sub-flows within a primary flow. Used when the action impacts the underlying screen but doesn't warrant a separate page. | CSV upload wizard, multi-step forms, bulk operations |
+| Size       | Use case                                                                                                                            | Example                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Small**  | Communicate the outcome of an irreversible action. Concise, single action, optionally one input field.                              | Terms acceptance, delete confirmation, simple acknowledgement |
+| **Medium** | Provide optional supporting information or context. May contain a single action and larger inputs like a textarea.                  | Help content, detailed descriptions, feedback forms           |
+| **Large**  | Facilitate sub-flows within a primary flow. Used when the action impacts the underlying screen but doesn't warrant a separate page. | CSV upload wizard, multi-step forms, bulk operations          |
 
 ### When not to use
 
@@ -49,12 +49,12 @@ For a full comparison of feedback components, see the [Feedback pattern](/patter
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                                                  | ❌ Don't                                                      |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Provide a clear way to dismiss the modal (close button, cancel action) | Remove all dismissal methods without providing an alternative |
-| Use status modals for confirmations and alerts | Use modals for transient success messages |
-| Keep modal content focused on a single task | Nest modals inside other modals |
-| Use appropriate size for the content | Use large modals for short confirmation messages |
+| Use status modals for confirmations and alerts                         | Use modals for transient success messages                     |
+| Keep modal content focused on a single task                            | Nest modals inside other modals                               |
+| Use appropriate size for the content                                   | Use large modals for short confirmation messages              |
 
 ### Content guidelines
 
@@ -78,11 +78,16 @@ For a full comparison of feedback components, see the [Feedback pattern](/patter
 import { IressModal } from '@iress-oss/ids-components';
 
 <IressModal heading="Modal Header">
-    <p>Modal content goes here.</p>
-</IressModal>
+  <p>Modal content goes here.</p>
+</IressModal>;
 ```
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs#api-props" mode="secondary">View all props</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs#api-props"
+  mode="secondary"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -90,7 +95,7 @@ import { IressModal } from '@iress-oss/ids-components';
 
 You can use state to control the modal by setting the `show` property to `true` or `false`. To sync your state with the modal, use the `onShowChange` prop.
 
-<StoryEmbed id="components-modal--show-with-state"/>
+<StoryEmbed id="components-modal--show-with-state" />
 
 #### Using the `IressModalProvider`
 
@@ -98,19 +103,19 @@ Use `IressModalProvider` to open and close modals from anywhere in your applicat
 
 > **Note:** If you are already using `IressProvider` or `IressShadow`, you do not need to add `IressModalProvider` separately — it is already included.
 
-<StoryEmbed id="components-modal-modalprovider--provider"/>
+<StoryEmbed id="components-modal-modalprovider--provider" />
 
 #### Heading
 
 The `heading` prop sets a heading for the modal, rendered in the header and announced by screen readers when opened.
 
-<StoryEmbed id="components-modal--heading"/>
+<StoryEmbed id="components-modal--heading" />
 
 #### Footer
 
 Use the `footer` prop to place content underneath the main content, usually for buttons.
 
-<StoryEmbed id="components-modal--footer-slot"/>
+<StoryEmbed id="components-modal--footer-slot" />
 
 #### Fixed footer
 
@@ -122,25 +127,25 @@ The `fixedFooter` prop fixes the footer to the bottom of the modal, useful when 
 > cause layout issues with components that use popovers (e.g. Select). Try using
 > a modal without a fixed footer if you encounter these issues.
 
-<StoryEmbed id="components-modal--fixed-footer"/>
+<StoryEmbed id="components-modal--fixed-footer" />
 
 #### Size
 
 The `size` prop can be set to `sm`, `md` or `lg`. Defaults to `md`.
 
-<StoryEmbed id="components-modal--size"/>
+<StoryEmbed id="components-modal--size" />
 
 #### Responsive size
 
 Use the `width` styling prop for responsive sizes. The modal becomes full width on screens smaller than the specified value.
 
-<StoryEmbed id="components-modal--responsive-size"/>
+<StoryEmbed id="components-modal--responsive-size" />
 
 #### Status
 
 The `status` prop (`danger`, `success`, `warning`) displays a contextual status icon. When set, size is restricted to `sm` or `md` and the `actions` prop is enabled.
 
-<StoryEmbed id="components-modal--status"/>
+<StoryEmbed id="components-modal--status" />
 
 #### Disable closing
 
@@ -149,7 +154,7 @@ Escape key dismissal. Set `disableBackdropClick="no-esc"` to disable both backdr
 clicks and Escape dismissal. You can also hide the close button using
 `noCloseButton`. Ensure you provide an alternative way to close.
 
-<StoryEmbed id="components-modal--disable-closing"/>
+<StoryEmbed id="components-modal--disable-closing" />
 
 ### Testing
 
@@ -172,7 +177,12 @@ DOM until shown. Use `findByRole` when waiting for a modal to appear.
 - **Backdrop click closes modal**: Use `disableBackdropClick` if your test needs to prevent this
 - **Focus management**: Focus moves inside on open, returns to trigger on close
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs#testing" mode="secondary">View test IDs</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs#testing"
+  mode="secondary"
+>
+  View test IDs
+</IressButton>
 
 ---
 
@@ -180,19 +190,21 @@ DOM until shown. Use `findByRole` when waiting for a modal to appear.
 
 Storybook provides an interactive playground for testing different prop combinations, more complex recipes, all prop details, and accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Modal is hidden until `show` is `true` or opened via `useModal` |
-| Active | Backdrop covers page, body scroll is disabled, focus is trapped inside |
-| Dismissed | Clicking backdrop, pressing Escape, or clicking close button hides the modal |
-| Fixed footer | Footer stays pinned to bottom, content scrolls above it |
-| Status | Shows contextual icon in header, restricts size to `sm`/`md` |
+| State        | Behaviour                                                                    |
+| ------------ | ---------------------------------------------------------------------------- |
+| Default      | Modal is hidden until `show` is `true` or opened via `useModal`              |
+| Active       | Backdrop covers page, body scroll is disabled, focus is trapped inside       |
+| Dismissed    | Clicking backdrop, pressing Escape, or clicking close button hides the modal |
+| Fixed footer | Footer stays pinned to bottom, content scrolls above it                      |
+| Status       | Shows contextual icon in header, restricts size to `sm`/`md`                 |
 
 ### Accessibility
 
@@ -204,19 +216,19 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Modal container | `dialog` | Identifies the modal as a dialog |
-| Heading | referenced via `aria-labelledby` | Provides accessible name |
+| Element         | Role                             | Description                      |
+| --------------- | -------------------------------- | -------------------------------- |
+| Modal container | `dialog`                         | Identifies the modal as a dialog |
+| Heading         | referenced via `aria-labelledby` | Provides accessible name         |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Escape` | Closes the modal (unless disabled) |
-| `Tab` | Moves focus to next focusable element within the modal |
-| `Shift+Tab` | Moves focus to previous focusable element within the modal |
-| `Enter` / `Space` | Activates focused button |
+| Key               | Action                                                     |
+| ----------------- | ---------------------------------------------------------- |
+| `Escape`          | Closes the modal (unless disabled)                         |
+| `Tab`             | Moves focus to next focusable element within the modal     |
+| `Shift+Tab`       | Moves focus to previous focusable element within the modal |
+| `Enter` / `Space` | Activates focused button                                   |
 
 ### Edge cases
 
@@ -231,4 +243,6 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-modal--docs">
+  View in Storybook
+</IressButton>

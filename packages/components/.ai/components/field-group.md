@@ -269,12 +269,12 @@ const group = screen.getByRole('group', { name: 'Full name' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders a `<fieldset>` with a visible `<legend>` |
-| Inline | Children arranged horizontally with gap |
-| Join | Children visually connected (shared border radius) |
-| Error | Individual child fields show their own errors |
+| State   | Behaviour                                          |
+| ------- | -------------------------------------------------- |
+| Default | Renders a `<fieldset>` with a visible `<legend>`   |
+| Inline  | Children arranged horizontally with gap            |
+| Join    | Children visually connected (shared border radius) |
+| Error   | Individual child fields show their own errors      |
 
 ### Accessibility
 
@@ -284,8 +284,8 @@ const group = screen.getByRole('group', { name: 'Full name' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                |
+| ----- | ------------------------------------- |
 | `Tab` | Moves between fields within the group |
 
 ### Edge cases

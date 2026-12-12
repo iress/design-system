@@ -15,12 +15,14 @@ When clicking the LastPass autofill button for an input field rendered with Ires
 ## How to Test
 
 ### Before Fix:
+
 1. Install LastPass browser extension
 2. Navigate to a form with IressFormField + IressInput
 3. Click the LastPass autofill icon on the input field
 4. **Result**: Page freezes, browser becomes unresponsive
 
 ### After Fix:
+
 1. Install LastPass browser extension
 2. Navigate to a form with IressFormField + IressInput
 3. Click the LastPass autofill icon on the input field
@@ -50,6 +52,7 @@ Browser extensions like LastPass programmatically trigger ref callbacks when the
 ### Key Changes to `useFieldRenderProps.tsx`
 
 1. **Store field.ref in a ref instead of dependency array**
+
    ```typescript
    const fieldRefCallback = useRef(field.ref);
    // Update on every render
@@ -57,16 +60,17 @@ Browser extensions like LastPass programmatically trigger ref callbacks when the
    ```
 
 2. **Remove `field` from handleRef dependencies**
+
    ```typescript
    // Before: [field, fieldRef]
    // After:  [fieldRef]  ← fieldRef is stable, doesn't change
    const handleRef = useCallback<ControllerRenderProps<T>['ref']>(
      (instance: ReactHookFormCompatibleRef) => {
        fieldRef.current = instance;
-       fieldRefCallback.current(instance);  // Use ref instead of closure
+       fieldRefCallback.current(instance); // Use ref instead of closure
        // ...
      },
-     [fieldRef],  // Only stable dependency
+     [fieldRef], // Only stable dependency
    );
    ```
 
@@ -75,7 +79,7 @@ Browser extensions like LastPass programmatically trigger ref callbacks when the
    if (newExtrasString !== extrasStringRef.current) {
      extrasStringRef.current = newExtrasString;
      extrasRef.current = instance.extras ?? null;
-     setExtrasVersion((v) => v + 1);  // Trigger update
+     setExtrasVersion((v) => v + 1); // Trigger update
    }
    ```
 
@@ -98,6 +102,7 @@ it('handles multiple ref callbacks without infinite loops (LastPass autofill sce
 ```
 
 **Test validates:**
+
 - Multiple rapid interactions don't cause infinite loops
 - Render count stays reasonable (< 20 renders)
 - Form functionality still works correctly

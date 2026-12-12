@@ -63,12 +63,12 @@ export function SkeletonMode() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Match the skeleton shape to the actual content layout | Use a single generic rectangle for all loading states |
+| ✅ Do                                                      | ❌ Don't                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Match the skeleton shape to the actual content layout      | Use a single generic rectangle for all loading states        |
 | Use `text` mode with matching `textStyle` for text content | Show skeletons for longer than 3 seconds without explanation |
-| Transition smoothly from skeleton to real content | Animate skeletons with jarring effects |
-| Keep skeleton layouts stable to avoid layout shift | Change layout dimensions when real content appears |
+| Transition smoothly from skeleton to real content          | Animate skeletons with jarring effects                       |
+| Keep skeleton layouts stable to avoid layout shift         | Change layout dimensions when real content appears           |
 
 ### Content guidelines
 
@@ -353,13 +353,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Loading | Displays animated placeholder matching the expected content shape |
-| Loaded | Skeleton is replaced by real content (conditional rendering) |
-| Text mode | Height derived from font size/line height, width configurable |
-| Rect mode | Block placeholder with configurable width and height |
-| Circle mode | Circular placeholder with configurable dimensions |
+| State       | Behaviour                                                         |
+| ----------- | ----------------------------------------------------------------- |
+| Loading     | Displays animated placeholder matching the expected content shape |
+| Loaded      | Skeleton is replaced by real content (conditional rendering)      |
+| Text mode   | Height derived from font size/line height, width configurable     |
+| Rect mode   | Block placeholder with configurable width and height              |
+| Circle mode | Circular placeholder with configurable dimensions                 |
 
 ### Accessibility
 

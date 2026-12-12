@@ -1,6 +1,7 @@
 export const meta = {
   title: 'Radius Tokens',
-  description: 'Border radius tokens for consistent rounded corners across components.',
+  description:
+    'Border radius tokens for consistent rounded corners across components.',
 };
 
 # Radius Tokens
@@ -31,14 +32,13 @@ You can use these tokens in your applications in three ways: via component props
 ```tsx
 import { IressStack } from '@iress-oss/ids-components';
 
-<IressStack borderRadius="radius.3">
-  Rounded container
-</IressStack>
+<IressStack borderRadius="radius.3">Rounded container</IressStack>;
 ```
 
 ### Via CSS variables
 
 ```css
-.card { border-radius: var(--radius-3); }
+.card {
+  border-radius: var(--radius-3);
+}
 ```
-

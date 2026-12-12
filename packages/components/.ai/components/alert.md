@@ -64,12 +64,12 @@ For a full comparison of feedback components, see the [Feedback pattern](../patt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep alert messages concise and actionable | Use alerts for success messages that don't need to persist |
-| Use the appropriate status for the severity | Stack multiple alerts for the same issue |
-| Provide a clear next step when possible | Use alerts as a primary navigation element |
-| Use `multiLine` for messages longer than one sentence | Hide critical information inside a dismissable alert |
+| ✅ Do                                                 | ❌ Don't                                                   |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| Keep alert messages concise and actionable            | Use alerts for success messages that don't need to persist |
+| Use the appropriate status for the severity           | Stack multiple alerts for the same issue                   |
+| Provide a clear next step when possible               | Use alerts as a primary navigation element                 |
+| Use `multiLine` for messages longer than one sentence | Hide critical information inside a dismissable alert       |
 
 ### Content guidelines
 
@@ -334,13 +334,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Alert is visible inline with content. Does not auto-dismiss. |
-| Dismissed | Alert is removed from the DOM after `onClose` is called. |
-| Multi-line | Content wraps, icon aligns to top of first line. |
+| State              | Behaviour                                                     |
+| ------------------ | ------------------------------------------------------------- |
+| Default            | Alert is visible inline with content. Does not auto-dismiss.  |
+| Dismissed          | Alert is removed from the DOM after `onClose` is called.      |
+| Multi-line         | Content wraps, icon aligns to top of first line.              |
 | Full-width variant | Spans the full width of its container, typically at page top. |
-| Sidebar variant | Narrower width, typically placed alongside form content. |
+| Sidebar variant    | Narrower width, typically placed alongside form content.      |
 
 ### Accessibility
 
@@ -352,20 +352,20 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Status | Role | Live region behaviour |
-|--------|------|----------------------|
-| `danger` | `alert` | Assertive — interrupts screen reader immediately |
-| `warning` | `alert` | Assertive — interrupts screen reader immediately |
-| `success` | `alert` | Assertive — interrupts screen reader immediately |
-| `info` | `status` | Polite — announced at next pause |
-| `neutral` | `status` | Polite — announced at next pause |
+| Status    | Role     | Live region behaviour                            |
+| --------- | -------- | ------------------------------------------------ |
+| `danger`  | `alert`  | Assertive — interrupts screen reader immediately |
+| `warning` | `alert`  | Assertive — interrupts screen reader immediately |
+| `success` | `alert`  | Assertive — interrupts screen reader immediately |
+| `info`    | `status` | Polite — announced at next pause                 |
+| `neutral` | `status` | Polite — announced at next pause                 |
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the next focusable element (dismiss button or action buttons) |
-| `Enter` / `Space` | Activates the focused button (dismiss or action) |
+| Key               | Action                                                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `Tab`             | Moves focus to the next focusable element (dismiss button or action buttons) |
+| `Enter` / `Space` | Activates the focused button (dismiss or action)                             |
 
 ### Edge cases
 

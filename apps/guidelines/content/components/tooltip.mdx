@@ -7,7 +7,7 @@ A component that shows concise, informative text about an element when focussed 
 
 <Metadata meta={tooltipMeta} />
 
-<StoryEmbed id="components-tooltip--tooltip-text"/>
+<StoryEmbed id="components-tooltip--tooltip-text" />
 
 ## Design
 
@@ -25,12 +25,12 @@ A component that shows concise, informative text about an element when focussed 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tooltip text concise (a few words) | Put paragraph-length content in a tooltip |
-| Only attach tooltips to focusable elements | Attach tooltips to non-focusable elements |
+| ✅ Do                                         | ❌ Don't                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------- |
+| Keep tooltip text concise (a few words)       | Put paragraph-length content in a tooltip                            |
+| Only attach tooltips to focusable elements    | Attach tooltips to non-focusable elements                            |
 | Remove any `title` attribute from the trigger | Leave `title` attributes that duplicate or conflict with the tooltip |
-| Use `align` to avoid obscuring content | Let tooltips cover interactive elements |
+| Use `align` to avoid obscuring content        | Let tooltips cover interactive elements                              |
 
 ### Content guidelines
 
@@ -52,10 +52,15 @@ import { IressTooltip, IressButton } from '@iress-oss/ids-components';
 
 <IressTooltip tooltipText="Save your changes">
   <IressButton>Save</IressButton>
-</IressTooltip>
+</IressTooltip>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -63,19 +68,19 @@ import { IressTooltip, IressButton } from '@iress-oss/ids-components';
 
 The `tooltipText` prop sets the content. Pass a string or an array of strings for multiple lines.
 
-<StoryEmbed id="components-tooltip--tooltip-text"/>
+<StoryEmbed id="components-tooltip--tooltip-text" />
 
 #### Align
 
 The tooltip can be aligned in 12 positions relative to the activator. Position changes dynamically to avoid overflow.
 
-<StoryEmbed id="components-tooltip--align"/>
+<StoryEmbed id="components-tooltip--align" />
 
 #### Delay
 
 The `delay` prop sets milliseconds before the tooltip appears after `mouseEnter`.
 
-<StoryEmbed id="components-tooltip--delay"/>
+<StoryEmbed id="components-tooltip--delay" />
 
 #### Rich variant
 
@@ -83,7 +88,7 @@ Use `variant="rich"` for structured content. The first line is rendered as a
 prominent name and subsequent lines as muted, smaller text. This is useful for
 explaining avatar badges and indicators.
 
-<StoryEmbed id="components-tooltip--rich"/>
+<StoryEmbed id="components-tooltip--rich" />
 
 ### Testing
 
@@ -95,25 +100,32 @@ await user.hover(trigger);
 expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-tooltip--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Hidden | Tooltip is not rendered in the DOM |
-| Visible (hover) | Shows on `mouseEnter`, hides 500ms after `mouseLeave` |
-| Visible (focus) | Shows on focus, hides immediately on blur |
-| Visible (touch) | Shows on long press, hides on tap elsewhere |
-| Pointer on tooltip | Tooltip remains visible while pointer is over it |
+| State              | Behaviour                                             |
+| ------------------ | ----------------------------------------------------- |
+| Hidden             | Tooltip is not rendered in the DOM                    |
+| Visible (hover)    | Shows on `mouseEnter`, hides 500ms after `mouseLeave` |
+| Visible (focus)    | Shows on focus, hides immediately on blur             |
+| Visible (touch)    | Shows on long press, hides on tap elsewhere           |
+| Pointer on tooltip | Tooltip remains visible while pointer is over it      |
 
 ### Accessibility
 
@@ -124,11 +136,11 @@ expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Focus the activator, showing the tooltip |
-| `Escape` | Dismiss the tooltip while it is visible |
-| `Tab` (away) | Blur the activator, hiding the tooltip |
+| Key          | Action                                   |
+| ------------ | ---------------------------------------- |
+| `Tab`        | Focus the activator, showing the tooltip |
+| `Escape`     | Dismiss the tooltip while it is visible  |
+| `Tab` (away) | Blur the activator, hiding the tooltip   |
 
 ### Edge cases
 

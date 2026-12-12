@@ -29,7 +29,7 @@
     "lint": "eslint . --ext=.js,.jsx,.ts,.tsx,.mjs,.cjs,.mdx --max-warnings=0",
     "test": "vitest --config vitest.config.ts --watch",
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "storybook": "storybook dev -p 6006",
     "serve": "yarn storybook:serve-addon packages/storybook-version-badge",
     "watch": "tsup --watch"

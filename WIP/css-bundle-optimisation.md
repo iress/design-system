@@ -164,11 +164,11 @@ Each unique string generates a separate atomic class.
 
 `Stack`, `Inline`, and `Row` each define their own `horizontalAlign` and `verticalAlign` variants, but they accept different values and the CSS mapping is inconsistent:
 
-| Component | horizontalAlign | verticalAlign |
-|-----------|----------------|---------------|
-| Stack | center, left, right | top, middle, bottom, between, around, evenly |
-| Inline | around, between, center, evenly, left, right | bottom, middle, top, stretch |
-| Row | left, center, right, around, between, evenly | top, middle, bottom, stretch |
+| Component | horizontalAlign                              | verticalAlign                                |
+| --------- | -------------------------------------------- | -------------------------------------------- |
+| Stack     | center, left, right                          | top, middle, bottom, between, around, evenly |
+| Inline    | around, between, center, evenly, left, right | bottom, middle, top, stretch                 |
+| Row       | left, center, right, around, between, evenly | top, middle, bottom, stretch                 |
 
 All three should accept the same values. The challenge is that `horizontalAlign` maps to `justifyContent` in row layouts (Inline/Row) but `alignItems` in column layouts (Stack), and vice versa for `verticalAlign`.
 
@@ -284,11 +284,26 @@ Update the shared types so all three components accept the full set:
 
 ```ts
 // types.ts
-export type HorizontalAligns = 'left' | 'center' | 'right' | 'around' | 'between' | 'evenly' | 'stretch';
-export type VerticalAligns = 'top' | 'middle' | 'bottom' | 'between' | 'around' | 'evenly' | 'stretch';
+export type HorizontalAligns =
+  | 'left'
+  | 'center'
+  | 'right'
+  | 'around'
+  | 'between'
+  | 'evenly'
+  | 'stretch';
+export type VerticalAligns =
+  | 'top'
+  | 'middle'
+  | 'bottom'
+  | 'between'
+  | 'around'
+  | 'evenly'
+  | 'stretch';
 ```
 
 This approach:
+
 - Unifies the accepted values across Stack, Inline, and Row
 - Generates one set of utility classes instead of three sets of variant classes
 - Keeps the `horizontalAlign` entry in `staticCss` working (it already references `HORIZONTAL_ALIGNS`)

@@ -241,14 +241,14 @@ export const LoadingWizard = () => {
 
 Choose the pattern based on the type of content loading:
 
-| Pattern | Use case | Examples |
-|---------|----------|----------|
-| `component` | A specific component is loading | Table with many rows, chart loading data |
-| `default` | Long loading times are not expected | Navigation transitions |
-| `long` | Expected to take 10+ seconds | Multiple API calls, AI generation, bulk uploads |
-| `page` | An entire page is loading | Detail pages, forms, dashboards |
-| `start-up` | Application is loading | First launch, switching applications, theme changes |
-| `validate` | Server-side validation in progress | Form submission, saving a record |
+| Pattern     | Use case                            | Examples                                            |
+| ----------- | ----------------------------------- | --------------------------------------------------- |
+| `component` | A specific component is loading     | Table with many rows, chart loading data            |
+| `default`   | Long loading times are not expected | Navigation transitions                              |
+| `long`      | Expected to take 10+ seconds        | Multiple API calls, AI generation, bulk uploads     |
+| `page`      | An entire page is loading           | Detail pages, forms, dashboards                     |
+| `start-up`  | Application is loading              | First launch, switching applications, theme changes |
+| `validate`  | Server-side validation in progress  | Form submission, saving a record                    |
 
 ### When not to use
 
@@ -258,12 +258,12 @@ Choose the pattern based on the type of content loading:
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use one loading pattern per user action | Mix multiple loading patterns for the same task |
-| Match the loading pattern across app transitions | Show a different indicator on each page |
-| Set `estimatedFinishTime` based on real metrics | Guess at loading times |
-| Use `IressLoading.shouldRender` for smooth transitions | Unmount loading abruptly without fade-out |
+| ✅ Do                                                  | ❌ Don't                                        |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| Use one loading pattern per user action                | Mix multiple loading patterns for the same task |
+| Match the loading pattern across app transitions       | Show a different indicator on each page         |
+| Set `estimatedFinishTime` based on real metrics        | Guess at loading times                          |
+| Use `IressLoading.shouldRender` for smooth transitions | Unmount loading abruptly without fade-out       |
 
 ### Content guidelines
 
@@ -464,12 +464,12 @@ const message = screen.getByText('Loading...');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Not loaded | Shows skeleton/progress after timeout (default 500ms) |
-| Message timeout | Message appears after 2.5s (configurable) |
-| Loaded | Fades out smoothly (use `IressLoading.shouldRender` hook) |
-| Error (long pattern) | Displays error state, overriding progress |
+| State                | Behaviour                                                 |
+| -------------------- | --------------------------------------------------------- |
+| Not loaded           | Shows skeleton/progress after timeout (default 500ms)     |
+| Message timeout      | Message appears after 2.5s (configurable)                 |
+| Loaded               | Fades out smoothly (use `IressLoading.shouldRender` hook) |
+| Error (long pattern) | Displays error state, overriding progress                 |
 
 ### Accessibility
 

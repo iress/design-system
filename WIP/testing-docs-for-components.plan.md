@@ -41,11 +41,13 @@ For each component's `.docs.mdx`, add a Testing section covering:
 Group by complexity:
 
 ### Simple components (no propagateTestid, straightforward querying)
+
 Button, Col, Container, Divider, Hide, Icon, Image, Inline, Link, Panel, Pill, Placeholder, Progress, Row, Skeleton, SkipLink, Spinner, Stack, Text
 
 - [x] Add Testing section with recommended role/query and a code example
 
 ### Components with testIds (propagateTestid users)
+
 Alert, Autocomplete, ButtonGroup, Card, Checkbox, CheckboxGroup, Expander, Field, Input, InputCurrency, Label, Menu, Modal, Popover, Radio, RadioGroup, Readonly, Select, Slideout, Slider, Table, TabSet, Tag, Toaster, Toggle, Tooltip, ValidationMessage
 
 - [x] Add Testing section with recommended query, `<TestIdTable />`, gotchas, and code example

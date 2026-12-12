@@ -1,8 +1,9 @@
 import { Type } from '../enums';
-import { type IressTokenSchema } from '../types';
 import { mapTokensToCssVariables } from './mapTokensToCssVariables';
 
-const designTokens: IressTokenSchema = {
+// Not typed as IressTokenSchema: it includes composite tokens (elevation
+// shadows and borders), which the schema no longer has but the mapper supports.
+const designTokens = {
   colour: {
     neutral: {
       10: {

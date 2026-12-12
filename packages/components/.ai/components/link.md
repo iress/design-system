@@ -59,12 +59,12 @@ A link is used to navigate to another page or location.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use descriptive link text that makes sense out of context | Use "click here" or "read more" as link text |
-| Use `href` for navigation to render as `<a>` | Omit `href` when the link navigates (renders as `<button>`) |
-| Use `prepend`/`append` for icons | Use `slot` attributes on children (legacy v4 pattern) |
-| Keep link text concise | Wrap entire paragraphs in a link |
+| ✅ Do                                                     | ❌ Don't                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------- |
+| Use descriptive link text that makes sense out of context | Use "click here" or "read more" as link text                |
+| Use `href` for navigation to render as `<a>`              | Omit `href` when the link navigates (renders as `<button>`) |
+| Use `prepend`/`append` for icons                          | Use `slot` attributes on children (legacy v4 pattern)       |
+| Keep link text concise                                    | Wrap entire paragraphs in a link                            |
 
 ### Content guidelines
 
@@ -187,11 +187,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as `<a>` when `href` is provided, otherwise `<button>` |
-| Loading | Disables click events and announces `loadingText` to screen readers |
-| With `element` prop | Renders as a custom component (e.g. React Router `Link`) |
+| State               | Behaviour                                                           |
+| ------------------- | ------------------------------------------------------------------- |
+| Default             | Renders as `<a>` when `href` is provided, otherwise `<button>`      |
+| Loading             | Disables click events and announces `loadingText` to screen readers |
+| With `element` prop | Renders as a custom component (e.g. React Router `Link`)            |
 
 ### Accessibility
 
@@ -203,10 +203,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` | Activates the link |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Enter` | Activates the link                        |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 

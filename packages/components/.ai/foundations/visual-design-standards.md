@@ -28,14 +28,14 @@ Colour carries meaning in financial interfaces. IDS enforces semantic colour so
 that users can scan a screen and instantly distinguish positive from negative,
 primary actions from secondary ones:
 
-| Role | Purpose | Example tokens |
-|------|---------|---------------|
-| **Neutral** | Backgrounds, text, borders — no inherent meaning | `colour.neutral.10`–`90` |
-| **Primary** | Brand identity, interactive controls, focus | `colour.primary.fill`, `.text` |
-| **Success** | Positive outcomes, confirmations | `colour.system.success.*` |
-| **Danger** | Errors, destructive actions | `colour.system.danger.*` |
-| **Warning** | Caution, non-blocking alerts | `colour.system.warning.*` |
-| **Positive/Negative** | Financial context (buy/sell) | `colour.system.positive.*`, `.negative.*` |
+| Role                  | Purpose                                          | Example tokens                            |
+| --------------------- | ------------------------------------------------ | ----------------------------------------- |
+| **Neutral**           | Backgrounds, text, borders — no inherent meaning | `colour.neutral.10`–`90`                  |
+| **Primary**           | Brand identity, interactive controls, focus      | `colour.primary.fill`, `.text`            |
+| **Success**           | Positive outcomes, confirmations                 | `colour.system.success.*`                 |
+| **Danger**            | Errors, destructive actions                      | `colour.system.danger.*`                  |
+| **Warning**           | Caution, non-blocking alerts                     | `colour.system.warning.*`                 |
+| **Positive/Negative** | Financial context (buy/sell)                     | `colour.system.positive.*`, `.negative.*` |
 
 Every colour pairing in the system meets WCAG 2.1 AA contrast (4.5:1 minimum).
 See [Colour Tokens](../tokens/colour.md) for the full palette with compliant
@@ -60,14 +60,14 @@ See [Spacing Tokens](../tokens/spacing.md) for the full scale.
 
 Every interactive element must communicate its state clearly:
 
-| State | Visual treatment |
-|-------|-----------------|
-| **Default** | Resting appearance with adequate contrast |
-| **Hover** | Subtle background or border colour shift (never colour alone) |
-| **Focus** | Visible focus ring — never remove or hide the outline |
-| **Active/Pressed** | Momentary feedback (darker shade or depression) |
-| **Disabled** | Reduced opacity; avoid where possible — prefer validation on click |
-| **Loading** | Spinner replaces content; prevents duplicate actions |
+| State              | Visual treatment                                                   |
+| ------------------ | ------------------------------------------------------------------ |
+| **Default**        | Resting appearance with adequate contrast                          |
+| **Hover**          | Subtle background or border colour shift (never colour alone)      |
+| **Focus**          | Visible focus ring — never remove or hide the outline              |
+| **Active/Pressed** | Momentary feedback (darker shade or depression)                    |
+| **Disabled**       | Reduced opacity; avoid where possible — prefer validation on click |
+| **Loading**        | Spinner replaces content; prevents duplicate actions               |
 
 Transitions use a consistent 150ms ease-out timing to feel responsive without
 being distracting.

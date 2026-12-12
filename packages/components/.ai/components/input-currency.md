@@ -71,12 +71,12 @@ InputCurrency allows a user to input and interact with currency number. It works
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always pass both `locale` and `currencyCode` together | Set `locale` without `currencyCode` or vice versa |
-| Use `alignRight` for numeric columns in tables | Use `readOnly` InputCurrency in tables — use column `format` instead |
-| Use `withSymbol` when the currency isn't obvious from context | Rely solely on the symbol when multiple currencies are present |
-| Use `formatOptions` for custom decimal places | Hardcode formatting logic outside the component |
+| ✅ Do                                                         | ❌ Don't                                                             |
+| ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Always pass both `locale` and `currencyCode` together         | Set `locale` without `currencyCode` or vice versa                    |
+| Use `alignRight` for numeric columns in tables                | Use `readOnly` InputCurrency in tables — use column `format` instead |
+| Use `withSymbol` when the currency isn't obvious from context | Rely solely on the symbol when multiple currencies are present       |
+| Use `formatOptions` for custom decimal places                 | Hardcode formatting logic outside the component                      |
 
 ### Content guidelines
 
@@ -316,13 +316,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
+| State             | Behaviour                                                         |
+| ----------------- | ----------------------------------------------------------------- |
 | Default (blurred) | Displays formatted currency value with locale-specific separators |
-| Focused | Shows raw numeric value for editing |
-| Read only | Renders formatted value as plain text with hidden input |
-| Align right | Content aligns to the right of the input field |
-| With symbol | Currency symbol displayed as prepended content |
+| Focused           | Shows raw numeric value for editing                               |
+| Read only         | Renders formatted value as plain text with hidden input           |
+| Align right       | Content aligns to the right of the input field                    |
+| With symbol       | Currency symbol displayed as prepended content                    |
 
 ### Accessibility
 
@@ -334,11 +334,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus in/out of the input; triggers format on blur |
-| Standard numeric keys | Inputs digits and decimal separator |
-| `Backspace` / `Delete` | Removes characters from the raw value |
+| Key                    | Action                                                   |
+| ---------------------- | -------------------------------------------------------- |
+| `Tab`                  | Moves focus in/out of the input; triggers format on blur |
+| Standard numeric keys  | Inputs digits and decimal separator                      |
+| `Backspace` / `Delete` | Removes characters from the raw value                    |
 
 ### Edge cases
 

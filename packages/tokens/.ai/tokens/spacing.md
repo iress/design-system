@@ -55,5 +55,8 @@ import { IressStack } from '@iress-oss/ids-components';
 ### Via CSS variables
 
 ```css
-.card { padding: var(--spacing-4); gap: var(--spacing-2); }
+.card {
+  padding: var(--spacing-4);
+  gap: var(--spacing-2);
+}
 ```

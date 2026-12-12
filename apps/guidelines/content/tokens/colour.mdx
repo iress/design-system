@@ -1,6 +1,7 @@
 export const meta = {
   title: 'Colour Tokens',
-  description: 'All available colour tokens with hex values, CSS variables, and AA-compliant pairings.',
+  description:
+    'All available colour tokens with hex values, CSS variables, and AA-compliant pairings.',
 };
 
 # Colour Tokens
@@ -64,7 +65,7 @@ import { IressStack } from '@iress-oss/ids-components';
 
 <IressStack bg="colour.neutral.20" color="colour.neutral.80">
   Content with themed background and text
-</IressStack>
+</IressStack>;
 ```
 
 ### Via CSS variables
@@ -81,6 +82,5 @@ import { IressStack } from '@iress-oss/ids-components';
 ```tsx
 import { cssVars } from '@iress-oss/ids-tokens';
 
-<div style={{ background: cssVars.colour.neutral[20] }}>Themed</div>
+<div style={{ background: cssVars.colour.neutral[20] }}>Themed</div>;
 ```
-

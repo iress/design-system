@@ -2118,6 +2118,7 @@ Top Issues:
 > **Note:** Component docs, pattern docs, and the manifest are within the installed package itself.
 
 **Discovery:**
+
 - **Start here:** `node_modules/@iress-oss/ids-components/llms.txt` — lists all available docs
 - **Component docs:** `node_modules/@iress-oss/ids-components/.ai/components/<name>.md`
 - **Pattern docs:** `node_modules/@iress-oss/ids-components/.ai/patterns/`
@@ -2125,10 +2126,12 @@ Top Issues:
 - **Token docs:** `node_modules/@iress-oss/ids-tokens/llms.txt`
 
 **Verification:**
+
 - **Type definitions:** `node_modules/@iress-oss/ids-components/dist/components/<Name>/<Name>.d.ts`
 - **Never assume props exist** — always verify against the `.d.ts` before flagging missing usage
 
 **Related skills:**
+
 - **Token usage:** `.agents/skills/token-usage/SKILL.md`
 - **Figma mapping:** `.agents/skills/figma-to-ids/SKILL.md`
 - **UI translation:** `.agents/skills/ui-translation/SKILL.md`

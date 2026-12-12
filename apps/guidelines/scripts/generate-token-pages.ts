@@ -38,7 +38,8 @@ const pages = [
   {
     file: 'colour.mdx',
     title: 'Colour Tokens',
-    description: 'All available colour tokens with hex values, CSS variables, and AA-compliant pairings.',
+    description:
+      'All available colour tokens with hex values, CSS variables, and AA-compliant pairings.',
     content: colourContent.replace('## Colour Tokens\n\n', ''),
     usage: `
 ## Usage
@@ -72,7 +73,8 @@ import { cssVars } from '@iress-oss/ids-tokens';
   {
     file: 'spacing.mdx',
     title: 'Spacing Tokens',
-    description: 'The spacing scale based on a 4px (0.25rem) base unit, used for gaps, padding, and margins.',
+    description:
+      'The spacing scale based on a 4px (0.25rem) base unit, used for gaps, padding, and margins.',
     content: spacingContent.replace('## Spacing Tokens\n\n', ''),
     usage: `
 ## Usage
@@ -108,7 +110,8 @@ import { cssVars } from '@iress-oss/ids-tokens';
   {
     file: 'radius.mdx',
     title: 'Radius Tokens',
-    description: 'Border radius tokens for consistent rounded corners across components.',
+    description:
+      'Border radius tokens for consistent rounded corners across components.',
     content: radiusContent.replace('## Radius Tokens\n\n', ''),
     usage: `
 ## Usage
@@ -134,7 +137,8 @@ import { cssVars } from '@iress-oss/ids-tokens';
   {
     file: 'typography.mdx',
     title: 'Typography Tokens',
-    description: 'Font families, sizes, weights, and line heights for headings, body text, and code.',
+    description:
+      'Font families, sizes, weights, and line heights for headings, body text, and code.',
     content: typographyContent.replace('## Typography Tokens\n\n', ''),
     usage: `
 ## Usage
@@ -162,7 +166,9 @@ import { cssVars } from '@iress-oss/ids-tokens';
 
 for (const page of pages) {
   // Escape { } in content so MDX doesn't treat them as JSX expressions
-  const escapedContent = page.content.replace(/\{/g, '\\{').replace(/\}/g, '\\}');
+  const escapedContent = page.content
+    .replace(/\{/g, '\\{')
+    .replace(/\}/g, '\\}');
   const mdx = `export const meta = {
   title: '${page.title}',
   description: '${page.description}',

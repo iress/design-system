@@ -19,25 +19,25 @@ flows.
 
 ## How patterns differ from components
 
-| | Component | Pattern |
-|---|-----------|---------|
-| **Scope** | Single element (e.g. a button, an input) | Multiple components working together |
-| **Focus** | Props, states, accessibility of one element | User flow, layout, decision logic |
-| **Example** | `IressButton` | A delete confirmation using Button + Modal + Toaster |
+|             | Component                                   | Pattern                                              |
+| ----------- | ------------------------------------------- | ---------------------------------------------------- |
+| **Scope**   | Single element (e.g. a button, an input)    | Multiple components working together                 |
+| **Focus**   | Props, states, accessibility of one element | User flow, layout, decision logic                    |
+| **Example** | `IressButton`                               | A delete confirmation using Button + Modal + Toaster |
 
 ## Available patterns
 
-| Pattern | What it solves |
-|---------|---------------|
-| [Breadcrumbs](../patterns/breadcrumbs.md) | Show hierarchical location and provide upward navigation. |
-| [Contextual Menu](../patterns/contextual-menu.md) | Surface row-level or card-level actions in a compact overflow menu. |
-| [Dropdown Menu](../patterns/dropdown-menu.md) | Filter or select from a list of options via a trigger button. |
-| [Feedback](../patterns/feedback.md) | Decide between Alert, Toast, and Modal for communicating status. |
-| [Form](../patterns/form.md) | Collect, validate, and submit user input with consistent UX. |
-| [Loading](../patterns/loading.md) | Indicate progress during data fetching or processing. |
+| Pattern                                          | What it solves                                                       |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| [Breadcrumbs](../patterns/breadcrumbs.md)             | Show hierarchical location and provide upward navigation.            |
+| [Contextual Menu](../patterns/contextual-menu.md)     | Surface row-level or card-level actions in a compact overflow menu.  |
+| [Dropdown Menu](../patterns/dropdown-menu.md)         | Filter or select from a list of options via a trigger button.        |
+| [Feedback](../patterns/feedback.md)                   | Decide between Alert, Toast, and Modal for communicating status.     |
+| [Form](../patterns/form.md)                           | Collect, validate, and submit user input with consistent UX.         |
+| [Loading](../patterns/loading.md)                     | Indicate progress during data fetching or processing.                |
 | [Search & Selection](../patterns/search-selection.md) | Combine search with selectable results (autocomplete, multi-select). |
-| [Shadow](../patterns/shadow.md) | Isolate CSS in microfrontend or embedded contexts. |
-| [Side Nav](../patterns/side-nav.md) | Persistent hierarchical navigation for applications. |
+| [Shadow](../patterns/shadow.md)                       | Isolate CSS in microfrontend or embedded contexts.                   |
+| [Side Nav](../patterns/side-nav.md)                   | Persistent hierarchical navigation for applications.                 |
 
 ## When to use a pattern vs building custom
 

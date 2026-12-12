@@ -11,8 +11,10 @@ declare module 'vitest' {
     equals(expected: T): Assertion<T>;
   }
 
-  interface AsymmetricMatchersContaining
-    extends TestingLibraryMatchers<any, any> {
+  interface AsymmetricMatchersContaining extends TestingLibraryMatchers<
+    any,
+    any
+  > {
     // Vitest-specific matchers
     toHaveBeenCalledOnce(): AsymmetricMatchersContaining;
     toBeTypeOf(expected: string): AsymmetricMatchersContaining;

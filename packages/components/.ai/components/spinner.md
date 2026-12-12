@@ -58,10 +58,10 @@ Spinners notify the user that a task is being processed. They indicate that the 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Provide `screenreaderText` or a visible `message` | Use a spinner without any accessible label |
-| Use for indeterminate waits (unknown duration) | Use a spinner when you can show a progress bar |
+| ✅ Do                                             | ❌ Don't                                               |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| Provide `screenreaderText` or a visible `message` | Use a spinner without any accessible label             |
+| Use for indeterminate waits (unknown duration)    | Use a spinner when you can show a progress bar         |
 | Keep messages concise ("Loading...", "Saving...") | Display spinners indefinitely without timeout handling |
 
 ### Related patterns
@@ -145,11 +145,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders an animated spinning indicator |
-| Chatty | Renders three animated dots for typing indication |
-| With message | Displays visible text alongside the spinner |
+| State        | Behaviour                                         |
+| ------------ | ------------------------------------------------- |
+| Default      | Renders an animated spinning indicator            |
+| Chatty       | Renders three animated dots for typing indication |
+| With message | Displays visible text alongside the spinner       |
 
 ### Accessibility
 

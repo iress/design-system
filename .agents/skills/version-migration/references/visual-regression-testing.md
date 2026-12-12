@@ -5,6 +5,7 @@ Visual regression testing (VRT) is highly recommended for IDS v6 migration to ca
 ## Why VRT for Migration?
 
 IDS v6 introduces significant styling changes:
+
 - New CSS architecture (Panda CSS)
 - Different default spacing/sizing
 - Icon system change (FontAwesome → Material Symbols)
@@ -25,6 +26,7 @@ The migration skill includes a script that auto-detects your routing framework a
 ```
 
 This script:
+
 - Detects **React Router** or **Next.js** (App Router / Pages Router)
 - Finds all static routes in your application
 - Generates Playwright config and test suite
@@ -32,6 +34,7 @@ This script:
 - Includes responsive viewport tests
 
 **Supported frameworks:**
+
 - React Router (v5, v6)
 - Next.js App Router
 - Next.js Pages Router
@@ -111,6 +114,7 @@ npx playwright test
 ```
 
 Playwright will:
+
 - Compare new screenshots to baselines
 - Fail tests if differences exceed threshold
 - Generate diff images showing changes
@@ -123,6 +127,7 @@ npx playwright show-report
 ```
 
 Review each diff:
+
 - ✅ **Expected changes**: Update baseline (`UPDATE_SNAPSHOTS=true`)
 - ❌ **Regressions**: Fix the component/styling
 
@@ -200,11 +205,13 @@ jobs:
 ## When to Update Baselines
 
 Update baselines when:
+
 - ✅ Visual change is intentional (design update)
 - ✅ Component behavior improved (better accessibility)
 - ✅ Layout fix (responsive improvement)
 
 Don't update when:
+
 - ❌ Unexpected spacing change
 - ❌ Missing styles
 - ❌ Broken layout

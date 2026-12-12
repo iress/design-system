@@ -128,8 +128,8 @@ The layout prop controls how the radio group is displayed and can have three bas
 
 > **Note:**
 >
-> If using any of the inline* props within a `Field` component, the `Field` also
->   needs the inline prop to be set for the inline layouts to take effect.
+> If using any of the inline\* props within a `Field` component, the `Field` also
+> needs the inline prop to be set for the inline layouts to take effect.
 
 ```tsx
 import {
@@ -434,11 +434,11 @@ await user.click(yes);
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Single-select, stack layout |
+| State     | Behaviour                                               |
+| --------- | ------------------------------------------------------- |
+| Default   | Single-select, stack layout                             |
 | Read only | Only renders the selected option as text + hidden input |
-| Touch | Adds button-like border and padding |
+| Touch     | Adds button-like border and padding                     |
 
 ### Accessibility
 
@@ -448,9 +448,9 @@ await user.click(yes);
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus into/out of the radio group |
-| `Arrow Up/Down` | Moves selection between radio options (stack layout) |
+| Key                | Action                                                |
+| ------------------ | ----------------------------------------------------- |
+| `Tab`              | Moves focus into/out of the radio group               |
+| `Arrow Up/Down`    | Moves selection between radio options (stack layout)  |
 | `Arrow Left/Right` | Moves selection between radio options (inline layout) |
-| `Space` | Selects the focused radio (if not already selected) |
+| `Space`            | Selects the focused radio (if not already selected)   |

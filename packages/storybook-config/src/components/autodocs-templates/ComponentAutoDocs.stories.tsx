@@ -23,7 +23,7 @@ const meta: Meta<typeof StoryStub> = {
         {
           part: 'autodocs',
           description: 'The root of the component',
-          role: <code>getByRole('nothing')</code>,
+          query: <code>getByRole('nothing')</code>,
           testId: 'autodocs',
         },
       ],

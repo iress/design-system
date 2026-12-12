@@ -51,9 +51,7 @@ import { defineConfig } from 'vite';
 import { preservePandaLayerDeclaration } from '@iress-oss/ids-theme-preset/vite';
 
 export default defineConfig({
-  plugins: [
-    preservePandaLayerDeclaration('./src/styled-system/styles.css'),
-  ],
+  plugins: [preservePandaLayerDeclaration('./src/styled-system/styles.css')],
 });
 ```
 
@@ -87,21 +85,21 @@ export default defineConfig({
 });
 ```
 
-| Hook | Description |
-|---|---|
-| `codegenPrepareHook` | Injects spacing alias resolution into the Panda CSS runtime so that `gap="sm"` reuses the canonical token class instead of generating a duplicate alias class. |
-| `cssgenDoneHook` | Strips leftover spacing alias utility classes and `:root` variable definitions from the final CSS. |
+| Hook                 | Description                                                                                                                                                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `codegenPrepareHook` | Injects spacing alias resolution into the Panda CSS runtime so that `gap="sm"` reuses the canonical token class instead of generating a duplicate alias class.                                                                                              |
+| `cssgenDoneHook`     | Strips leftover spacing alias utility classes and `:root` variable definitions from the final CSS.                                                                                                                                                          |
 | `staticCssStripHook` | Strips IDS static-CSS utility classes (spacing tokens, textStyle, custom utilities, colour tokens, etc.) from the generated CSS. Used by `createMinimalConfig` to prevent duplicating CSS that is already shipped by `@iress-oss/ids-components` style.css. |
 
 ## Exports
 
-| Export path | Description |
-|---|---|
-| `@iress-oss/ids-theme-preset` | The full Panda CSS preset |
-| `@iress-oss/ids-theme-preset/config` | `createMinimalConfig()` — config overrides for packages that already include IDS |
-| `@iress-oss/ids-theme-preset/hooks` | Build hooks for spacing alias resolution and CSS cleanup |
-| `@iress-oss/ids-theme-preset/vite` | Vite plugin to preserve Panda CSS `@layer` declarations |
-| `@iress-oss/ids-theme-preset/constants` | Shared constants (breakpoints, material symbols, etc.) |
+| Export path                             | Description                                                                      |
+| --------------------------------------- | -------------------------------------------------------------------------------- |
+| `@iress-oss/ids-theme-preset`           | The full Panda CSS preset                                                        |
+| `@iress-oss/ids-theme-preset/config`    | `createMinimalConfig()` — config overrides for packages that already include IDS |
+| `@iress-oss/ids-theme-preset/hooks`     | Build hooks for spacing alias resolution and CSS cleanup                         |
+| `@iress-oss/ids-theme-preset/vite`      | Vite plugin to preserve Panda CSS `@layer` declarations                          |
+| `@iress-oss/ids-theme-preset/constants` | Shared constants (breakpoints, material symbols, etc.)                           |
 
 ## Peer Dependencies
 

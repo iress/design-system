@@ -7,7 +7,7 @@ The skip link component allows keyboard users to quickly bypass the top-level na
 
 <Metadata meta={skipLinkMeta} />
 
-<StoryEmbed id="components-skiplink--skip-link"/>
+<StoryEmbed id="components-skiplink--skip-link" />
 
 ## Design
 
@@ -31,10 +31,15 @@ The skip link component allows keyboard users to quickly bypass the top-level na
 ```tsx
 import { IressSkipLink } from '@iress-oss/ids-components';
 
-<IressSkipLink href="#main" />
+<IressSkipLink href="#main" />;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skiplink--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skiplink--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -53,16 +58,21 @@ const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skiplink--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skiplink--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Visually hidden, positioned off-screen |
-| Focused | Becomes visible at the top of the page |
+| State     | Behaviour                                  |
+| --------- | ------------------------------------------ |
+| Default   | Visually hidden, positioned off-screen     |
+| Focused   | Becomes visible at the top of the page     |
 | Activated | Moves focus to the target element (`href`) |
 
 ### Accessibility
@@ -73,7 +83,7 @@ const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Reveals the skip link when it receives focus |
+| Key     | Action                                                |
+| ------- | ----------------------------------------------------- |
+| `Tab`   | Reveals the skip link when it receives focus          |
 | `Enter` | Activates the skip link and moves focus to the target |

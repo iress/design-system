@@ -7,7 +7,7 @@ A validation message is used to inform the user of the status of a form input. I
 
 <Metadata meta={validationMessageMeta} />
 
-<StoryEmbed id="components-validationmessage--status"/>
+<StoryEmbed id="components-validationmessage--status" />
 
 ## Design
 
@@ -41,12 +41,15 @@ A validation message is used to inform the user of the status of a form input. I
 ```tsx
 import { IressValidationMessage } from '@iress-oss/ids-components';
 
-<IressValidationMessage>
-  This field is required
-</IressValidationMessage>
+<IressValidationMessage>This field is required</IressValidationMessage>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -54,7 +57,7 @@ import { IressValidationMessage } from '@iress-oss/ids-components';
 
 Validation status is controlled by the status prop. It defaults to `error`.
 
-<StoryEmbed id="components-validationmessage--status"/>
+<StoryEmbed id="components-validationmessage--status" />
 
 #### Prefix
 
@@ -62,19 +65,19 @@ You can add a prefix to the message. If not provided, it uses the `status` prop 
 
 It is hidden by default, but can be shown by setting the `visiblePrefix` prop to `true`.
 
-<StoryEmbed id="components-validationmessage--prefix"/>
+<StoryEmbed id="components-validationmessage--prefix" />
 
 #### Link to target
 
 You can use the `linkToTarget` prop to link the message to a specific target in the DOM. This is useful to take the user to a specific part of the form when they click on the message.
 
-<StoryEmbed id="components-validationmessage--link-to-target"/>
+<StoryEmbed id="components-validationmessage--link-to-target" />
 
 #### ValidationSummary
 
 Messages can be passed programmatically as a `ValidationMessageObj[]` using the `messages` prop of the `IressValidationSummary` component.
 
-<StoryEmbed id="components-validationmessage-validationsummary--validation-summary"/>
+<StoryEmbed id="components-validationmessage-validationsummary--validation-summary" />
 
 ### Testing
 
@@ -84,24 +87,34 @@ Query validation messages by their text content or `data-testid`:
 const error = screen.getByText('This field is required');
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-validationmessage--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Error (default) | Displays error styling with danger colour |
-| Warning | Displays warning styling |
-| Success | Displays success styling |
-| Link to target | Message becomes a clickable link to the target element |
+| State           | Behaviour                                              |
+| --------------- | ------------------------------------------------------ |
+| Error (default) | Displays error styling with danger colour              |
+| Warning         | Displays warning styling                               |
+| Success         | Displays success styling                               |
+| Link to target  | Message becomes a clickable link to the target element |
 
 ### Accessibility
 

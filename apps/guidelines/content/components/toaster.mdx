@@ -7,7 +7,7 @@ Toaster provide users with important, time-sensitive information.
 
 <Metadata meta={toasterMeta} />
 
-<StoryEmbed id="components-toaster--provider"/>
+<StoryEmbed id="components-toaster--provider" />
 
 ## Design
 
@@ -27,12 +27,12 @@ For a full comparison of feedback components, see the [Feedback pattern](/patter
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for transient confirmations of completed actions | Use toasts for persistent information that must remain visible |
-| Keep toast messages concise (under 60 characters) | Include complex actions or forms inside toasts |
-| Use consistent positioning throughout the application | Change toast position based on context |
-| Use appropriate status for the severity | Stack multiple toasts for the same action |
+| ✅ Do                                                 | ❌ Don't                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------------- |
+| Use for transient confirmations of completed actions  | Use toasts for persistent information that must remain visible |
+| Keep toast messages concise (under 60 characters)     | Include complex actions or forms inside toasts                 |
+| Use consistent positioning throughout the application | Change toast position based on context                         |
+| Use appropriate status for the severity               | Stack multiple toasts for the same action                      |
 
 ### Content guidelines
 
@@ -68,10 +68,15 @@ function App() {
 
 <IressToasterProvider position="top-end">
   <App />
-</IressToasterProvider>
+</IressToasterProvider>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toaster--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toaster--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -81,19 +86,19 @@ To use the toaster, wrap your `<App/>` or the component that you want to use the
 
 You can use the `success`, `info` and `error` methods from the hook to trigger toasts in your application.
 
-<StoryEmbed id="components-toaster--provider"/>
+<StoryEmbed id="components-toaster--provider" />
 
 #### Closing toasts via the provider
 
 If you want to dismiss a toast programmatically, you can use the `close` method from the `useToaster` hook. This method takes a toast ID as an argument, which is returned when you create a toast using the `useToaster` hook.
 
-<StoryEmbed id="components-toaster--close"/>
+<StoryEmbed id="components-toaster--close" />
 
 #### Status
 
 The toast offers three statuses that set a distinctive colour and icon. They can be set using the `status` prop.
 
-<StoryEmbed id="components-toaster--statuses"/>
+<StoryEmbed id="components-toaster--statuses" />
 
 #### Timeout
 
@@ -101,7 +106,7 @@ By default, toasts will time out after six seconds, after which they will animat
 
 Timeouts must be set in milliseconds; as an example, if you want a timeout of five seconds, set the timeout to 5000.
 
-<StoryEmbed id="components-toaster--timeout"/>
+<StoryEmbed id="components-toaster--timeout" />
 
 #### Position
 
@@ -109,7 +114,7 @@ By default, the `IressToasterProvider`'s `position` is set to `top-end`, but the
 
 **Note:** The toast position should be consistent based on context, so users can find them easily.
 
-<StoryEmbed id="components-toaster--position"/>
+<StoryEmbed id="components-toaster--position" />
 
 ### Testing
 
@@ -140,19 +145,24 @@ expect(toast).toBeInTheDocument();
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toaster--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toaster--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Visible | Toast appears in the configured position with enter animation |
-| Auto-dismiss | Toast animates out after timeout (default 6 seconds) |
-| Manual dismiss | User clicks dismiss button; toast animates out immediately |
-| Programmatic close | `close(id)` removes the toast by ID |
-| Multiple toasts | Stack vertically in the configured position |
+| State              | Behaviour                                                     |
+| ------------------ | ------------------------------------------------------------- |
+| Visible            | Toast appears in the configured position with enter animation |
+| Auto-dismiss       | Toast animates out after timeout (default 6 seconds)          |
+| Manual dismiss     | User clicks dismiss button; toast animates out immediately    |
+| Programmatic close | `close(id)` removes the toast by ID                           |
+| Multiple toasts    | Stack vertically in the configured position                   |
 
 ### Accessibility
 
@@ -164,10 +174,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the dismiss button within the toast |
-| `Enter` / `Space` | Activates the dismiss button |
+| Key               | Action                                             |
+| ----------------- | -------------------------------------------------- |
+| `Tab`             | Moves focus to the dismiss button within the toast |
+| `Enter` / `Space` | Activates the dismiss button                       |
 
 ### Edge cases
 
@@ -182,4 +192,9 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toaster--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toaster--docs"
+>
+  View in Storybook
+</IressButton>

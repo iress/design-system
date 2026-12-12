@@ -63,12 +63,12 @@ Checkboxes are used to let a user select one or more options for a limited numbe
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use a visible label for every checkbox | Hide labels without providing `hiddenLabel` for accessibility |
-| Group related checkboxes in a CheckboxGroup | Use standalone checkboxes for related multi-select options |
-| Use `indeterminate` only as a visual indicator of partial selection | Rely on `indeterminate` as a third state in form logic |
-| Use `readOnly` for confirmed/locked selections | Use `disabled` to prevent interaction without explanation |
+| ✅ Do                                                               | ❌ Don't                                                      |
+| ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Use a visible label for every checkbox                              | Hide labels without providing `hiddenLabel` for accessibility |
+| Group related checkboxes in a CheckboxGroup                         | Use standalone checkboxes for related multi-select options    |
+| Use `indeterminate` only as a visual indicator of partial selection | Rely on `indeterminate` as a third state in form logic        |
+| Use `readOnly` for confirmed/locked selections                      | Use `disabled` to prevent interaction without explanation     |
 
 ### Content guidelines
 
@@ -267,13 +267,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Unchecked | Checkbox is empty, clicking toggles to checked |
-| Checked | Checkbox shows a tick mark, clicking toggles to unchecked |
-| Indeterminate | Checkbox shows a dash (visual only), clicking transitions to checked |
-| Read only (checked) | Renders label text and hidden input only |
-| Read only (unchecked) | Renders nothing |
+| State                 | Behaviour                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| Unchecked             | Checkbox is empty, clicking toggles to checked                       |
+| Checked               | Checkbox shows a tick mark, clicking toggles to unchecked            |
+| Indeterminate         | Checkbox shows a dash (visual only), clicking transitions to checked |
+| Read only (checked)   | Renders label text and hidden input only                             |
+| Read only (unchecked) | Renders nothing                                                      |
 
 ### Accessibility
 
@@ -285,10 +285,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggles the checkbox checked state |
-| `Tab` | Moves focus to the next focusable element |
+| Key     | Action                                    |
+| ------- | ----------------------------------------- |
+| `Space` | Toggles the checkbox checked state        |
+| `Tab`   | Moves focus to the next focusable element |
 
 ### Edge cases
 

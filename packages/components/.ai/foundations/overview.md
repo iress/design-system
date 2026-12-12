@@ -22,25 +22,25 @@ reliability are non-negotiable. A design system helps us:
 
 ## Who is it for?
 
-| Audience | How they use IDS |
-|----------|-----------------|
-| **Designers** | Use the Figma library to create layouts that map directly to coded components. |
-| **Developers** | Install `@iress-oss/ids-components` and compose UIs using React components and design tokens. |
-| **Product managers** | Reference the guidelines to understand available patterns and make informed scope decisions. |
-| **QA engineers** | Use the documented accessibility and keyboard specs to verify implementations. |
+| Audience              | How they use IDS                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Designers**         | Use the Figma library to create layouts that map directly to coded components.                                   |
+| **Developers**        | Install `@iress-oss/ids-components` and compose UIs using React components and design tokens.                    |
+| **Product managers**  | Reference the guidelines to understand available patterns and make informed scope decisions.                     |
+| **QA engineers**      | Use the documented accessibility and keyboard specs to verify implementations.                                   |
 | **Business analysts** | Reference components and patterns to write accurate requirements and map user flows to existing UI capabilities. |
 
 ## How this documentation is organised
 
-| Section | What you'll find |
-|---------|-----------------|
-| **Get Started** | Installation, Figma setup, and CSP configuration. |
-| **Foundations** | The *why* — design principles, accessibility philosophy, UX heuristics, and visual standards. |
-| **Tokens** | The design language — colour, typography, spacing, and radius values used across all components. |
-| **Styling Props** | How to apply tokens via component props for layout, spacing, colour, and typography. |
-| **Components** | Individual component documentation with design guidance, code examples, and accessibility specs. |
-| **Patterns** | Multi-component recipes for common UI tasks like forms, loading states, and navigation. |
-| **Resources** | Migration guides for upgrading between major versions. |
+| Section           | What you'll find                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------ |
+| **Get Started**   | Installation, Figma setup, and CSP configuration.                                                |
+| **Foundations**   | The _why_ — design principles, accessibility philosophy, UX heuristics, and visual standards.    |
+| **Tokens**        | The design language — colour, typography, spacing, and radius values used across all components. |
+| **Styling Props** | How to apply tokens via component props for layout, spacing, colour, and typography.             |
+| **Components**    | Individual component documentation with design guidance, code examples, and accessibility specs. |
+| **Patterns**      | Multi-component recipes for common UI tasks like forms, loading states, and navigation.          |
+| **Resources**     | Migration guides for upgrading between major versions.                                           |
 
 ## Guiding principles
 
