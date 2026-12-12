@@ -3,8 +3,6 @@ import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import type { FieldValues, Resolver } from 'react-hook-form';
 import type { FormSchema } from './formSchema';
 
-type StandardSchemaArg = Parameters<typeof standardSchemaResolver>[0];
-
 /**
  * Returns the resolver for `IressForm`: one built from `schema`, or the
  * `resolver` passed in. Throws if both are provided, as only one can validate.
@@ -32,7 +30,5 @@ export const useSchemaResolver = <
       );
     }
 
-    return standardSchemaResolver(
-      schema as unknown as StandardSchemaArg,
-    ) as unknown as Resolver<T, TContext, TOutput>;
+    return standardSchemaResolver<T, TContext, TOutput>(schema);
   }, [schema, resolver]);

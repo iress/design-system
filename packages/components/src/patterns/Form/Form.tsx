@@ -10,20 +10,22 @@ export type IressFormProps<
   TOutput = T,
 > = LongFormProps<T, TContext, TOutput> | ShortFormProps<T, TContext, TOutput>;
 
+/** Removes `pattern`, which chose the form, keeping the rest of the props' type. */
+const withoutPattern = <P extends { pattern?: unknown }>({
+  pattern: _pattern,
+  ...props
+}: P) => props;
+
 const Form = <T extends FieldValues, TContext = object, TOutput = T>(
-  { pattern, ...restProps }: IressFormProps<T, TContext, TOutput>,
+  props: IressFormProps<T, TContext, TOutput>,
   ref: ForwardedRef<FormRef<T, TContext, TOutput>>,
 ) => {
-  if (pattern === 'long') {
-    return (
-      <LongForm
-        {...(restProps as LongFormProps<T, TContext, TOutput>)}
-        ref={ref}
-      />
-    );
+  // Narrow on `pattern` before removing it, so each pattern gets its own props
+  if (props.pattern === 'long') {
+    return <LongForm {...withoutPattern(props)} ref={ref} />;
   }
 
-  return <ShortForm {...restProps} ref={ref} />;
+  return <ShortForm {...withoutPattern(props)} ref={ref} />;
 };
 
 Form.displayName = 'IressForm';

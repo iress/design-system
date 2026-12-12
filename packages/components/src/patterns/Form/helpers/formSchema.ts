@@ -75,13 +75,11 @@ const getJsonSchema = (schema: FormSchema): JsonSchemaNode | null => {
   return jsonSchema;
 };
 
-/** Resolves local references, such as `#` or `#/$defs/Contact`. */
-const resolveRef = (
+/** Looks up one local reference, such as `#` or `#/$defs/Contact`. */
+const lookUpRef = (
   root: JsonSchemaNode,
-  node: JsonSchemaNode,
+  ref: string,
 ): JsonSchemaNode | undefined => {
-  const ref = node.$ref;
-  if (typeof ref !== 'string') return node;
   if (!ref.startsWith('#')) return undefined;
 
   let current: unknown = root;
@@ -93,6 +91,35 @@ const resolveRef = (
   return isNode(current) ? current : undefined;
 };
 
+/**
+ * Follows local references until a node that isn't one, eg. `$defs/A` that
+ * refers to `$defs/B`. Returns `undefined` for a missing or circular chain.
+ */
+const resolveRef = (
+  root: JsonSchemaNode,
+  node: JsonSchemaNode,
+): JsonSchemaNode | undefined => {
+  const seen = new Set<string>();
+  let current: JsonSchemaNode | undefined = node;
+  while (current && typeof current.$ref === 'string') {
+    if (seen.has(current.$ref)) return undefined;
+    seen.add(current.$ref);
+    current = lookUpRef(root, current.$ref);
+  }
+  return current;
+};
+
+/** The schema of a property that a node defines itself. */
+const propertyOf = (
+  node: JsonSchemaNode,
+  part: string,
+): JsonSchemaNode | undefined => {
+  const { properties } = node;
+  if (!isNode(properties) || !Object.hasOwn(properties, part)) return undefined;
+  const value = properties[part];
+  return isNode(value) ? value : undefined;
+};
+
 const isNullType = (node: JsonSchemaNode) =>
   node.type === 'null' ||
   (Array.isArray(node.type) && node.type.includes('null'));
@@ -100,8 +127,10 @@ const isNullType = (node: JsonSchemaNode) =>
 /**
  * Splits `anyOf`/`oneOf` into a single non-null branch (eg. a nullable
  * object) and whether `null` is accepted. Real unions return no branch.
+ * Branches that are references are resolved first.
  */
 const unwrapNullable = (
+  root: JsonSchemaNode,
   node: JsonSchemaNode,
 ): { node?: JsonSchemaNode; nullable: boolean } => {
   const options = node.anyOf ?? node.oneOf;
@@ -109,7 +138,10 @@ const unwrapNullable = (
     return { node, nullable: isNullType(node) };
   }
 
-  const branches = options.filter(isNode);
+  const branches = options
+    .filter(isNode)
+    .map((branch) => resolveRef(root, branch))
+    .filter((branch) => branch !== undefined);
   const nonNull = branches.filter((branch) => !isNullType(branch));
   return {
     node: nonNull.length === 1 ? nonNull[0] : undefined,
@@ -127,7 +159,9 @@ interface PathStep {
 /**
  * Finds a property on an object node or, for an intersection, on any of its
  * `allOf` members. It is required if any member requires it, as an
- * intersection must satisfy every member.
+ * intersection must satisfy every member. When several members define it,
+ * their schemas are combined as an intersection, so nested properties from
+ * each are kept.
  */
 const findProperty = (
   root: JsonSchemaNode,
@@ -139,16 +173,15 @@ const findProperty = (
     ...(Array.isArray(node.allOf) ? node.allOf : [])
       .filter(isNode)
       .map((member) => resolveRef(root, member))
-      .filter((member): member is JsonSchemaNode => member !== undefined),
+      .filter((member) => member !== undefined),
   ];
-  const owner = members.find(
-    ({ properties }) => isNode(properties) && Object.hasOwn(properties, part),
-  );
-  const value = owner && (owner.properties as JsonSchemaNode)[part];
-  if (!isNode(value)) return undefined;
+  const schemas = members
+    .map((member) => propertyOf(member, part))
+    .filter((schema) => schema !== undefined);
+  if (schemas.length === 0) return undefined;
 
   return {
-    node: value,
+    node: schemas.length === 1 ? schemas[0] : { allOf: schemas },
     required: members.some(
       (member) =>
         Array.isArray(member.required) && member.required.includes(part),
@@ -166,7 +199,7 @@ const followPart = (
 ): PathStep | undefined => {
   const resolved = resolveRef(root, current);
   const { node, nullable } = resolved
-    ? unwrapNullable(resolved)
+    ? unwrapNullable(root, resolved)
     : { node: undefined, nullable: false };
   if (!node) return undefined;
 
@@ -216,5 +249,5 @@ export const getSchemaRequired = (
 
   const resolved = resolveRef(root, current);
   if (!resolved) return undefined;
-  return required && !unwrapNullable(resolved).nullable;
+  return required && !unwrapNullable(root, resolved).nullable;
 };

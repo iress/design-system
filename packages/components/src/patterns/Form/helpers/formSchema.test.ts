@@ -162,6 +162,80 @@ describe('getSchemaRequired', () => {
       expect(getSchemaRequired(undefined, 'name')).toBeUndefined();
     });
 
+    it('follows a chain of references', () => {
+      const schema = createSchema(() => ({
+        type: 'object',
+        properties: {
+          name: { $ref: '#/$defs/A' },
+          email: { $ref: '#/$defs/Email' },
+        },
+        required: ['name', 'email'],
+        $defs: {
+          A: { $ref: '#/$defs/B' },
+          B: { type: ['string', 'null'] },
+          Email: { $ref: '#/$defs/Text' },
+          Text: { type: 'string' },
+        },
+      }));
+
+      expect(getSchemaRequired(schema, 'name')).toBe(false);
+      expect(getSchemaRequired(schema, 'email')).toBe(true);
+    });
+
+    it('returns undefined for a circular chain of references', () => {
+      const schema = createSchema(() => ({
+        type: 'object',
+        properties: { name: { $ref: '#/$defs/A' } },
+        required: ['name'],
+        $defs: { A: { $ref: '#/$defs/B' }, B: { $ref: '#/$defs/A' } },
+      }));
+
+      expect(getSchemaRequired(schema, 'name')).toBeUndefined();
+    });
+
+    it('resolves references in nullable branches', () => {
+      const schema = createSchema(() => ({
+        type: 'object',
+        properties: {
+          name: { anyOf: [{ type: 'string' }, { $ref: '#/$defs/Null' }] },
+        },
+        required: ['name'],
+        $defs: { Null: { type: 'null' } },
+      }));
+
+      expect(getSchemaRequired(schema, 'name')).toBe(false);
+    });
+
+    it('combines a property that several intersection members define', () => {
+      const schema = createSchema(() => ({
+        allOf: [
+          {
+            type: 'object',
+            properties: {
+              contact: {
+                type: 'object',
+                properties: { name: { type: 'string' } },
+              },
+            },
+            required: ['contact'],
+          },
+          {
+            type: 'object',
+            properties: {
+              contact: {
+                type: 'object',
+                properties: { email: { type: 'string' } },
+                required: ['email'],
+              },
+            },
+          },
+        ],
+      }));
+
+      expect(getSchemaRequired(schema, 'contact.name')).toBe(false);
+      expect(getSchemaRequired(schema, 'contact.email')).toBe(true);
+    });
+
     it('returns undefined for references outside the schema', () => {
       const schema = createSchema(() => ({
         type: 'object',

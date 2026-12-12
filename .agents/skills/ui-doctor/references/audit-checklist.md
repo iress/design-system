@@ -44,7 +44,7 @@ Use this checklist when performing a UI doctor audit.
 ## Pattern Usage
 
 - [ ] Forms use `IressForm` + `IressFormField` instead of custom form handling
-- [ ] Form validation uses declarative `rules` prop, not custom validation logic
+- [ ] Form validation is declarative, not custom logic: a `schema` on `IressForm` (any Standard Schema library, eg. Zod) or field `rules`. With a `schema`, field `rules` don't run, so don't mix them
 - [ ] Form state managed via React Hook Form (`useWatch`, `ref`), not `useState` + `onChange`
 - [ ] Long forms (>8 fields) use `pattern="long"` for sticky heading/actions
 - [ ] Loading states use `IressLoading` (preferred) or `IressSkeleton` for custom content placeholder patterns (cache-first data reads from SWR/React Query may not need a loading state if the cache is pre-populated by a prior page)
@@ -60,8 +60,8 @@ Use this checklist when performing a UI doctor audit.
 ## Accessibility
 
 - [ ] All form inputs have associated labels via `IressField` or `IressFormField`
-- [ ] Required fields are marked with `required` prop or `rules={{ required: true }}`
-- [ ] Validation messages use IDS patterns (`IressField` status or `IressFormField` rules)
+- [ ] Required fields show the required indicator: read from the form's `schema` automatically, or from `rules={{ required: true }}`. Use `showAsRequired` on `IressFormField`/`IressFormFieldset` when it can't be inferred (eg. required only when another field has a value), and `required` on a standalone `IressField`
+- [ ] Validation messages use IDS patterns (`IressField` status, or `IressFormField` with a `schema` or `rules`)
 - [ ] Interactive elements have accessible names
 - [ ] Skip links present for keyboard navigation (`IressSkipLink`)
 - [ ] Colour contrast meets WCAG 2.1 AA (4.5:1 for normal text, 3:1 for large text) — use IDS colour tokens which are pre-validated
