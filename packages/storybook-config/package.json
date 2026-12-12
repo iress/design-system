@@ -38,7 +38,7 @@
     "storybook": "storybook dev -p 6006",
     "test": "vitest --config vitest.config.ts --watch",
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.lib.json && tsc --noEmit -p tsconfig.node.json",
     "watch": "vite build --watch"
   },
   "dependencies": {

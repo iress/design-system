@@ -3,10 +3,17 @@ import userEvent from '@testing-library/user-event';
 import { ApiPropsTable } from './ApiPropsTable';
 
 // Mocks
-const table = vi.hoisted(() => ({
-  argTypes: {},
-  lastProps: {},
-}));
+interface TableMock {
+  argTypes: Record<string, unknown>;
+  lastProps: Record<string, unknown>;
+}
+
+const table = vi.hoisted(
+  (): TableMock => ({
+    argTypes: {},
+    lastProps: {},
+  }),
+);
 
 vi.mock('@storybook/addon-docs/blocks', () => ({
   useOf: () => ({ preparedMeta: { argTypes: table.argTypes } }),
