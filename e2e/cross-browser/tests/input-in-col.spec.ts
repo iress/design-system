@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openStory } from './helpers/openStory';
 
 /**
  * Reported by Andrew Rowley: in 6.7.0, an IressInput inside an IressCol is
@@ -28,7 +29,7 @@ for (const width of VIEWPORT_WIDTHS) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 700 });
-    await page.goto(STORY_URL);
+    await openStory(page, STORY_URL);
 
     await expect(page.locator('.ids-col input').first()).toBeVisible();
 
