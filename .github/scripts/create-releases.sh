@@ -12,6 +12,13 @@ set -e
 #   GH_TOKEN=... .github/scripts/create-releases.sh "@iress-oss/ids-components|6.7.0|false|de7527ce"
 #
 # Releases that already exist are skipped, so the script is safe to re-run.
+#
+# The notes are GitHub's generated list of pull requests, with any "Release
+# notes" sections from those pull requests' descriptions added at the top.
+# To see a release's notes without creating it, set DRY_RUN=1 (this also works
+# for releases that already exist):
+#
+#   DRY_RUN=1 .github/scripts/create-releases.sh "@iress-oss/ids-components|6.7.3|false|<sha>"
 
 RELEASE_INFO=$1
 
@@ -40,6 +47,41 @@ previous_tag() {
     sed "/./s|^|${package}@|"
 }
 
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+REPOSITORY="${GITHUB_REPOSITORY:-$(gh repo view --json nameWithOwner --jq .nameWithOwner)}"
+
+# GitHub's generated release notes: the pull requests merged since the previous tag
+generated_notes() {
+  local tag=$1 target=$2 previous=$3
+  local args=(-f "tag_name=$tag" -f "target_commitish=$target")
+  if [ -n "$previous" ]; then args+=(-f "previous_tag_name=$previous"); fi
+  gh api "repos/${REPOSITORY}/releases/generate-notes" "${args[@]}" --jq .body
+}
+
+# The "Release notes" sections of the pull requests listed in the generated
+# notes. Best effort: a pull request that can't be read is skipped with a
+# warning, so the release is still created.
+upgrade_notes() {
+  local generated=$1 number body title section
+  for number in $(echo "$generated" | grep -oE "/${REPOSITORY}/pull/[0-9]+" | grep -oE '[0-9]+$' | sort -n -u); do
+    if ! body=$(gh pr view "$number" --repo "$REPOSITORY" --json body --jq .body 2>&1); then
+      echo "::warning::Could not read #$number for its release notes: $body" >&2
+      continue
+    fi
+    if ! title=$(gh pr view "$number" --repo "$REPOSITORY" --json title --jq .title 2>&1); then
+      echo "::warning::Could not read #$number for its release notes: $title" >&2
+      continue
+    fi
+    section=$(echo "$body" | "$SCRIPT_DIR/release-notes-section.sh")
+    if [ -n "$section" ]; then
+      echo "### $title (#$number)"
+      echo ""
+      echo "$section"
+      echo ""
+    fi
+  done
+}
+
 echo "Creating GitHub releases and tags..."
 
 IFS=';' read -ra RELEASES <<< "$RELEASE_INFO"
@@ -57,7 +99,7 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     exit 1
   fi
 
-  if gh release view "$TAG_NAME" > /dev/null 2>&1; then
+  if [ -z "$DRY_RUN" ] && gh release view "$TAG_NAME" > /dev/null 2>&1; then
     echo "  ⏭️  $TAG_NAME already has a release, skipping"
     continue
   fi
@@ -89,18 +131,39 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     echo "---"
   } > "$NOTES_FILE"
 
-  NOTES_ARGS=(--generate-notes)
   if [ -n "$PREV_TAG" ]; then
     echo "  Generating release notes from $PREV_TAG to $TARGET_SHA..."
-    NOTES_ARGS+=(--notes-start-tag "$PREV_TAG")
   else
     echo "  First release - generating notes..."
+  fi
+
+  GENERATED=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG")
+  UPGRADE_NOTES=$(upgrade_notes "$GENERATED")
+  {
+    if [ -n "$UPGRADE_NOTES" ]; then
+      echo ""
+      echo "## ⚠️ Upgrade notes"
+      echo ""
+      echo "$UPGRADE_NOTES"
+      echo ""
+      echo "---"
+    fi
+    echo ""
+    echo "$GENERATED"
+  } >> "$NOTES_FILE"
+
+  if [ -n "$DRY_RUN" ]; then
+    echo "  DRY_RUN: notes for $TAG_NAME:"
+    echo ""
+    cat "$NOTES_FILE"
+    echo ""
+    rm -f "$NOTES_FILE"
+    continue
   fi
 
   if OUTPUT=$(gh release create "$TAG_NAME" \
     --title "$PACKAGE $VERSION" \
     --notes-file "$NOTES_FILE" \
-    "${NOTES_ARGS[@]}" \
     $PRERELEASE_FLAG \
     --target "$TARGET_SHA" 2>&1); then
     echo "  ✅ Created release and tag: $TAG_NAME"
@@ -135,4 +198,8 @@ if [ ${#FAILED[@]} -gt 0 ]; then
   exit 1
 fi
 
-echo "✅ All GitHub releases created successfully"
+if [ -n "$DRY_RUN" ]; then
+  echo "DRY_RUN: no releases were created"
+else
+  echo "✅ All GitHub releases created successfully"
+fi
