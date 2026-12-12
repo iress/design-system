@@ -47,8 +47,7 @@ The `yarn monorepo` alias runs `yarn workspaces foreach -Ai --topological-dev --
 ## Testing
 
 ```bash
-yarn test:coverage           # all packages, with coverage
-yarn test:ci                 # coverage + threshold check
+yarn test:coverage           # all packages, with coverage; fails below the thresholds
 
 # single package
 yarn workspace @iress-oss/ids-components run test:coverage

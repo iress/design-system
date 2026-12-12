@@ -10,7 +10,7 @@ const {
  *
  * Tests run with `vitest related`, which runs only the tests that import the
  * changed files, without coverage. Coverage thresholds are checked in CI
- * (`yarn test:ci`), where every test runs; a partial run cannot meet them.
+ * (`yarn test:coverage`), where every test runs; a partial run cannot meet them.
  * No coverage output also means two globs touching the same workspace cannot
  * clash over its `coverage/` folder.
  * @param {string[]} files - Array of file paths
