@@ -7,7 +7,7 @@ Slideouts are used to show additional information or to allow users to perform s
 
 <Metadata meta={slideoutMeta} />
 
-<StoryEmbed id="components-slideout--show-with-state"/>
+<StoryEmbed id="components-slideout--show-with-state" />
 
 ## Design
 
@@ -34,12 +34,12 @@ Slideouts are used to show additional information or to allow users to perform s
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use overlay mode when space is at a premium | Use slideouts for brief confirmations |
-| Use push mode when users need to see page content alongside | Nest multiple slideouts |
-| Provide a clear heading describing the slideout's purpose | Open a slideout from within another slideout |
-| Include a close button and/or cancel action in the footer | Use slideouts for content that should be a separate page |
+| ✅ Do                                                       | ❌ Don't                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------- |
+| Use overlay mode when space is at a premium                 | Use slideouts for brief confirmations                    |
+| Use push mode when users need to see page content alongside | Nest multiple slideouts                                  |
+| Provide a clear heading describing the slideout's purpose   | Open a slideout from within another slideout             |
+| Include a close button and/or cancel action in the footer   | Use slideouts for content that should be a separate page |
 
 ### Content guidelines
 
@@ -61,12 +61,15 @@ Slideouts are used to show additional information or to allow users to perform s
 ```tsx
 import { IressSlideout } from '@iress-oss/ids-components';
 
-<IressSlideout footer="Footer slot">
-  Slideout content
-</IressSlideout>
+<IressSlideout footer="Footer slot">Slideout content</IressSlideout>;
 ```
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs#api-props" mode="secondary">View all props</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs#api-props"
+  mode="secondary"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -74,7 +77,7 @@ import { IressSlideout } from '@iress-oss/ids-components';
 
 Control the slideout with state via `show` and `onShowChange`.
 
-<StoryEmbed id="components-slideout--show-with-state"/>
+<StoryEmbed id="components-slideout--show-with-state" />
 
 #### Using the `IressSlideoutProvider`
 
@@ -82,37 +85,37 @@ Use `IressSlideoutProvider` to open/close slideouts from anywhere via a unique `
 
 > **Note:** If using `IressProvider` or `IressShadow`, the slideout provider is already included.
 
-<StoryEmbed id="components-slideout-provider--provider"/>
+<StoryEmbed id="components-slideout-provider--provider" />
 
 #### Modes
 
 Slideouts support `overlay` (default, sits on top of content) and `push` (pushes page content aside).
 
-<StoryEmbed id="components-slideout--modes"/>
+<StoryEmbed id="components-slideout--modes" />
 
 #### Position
 
 Use the `position` prop to slide in from `left` or `right` (default).
 
-<StoryEmbed id="components-slideout--position"/>
+<StoryEmbed id="components-slideout--position" />
 
 #### Size
 
 The `size` prop sets the width: `sm` (default) or `md`.
 
-<StoryEmbed id="components-slideout--size"/>
+<StoryEmbed id="components-slideout--size" />
 
 #### Footer
 
 The `footer` prop adds content below the main content, typically buttons.
 
-<StoryEmbed id="components-slideout--footer"/>
+<StoryEmbed id="components-slideout--footer" />
 
 #### Absolute position slideouts
 
 Set `position: 'absolute'` in inline style to appear from the edge of a relative container instead of the browser window. Use the `container` prop to reference the container.
 
-<StoryEmbed id="components-slideout--absolute-position"/>
+<StoryEmbed id="components-slideout--absolute-position" />
 
 ### Testing
 
@@ -131,7 +134,12 @@ await waitForElementToBeRemoved(slideout);
 - **Conditional rendering**: Use `findByRole` (async) — content isn't in the DOM until shown
 - **Animation timing**: Animations can affect test timing — disable in test environments if needed
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs#testing" mode="secondary">View test IDs</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs#testing"
+  mode="secondary"
+>
+  View test IDs
+</IressButton>
 
 ---
 
@@ -139,19 +147,21 @@ await waitForElementToBeRemoved(slideout);
 
 Storybook provides an interactive playground for testing different prop combinations, more complex recipes, all prop details, and accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Slideout is hidden until `show` is `true` or opened via `useSlideout` |
-| Overlay mode | Slides over page content with a backdrop |
-| Push mode | Pushes page content aside, all content remains visible |
-| Dismissed | Clicking close button, pressing Escape, or clicking backdrop closes it |
-| Absolute position | Positioned relative to nearest relative container instead of viewport |
+| State             | Behaviour                                                              |
+| ----------------- | ---------------------------------------------------------------------- |
+| Default           | Slideout is hidden until `show` is `true` or opened via `useSlideout`  |
+| Overlay mode      | Slides over page content with a backdrop                               |
+| Push mode         | Pushes page content aside, all content remains visible                 |
+| Dismissed         | Clicking close button, pressing Escape, or clicking backdrop closes it |
+| Absolute position | Positioned relative to nearest relative container instead of viewport  |
 
 ### Accessibility
 
@@ -163,19 +173,19 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Slideout container | `dialog` | Identifies the slideout as a dialog |
-| Heading | referenced via `aria-labelledby` | Provides accessible name |
+| Element            | Role                             | Description                         |
+| ------------------ | -------------------------------- | ----------------------------------- |
+| Slideout container | `dialog`                         | Identifies the slideout as a dialog |
+| Heading            | referenced via `aria-labelledby` | Provides accessible name            |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Escape` | Closes the slideout |
-| `Tab` | Moves focus to next focusable element within the slideout |
-| `Shift+Tab` | Moves focus to previous focusable element within the slideout |
-| `Enter` / `Space` | Activates focused button |
+| Key               | Action                                                        |
+| ----------------- | ------------------------------------------------------------- |
+| `Escape`          | Closes the slideout                                           |
+| `Tab`             | Moves focus to next focusable element within the slideout     |
+| `Shift+Tab`       | Moves focus to previous focusable element within the slideout |
+| `Enter` / `Space` | Activates focused button                                      |
 
 ### Edge cases
 
@@ -190,4 +200,6 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-slideout--docs">
+  View in Storybook
+</IressButton>

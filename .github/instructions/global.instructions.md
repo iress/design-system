@@ -7,7 +7,7 @@ applyTo: '**'
 All narrative documentation (component usage, patterns, tokens, guides) lives in **`apps/guidelines/content/`**. This is the source of truth.
 
 - `components/*.mdx` — component docs
-- `patterns/*.mdx` — pattern docs  
+- `patterns/*.mdx` — pattern docs
 - `tokens/*.mdx` — token docs
 - `foundations/*.mdx` — design foundations
 - `get-started/*.mdx` — getting started guides

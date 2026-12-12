@@ -9,7 +9,7 @@ license: Apache-2.0
 compatibility: React 18+, TypeScript, @iress-oss/ids-components
 metadata:
   author: iress
-  version: "1.0"
+  version: '1.0'
 ---
 
 # Skill: Figma to IDS Translation
@@ -24,16 +24,16 @@ AI agents need a Figma MCP server to read Figma files directly. Without one, you
 
 ### Setup
 
-1. **Get a Figma personal access token** — In Figma, go to *Settings → Account → Personal access tokens* and create a token with **File content (Read-only)** scope.
+1. **Get a Figma personal access token** — In Figma, go to _Settings → Account → Personal access tokens_ and create a token with **File content (Read-only)** scope.
 
 2. **Add the MCP server to your agent config.** The exact location depends on your tool:
 
-   | Tool | Config file |
-   | --- | --- |
-   | **Kiro CLI** | `~/.kiro/settings/mcp.json` (global) or `.kiro/settings/mcp.json` (workspace) |
-   | **Cursor** | `.cursor/mcp.json` |
-   | **Claude Code** | `.claude/mcp.json` or `~/.claude/mcp.json` |
-   | **VS Code (GitHub Copilot)** | `.vscode/mcp.json` |
+   | Tool                         | Config file                                                                   |
+   | ---------------------------- | ----------------------------------------------------------------------------- |
+   | **Kiro CLI**                 | `~/.kiro/settings/mcp.json` (global) or `.kiro/settings/mcp.json` (workspace) |
+   | **Cursor**                   | `.cursor/mcp.json`                                                            |
+   | **Claude Code**              | `.claude/mcp.json` or `~/.claude/mcp.json`                                    |
+   | **VS Code (GitHub Copilot)** | `.vscode/mcp.json`                                                            |
 
    Example configuration (using the community [`figma-developer-mcp`](https://github.com/nicholasgriffintn/figma-developer-mcp) server):
 

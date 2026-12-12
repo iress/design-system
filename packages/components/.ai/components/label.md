@@ -51,11 +51,11 @@ Use the IressLabel component when building bespoke form inputs and IressField is
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Pair with a form control using `htmlFor` | Place interactive elements (links, buttons) inside the label |
-| Use `hiddenLabel` for visually hidden but accessible labels | Omit labels entirely — screen readers need them |
-| Use `readOnly="locked"` for permission-based read-only | Use a label without any associated content |
+| ✅ Do                                                       | ❌ Don't                                                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| Pair with a form control using `htmlFor`                    | Place interactive elements (links, buttons) inside the label |
+| Use `hiddenLabel` for visually hidden but accessible labels | Omit labels entirely — screen readers need them              |
+| Use `readOnly="locked"` for permission-based read-only      | Use a label without any associated content                   |
 
 ### Content guidelines
 
@@ -148,13 +148,13 @@ const input = screen.getByLabelText('Email address');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as a `<label>` element associated via `htmlFor` |
+| State             | Behaviour                                                   |
+| ----------------- | ----------------------------------------------------------- |
+| Default           | Renders as a `<label>` element associated via `htmlFor`     |
 | Without `htmlFor` | Renders as a `<strong>` element for non-interactive content |
-| Required | Displays an asterisk before the label text |
-| Hidden | Visually hidden but remains in the accessibility tree |
-| Locked readonly | Displays a lock icon indicator |
+| Required          | Displays an asterisk before the label text                  |
+| Hidden            | Visually hidden but remains in the accessibility tree       |
+| Locked readonly   | Displays a lock icon indicator                              |
 
 ### Accessibility
 
@@ -167,8 +167,8 @@ const input = screen.getByLabelText('Email address');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key            | Action                              |
+| -------------- | ----------------------------------- |
 | Click on label | Focuses the associated form control |
 
 ### Edge cases

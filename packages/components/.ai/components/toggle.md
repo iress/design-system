@@ -54,10 +54,10 @@ Toggles allow users to turn things on or off. When toggled, the associated chang
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for immediate on/off changes | Use toggles inside forms that need submission |
-| Always provide a label (visible or hidden) | Use a toggle without any label |
+| ✅ Do                                       | ❌ Don't                                         |
+| ------------------------------------------- | ------------------------------------------------ |
+| Use for immediate on/off changes            | Use toggles inside forms that need submission    |
+| Always provide a label (visible or hidden)  | Use a toggle without any label                   |
 | Use `defaultChecked` for uncontrolled usage | Use toggles for actions that require a save step |
 
 ### Content guidelines
@@ -205,11 +205,11 @@ expect(toggle).toBeChecked();
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Unchecked | Toggle is in the off position |
-| Checked | Toggle is in the on position; change takes effect immediately |
-| Controlled | State driven by `checked` prop and `onChange` handler |
+| State        | Behaviour                                                        |
+| ------------ | ---------------------------------------------------------------- |
+| Unchecked    | Toggle is in the off position                                    |
+| Checked      | Toggle is in the on position; change takes effect immediately    |
+| Controlled   | State driven by `checked` prop and `onChange` handler            |
 | Uncontrolled | Initial state set by `defaultChecked`; internal state management |
 
 ### Accessibility
@@ -222,11 +222,11 @@ expect(toggle).toBeChecked();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggle the switch on/off |
-| `Enter` | Toggle the switch on/off |
-| `Tab` | Move focus to/from the toggle |
+| Key     | Action                        |
+| ------- | ----------------------------- |
+| `Space` | Toggle the switch on/off      |
+| `Enter` | Toggle the switch on/off      |
+| `Tab`   | Move focus to/from the toggle |
 
 ### Edge cases
 

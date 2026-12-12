@@ -66,12 +66,12 @@ Checkbox groups allow users to make more than one choice in a set of related opt
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
+| ✅ Do                                                  | ❌ Don't                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------- |
 | Use `defaultValue` or `value` to control checked state | Set `checked` directly on child checkboxes within a group |
-| Provide a clear group label via the form field | Leave the group unnamed and rely on visual context alone |
-| Use `hiddenCheckbox` for custom card-style selections | Create custom checkbox UI without proper ARIA roles |
-| Use the `layout` prop for standard arrangements | Overcomplicate layout with unnecessary custom CSS |
+| Provide a clear group label via the form field         | Leave the group unnamed and rely on visual context alone  |
+| Use `hiddenCheckbox` for custom card-style selections  | Create custom checkbox UI without proper ARIA roles       |
+| Use the `layout` prop for standard arrangements        | Overcomplicate layout with unnecessary custom CSS         |
 
 ### Content guidelines
 
@@ -586,11 +586,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | All checkboxes unchecked unless `defaultValue` is set |
-| Controlled | `value` prop determines checked state; `onChange` fires on interaction |
-| Read only | Only checked items render as text with hidden inputs |
+| State           | Behaviour                                                              |
+| --------------- | ---------------------------------------------------------------------- |
+| Default         | All checkboxes unchecked unless `defaultValue` is set                  |
+| Controlled      | `value` prop determines checked state; `onChange` fires on interaction |
+| Read only       | Only checked items render as text with hidden inputs                   |
 | Hidden checkbox | Visual checkbox hidden; checked state shown via label border thickness |
 
 ### Accessibility
@@ -603,10 +603,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggles the focused checkbox |
-| `Tab` | Moves focus between checkboxes in the group |
+| Key     | Action                                      |
+| ------- | ------------------------------------------- |
+| `Space` | Toggles the focused checkbox                |
+| `Tab`   | Moves focus between checkboxes in the group |
 
 ### Edge cases
 

@@ -785,21 +785,21 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Field (IressField)
 
-| v5 prop         | v6 prop             | Notes                                  |
-| --------------- | ------------------- | -------------------------------------- |
-| `label`         | `label`             | Unchanged                              |
-| `hiddenLabel`   | `hiddenLabel`       | Unchanged                              |
-| `hint`          | `hint`              | Unchanged                              |
-| `error`         | `error`             | Unchanged                              |
-| `errorMessages` | `errorMessages`     | Unchanged                              |
-| `optional`      | removed             | Use `required={false}` instead         |
-| `required`      | `required`          | Unchanged                              |
+| v5 prop         | v6 prop             | Notes                                                                                            |
+| --------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `label`         | `label`             | Unchanged                                                                                        |
+| `hiddenLabel`   | `hiddenLabel`       | Unchanged                                                                                        |
+| `hint`          | `hint`              | Unchanged                                                                                        |
+| `error`         | `error`             | Unchanged                                                                                        |
+| `errorMessages` | `errorMessages`     | Unchanged                                                                                        |
+| `optional`      | removed             | Use `required={false}` instead                                                                   |
+| `required`      | `required`          | Unchanged                                                                                        |
 | `readOnly`      | `readOnly`          | Now accepts `boolean \| 'locked'`. Use `'locked'` when the field is read-only due to permissions |
-| `htmlFor`       | `htmlFor`           | Unchanged                              |
-| —               | `horizontal`        | New: inline label/input layout         |
-| —               | `labelWidth`        | New: label width in horizontal mode    |
-| —               | `removeErrorMargin` | New: removes reserved error space      |
-| —               | `supplementary`     | New: content below field when no error |
+| `htmlFor`       | `htmlFor`           | Unchanged                                                                                        |
+| —               | `horizontal`        | New: inline label/input layout                                                                   |
+| —               | `labelWidth`        | New: label width in horizontal mode                                                              |
+| —               | `removeErrorMargin` | New: removes reserved error space                                                                |
+| —               | `supplementary`     | New: content below field when no error                                                           |
 
 ### Modal
 
@@ -826,15 +826,15 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Select (was RichSelect)
 
-| v5 prop       | v6 prop            | Notes                                                                                  |
-| ------------- | ------------------ | -------------------------------------------------------------------------------------- |
-| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                             |
-| `options`     | `options`          | Unchanged                                                                              |
-| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option)    |
-| `multiSelect` | `multiSelect`      | Unchanged                                                                              |
-| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection                |
-| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)         |
-| —             | `native`           | New: renders native `<select>` element                                                 |
+| v5 prop       | v6 prop            | Notes                                                                               |
+| ------------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                          |
+| `options`     | `options`          | Unchanged                                                                           |
+| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option) |
+| `multiSelect` | `multiSelect`      | Unchanged                                                                           |
+| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection             |
+| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)      |
+| —             | `native`           | New: renders native `<select>` element                                              |
 
 ### Filter → DropdownMenu
 
@@ -848,17 +848,17 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Popover
 
-| v5 prop        | v6 prop        | Notes                                                                                                |
-| -------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| `contentStyle` | `contentStyle` | Unchanged                                                                                            |
+| v5 prop        | v6 prop        | Notes                                                                                                                                                                       |
+| -------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contentStyle` | `contentStyle` | Unchanged                                                                                                                                                                   |
 | —              | —              | ⚠️ **Breaking:** Popover content now has default `padding: spacing.4`. Override with `contentStyle={{ padding: 'spacing.0' }}` if you were providing your own inner padding |
 
 ### Readonly
 
-| v5 prop | v6 prop   | Notes                                                                                                |
-| ------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)            |
-| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions      |
+| v5 prop | v6 prop   | Notes                                                                                                                                                                                     |
+| ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)                                                                                                 |
+| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions                                                                                           |
 | —       | —         | ⚠️ **Breaking:** DOM structure changed — inner content is now wrapped in an additional `wrapper` div inside `root`. CSS selectors targeting direct children of the root may need updating |
 
 ## Styling Changes
@@ -1366,21 +1366,21 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Field (IressField)
 
-| v5 prop         | v6 prop             | Notes                                  |
-| --------------- | ------------------- | -------------------------------------- |
-| `label`         | `label`             | Unchanged                              |
-| `hiddenLabel`   | `hiddenLabel`       | Unchanged                              |
-| `hint`          | `hint`              | Unchanged                              |
-| `error`         | `error`             | Unchanged                              |
-| `errorMessages` | `errorMessages`     | Unchanged                              |
-| `optional`      | removed             | Use `required={false}` instead         |
-| `required`      | `required`          | Unchanged                              |
+| v5 prop         | v6 prop             | Notes                                                                                            |
+| --------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `label`         | `label`             | Unchanged                                                                                        |
+| `hiddenLabel`   | `hiddenLabel`       | Unchanged                                                                                        |
+| `hint`          | `hint`              | Unchanged                                                                                        |
+| `error`         | `error`             | Unchanged                                                                                        |
+| `errorMessages` | `errorMessages`     | Unchanged                                                                                        |
+| `optional`      | removed             | Use `required={false}` instead                                                                   |
+| `required`      | `required`          | Unchanged                                                                                        |
 | `readOnly`      | `readOnly`          | Now accepts `boolean \| 'locked'`. Use `'locked'` when the field is read-only due to permissions |
-| `htmlFor`       | `htmlFor`           | Unchanged                              |
-| —               | `horizontal`        | New: inline label/input layout         |
-| —               | `labelWidth`        | New: label width in horizontal mode    |
-| —               | `removeErrorMargin` | New: removes reserved error space      |
-| —               | `supplementary`     | New: content below field when no error |
+| `htmlFor`       | `htmlFor`           | Unchanged                                                                                        |
+| —               | `horizontal`        | New: inline label/input layout                                                                   |
+| —               | `labelWidth`        | New: label width in horizontal mode                                                              |
+| —               | `removeErrorMargin` | New: removes reserved error space                                                                |
+| —               | `supplementary`     | New: content below field when no error                                                           |
 
 ### Modal
 
@@ -1407,15 +1407,15 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Select (was RichSelect)
 
-| v5 prop       | v6 prop            | Notes                                                                                  |
-| ------------- | ------------------ | -------------------------------------------------------------------------------------- |
-| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                             |
-| `options`     | `options`          | Unchanged                                                                              |
-| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option)    |
-| `multiSelect` | `multiSelect`      | Unchanged                                                                              |
-| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection                |
-| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)         |
-| —             | `native`           | New: renders native `<select>` element                                                 |
+| v5 prop       | v6 prop            | Notes                                                                               |
+| ------------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                          |
+| `options`     | `options`          | Unchanged                                                                           |
+| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option) |
+| `multiSelect` | `multiSelect`      | Unchanged                                                                           |
+| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection             |
+| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)      |
+| —             | `native`           | New: renders native `<select>` element                                              |
 
 ### Filter → DropdownMenu
 
@@ -1429,17 +1429,17 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Popover
 
-| v5 prop        | v6 prop        | Notes                                                                                                |
-| -------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| `contentStyle` | `contentStyle` | Unchanged                                                                                            |
+| v5 prop        | v6 prop        | Notes                                                                                                                                                                       |
+| -------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contentStyle` | `contentStyle` | Unchanged                                                                                                                                                                   |
 | —              | —              | ⚠️ **Breaking:** Popover content now has default `padding: spacing.4`. Override with `contentStyle={{ padding: 'spacing.0' }}` if you were providing your own inner padding |
 
 ### Readonly
 
-| v5 prop | v6 prop   | Notes                                                                                                |
-| ------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)            |
-| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions      |
+| v5 prop | v6 prop   | Notes                                                                                                                                                                                     |
+| ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)                                                                                                 |
+| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions                                                                                           |
 | —       | —         | ⚠️ **Breaking:** DOM structure changed — inner content is now wrapped in an additional `wrapper` div inside `root`. CSS selectors targeting direct children of the root may need updating |
 
 ## Styling Changes
@@ -1670,21 +1670,21 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Field (IressField)
 
-| v5 prop         | v6 prop             | Notes                                  |
-| --------------- | ------------------- | -------------------------------------- |
-| `label`         | `label`             | Unchanged                              |
-| `hiddenLabel`   | `hiddenLabel`       | Unchanged                              |
-| `hint`          | `hint`              | Unchanged                              |
-| `error`         | `error`             | Unchanged                              |
-| `errorMessages` | `errorMessages`     | Unchanged                              |
-| `optional`      | removed             | Use `required={false}` instead         |
-| `required`      | `required`          | Unchanged                              |
+| v5 prop         | v6 prop             | Notes                                                                                            |
+| --------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `label`         | `label`             | Unchanged                                                                                        |
+| `hiddenLabel`   | `hiddenLabel`       | Unchanged                                                                                        |
+| `hint`          | `hint`              | Unchanged                                                                                        |
+| `error`         | `error`             | Unchanged                                                                                        |
+| `errorMessages` | `errorMessages`     | Unchanged                                                                                        |
+| `optional`      | removed             | Use `required={false}` instead                                                                   |
+| `required`      | `required`          | Unchanged                                                                                        |
 | `readOnly`      | `readOnly`          | Now accepts `boolean \| 'locked'`. Use `'locked'` when the field is read-only due to permissions |
-| `htmlFor`       | `htmlFor`           | Unchanged                              |
-| —               | `horizontal`        | New: inline label/input layout         |
-| —               | `labelWidth`        | New: label width in horizontal mode    |
-| —               | `removeErrorMargin` | New: removes reserved error space      |
-| —               | `supplementary`     | New: content below field when no error |
+| `htmlFor`       | `htmlFor`           | Unchanged                                                                                        |
+| —               | `horizontal`        | New: inline label/input layout                                                                   |
+| —               | `labelWidth`        | New: label width in horizontal mode                                                              |
+| —               | `removeErrorMargin` | New: removes reserved error space                                                                |
+| —               | `supplementary`     | New: content below field when no error                                                           |
 
 ### Modal
 
@@ -1711,15 +1711,15 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Select (was RichSelect)
 
-| v5 prop       | v6 prop            | Notes                                                                                  |
-| ------------- | ------------------ | -------------------------------------------------------------------------------------- |
-| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                             |
-| `options`     | `options`          | Unchanged                                                                              |
-| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option)    |
-| `multiSelect` | `multiSelect`      | Unchanged                                                                              |
-| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection                |
-| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)         |
-| —             | `native`           | New: renders native `<select>` element                                                 |
+| v5 prop       | v6 prop            | Notes                                                                               |
+| ------------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Component     | `IressSelect`      | `IressRichSelect` renamed to `IressSelect`                                          |
+| `options`     | `options`          | Unchanged                                                                           |
+| `value`       | `value`            | Now also accepts a plain string or `FormControlValue` (resolves to matching option) |
+| `multiSelect` | `multiSelect`      | Unchanged                                                                           |
+| —             | `defaultValue`     | Accepts `LabelValueMeta` or plain string for uncontrolled pre-selection             |
+| —             | `multiSelectLimit` | New: limits visible selected tags before collapsing to "+N more" (default `5`)      |
+| —             | `native`           | New: renders native `<select>` element                                              |
 
 ### Filter → DropdownMenu
 
@@ -1733,17 +1733,17 @@ This document covers changes specific to migrating from IDS v5 (`@iress-oss/ids-
 
 ### Popover
 
-| v5 prop        | v6 prop        | Notes                                                                                                |
-| -------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| `contentStyle` | `contentStyle` | Unchanged                                                                                            |
+| v5 prop        | v6 prop        | Notes                                                                                                                                                                       |
+| -------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contentStyle` | `contentStyle` | Unchanged                                                                                                                                                                   |
 | —              | —              | ⚠️ **Breaking:** Popover content now has default `padding: spacing.4`. Override with `contentStyle={{ padding: 'spacing.0' }}` if you were providing your own inner padding |
 
 ### Readonly
 
-| v5 prop | v6 prop   | Notes                                                                                                |
-| ------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)            |
-| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions      |
+| v5 prop | v6 prop   | Notes                                                                                                                                                                                     |
+| ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| —       | `actions` | New: array of button props rendered alongside the readonly value (e.g. edit/save toggles)                                                                                                 |
+| —       | `variant` | New: set to `'locked'` for disabled-like styling when the value is read-only due to permissions                                                                                           |
 | —       | —         | ⚠️ **Breaking:** DOM structure changed — inner content is now wrapped in an additional `wrapper` div inside `root`. CSS selectors targeting direct children of the root may need updating |
 
 ## Styling Changes
@@ -2475,10 +2475,10 @@ v4 provided `@iress/ids-react-test-utils` with custom helpers for testing Stenci
 
 ```ts
 // ❌ Remove v4 test utils
-import { 
-  idsFireEvent, 
+import {
+  idsFireEvent,
   mockLazyLoadedComponents,
-  componentLoad 
+  componentLoad,
 } from '@iress/ids-react-test-utils';
 
 // ✅ Use standard RTL
@@ -2490,17 +2490,17 @@ import userEvent from '@testing-library/user-event';
 
 v4's `idsFireEvent` was needed to fire custom Stencil events. v6 uses standard React events.
 
-| v4 `idsFireEvent` method             | v6 Replacement                                       |
-| ------------------------------------ | ---------------------------------------------------- |
-| `idsFireEvent.click(el)`             | `await userEvent.click(el)`                          |
+| v4 `idsFireEvent` method                         | v6 Replacement                                                                     |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `idsFireEvent.click(el)`                         | `await userEvent.click(el)`                                                        |
 | `idsFireEvent.change(el, { target: { value } })` | `await userEvent.type(el, value)` or `fireEvent.change(el, { target: { value } })` |
-| `idsFireEvent.blur(el)`              | `await userEvent.tab()` or `fireEvent.blur(el)`      |
-| `idsFireEvent.focus(el)`             | `await userEvent.click(el)` or `fireEvent.focus(el)` |
-| `idsFireEvent.entered(modal)`        | Wait for `onEntered` callback or use `waitFor`       |
-| `idsFireEvent.exited(modal)`         | Wait for `onExited` callback or use `waitFor`        |
-| `idsFireEvent.select(el, detail)`    | Use `onChange` callback testing                      |
-| `idsFireEvent.submit(form, data)`    | `await userEvent.click(submitButton)`                |
-| `idsFireEvent.error(form, messages)` | Test validation via form submission                  |
+| `idsFireEvent.blur(el)`                          | `await userEvent.tab()` or `fireEvent.blur(el)`                                    |
+| `idsFireEvent.focus(el)`                         | `await userEvent.click(el)` or `fireEvent.focus(el)`                               |
+| `idsFireEvent.entered(modal)`                    | Wait for `onEntered` callback or use `waitFor`                                     |
+| `idsFireEvent.exited(modal)`                     | Wait for `onExited` callback or use `waitFor`                                      |
+| `idsFireEvent.select(el, detail)`                | Use `onChange` callback testing                                                    |
+| `idsFireEvent.submit(form, data)`                | `await userEvent.click(submitButton)`                                              |
+| `idsFireEvent.error(form, messages)`             | Test validation via form submission                                                |
 
 ### Before/After Examples
 
@@ -2549,13 +2549,13 @@ beforeEach(() => {
 
 ## Test pattern changes
 
-| v4 pattern                           | v6 pattern                                           |
-| ------------------------------------ | ---------------------------------------------------- |
-| `idsFireEvent.click(el)`             | `await userEvent.click(el)`                          |
-| `await findByTestId('x__button')`    | `getByRole('button', { name: 'X' })`                 |
-| `mockLazyLoadedComponents()`         | Remove — components load synchronously               |
-| Async `findBy*` for component render | Synchronous `getBy*` in most cases                   |
-| `componentLoad()`                    | Remove — not needed                                  |
+| v4 pattern                           | v6 pattern                             |
+| ------------------------------------ | -------------------------------------- |
+| `idsFireEvent.click(el)`             | `await userEvent.click(el)`            |
+| `await findByTestId('x__button')`    | `getByRole('button', { name: 'X' })`   |
+| `mockLazyLoadedComponents()`         | Remove — components load synchronously |
+| Async `findBy*` for component render | Synchronous `getBy*` in most cases     |
+| `componentLoad()`                    | Remove — not needed                    |
 
 ## Prefer accessibility queries
 
@@ -2591,7 +2591,7 @@ render(
       <IressInput name="name" />
     </IressField>
     <IressButton type="submit">Submit</IressButton>
-  </IressForm>
+  </IressForm>,
 );
 
 const input = screen.getByLabelText('Name');
@@ -2723,6 +2723,7 @@ Visual regression testing (VRT) is highly recommended for IDS v6 migration to ca
 ## Why VRT for Migration?
 
 IDS v6 introduces significant styling changes:
+
 - New CSS architecture (Panda CSS)
 - Different default spacing/sizing
 - Icon system change (FontAwesome → Material Symbols)
@@ -2743,6 +2744,7 @@ The migration skill includes a script that auto-detects your routing framework a
 ```
 
 This script:
+
 - Detects **React Router** or **Next.js** (App Router / Pages Router)
 - Finds all static routes in your application
 - Generates Playwright config and test suite
@@ -2750,6 +2752,7 @@ This script:
 - Includes responsive viewport tests
 
 **Supported frameworks:**
+
 - React Router (v5, v6)
 - Next.js App Router
 - Next.js Pages Router
@@ -2829,6 +2832,7 @@ npx playwright test
 ```
 
 Playwright will:
+
 - Compare new screenshots to baselines
 - Fail tests if differences exceed threshold
 - Generate diff images showing changes
@@ -2841,6 +2845,7 @@ npx playwright show-report
 ```
 
 Review each diff:
+
 - ✅ **Expected changes**: Update baseline (`UPDATE_SNAPSHOTS=true`)
 - ❌ **Regressions**: Fix the component/styling
 
@@ -2918,11 +2923,13 @@ jobs:
 ## When to Update Baselines
 
 Update baselines when:
+
 - ✅ Visual change is intentional (design update)
 - ✅ Component behavior improved (better accessibility)
 - ✅ Layout fix (responsive improvement)
 
 Don't update when:
+
 - ❌ Unexpected spacing change
 - ❌ Missing styles
 - ❌ Broken layout
@@ -2962,93 +2969,93 @@ See references/common-gotchas.md for a comprehensive troubleshooting guide cover
 
 ## Critical Breaking Changes
 
-| Problem                              | Cause                                            | Solution                                                             |
-| ------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------- |
-| Components have no styles            | Missing CSS import                               | Add `import '@iress-oss/ids-components/dist/style.css'` to app entry |
-| Form validation not working          | Using HTML5 attributes (`required`, `maxLength`) | Move validation to `rules` prop on `IressFormField`                  |
-| Modal won't close                    | Using `isOpen` prop (IDS v4/v5)                  | Rename to `show`                                                     |
-| Button variant not applying          | Using `variant` prop (IDS v4/v5)                 | Rename to `mode`                                                     |
-| Tests fail "Cannot find module"      | Jest can't transform IDS v6                      | Update `transformIgnorePatterns`                                     |
-| `idsFireEvent` not found             | Using removed IDS v4 test utils                  | Replace with standard `fireEvent` from RTL                           |
+| Problem                         | Cause                                            | Solution                                                             |
+| ------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------- |
+| Components have no styles       | Missing CSS import                               | Add `import '@iress-oss/ids-components/dist/style.css'` to app entry |
+| Form validation not working     | Using HTML5 attributes (`required`, `maxLength`) | Move validation to `rules` prop on `IressFormField`                  |
+| Modal won't close               | Using `isOpen` prop (IDS v4/v5)                  | Rename to `show`                                                     |
+| Button variant not applying     | Using `variant` prop (IDS v4/v5)                 | Rename to `mode`                                                     |
+| Tests fail "Cannot find module" | Jest can't transform IDS v6                      | Update `transformIgnorePatterns`                                     |
+| `idsFireEvent` not found        | Using removed IDS v4 test utils                  | Replace with standard `fireEvent` from RTL                           |
 
 ## IDS v4 React → v6 React Gotchas
 
-| Problem                              | Cause                                            | Solution                                                             |
-| ------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------- |
-| `idsFireEvent` not found             | v4 test utils removed                            | Use standard `fireEvent`/`userEvent` from RTL                        |
-| `mockLazyLoadedComponents` not found | v4 test utils removed                            | Not needed — v6 components load synchronously                        |
-| Slots not rendering                  | v4 uses slots, v6 uses props                     | `<div slot="footer">` → `footer={<div>}` prop                        |
-| `mapRadioGroupOptions` not found     | v4 helper removed                                | Use `<IressRadio>` children directly                                 |
-| `mapCheckboxGroupOptions` not found  | v4 helper removed                                | Use `<IressCheckbox>` children directly                              |
-| `mapTabs` not found                  | v4 helper removed                                | Use `<IressTab>` children directly                                   |
-| `showModal(id)` not found            | v4 helper removed                                | Use `show` prop or `useModal` hook                                   |
-| Button `mode="link"` not working     | Mode removed                                     | Use `mode="tertiary"` or `IressLink` component                       |
-| Button `mode="danger"` not working   | Mode removed                                     | Use `status="danger"` with any mode                                  |
-| Button `mode="positive"` not working | Mode removed                                     | Use `status="success"` with any mode                                 |
-| Alert `status="error"` not working   | Value renamed                                    | Use `status="danger"` instead                                        |
-| Icon `name` not working              | v4 uses FontAwesome, v6 uses Material Symbols    | Replace FA icon names with Material Symbol names                     |
-| Icon `set` prop not working          | Prop removed                                     | v6 uses Material Symbols only                                        |
-| Label `labelText` not working        | v4 uses prop, v6 uses children                   | `<IressLabel>Text</IressLabel>` instead of `labelText="Text"`        |
-| Field validation props not working   | v4 inline validation removed                     | Use `rules` prop on `IressFormField`                                 |
-| Panel `noBorderRadius` not working   | Prop changed                                     | Use `borderRadius="none"` instead                                    |
-| Expander `mode="heading"` not working| Value renamed                                    | Use `mode="section"` instead                                         |
-| SkipLink `targetId` not working      | Prop renamed                                     | Use `href="#targetId"` instead                                       |
-| TabContainer not found               | Component renamed                                | Use `IressTabSet` instead                                            |
-| TabButton/TabPanel not found         | Components merged                                | Use `IressTab` with children for content                             |
+| Problem                               | Cause                                         | Solution                                                      |
+| ------------------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| `idsFireEvent` not found              | v4 test utils removed                         | Use standard `fireEvent`/`userEvent` from RTL                 |
+| `mockLazyLoadedComponents` not found  | v4 test utils removed                         | Not needed — v6 components load synchronously                 |
+| Slots not rendering                   | v4 uses slots, v6 uses props                  | `<div slot="footer">` → `footer={<div>}` prop                 |
+| `mapRadioGroupOptions` not found      | v4 helper removed                             | Use `<IressRadio>` children directly                          |
+| `mapCheckboxGroupOptions` not found   | v4 helper removed                             | Use `<IressCheckbox>` children directly                       |
+| `mapTabs` not found                   | v4 helper removed                             | Use `<IressTab>` children directly                            |
+| `showModal(id)` not found             | v4 helper removed                             | Use `show` prop or `useModal` hook                            |
+| Button `mode="link"` not working      | Mode removed                                  | Use `mode="tertiary"` or `IressLink` component                |
+| Button `mode="danger"` not working    | Mode removed                                  | Use `status="danger"` with any mode                           |
+| Button `mode="positive"` not working  | Mode removed                                  | Use `status="success"` with any mode                          |
+| Alert `status="error"` not working    | Value renamed                                 | Use `status="danger"` instead                                 |
+| Icon `name` not working               | v4 uses FontAwesome, v6 uses Material Symbols | Replace FA icon names with Material Symbol names              |
+| Icon `set` prop not working           | Prop removed                                  | v6 uses Material Symbols only                                 |
+| Label `labelText` not working         | v4 uses prop, v6 uses children                | `<IressLabel>Text</IressLabel>` instead of `labelText="Text"` |
+| Field validation props not working    | v4 inline validation removed                  | Use `rules` prop on `IressFormField`                          |
+| Panel `noBorderRadius` not working    | Prop changed                                  | Use `borderRadius="none"` instead                             |
+| Expander `mode="heading"` not working | Value renamed                                 | Use `mode="section"` instead                                  |
+| SkipLink `targetId` not working       | Prop renamed                                  | Use `href="#targetId"` instead                                |
+| TabContainer not found                | Component renamed                             | Use `IressTabSet` instead                                     |
+| TabButton/TabPanel not found          | Components merged                             | Use `IressTab` with children for content                      |
 
 ## OUI-Specific Gotchas
 
-| Problem                              | Cause                                            | Solution                                                             |
-| ------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------- |
-| OUI Alert `context` not working      | Prop renamed                                     | Use `status` (e.g. `status="danger"` not `context="danger"`)         |
-| OUI Alert `contextLabel` missing     | Prop removed in v6                               | Alert now auto-generates context labels; remove prop                 |
-| OUI Button children not rendering    | OUI uses `label` prop, v6 uses `children`        | Move `label="Submit"` to `<IressButton>Submit</IressButton>`         |
-| OUI Label not rendering text         | OUI uses `label` prop, v6 uses `children`        | Use `<IressLabel>Text</IressLabel>` or `IressFormField` `label` prop |
-| OUI Modal `onHide` not firing        | Prop renamed                                     | Use `onShowChange` callback                                          |
-| OUI Fieldset `legend` not showing    | Prop renamed                                     | Use `label` prop on `IressFieldGroup`                                |
-| OUI RadioGroup `legend` not showing  | Prop renamed                                     | Use `label` prop on `IressFormField` wrapping `IressRadioGroup`      |
-| OUI Toggle `legend` not showing      | Prop renamed                                     | Use `children` prop on `IressToggle`                                 |
-| OUI Scrollable not working           | Component removed                                | Use `scrollable="y"` styling prop on any component                   |
-| OUI ProgressBar not rendering        | Component renamed                                | Use `IressProgress` instead                                          |
-| OUI Badge not rendering              | Component renamed                                | Use `IressPill` instead                                              |
+| Problem                             | Cause                                     | Solution                                                             |
+| ----------------------------------- | ----------------------------------------- | -------------------------------------------------------------------- |
+| OUI Alert `context` not working     | Prop renamed                              | Use `status` (e.g. `status="danger"` not `context="danger"`)         |
+| OUI Alert `contextLabel` missing    | Prop removed in v6                        | Alert now auto-generates context labels; remove prop                 |
+| OUI Button children not rendering   | OUI uses `label` prop, v6 uses `children` | Move `label="Submit"` to `<IressButton>Submit</IressButton>`         |
+| OUI Label not rendering text        | OUI uses `label` prop, v6 uses `children` | Use `<IressLabel>Text</IressLabel>` or `IressFormField` `label` prop |
+| OUI Modal `onHide` not firing       | Prop renamed                              | Use `onShowChange` callback                                          |
+| OUI Fieldset `legend` not showing   | Prop renamed                              | Use `label` prop on `IressFieldGroup`                                |
+| OUI RadioGroup `legend` not showing | Prop renamed                              | Use `label` prop on `IressFormField` wrapping `IressRadioGroup`      |
+| OUI Toggle `legend` not showing     | Prop renamed                              | Use `children` prop on `IressToggle`                                 |
+| OUI Scrollable not working          | Component removed                         | Use `scrollable="y"` styling prop on any component                   |
+| OUI ProgressBar not rendering       | Component renamed                         | Use `IressProgress` instead                                          |
+| OUI Badge not rendering             | Component renamed                         | Use `IressPill` instead                                              |
 
 ## Component API Changes
 
-| Problem                              | Cause                                            | Solution                                                             |
-| ------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------- |
-| Form fields render without labels    | Using standalone `<Label>`                       | Move label text into `label` prop on `IressFormField`                |
-| Custom CSS overriding components     | Cascade layer ordering                           | Declare `@layer` order in stylesheet                                 |
-| `IressPanel alt` prop not working    | No boolean `alt` prop exists                     | Use `bg="alt"` instead                                               |
-| `IressAlert mode` not working        | Prop was renamed                                 | Use `status` (e.g. `status="danger"`)                                |
-| `IressFieldGroup legend` not working | Prop was renamed                                 | Use `label` instead                                                  |
-| `IressButton link` mode not working  | Mode removed                                     | Use `mode="tertiary"` or `IressLink` for paragraph links             |
-| `IressButton danger` mode not working| Mode removed                                     | Use `status="danger"` with any mode                                  |
-| `IressInput` not in form context     | v6 inputs work standalone but forms need wrapper | Wrap with `IressFormField` inside `IressForm`                        |
-| `IressCheckbox` checked not updating | Using `defaultChecked` in controlled mode        | Use `checked` prop for controlled, `defaultChecked` for uncontrolled |
-| `IressRadioGroup` options prop gone  | API changed to composition pattern               | Use `IressRadio` children instead of `options` array                 |
-| `IressToggle` `toggled` prop gone    | Prop renamed                                     | Use `checked` or `defaultChecked`                                    |
-| `IressToggle` `labelTrue/False` gone | API simplified                                   | Use `children` for label; toggle is now binary switch                |
-| `IressSlider` `label` prop gone      | API changed                                      | Use `aria-label` or wrap in `IressFormField`                         |
-| `IressTabs` `activeTabIndex` gone    | API changed                                      | Use `selected`/`defaultSelected` with tab `value` props              |
-| `IressSelect` options format changed | Now uses `LabelValueMeta` objects                | Use `{ label: 'Text', value: 'val' }` format                         |
-| `IressSelect` `value` not selecting | Passing a string instead of `LabelValueMeta`     | v6 now accepts plain strings for `value`/`defaultValue` — ensure the string matches an option's `value` field. A console warning is logged if the value can't be resolved against the available options |
-| `IressPopover` content has extra padding | Default padding added in v6                  | Popover content now has `padding: spacing.4` by default. Override with `contentStyle={{ padding: 'spacing.0' }}` if you were providing your own inner padding |
-| `IressReadonly` CSS selectors broken | DOM structure changed                            | Inner content is now wrapped in an additional `wrapper` div inside `root`. Update CSS selectors targeting direct children of the readonly root element |
-| Form control `readOnly` type changed | `readOnly` now accepts `boolean \| 'locked'`    | Use `readOnly="locked"` when the field is read-only due to permissions. This applies locked styling via `IressReadonly variant="locked"` |
-| `IressModal` `title` not rendering   | Prop renamed                                     | Use `heading` prop                                                   |
-| `IressSlideout` `eleToPush` selector | Needs valid CSS selector or element ref          | Pass string selector, HTMLElement, or React ref                      |
+| Problem                                  | Cause                                            | Solution                                                                                                                                                                                                |
+| ---------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form fields render without labels        | Using standalone `<Label>`                       | Move label text into `label` prop on `IressFormField`                                                                                                                                                   |
+| Custom CSS overriding components         | Cascade layer ordering                           | Declare `@layer` order in stylesheet                                                                                                                                                                    |
+| `IressPanel alt` prop not working        | No boolean `alt` prop exists                     | Use `bg="alt"` instead                                                                                                                                                                                  |
+| `IressAlert mode` not working            | Prop was renamed                                 | Use `status` (e.g. `status="danger"`)                                                                                                                                                                   |
+| `IressFieldGroup legend` not working     | Prop was renamed                                 | Use `label` instead                                                                                                                                                                                     |
+| `IressButton link` mode not working      | Mode removed                                     | Use `mode="tertiary"` or `IressLink` for paragraph links                                                                                                                                                |
+| `IressButton danger` mode not working    | Mode removed                                     | Use `status="danger"` with any mode                                                                                                                                                                     |
+| `IressInput` not in form context         | v6 inputs work standalone but forms need wrapper | Wrap with `IressFormField` inside `IressForm`                                                                                                                                                           |
+| `IressCheckbox` checked not updating     | Using `defaultChecked` in controlled mode        | Use `checked` prop for controlled, `defaultChecked` for uncontrolled                                                                                                                                    |
+| `IressRadioGroup` options prop gone      | API changed to composition pattern               | Use `IressRadio` children instead of `options` array                                                                                                                                                    |
+| `IressToggle` `toggled` prop gone        | Prop renamed                                     | Use `checked` or `defaultChecked`                                                                                                                                                                       |
+| `IressToggle` `labelTrue/False` gone     | API simplified                                   | Use `children` for label; toggle is now binary switch                                                                                                                                                   |
+| `IressSlider` `label` prop gone          | API changed                                      | Use `aria-label` or wrap in `IressFormField`                                                                                                                                                            |
+| `IressTabs` `activeTabIndex` gone        | API changed                                      | Use `selected`/`defaultSelected` with tab `value` props                                                                                                                                                 |
+| `IressSelect` options format changed     | Now uses `LabelValueMeta` objects                | Use `{ label: 'Text', value: 'val' }` format                                                                                                                                                            |
+| `IressSelect` `value` not selecting      | Passing a string instead of `LabelValueMeta`     | v6 now accepts plain strings for `value`/`defaultValue` — ensure the string matches an option's `value` field. A console warning is logged if the value can't be resolved against the available options |
+| `IressPopover` content has extra padding | Default padding added in v6                      | Popover content now has `padding: spacing.4` by default. Override with `contentStyle={{ padding: 'spacing.0' }}` if you were providing your own inner padding                                           |
+| `IressReadonly` CSS selectors broken     | DOM structure changed                            | Inner content is now wrapped in an additional `wrapper` div inside `root`. Update CSS selectors targeting direct children of the readonly root element                                                  |
+| Form control `readOnly` type changed     | `readOnly` now accepts `boolean \| 'locked'`     | Use `readOnly="locked"` when the field is read-only due to permissions. This applies locked styling via `IressReadonly variant="locked"`                                                                |
+| `IressModal` `title` not rendering       | Prop renamed                                     | Use `heading` prop                                                                                                                                                                                      |
+| `IressSlideout` `eleToPush` selector     | Needs valid CSS selector or element ref          | Pass string selector, HTMLElement, or React ref                                                                                                                                                         |
 
 ## Form Architecture Changes
 
-| Problem                              | Cause                                            | Solution                                                             |
-| ------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------- |
-| Formik `<Field as={}>` not working   | Formik replaced with React Hook Form             | Use `IressFormField` with `render` prop                              |
-| Yup schema validation not working    | Yup replaced with RHF rules                      | Convert to `rules` prop (see form-migration.md)                      |
-| `useFormikContext` not available     | Formik removed                                   | Use `useFormContext` from `react-hook-form`                          |
-| Form `initialValues` not working     | Prop renamed                                     | Use `defaultValues` on `IressForm`                                   |
-| Form `validationSchema` not working  | Yup integration removed                          | Use per-field `rules` on `IressFormField`                            |
-| `setFieldValue` not available        | Formik API removed                               | Use `setValue` from `useFormContext` or form ref                     |
-| Form errors not displaying           | Error handling changed                           | Errors auto-display via `IressFormField`; use `errorMessages` prop   |
+| Problem                             | Cause                                | Solution                                                           |
+| ----------------------------------- | ------------------------------------ | ------------------------------------------------------------------ |
+| Formik `<Field as={}>` not working  | Formik replaced with React Hook Form | Use `IressFormField` with `render` prop                            |
+| Yup schema validation not working   | Yup replaced with RHF rules          | Convert to `rules` prop (see form-migration.md)                    |
+| `useFormikContext` not available    | Formik removed                       | Use `useFormContext` from `react-hook-form`                        |
+| Form `initialValues` not working    | Prop renamed                         | Use `defaultValues` on `IressForm`                                 |
+| Form `validationSchema` not working | Yup integration removed              | Use per-field `rules` on `IressFormField`                          |
+| `setFieldValue` not available       | Formik API removed                   | Use `setValue` from `useFormContext` or form ref                   |
+| Form errors not displaying          | Error handling changed               | Errors auto-display via `IressFormField`; use `errorMessages` prop |
 
 - Critical breaking changes (missing CSS, validation, renamed props)
 - IDS v4 React → v6 React gotchas (test utils, slots, helpers, icons)

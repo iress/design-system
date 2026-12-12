@@ -74,6 +74,10 @@ import { IressText } from '@iress-oss/ids-components';
 ### Via CSS variables
 
 ```css
-.heading { font: var(--typography-heading-1); }
-.body { font: var(--typography-body-md-regular); }
+.heading {
+  font: var(--typography-heading-1);
+}
+.body {
+  font: var(--typography-body-md-regular);
+}
 ```

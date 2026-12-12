@@ -76,12 +76,12 @@ Tags are **interactive** — they can be clicked and deleted by users.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `element="button"` explicitly for clickable tags | Rely on `onClick` alone to make tags interactive |
+| ✅ Do                                                          | ❌ Don't                                                                      |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Use `element="button"` explicitly for clickable tags           | Rely on `onClick` alone to make tags interactive                              |
 | Use semantic status modes (`danger`, `info`) for system states | Use status colours for decorative categorisation (use data palette `10`–`90`) |
-| Use `compact` in dense layouts (e.g. inside inputs) | Mix compact and regular tags in the same context |
-| Provide `deleteButtonText` for accessible delete labels | Use generic "Delete" text when context is needed |
+| Use `compact` in dense layouts (e.g. inside inputs)            | Mix compact and regular tags in the same context                              |
+| Provide `deleteButtonText` for accessible delete labels        | Use generic "Delete" text when context is needed                              |
 
 ### Content guidelines
 
@@ -340,8 +340,8 @@ const deleteButton = screen.getByRole('button', { name: 'Delete Category' });
 
 When you pass a `data-testid` to `IressTag`, the following nested test IDs are generated automatically:
 
-| Suffix | Example | Description |
-| --- | --- | --- |
+| Suffix                  | Example                         | Description           |
+| ----------------------- | ------------------------------- | --------------------- |
 | `delete-button__button` | `my-tag__delete-button__button` | The tag delete button |
 
 
@@ -364,13 +364,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders as a static `<span>` with label text |
-| Clickable (`element="button"`) | Renders as a `<button>` with hover/active styles |
-| Deletable | Shows a delete button that triggers `onDelete` callback |
-| Compact | Renders at smaller size for dense layouts |
-| Bordered | Adds a visible border using the tag's colour |
+| State                          | Behaviour                                               |
+| ------------------------------ | ------------------------------------------------------- |
+| Default                        | Renders as a static `<span>` with label text            |
+| Clickable (`element="button"`) | Renders as a `<button>` with hover/active styles        |
+| Deletable                      | Shows a delete button that triggers `onDelete` callback |
+| Compact                        | Renders at smaller size for dense layouts               |
+| Bordered                       | Adds a visible border using the tag's colour            |
 
 ### Accessibility
 
@@ -382,10 +382,10 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the tag (if clickable) or delete button |
-| `Enter` / `Space` | Activates the tag click or delete action |
+| Key               | Action                                                 |
+| ----------------- | ------------------------------------------------------ |
+| `Tab`             | Moves focus to the tag (if clickable) or delete button |
+| `Enter` / `Space` | Activates the tag click or delete action               |
 
 ### Edge cases
 

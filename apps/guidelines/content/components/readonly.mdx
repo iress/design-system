@@ -7,7 +7,7 @@ Readonly displays a value that cannot be edited by the user. It renders a hidden
 
 <Metadata meta={readonlyMeta} />
 
-<StoryEmbed id="components-readonly--rich-content"/>
+<StoryEmbed id="components-readonly--rich-content" />
 
 ## Design
 
@@ -26,11 +26,11 @@ Readonly displays a value that cannot be edited by the user. It renders a hidden
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use `variant="locked"` for permission-restricted values | Use readonly for fields the user will later edit |
+| ✅ Do                                                      | ❌ Don't                                                  |
+| ---------------------------------------------------------- | --------------------------------------------------------- |
+| Use `variant="locked"` for permission-restricted values    | Use readonly for fields the user will later edit          |
 | Provide `actions` for copy-to-clipboard or related actions | Add edit actions that navigate away from the current view |
-| Use `children` for rich content that represents the value | Put interactive form controls inside a readonly field |
+| Use `children` for rich content that represents the value  | Put interactive form controls inside a readonly field     |
 
 ### Content guidelines
 
@@ -51,10 +51,15 @@ Readonly displays a value that cannot be edited by the user. It renders a hidden
 ```tsx
 import { IressReadonly } from '@iress-oss/ids-components';
 
-<IressReadonly value="AU" />
+<IressReadonly value="AU" />;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-readonly--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-readonly--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -62,19 +67,19 @@ import { IressReadonly } from '@iress-oss/ids-components';
 
 You can pass in stylised content that represents the value by using the `children` prop. If no `children` is provided, it will display the `value` directly.
 
-<StoryEmbed id="components-readonly--rich-content"/>
+<StoryEmbed id="components-readonly--rich-content" />
 
 #### Inline
 
 You can make the prepend/append element closer to the input content using the `inline` prop.
 
-<StoryEmbed id="components-readonly--inline-style"/>
+<StoryEmbed id="components-readonly--inline-style" />
 
 #### Actions
 
 The `actions` prop allows you to add buttons next to the readonly field. These can be used to trigger actions related to the displayed value, such as copying it to the clipboard or opening an edit dialog.
 
-<StoryEmbed id="components-readonly--actions"/>
+<StoryEmbed id="components-readonly--actions" />
 
 #### Locked
 
@@ -82,7 +87,7 @@ Use `variant="locked"` to indicate the value is read-only due to permissions. Th
 
 When form controls such as `IressInput` or `IressSelect` are rendered with `readOnly="locked"`, they automatically pass the locked variant through to `IressReadonly`.
 
-<StoryEmbed id="components-readonly--locked"/>
+<StoryEmbed id="components-readonly--locked" />
 
 ### Testing
 
@@ -102,19 +107,24 @@ const value = screen.getByText('Read-only value');
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-readonly--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-readonly--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Displays the `value` as plain text with a hidden `<input>` for form submission |
-| Rich content | Displays `children` visually while submitting the `value` via hidden input |
-| Inline | Prepend/append elements are positioned closer to the content |
-| Locked | Greyed out styling with `not-allowed` cursor; not focusable |
-| With actions | Displays action buttons adjacent to the readonly value |
+| State        | Behaviour                                                                      |
+| ------------ | ------------------------------------------------------------------------------ |
+| Default      | Displays the `value` as plain text with a hidden `<input>` for form submission |
+| Rich content | Displays `children` visually while submitting the `value` via hidden input     |
+| Inline       | Prepend/append elements are positioned closer to the content                   |
+| Locked       | Greyed out styling with `not-allowed` cursor; not focusable                    |
+| With actions | Displays action buttons adjacent to the readonly value                         |
 
 ### Accessibility
 
@@ -125,8 +135,8 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                                                      |
+| ----- | --------------------------------------------------------------------------- |
 | `Tab` | Moves focus to action buttons (if present); skips the readonly value itself |
 
 ### Edge cases
@@ -141,4 +151,9 @@ Storybook provides an interactive playground for testing different prop combinat
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-readonly--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-readonly--docs"
+>
+  View in Storybook
+</IressButton>

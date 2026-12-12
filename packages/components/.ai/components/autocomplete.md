@@ -84,12 +84,12 @@ Autocomplete allow for users to fill in their input by providing suggestions as 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Provide clear `noResultsText` when no matches found | Leave the dropdown empty with no feedback |
-| Use debounce for async options to reduce API calls | Fire API requests on every keystroke |
+| ✅ Do                                               | ❌ Don't                                                  |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| Provide clear `noResultsText` when no matches found | Leave the dropdown empty with no feedback                 |
+| Use debounce for async options to reduce API calls  | Fire API requests on every keystroke                      |
 | Set appropriate `minSearchLength` for async options | Trigger searches on a single character for expensive APIs |
-| Use `initialOptions` for recommended/recent items | Overload the dropdown with hundreds of unfiltered results |
+| Use `initialOptions` for recommended/recent items   | Overload the dropdown with hundreds of unfiltered results |
 
 ### Content guidelines
 
@@ -545,14 +545,14 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Idle | Input is empty, no popover shown |
-| Typing | Suggestions popover appears after first character (or `minSearchLength`) |
-| Highlighted | Arrow keys highlight suggestions; focus stays on input (virtual focus) |
-| Selected | Clicking or pressing Enter on a suggestion sets the input value and closes popover |
-| Blurred with highlight | If `autoSelect` is true, highlighted option is selected on blur |
-| No results | Shows `noResultsText` content if provided |
+| State                  | Behaviour                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| Idle                   | Input is empty, no popover shown                                                   |
+| Typing                 | Suggestions popover appears after first character (or `minSearchLength`)           |
+| Highlighted            | Arrow keys highlight suggestions; focus stays on input (virtual focus)             |
+| Selected               | Clicking or pressing Enter on a suggestion sets the input value and closes popover |
+| Blurred with highlight | If `autoSelect` is true, highlighted option is selected on blur                    |
+| No results             | Shows `noResultsText` content if provided                                          |
 
 ### Accessibility
 
@@ -566,13 +566,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `↓` | Opens popover or moves highlight to next option |
-| `↑` | Moves highlight to previous option; closes popover from first option |
-| `Enter` | Selects highlighted option and closes popover |
-| `Escape` | Closes the popover without selecting |
-| `Tab` | Selects highlighted option (if any) and moves focus away |
+| Key      | Action                                                               |
+| -------- | -------------------------------------------------------------------- |
+| `↓`      | Opens popover or moves highlight to next option                      |
+| `↑`      | Moves highlight to previous option; closes popover from first option |
+| `Enter`  | Selects highlighted option and closes popover                        |
+| `Escape` | Closes the popover without selecting                                 |
+| `Tab`    | Selects highlighted option (if any) and moves focus away             |
 
 ### Edge cases
 

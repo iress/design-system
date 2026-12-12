@@ -94,7 +94,7 @@ Below is an example of a changed test using React Testing Library.
 -import { render } from '@testing-library/react';
 -import { idsFireEvent } from '@iress/ids-react-test-utils';
 +import { render, fireEvent } from '@testing-library/react';
-  
+
 -test('login form', async () => {
 +test('login form', () => {
     const loginMock = jest.fn();

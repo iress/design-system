@@ -83,12 +83,12 @@ Renders a dropdown select input for choosing one option from a list.
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Provide a placeholder that hints at what to select | Leave placeholder empty with no context |
-| Use async options for large datasets | Load thousands of options upfront |
-| Group related options for easier scanning | Mix unrelated options without grouping |
-| Set a sensible `limit` for multi-select | Allow unlimited selections when a max makes sense |
+| ✅ Do                                              | ❌ Don't                                          |
+| -------------------------------------------------- | ------------------------------------------------- |
+| Provide a placeholder that hints at what to select | Leave placeholder empty with no context           |
+| Use async options for large datasets               | Load thousands of options upfront                 |
+| Group related options for easier scanning          | Mix unrelated options without grouping            |
+| Set a sensible `limit` for multi-select            | Allow unlimited selections when a max makes sense |
 
 ### Content guidelines
 
@@ -947,13 +947,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Closed | Displays selected value or placeholder |
-| Open | Shows options list positioned below the activator |
-| Searching | Filters options based on typed input |
+| State        | Behaviour                                             |
+| ------------ | ----------------------------------------------------- |
+| Closed       | Displays selected value or placeholder                |
+| Open         | Shows options list positioned below the activator     |
+| Searching    | Filters options based on typed input                  |
 | Multi-select | Selected values shown as tags; removable individually |
-| Native mode | Renders a native `<select>` element |
+| Native mode  | Renders a native `<select>` element                   |
 
 ### Accessibility
 
@@ -965,23 +965,23 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Activator | `combobox` | The select trigger input |
-| Menu | `listbox` | The dropdown options list |
-| Option | `option` | Individual selectable items |
+| Element   | Role       | Description                 |
+| --------- | ---------- | --------------------------- |
+| Activator | `combobox` | The select trigger input    |
+| Menu      | `listbox`  | The dropdown options list   |
+| Option    | `option`   | Individual selectable items |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key               | Action                                       |
+| ----------------- | -------------------------------------------- |
 | `Enter` / `Space` | Opens the menu or selects the focused option |
-| `ArrowDown` | Moves focus to the next option |
-| `ArrowUp` | Moves focus to the previous option |
-| `Escape` | Closes the menu |
-| `Home` | Moves focus to the first option |
-| `End` | Moves focus to the last option |
-| Type-ahead | Jumps to the first matching option |
+| `ArrowDown`       | Moves focus to the next option               |
+| `ArrowUp`         | Moves focus to the previous option           |
+| `Escape`          | Closes the menu                              |
+| `Home`            | Moves focus to the first option              |
+| `End`             | Moves focus to the last option               |
+| Type-ahead        | Jumps to the first matching option           |
 
 ### Edge cases
 

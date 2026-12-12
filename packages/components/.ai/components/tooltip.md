@@ -63,12 +63,12 @@ A component that shows concise, informative text about an element when focussed 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep tooltip text concise (a few words) | Put paragraph-length content in a tooltip |
-| Only attach tooltips to focusable elements | Attach tooltips to non-focusable elements |
+| ✅ Do                                         | ❌ Don't                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------- |
+| Keep tooltip text concise (a few words)       | Put paragraph-length content in a tooltip                            |
+| Only attach tooltips to focusable elements    | Attach tooltips to non-focusable elements                            |
 | Remove any `title` attribute from the trigger | Leave `title` attributes that duplicate or conflict with the tooltip |
-| Use `align` to avoid obscuring content | Let tooltips cover interactive elements |
+| Use `align` to avoid obscuring content        | Let tooltips cover interactive elements                              |
 
 ### Content guidelines
 
@@ -247,13 +247,13 @@ expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Hidden | Tooltip is not rendered in the DOM |
-| Visible (hover) | Shows on `mouseEnter`, hides 500ms after `mouseLeave` |
-| Visible (focus) | Shows on focus, hides immediately on blur |
-| Visible (touch) | Shows on long press, hides on tap elsewhere |
-| Pointer on tooltip | Tooltip remains visible while pointer is over it |
+| State              | Behaviour                                             |
+| ------------------ | ----------------------------------------------------- |
+| Hidden             | Tooltip is not rendered in the DOM                    |
+| Visible (hover)    | Shows on `mouseEnter`, hides 500ms after `mouseLeave` |
+| Visible (focus)    | Shows on focus, hides immediately on blur             |
+| Visible (touch)    | Shows on long press, hides on tap elsewhere           |
+| Pointer on tooltip | Tooltip remains visible while pointer is over it      |
 
 ### Accessibility
 
@@ -264,11 +264,11 @@ expect(screen.getByRole('tooltip')).toHaveTextContent('Tooltip text');
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Focus the activator, showing the tooltip |
-| `Escape` | Dismiss the tooltip while it is visible |
-| `Tab` (away) | Blur the activator, hiding the tooltip |
+| Key          | Action                                   |
+| ------------ | ---------------------------------------- |
+| `Tab`        | Focus the activator, showing the tooltip |
+| `Escape`     | Dismiss the tooltip while it is visible  |
+| `Tab` (away) | Blur the activator, hiding the tooltip   |
 
 ### Edge cases
 

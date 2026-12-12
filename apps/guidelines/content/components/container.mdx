@@ -7,7 +7,7 @@ IressContainer provides a means to center and horizontally pad your site's conte
 
 <Metadata meta={containerMeta} />
 
-<StoryEmbed id="components-container--container"/>
+<StoryEmbed id="components-container--container" />
 
 ## Design
 
@@ -35,22 +35,27 @@ import { IressContainer } from '@iress-oss/ids-components';
 
 <IressContainer>
   <p>Centred content</p>
-</IressContainer>
+</IressContainer>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-container--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-container--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
 The `IressContainer` snaps to fixed max widths at different breakpoints:
 
-<StoryEmbed id="components-container--breakpoint-table"/>
+<StoryEmbed id="components-container--breakpoint-table" />
 
 #### Fluid
 
 If you want the `IressContainer` to fill its containing element, you can set the `fluid` prop. Resize the example below to see how the IressContainer is 100% for all screen sizes.
 
-<StoryEmbed id="components-container--fluid"/>
+<StoryEmbed id="components-container--fluid" />
 
 ### Testing
 
@@ -65,7 +70,12 @@ const container = screen.getByTestId('my-container');
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-container--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-container--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
@@ -74,4 +84,3 @@ const container = screen.getByTestId('my-container');
 Centres content with horizontal padding. Snaps to fixed max-widths at each breakpoint unless `fluid` is set.
 
 <StoryEmbed id="foundations--container-breakpoints" controls={false} />
-

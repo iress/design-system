@@ -58,12 +58,12 @@ Sliders provide a visual indication of adjustable content, where the user can se
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use tick labels for key values | Use a slider without any indication of the range |
+| ✅ Do                                   | ❌ Don't                                                         |
+| --------------------------------------- | ---------------------------------------------------------------- |
+| Use tick labels for key values          | Use a slider without any indication of the range                 |
 | Set meaningful `min`, `max`, and `step` | Use very large step counts that make precise selection difficult |
-| Provide a label via `IressField` | Use a slider without an accessible label |
-| Use `formatValue` for custom display | Rely solely on the tooltip for value communication |
+| Provide a label via `IressField`        | Use a slider without an accessible label                         |
+| Use `formatValue` for custom display    | Rely solely on the tooltip for value communication               |
 
 ### Content guidelines
 
@@ -253,13 +253,13 @@ fireEvent.change(screen.getByRole('slider'), { target: { value: '5' } });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Slider shows at `defaultValue` or `min` position |
-| Dragging | Thumb follows pointer; value updates in real time |
-| Controlled | Value driven by `value` prop and `onChange` |
-| Read only | Renders value as plain text; slider role removed |
-| Step constraint | Thumb snaps to nearest valid step value |
+| State           | Behaviour                                         |
+| --------------- | ------------------------------------------------- |
+| Default         | Slider shows at `defaultValue` or `min` position  |
+| Dragging        | Thumb follows pointer; value updates in real time |
+| Controlled      | Value driven by `value` prop and `onChange`       |
+| Read only       | Renders value as plain text; slider role removed  |
+| Step constraint | Thumb snaps to nearest valid step value           |
 
 ### Accessibility
 
@@ -271,14 +271,14 @@ fireEvent.change(screen.getByRole('slider'), { target: { value: '5' } });
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Arrow Right` / `Arrow Up` | Increase value by one step |
-| `Arrow Left` / `Arrow Down` | Decrease value by one step |
-| `Home` | Set to minimum value |
-| `End` | Set to maximum value |
-| `Page Up` | Increase by a larger step (10× step or 10% of range) |
-| `Page Down` | Decrease by a larger step |
+| Key                         | Action                                               |
+| --------------------------- | ---------------------------------------------------- |
+| `Arrow Right` / `Arrow Up`  | Increase value by one step                           |
+| `Arrow Left` / `Arrow Down` | Decrease value by one step                           |
+| `Home`                      | Set to minimum value                                 |
+| `End`                       | Set to maximum value                                 |
+| `Page Up`                   | Increase by a larger step (10× step or 10% of range) |
+| `Page Down`                 | Decrease by a larger step                            |
 
 ### Edge cases
 

@@ -89,11 +89,11 @@ This component is **not** designed to be used within forms and should be used to
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Enable search for lists with 10+ options | Use for fewer than 5 options — use `IressRadioGroup` instead |
-| Show a reset button for clearable filters | Use within forms — use `IressSelect` instead |
-| Keep option labels short and scannable | Rely solely on colour to differentiate options |
+| ✅ Do                                     | ❌ Don't                                                     |
+| ----------------------------------------- | ------------------------------------------------------------ |
+| Enable search for lists with 10+ options  | Use for fewer than 5 options — use `IressRadioGroup` instead |
+| Show a reset button for clearable filters | Use within forms — use `IressSelect` instead                 |
+| Keep option labels short and scannable    | Rely solely on colour to differentiate options               |
 
 ### Content guidelines
 
@@ -674,23 +674,23 @@ In `multiSelect` mode, the selections options are displayed using the `selectedO
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Closed | Activator button displays the current selection or label |
-| Open | Popover appears with options list; focus moves to first item or search input |
-| Selection (single) | Option is selected, popover closes, activator updates |
-| Selection (multi) | Option is toggled, popover remains open, activator updates count |
-| Search | Options are filtered as user types; "no results" shown if empty |
-| Reset | All selections are cleared, activator returns to default label |
+| State              | Behaviour                                                                    |
+| ------------------ | ---------------------------------------------------------------------------- |
+| Closed             | Activator button displays the current selection or label                     |
+| Open               | Popover appears with options list; focus moves to first item or search input |
+| Selection (single) | Option is selected, popover closes, activator updates                        |
+| Selection (multi)  | Option is toggled, popover remains open, activator updates count             |
+| Search             | Options are filtered as user types; "no results" shown if empty              |
+| Reset              | All selections are cleared, activator returns to default label               |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Opens the menu or selects the focused option |
-| `Escape` | Closes the menu and returns focus to the activator |
-| `ArrowDown` | Moves focus to the next option |
-| `ArrowUp` | Moves focus to the previous option |
+| Key               | Action                                             |
+| ----------------- | -------------------------------------------------- |
+| `Enter` / `Space` | Opens the menu or selects the focused option       |
+| `Escape`          | Closes the menu and returns focus to the activator |
+| `ArrowDown`       | Moves focus to the next option                     |
+| `ArrowUp`         | Moves focus to the previous option                 |
 
 ---
 

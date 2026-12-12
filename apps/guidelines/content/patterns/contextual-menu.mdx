@@ -7,7 +7,7 @@ A compact overflow action pattern that surfaces contextual actions in a popover 
 
 <Metadata meta={contextualMenuMeta} />
 
-<StoryEmbed id="patterns-contextualmenu--default"/>
+<StoryEmbed id="patterns-contextualmenu--default" />
 
 ## Design
 
@@ -25,11 +25,11 @@ A compact overflow action pattern that surfaces contextual actions in a popover 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep action labels short and verb-based | Use more than 7 items in a single menu |
-| Group related actions together | Nest menus more than one level deep |
-| Place destructive actions at the end | Use for primary navigation |
+| ✅ Do                                      | ❌ Don't                                        |
+| ------------------------------------------ | ----------------------------------------------- |
+| Keep action labels short and verb-based    | Use more than 7 items in a single menu          |
+| Group related actions together             | Nest menus more than one level deep             |
+| Place destructive actions at the end       | Use for primary navigation                      |
 | Provide a clear trigger (e.g. "more" icon) | Hide critical actions only in a contextual menu |
 
 ### Content guidelines
@@ -51,46 +51,51 @@ A compact overflow action pattern that surfaces contextual actions in a popover 
 ```tsx
 import { IressContextualMenu } from '@iress-oss/ids-components';
 
-<IressContextualMenu 
+<IressContextualMenu
   items={[
     { key: 'edit', label: 'Edit', icon: 'edit' },
     { key: 'lock', label: 'Lock', icon: 'lock', divider: true },
     { key: 'delete', label: 'Delete', icon: 'delete' },
-  ]} 
-/>
+  ]}
+/>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-contextualmenu--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-contextualmenu--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
 Pass an array of items with `key`, `label`, optional `icon` and `onClick` handler.
 
-<StoryEmbed id="patterns-contextualmenu--default"/>
+<StoryEmbed id="patterns-contextualmenu--default" />
 
 #### Size
 
 Use `size="small"` or `size="medium"` to match surrounding density.
 
-<StoryEmbed id="patterns-contextualmenu--sizes"/>
+<StoryEmbed id="patterns-contextualmenu--sizes" />
 
 #### Align
 
 Use `align` to align the menu relative to the trigger. If there is not enough space in the preferred direction, it will flip to the opposite side.
 
-<StoryEmbed id="patterns-contextualmenu--align"/>
+<StoryEmbed id="patterns-contextualmenu--align" />
 
 #### Bordered trigger
 
 Use `bordered` when the trigger needs stronger visual affordance.
 
-<StoryEmbed id="patterns-contextualmenu--bordered"/>
+<StoryEmbed id="patterns-contextualmenu--bordered" />
 
 #### Themes
 
 Use `theme="dark"` on panels using `colour.neutral.20` or darker backgrounds.
 
-<StoryEmbed id="patterns-contextualmenu--themes"/>
+<StoryEmbed id="patterns-contextualmenu--themes" />
 
 ## Specifications
 
@@ -102,13 +107,18 @@ Use `theme="dark"` on panels using `colour.neutral.20` or darker backgrounds.
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Opens the menu or activates the focused item |
-| `Escape` | Closes the menu and returns focus to the trigger |
-| `ArrowDown` | Moves focus to the next menu item |
-| `ArrowUp` | Moves focus to the previous menu item |
+| Key               | Action                                           |
+| ----------------- | ------------------------------------------------ |
+| `Enter` / `Space` | Opens the menu or activates the focused item     |
+| `Escape`          | Closes the menu and returns focus to the trigger |
+| `ArrowDown`       | Moves focus to the next menu item                |
+| `ArrowUp`         | Moves focus to the previous menu item            |
 
 ---
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-contextualmenu--docs">View in Storybook →</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_patterns-contextualmenu--docs"
+>
+  View in Storybook →
+</IressButton>

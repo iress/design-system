@@ -172,12 +172,12 @@ const yes = within(group).getByRole('radio', { name: 'Yes' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Unchecked radio with label |
-| Checked | Radio indicator filled |
+| State     | Behaviour                                          |
+| --------- | -------------------------------------------------- |
+| Default   | Unchecked radio with label                         |
+| Checked   | Radio indicator filled                             |
 | Read only | Only renders if checked; otherwise renders nothing |
-| Variants | `card` adds border; `touch` adds border + padding |
+| Variants  | `card` adds border; `touch` adds border + padding  |
 
 ### Accessibility
 
@@ -186,7 +186,7 @@ const yes = within(group).getByRole('radio', { name: 'Yes' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Space` | Selects the radio if not already selected |
+| Key          | Action                                        |
+| ------------ | --------------------------------------------- |
+| `Space`      | Selects the radio if not already selected     |
 | `Arrow keys` | Moves between radios when inside a RadioGroup |

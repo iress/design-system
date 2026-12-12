@@ -7,7 +7,7 @@ Toggles allow users to turn things on or off. When toggled, the associated chang
 
 <Metadata meta={toggleMeta} />
 
-<StoryEmbed id="components-toggle--default"/>
+<StoryEmbed id="components-toggle--default" />
 
 ## Design
 
@@ -25,10 +25,10 @@ Toggles allow users to turn things on or off. When toggled, the associated chang
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for immediate on/off changes | Use toggles inside forms that need submission |
-| Always provide a label (visible or hidden) | Use a toggle without any label |
+| ✅ Do                                       | ❌ Don't                                         |
+| ------------------------------------------- | ------------------------------------------------ |
+| Use for immediate on/off changes            | Use toggles inside forms that need submission    |
+| Always provide a label (visible or hidden)  | Use a toggle without any label                   |
 | Use `defaultChecked` for uncontrolled usage | Use toggles for actions that require a save step |
 
 ### Content guidelines
@@ -48,12 +48,15 @@ Toggles allow users to turn things on or off. When toggled, the associated chang
 ```tsx
 import { IressToggle } from '@iress-oss/ids-components';
 
-<IressToggle>
-  Toggle
-</IressToggle>
+<IressToggle>Toggle</IressToggle>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -61,19 +64,19 @@ import { IressToggle } from '@iress-oss/ids-components';
 
 Toggles should always have a label, set via `children`.
 
-<StoryEmbed id="components-toggle--default"/>
+<StoryEmbed id="components-toggle--default" />
 
 #### Hidden labels
 
 Use `hiddenLabel` to visually hide the label while keeping it accessible to screen readers.
 
-<StoryEmbed id="components-toggle--hidden-label"/>
+<StoryEmbed id="components-toggle--hidden-label" />
 
 #### Checked
 
 Use `checked` for controlled state, or `defaultChecked` for uncontrolled.
 
-<StoryEmbed id="components-toggle--checked"/>
+<StoryEmbed id="components-toggle--checked" />
 
 #### Layout
 
@@ -84,7 +87,7 @@ The `layout` prop controls label position:
 - `inline-reverse` — label after the control
 - `stack` — label above the control
 
-<StoryEmbed id="components-toggle--layout"/>
+<StoryEmbed id="components-toggle--layout" />
 
 ### Testing
 
@@ -96,23 +99,30 @@ await user.click(toggle);
 expect(toggle).toBeChecked();
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-toggle--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Unchecked | Toggle is in the off position |
-| Checked | Toggle is in the on position; change takes effect immediately |
-| Controlled | State driven by `checked` prop and `onChange` handler |
+| State        | Behaviour                                                        |
+| ------------ | ---------------------------------------------------------------- |
+| Unchecked    | Toggle is in the off position                                    |
+| Checked      | Toggle is in the on position; change takes effect immediately    |
+| Controlled   | State driven by `checked` prop and `onChange` handler            |
 | Uncontrolled | Initial state set by `defaultChecked`; internal state management |
 
 ### Accessibility
@@ -125,11 +135,11 @@ expect(toggle).toBeChecked();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Space` | Toggle the switch on/off |
-| `Enter` | Toggle the switch on/off |
-| `Tab` | Move focus to/from the toggle |
+| Key     | Action                        |
+| ------- | ----------------------------- |
+| `Space` | Toggle the switch on/off      |
+| `Enter` | Toggle the switch on/off      |
+| `Tab`   | Move focus to/from the toggle |
 
 ### Edge cases
 

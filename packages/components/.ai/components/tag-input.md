@@ -71,12 +71,12 @@ A form control that allows users to enter and manage a collection of tags via ke
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-| --- | --- |
-| Provide a clear placeholder indicating expected input | Leave the input without guidance |
-| Set a reasonable `tagLimit` when appropriate | Allow unlimited tags if the backend has constraints |
-| Use within a [Field](../components/field.md) for label and validation | Use without a visible label |
-| Validate tag content before adding (e.g. email format) | Accept any input without validation |
+| ✅ Do                                                            | ❌ Don't                                            |
+| ---------------------------------------------------------------- | --------------------------------------------------- |
+| Provide a clear placeholder indicating expected input            | Leave the input without guidance                    |
+| Set a reasonable `tagLimit` when appropriate                     | Allow unlimited tags if the backend has constraints |
+| Use within a [Field](../components/field.md) for label and validation | Use without a visible label                         |
+| Validate tag content before adding (e.g. email format)           | Accept any input without validation                 |
 
 ### Content guidelines
 
@@ -142,11 +142,11 @@ Restrict the number of tags a user can add:
 
 ### Keyboard interaction
 
-| Key | Action |
-| --- | --- |
-| Enter | Adds the current input text as a tag |
+| Key       | Action                                   |
+| --------- | ---------------------------------------- |
+| Enter     | Adds the current input text as a tag     |
 | Backspace | Removes the last tag when input is empty |
-| Tab | Moves focus out of the component |
+| Tab       | Moves focus out of the component         |
 
 ### Accessibility
 

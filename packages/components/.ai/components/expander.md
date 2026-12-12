@@ -78,11 +78,11 @@ export function ExpanderMode() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use descriptive activator labels | Use vague labels like "Click here" |
-| Use `section` mode for large content blocks | Hide form fields inside expanders |
-| Use `link` mode for brief additional context | Nest expanders within expanders |
+| ✅ Do                                        | ❌ Don't                                            |
+| -------------------------------------------- | --------------------------------------------------- |
+| Use descriptive activator labels             | Use vague labels like "Click here"                  |
+| Use `section` mode for large content blocks  | Hide form fields inside expanders                   |
+| Use `link` mode for brief additional context | Nest expanders within expanders                     |
 | Manage accordion state for exclusive opening | Leave all expanders open by default in an accordion |
 
 ### Content guidelines
@@ -246,12 +246,12 @@ expect(screen.getByText('Expanded content')).toBeVisible();
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Collapsed | Only the activator is visible; content is hidden |
-| Expanded | Content is visible below the activator |
-| Controlled | Open state driven by `open` prop |
-| Accordion | Multiple expanders managed via state so only one is open at a time |
+| State      | Behaviour                                                          |
+| ---------- | ------------------------------------------------------------------ |
+| Collapsed  | Only the activator is visible; content is hidden                   |
+| Expanded   | Content is visible below the activator                             |
+| Controlled | Open state driven by `open` prop                                   |
+| Accordion  | Multiple expanders managed via state so only one is open at a time |
 
 ### Accessibility
 
@@ -265,10 +265,10 @@ expect(screen.getByText('Expanded content')).toBeVisible();
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Enter` / `Space` | Toggle the expander open/closed |
-| `Tab` | Move focus to/from the activator |
+| Key               | Action                           |
+| ----------------- | -------------------------------- |
+| `Enter` / `Space` | Toggle the expander open/closed  |
+| `Tab`             | Move focus to/from the activator |
 
 ### Edge cases
 

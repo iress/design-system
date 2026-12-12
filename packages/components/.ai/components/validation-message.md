@@ -212,12 +212,12 @@ const error = screen.getByText('This field is required');
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Error (default) | Displays error styling with danger colour |
-| Warning | Displays warning styling |
-| Success | Displays success styling |
-| Link to target | Message becomes a clickable link to the target element |
+| State           | Behaviour                                              |
+| --------------- | ------------------------------------------------------ |
+| Error (default) | Displays error styling with danger colour              |
+| Warning         | Displays warning styling                               |
+| Success         | Displays success styling                               |
+| Link to target  | Message becomes a clickable link to the target element |
 
 ### Accessibility
 

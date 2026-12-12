@@ -193,5 +193,3 @@ export async function translateSkillsImpl() {
     process.exit(1);
   }
 }
-
-

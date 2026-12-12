@@ -51,12 +51,12 @@ Breadcrumbs are a secondary navigation aid that helps users understand their cur
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Keep labels concise and descriptive | Use breadcrumbs as primary navigation |
-| Make the current page the last item and not clickable | Make the current page item a clickable link |
-| Position breadcrumbs near the top of the page, below primary navigation | Place breadcrumbs at the bottom of the page |
-| On mobile, consider showing only the parent page link | Show the full breadcrumb trail on small screens |
+| ✅ Do                                                                   | ❌ Don't                                        |
+| ----------------------------------------------------------------------- | ----------------------------------------------- |
+| Keep labels concise and descriptive                                     | Use breadcrumbs as primary navigation           |
+| Make the current page the last item and not clickable                   | Make the current page item a clickable link     |
+| Position breadcrumbs near the top of the page, below primary navigation | Place breadcrumbs at the bottom of the page     |
+| On mobile, consider showing only the parent page link                   | Show the full breadcrumb trail on small screens |
 
 ### Content guidelines
 
@@ -222,11 +222,11 @@ import Link from 'next/link';
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Moves focus to the next breadcrumb link |
+| Key         | Action                                      |
+| ----------- | ------------------------------------------- |
+| `Tab`       | Moves focus to the next breadcrumb link     |
 | `Shift+Tab` | Moves focus to the previous breadcrumb link |
-| `Enter` | Activates the focused breadcrumb link |
+| `Enter`     | Activates the focused breadcrumb link       |
 
 ---
 

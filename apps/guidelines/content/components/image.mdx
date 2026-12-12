@@ -7,7 +7,7 @@ IressImage renders an image that resizes based on the user's screen width. The c
 
 <Metadata meta={imageMeta} />
 
-<StoryEmbed id="components-image--default"/>
+<StoryEmbed id="components-image--default" />
 
 ## Design
 
@@ -25,11 +25,11 @@ IressImage renders an image that resizes based on the user's screen width. The c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide meaningful `alt` text | Leave `alt` empty for informational images |
-| Export images at the largest required size | Use `maxWidth` to downscale oversized source images |
-| Use appropriate image formats (WebP for photos) | Use PNG for complex photographs |
+| ✅ Do                                           | ❌ Don't                                            |
+| ----------------------------------------------- | --------------------------------------------------- |
+| Always provide meaningful `alt` text            | Leave `alt` empty for informational images          |
+| Export images at the largest required size      | Use `maxWidth` to downscale oversized source images |
+| Use appropriate image formats (WebP for photos) | Use PNG for complex photographs                     |
 
 ### Content guidelines
 
@@ -49,10 +49,15 @@ IressImage renders an image that resizes based on the user's screen width. The c
 ```tsx
 import { IressImage } from '@iress-oss/ids-components';
 
-<IressImage src="https://example.com/photo.webp" alt="Placeholder image" />
+<IressImage src="https://example.com/photo.webp" alt="Placeholder image" />;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-image--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-image--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -62,7 +67,7 @@ import { IressImage } from '@iress-oss/ids-components';
 
 **Note:** Please consider not using this prop, but rather exporting images at the largest size required for your application (the maximum width).
 
-<StoryEmbed id="components-image--max-width"/>
+<StoryEmbed id="components-image--max-width" />
 
 ### Testing
 
@@ -78,17 +83,22 @@ const image = screen.getByRole('img', { name: 'Company logo' });
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-image--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-image--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders at 100% width of container, maintaining aspect ratio |
-| With `maxWidth` | Constrains to specified width while remaining responsive |
-| Broken `src` | Browser default broken image indicator is shown |
+| State           | Behaviour                                                    |
+| --------------- | ------------------------------------------------------------ |
+| Default         | Renders at 100% width of container, maintaining aspect ratio |
+| With `maxWidth` | Constrains to specified width while remaining responsive     |
+| Broken `src`    | Browser default broken image indicator is shown              |
 
 ### Accessibility
 
@@ -107,4 +117,9 @@ Images are not interactive. When wrapped in a link or button, the parent element
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-image--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-image--docs"
+>
+  View in Storybook
+</IressButton>

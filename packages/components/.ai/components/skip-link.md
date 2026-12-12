@@ -131,10 +131,10 @@ const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Visually hidden, positioned off-screen |
-| Focused | Becomes visible at the top of the page |
+| State     | Behaviour                                  |
+| --------- | ------------------------------------------ |
+| Default   | Visually hidden, positioned off-screen     |
+| Focused   | Becomes visible at the top of the page     |
 | Activated | Moves focus to the target element (`href`) |
 
 ### Accessibility
@@ -145,7 +145,7 @@ const skipLink = screen.getByRole('link', { name: 'Skip to content' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Reveals the skip link when it receives focus |
+| Key     | Action                                                |
+| ------- | ----------------------------------------------------- |
+| `Tab`   | Reveals the skip link when it receives focus          |
 | `Enter` | Activates the skip link and moves focus to the target |

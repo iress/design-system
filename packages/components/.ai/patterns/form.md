@@ -157,11 +157,11 @@ import { IressForm } from '@iress-oss/ids-components';
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Validate on submit for short forms (≤ 8 fields) | Disable the submit button to indicate errors |
-| Use `IressFormField` for every input in the form | Use `useState` to manage form field values |
-| Mark required fields with the `required` rule | Rely solely on colour to indicate errors |
+| ✅ Do                                            | ❌ Don't                                     |
+| ------------------------------------------------ | -------------------------------------------- |
+| Validate on submit for short forms (≤ 8 fields)  | Disable the submit button to indicate errors |
+| Use `IressFormField` for every input in the form | Use `useState` to manage form field values   |
+| Mark required fields with the `required` rule    | Rely solely on colour to indicate errors     |
 
 ### Content guidelines
 
@@ -301,6 +301,7 @@ See below an example comparing a version 4 and version 5 `IressForm` when managi
 ```
 
 #### Validation
+
 #### Validation
 
 Validation is now done declaratively using the `rules` prop on the `IressFormField` component. This is based on the [rules available in React Hook Forms](https://www.react-hook-form.com/api/useform/register/#options). This change was made to allow for more complex validation rules to be implemented.
@@ -1533,10 +1534,10 @@ Pass `updateErrorSummaryOnSubmit` to `IressForm` (or `IressHookForm`) to prevent
 </IressForm>;
 ```
 
-| Approach | When to use |
-|---|---|
+| Approach                                             | When to use                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------------------- |
 | `aria-live="polite"` on `IressFormValidationSummary` | Real-time feedback is still desirable but should not interrupt the user |
-| `updateErrorSummaryOnSubmit` on `IressForm` | Errors should only be announced once the user tries to submit |
+| `updateErrorSummaryOnSubmit` on `IressForm`          | Errors should only be announced once the user tries to submit           |
 
 #### With readonly data
 

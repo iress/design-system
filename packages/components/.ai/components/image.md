@@ -54,11 +54,11 @@ IressImage renders an image that resizes based on the user's screen width. The c
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Always provide meaningful `alt` text | Leave `alt` empty for informational images |
-| Export images at the largest required size | Use `maxWidth` to downscale oversized source images |
-| Use appropriate image formats (WebP for photos) | Use PNG for complex photographs |
+| ✅ Do                                           | ❌ Don't                                            |
+| ----------------------------------------------- | --------------------------------------------------- |
+| Always provide meaningful `alt` text            | Leave `alt` empty for informational images          |
+| Export images at the largest required size      | Use `maxWidth` to downscale oversized source images |
+| Use appropriate image formats (WebP for photos) | Use PNG for complex photographs                     |
 
 ### Content guidelines
 
@@ -149,11 +149,11 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders at 100% width of container, maintaining aspect ratio |
-| With `maxWidth` | Constrains to specified width while remaining responsive |
-| Broken `src` | Browser default broken image indicator is shown |
+| State           | Behaviour                                                    |
+| --------------- | ------------------------------------------------------------ |
+| Default         | Renders at 100% width of container, maintaining aspect ratio |
+| With `maxWidth` | Constrains to specified width while remaining responsive     |
+| Broken `src`    | Browser default broken image indicator is shown              |
 
 ### Accessibility
 

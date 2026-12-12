@@ -7,7 +7,7 @@ Use IressStack to control vertical spacing between content with consistent prese
 
 <Metadata meta={stackMeta} />
 
-<StoryEmbed id="components-stack--default"/>
+<StoryEmbed id="components-stack--default" />
 
 ## Design
 
@@ -37,10 +37,15 @@ import { IressStack } from '@iress-oss/ids-components';
 <IressStack gap="spacing.4">
   <p>Item 1</p>
   <p>Item 2</p>
-</IressStack>
+</IressStack>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-stack--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-stack--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -52,13 +57,13 @@ Vertical spacing is applied to the direct children of the `IressStack` component
 
 The previous `gutter` prop has been replaced by `gap`, which uses the latest set of spacing tokens. In terms of how it is used to space items inside the `IressStack` component, it is now directly mapped to the [CSS gap property](https://developer.mozilla.org/en-US/docs/Web/CSS/gap), which may change how your application is spaced. For most cases, there should be no change.
 
-<StoryEmbed id="components-stack--gap"/>
+<StoryEmbed id="components-stack--gap" />
 
 #### Responsive gap
 
 The `gap` prop can take an object that takes five key/value pairs that correlate with the IDS breakpoints.
 
-<StoryEmbed id="components-stack--responsive-gap"/>
+<StoryEmbed id="components-stack--responsive-gap" />
 
 #### Inline children
 
@@ -66,13 +71,13 @@ The stack component will treat the direct children as a block element. If you wa
 
 In the example below: `IressButton` are inline because of wrapped by `IressInline`.
 
-<StoryEmbed id="components-stack--inline-children"/>
+<StoryEmbed id="components-stack--inline-children" />
 
 #### Lists
 
 `IressStack` can also apply gap between the list items by using the new `element` (e.g. `ul`) prop.
 
-<StoryEmbed id="components-stack--lists"/>
+<StoryEmbed id="components-stack--lists" />
 
 #### Vertical alignment
 
@@ -80,7 +85,7 @@ The `verticalAlign` prop controls how content is positioned vertically within th
 
 Use `top`, `middle`, or `bottom` to align items within the available space, and `between`, `around`, or `evenly` to distribute extra vertical space between items (similar to `space-between`, `space-around`, and `space-evenly` in CSS flexbox).
 
-<StoryEmbed id="components-stack--vertical-align"/>
+<StoryEmbed id="components-stack--vertical-align" />
 
 ### Testing
 
@@ -95,11 +100,15 @@ const stack = screen.getByTestId('my-stack');
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-stack--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-stack--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
 A CSS flexbox column wrapper with configurable gap, vertical alignment, and optional `element` prop for rendering as a list.
-

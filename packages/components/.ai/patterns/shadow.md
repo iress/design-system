@@ -60,11 +60,11 @@ The shadow pattern allows you to wrap your content in the shadow DOM, allowing y
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use for style isolation in microfrontends | Use when you control the full page styles |
-| Ensure font faces are loaded in the document head | Assume shadow DOM will isolate JavaScript state |
-| Match provider configuration with the host app | Apply multiple nested `IressShadow` wrappers on the same element |
+| ✅ Do                                             | ❌ Don't                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------- |
+| Use for style isolation in microfrontends         | Use when you control the full page styles                        |
+| Ensure font faces are loaded in the document head | Assume shadow DOM will isolate JavaScript state                  |
+| Match provider configuration with the host app    | Apply multiple nested `IressShadow` wrappers on the same element |
 
 ### Related patterns
 

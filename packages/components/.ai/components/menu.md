@@ -131,13 +131,13 @@ export function MenuBasic() {
 
 Most menu use cases are already covered by higher-level patterns. Use `IressMenu` directly only when these don't fit:
 
-| Need | Use instead |
-|------|-------------|
-| Action menu on a button click | [ContextualMenu](../patterns/contextual-menu.md) |
-| Filterable option list in a dropdown | [DropdownMenu](../patterns/dropdown-menu.md) |
-| Select from a list of options | [Select](../components/select.md) |
-| Sidebar navigation with sections | [SideNav](../patterns/side-nav.md) |
-| Overflow items in breadcrumbs | [Breadcrumbs](../patterns/breadcrumbs.md) |
+| Need                                 | Use instead                                 |
+| ------------------------------------ | ------------------------------------------- |
+| Action menu on a button click        | [ContextualMenu](../patterns/contextual-menu.md) |
+| Filterable option list in a dropdown | [DropdownMenu](../patterns/dropdown-menu.md)     |
+| Select from a list of options        | [Select](../components/select.md)                |
+| Sidebar navigation with sections     | [SideNav](../patterns/side-nav.md)               |
+| Overflow items in breadcrumbs        | [Breadcrumbs](../patterns/breadcrumbs.md)        |
 
 Use raw `IressMenu` for:
 
@@ -153,12 +153,12 @@ Use raw `IressMenu` for:
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Set the correct `role` for the menu's purpose | Mix navigation links and action buttons in the same menu |
-| Wrap navigation menus in a `<nav>` element | Use `slot` attributes on children (legacy v4 pattern) |
-| Use `IressMenuDivider` to separate logical groups | Stack too many items without headings or dividers |
-| Use `prepend` and `append` props for icons | Place complex interactive content inside menu items |
+| ✅ Do                                             | ❌ Don't                                                 |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| Set the correct `role` for the menu's purpose     | Mix navigation links and action buttons in the same menu |
+| Wrap navigation menus in a `<nav>` element        | Use `slot` attributes on children (legacy v4 pattern)    |
+| Use `IressMenuDivider` to separate logical groups | Stack too many items without headings or dividers        |
+| Use `prepend` and `append` props for icons        | Place complex interactive content inside menu items      |
 
 ### Content guidelines
 
@@ -732,13 +732,13 @@ const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| List role | Items navigated with `Tab`, rendered as `listitem` |
-| Menu role | Items navigated with arrow keys, rendered as `menuitem` |
-| Listbox role | Items are selectable, rendered as `option` |
-| Fluid | Menu stretches to container width |
-| Subdraw variant | Group labels open fly-over submenus on click |
+| State           | Behaviour                                               |
+| --------------- | ------------------------------------------------------- |
+| List role       | Items navigated with `Tab`, rendered as `listitem`      |
+| Menu role       | Items navigated with arrow keys, rendered as `menuitem` |
+| Listbox role    | Items are selectable, rendered as `option`              |
+| Fluid           | Menu stretches to container width                       |
+| Subdraw variant | Group labels open fly-over submenus on click            |
 
 ### Accessibility
 
@@ -750,13 +750,13 @@ const menuItem = screen.getByRole('menuitem', { name: 'Settings' });
 
 **Keyboard interaction:**
 
-| Key | Action |
-|-----|--------|
-| `Tab` | Navigate items (list role) |
-| `Arrow Up` / `Arrow Down` | Navigate items (menu/listbox role) |
-| `Enter` / `Space` | Activate focused item or toggle selection |
-| `Escape` | Close subdraw menus |
-| `Home` / `End` | Jump to first/last item (menu/listbox role) |
+| Key                       | Action                                      |
+| ------------------------- | ------------------------------------------- |
+| `Tab`                     | Navigate items (list role)                  |
+| `Arrow Up` / `Arrow Down` | Navigate items (menu/listbox role)          |
+| `Enter` / `Space`         | Activate focused item or toggle selection   |
+| `Escape`                  | Close subdraw menus                         |
+| `Home` / `End`            | Jump to first/last item (menu/listbox role) |
 
 ### Edge cases
 

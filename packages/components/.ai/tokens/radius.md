@@ -46,5 +46,7 @@ import { IressStack } from '@iress-oss/ids-components';
 ### Via CSS variables
 
 ```css
-.card { border-radius: var(--radius-3); }
+.card {
+  border-radius: var(--radius-3);
+}
 ```

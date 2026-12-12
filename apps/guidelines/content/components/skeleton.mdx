@@ -7,7 +7,7 @@ Skeletons can increase perceived performance for users. As opposed to spinners, 
 
 <Metadata meta={skeletonMeta} />
 
-<StoryEmbed id="components-skeleton--mode"/>
+<StoryEmbed id="components-skeleton--mode" />
 
 ## Design
 
@@ -27,12 +27,12 @@ Skeletons can increase perceived performance for users. As opposed to spinners, 
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Match the skeleton shape to the actual content layout | Use a single generic rectangle for all loading states |
+| ✅ Do                                                      | ❌ Don't                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Match the skeleton shape to the actual content layout      | Use a single generic rectangle for all loading states        |
 | Use `text` mode with matching `textStyle` for text content | Show skeletons for longer than 3 seconds without explanation |
-| Transition smoothly from skeleton to real content | Animate skeletons with jarring effects |
-| Keep skeleton layouts stable to avoid layout shift | Change layout dimensions when real content appears |
+| Transition smoothly from skeleton to real content          | Animate skeletons with jarring effects                       |
+| Keep skeleton layouts stable to avoid layout shift         | Change layout dimensions when real content appears           |
 
 ### Content guidelines
 
@@ -53,10 +53,15 @@ Skeletons can increase perceived performance for users. As opposed to spinners, 
 ```tsx
 import { IressSkeleton } from '@iress-oss/ids-components';
 
-<IressSkeleton />
+<IressSkeleton />;
 ```
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs#api-props" mode="secondary">View all props</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs#api-props"
+  mode="secondary"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -64,37 +69,37 @@ import { IressSkeleton } from '@iress-oss/ids-components';
 
 The `mode` prop can be set to `text` (default), `rect` or `circle`.
 
-<StoryEmbed id="components-skeleton--mode"/>
+<StoryEmbed id="components-skeleton--mode" />
 
 #### Text
 
 `text` mode works in place of `IressText`, matching sizing via the `textStyle` prop. Accepts `width` but not `height` (determined by font size and line height).
 
-<StoryEmbed id="components-skeleton--text"/>
+<StoryEmbed id="components-skeleton--text" />
 
 #### Rect
 
 `rect` mode replaces block elements like images. Accepts `width` and `height` (defaults to 100% × 100px).
 
-<StoryEmbed id="components-skeleton--rect"/>
+<StoryEmbed id="components-skeleton--rect" />
 
 #### Circle
 
 `circle` mode replaces circular elements like profile images. Accepts `width` and `height` (defaults to 100% × 100px).
 
-<StoryEmbed id="components-skeleton--circle"/>
+<StoryEmbed id="components-skeleton--circle" />
 
 #### Size
 
 `width` and `height` props accept any CSS unit. Defaults to pixels if no unit is provided.
 
-<StoryEmbed id="components-skeleton--size"/>
+<StoryEmbed id="components-skeleton--size" />
 
 #### Card
 
 A common use case is placing skeletons within card components as loading placeholders.
 
-<StoryEmbed id="components-skeleton--card"/>
+<StoryEmbed id="components-skeleton--card" />
 
 ### Testing
 
@@ -108,7 +113,12 @@ await waitFor(() => {
 
 The skeleton has `aria-hidden="true"` and cannot be queried by role. Query by test ID if needed, or assert on the loaded content appearing.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs#testing" mode="secondary">View test IDs</IressButton>
+<IressButton
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs#testing"
+  mode="secondary"
+>
+  View test IDs
+</IressButton>
 
 ---
 
@@ -116,19 +126,21 @@ The skeleton has `aria-hidden="true"` and cannot be queried by role. Query by te
 
 Storybook provides an interactive playground for testing different prop combinations, more complex recipes, all prop details, and accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs">
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Loading | Displays animated placeholder matching the expected content shape |
-| Loaded | Skeleton is replaced by real content (conditional rendering) |
-| Text mode | Height derived from font size/line height, width configurable |
-| Rect mode | Block placeholder with configurable width and height |
-| Circle mode | Circular placeholder with configurable dimensions |
+| State       | Behaviour                                                         |
+| ----------- | ----------------------------------------------------------------- |
+| Loading     | Displays animated placeholder matching the expected content shape |
+| Loaded      | Skeleton is replaced by real content (conditional rendering)      |
+| Text mode   | Height derived from font size/line height, width configurable     |
+| Rect mode   | Block placeholder with configurable width and height              |
+| Circle mode | Circular placeholder with configurable dimensions                 |
 
 ### Accessibility
 
@@ -156,4 +168,6 @@ No keyboard interaction — skeletons are non-interactive placeholder elements.
 
 Storybook provides an interactive playground for testing different prop combinations and viewing accessibility attributes.
 
-<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs">View in Storybook</IressButton>
+<IressButton href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-skeleton--docs">
+  View in Storybook
+</IressButton>

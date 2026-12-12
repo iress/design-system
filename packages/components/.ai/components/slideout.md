@@ -93,12 +93,12 @@ export function SlideoutUsingState() {
 
 ### Do's and Don'ts
 
-| ✅ Do | ❌ Don't |
-|-------|----------|
-| Use overlay mode when space is at a premium | Use slideouts for brief confirmations |
-| Use push mode when users need to see page content alongside | Nest multiple slideouts |
-| Provide a clear heading describing the slideout's purpose | Open a slideout from within another slideout |
-| Include a close button and/or cancel action in the footer | Use slideouts for content that should be a separate page |
+| ✅ Do                                                       | ❌ Don't                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------- |
+| Use overlay mode when space is at a premium                 | Use slideouts for brief confirmations                    |
+| Use push mode when users need to see page content alongside | Nest multiple slideouts                                  |
+| Provide a clear heading describing the slideout's purpose   | Open a slideout from within another slideout             |
+| Include a close button and/or cancel action in the footer   | Use slideouts for content that should be a separate page |
 
 ### Content guidelines
 
@@ -487,13 +487,13 @@ Storybook provides an interactive playground for testing different prop combinat
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Slideout is hidden until `show` is `true` or opened via `useSlideout` |
-| Overlay mode | Slides over page content with a backdrop |
-| Push mode | Pushes page content aside, all content remains visible |
-| Dismissed | Clicking close button, pressing Escape, or clicking backdrop closes it |
-| Absolute position | Positioned relative to nearest relative container instead of viewport |
+| State             | Behaviour                                                              |
+| ----------------- | ---------------------------------------------------------------------- |
+| Default           | Slideout is hidden until `show` is `true` or opened via `useSlideout`  |
+| Overlay mode      | Slides over page content with a backdrop                               |
+| Push mode         | Pushes page content aside, all content remains visible                 |
+| Dismissed         | Clicking close button, pressing Escape, or clicking backdrop closes it |
+| Absolute position | Positioned relative to nearest relative container instead of viewport  |
 
 ### Accessibility
 
@@ -505,19 +505,19 @@ Storybook provides an interactive playground for testing different prop combinat
 
 **ARIA roles:**
 
-| Element | Role | Description |
-|---------|------|-------------|
-| Slideout container | `dialog` | Identifies the slideout as a dialog |
-| Heading | referenced via `aria-labelledby` | Provides accessible name |
+| Element            | Role                             | Description                         |
+| ------------------ | -------------------------------- | ----------------------------------- |
+| Slideout container | `dialog`                         | Identifies the slideout as a dialog |
+| Heading            | referenced via `aria-labelledby` | Provides accessible name            |
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
-| `Escape` | Closes the slideout |
-| `Tab` | Moves focus to next focusable element within the slideout |
-| `Shift+Tab` | Moves focus to previous focusable element within the slideout |
-| `Enter` / `Space` | Activates focused button |
+| Key               | Action                                                        |
+| ----------------- | ------------------------------------------------------------- |
+| `Escape`          | Closes the slideout                                           |
+| `Tab`             | Moves focus to next focusable element within the slideout     |
+| `Shift+Tab`       | Moves focus to previous focusable element within the slideout |
+| `Enter` / `Space` | Activates focused button                                      |
 
 ### Edge cases
 

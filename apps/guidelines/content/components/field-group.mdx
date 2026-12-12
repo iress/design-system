@@ -7,7 +7,7 @@ Groups multiple related fields together using a `fieldset` and `legend` for acce
 
 <Metadata meta={fieldGroupMeta} />
 
-<StoryEmbed id="components-fieldgroup--inline"/>
+<StoryEmbed id="components-fieldgroup--inline" />
 
 ## Design
 
@@ -39,7 +39,11 @@ Groups multiple related fields together using a `fieldset` and `legend` for acce
 ### Quick Start
 
 ```tsx
-import { IressFieldGroup, IressField, IressInput } from '@iress-oss/ids-components';
+import {
+  IressFieldGroup,
+  IressField,
+  IressInput,
+} from '@iress-oss/ids-components';
 
 <IressFieldGroup label="Full name" inline>
   <IressField label="First name">
@@ -48,10 +52,15 @@ import { IressFieldGroup, IressField, IressInput } from '@iress-oss/ids-componen
   <IressField label="Last name">
     <IressInput />
   </IressField>
-</IressFieldGroup>
+</IressFieldGroup>;
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-fieldgroup--docs#api-props">View all props</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-fieldgroup--docs#api-props"
+>
+  View all props
+</IressButton>
 
 ### Usage
 
@@ -59,25 +68,25 @@ import { IressFieldGroup, IressField, IressInput } from '@iress-oss/ids-componen
 
 Fields arranged horizontally within the group.
 
-<StoryEmbed id="components-fieldgroup--inline"/>
+<StoryEmbed id="components-fieldgroup--inline" />
 
 #### Inline with sink
 
 Inline fields with error messages that sink below without disrupting layout.
 
-<StoryEmbed id="components-fieldgroup--inline-sink"/>
+<StoryEmbed id="components-fieldgroup--inline-sink" />
 
 #### Joined
 
 Visually connected fields that form a single value.
 
-<StoryEmbed id="components-fieldgroup--join"/>
+<StoryEmbed id="components-fieldgroup--join" />
 
 #### Joined with sink
 
 Joined fields with error sink behaviour.
 
-<StoryEmbed id="components-fieldgroup--join-sink"/>
+<StoryEmbed id="components-fieldgroup--join-sink" />
 
 ### Testing
 
@@ -87,24 +96,34 @@ Query the field group by its `group` role:
 const group = screen.getByRole('group', { name: 'Full name' });
 ```
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-fieldgroup--docs#testing">View test IDs</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-fieldgroup--docs#testing"
+>
+  View test IDs
+</IressButton>
 
 ---
 
 ### Storybook
 
-<IressButton mode="secondary" href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-fieldgroup--docs">View in Storybook</IressButton>
+<IressButton
+  mode="secondary"
+  href="https://main--691abcc79dfa560a36d0a74f.chromatic.com/?path=/docs/components_components-fieldgroup--docs"
+>
+  View in Storybook
+</IressButton>
 
 ## Specifications
 
 ### Behaviour
 
-| State | Behaviour |
-|-------|-----------|
-| Default | Renders a `<fieldset>` with a visible `<legend>` |
-| Inline | Children arranged horizontally with gap |
-| Join | Children visually connected (shared border radius) |
-| Error | Individual child fields show their own errors |
+| State   | Behaviour                                          |
+| ------- | -------------------------------------------------- |
+| Default | Renders a `<fieldset>` with a visible `<legend>`   |
+| Inline  | Children arranged horizontally with gap            |
+| Join    | Children visually connected (shared border radius) |
+| Error   | Individual child fields show their own errors      |
 
 ### Accessibility
 
@@ -114,8 +133,8 @@ const group = screen.getByRole('group', { name: 'Full name' });
 
 ### Keyboard interaction
 
-| Key | Action |
-|-----|--------|
+| Key   | Action                                |
+| ----- | ------------------------------------- |
 | `Tab` | Moves between fields within the group |
 
 ### Edge cases
