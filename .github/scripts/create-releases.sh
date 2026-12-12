@@ -13,8 +13,9 @@ set -e
 #
 # Releases that already exist are skipped, so the script is safe to re-run.
 #
-# The notes are GitHub's generated list of pull requests, with any "Release
-# notes" sections from those pull requests' descriptions added at the top.
+# The notes are GitHub's generated list of pull requests, grouped by their
+# Conventional Commits type without maintenance ones (chore, ci, test, style),
+# with any "Release notes" sections from their descriptions added at the top.
 # To see a release's notes without creating it, set DRY_RUN=1 (this also works
 # for releases that already exist):
 #
@@ -58,19 +59,19 @@ generated_notes() {
   gh api "repos/${REPOSITORY}/releases/generate-notes" "${args[@]}" --jq .body
 }
 
-# The "Release notes" sections of the pull requests listed in the generated
-# notes. Best effort: a pull request that can't be read is skipped with a
-# warning, so the release is still created.
+# The "Release notes" sections of the given pull requests. Best effort: a pull
+# request that can't be read is skipped with a warning, so the release is
+# still created.
 upgrade_notes() {
-  local generated=$1 number pr title section
-  for number in $(echo "$generated" | grep -oE "/${REPOSITORY}/pull/[0-9]+" | grep -oE '[0-9]+$' | sort -n -u); do
+  local numbers=$1 number pr title section
+  for number in $(echo "$numbers" | sort -n -u); do
     # One call per pull request: the title (never multi-line), then the description
     if ! pr=$(gh pr view "$number" --repo "$REPOSITORY" --json title,body --jq '.title + "\n" + .body' 2>&1); then
       echo "::warning::Could not read #$number for its release notes: $pr" >&2
       continue
     fi
     title=${pr%%$'\n'*}
-    section=$(echo "${pr#*$'\n'}" | "$SCRIPT_DIR/release-notes-section.sh")
+    section=$(echo "${pr#*$'\n'}" | bash "$SCRIPT_DIR/release-notes-section.sh")
     if [ -n "$section" ]; then
       echo "### $title (#$number)"
       echo ""
@@ -135,8 +136,10 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     echo "  First release - generating notes..."
   fi
 
-  GENERATED=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG")
-  UPGRADE_NOTES=$(upgrade_notes "$GENERATED")
+  # Grouped by type, without maintenance pull requests (chore, ci, test, style)
+  RAW_NOTES=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG")
+  GENERATED=$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh")
+  UPGRADE_NOTES=$(upgrade_notes "$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh" --pull-requests)")
   {
     if [ -n "$UPGRADE_NOTES" ]; then
       echo ""

@@ -1,0 +1,34 @@
+name: PR title
+
+# Checks pull request titles follow Conventional Commits. Squash merges use the
+# title as the commit on main, and the release notes group pull requests by its
+# type (see .github/scripts/group-release-notes.sh).
+#
+# It makes no API calls, so it runs on standard GitHub-hosted runners, and on
+# pull requests from forks.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts
+            packages
+            apps
+          sparse-checkout-cone-mode: true
+
+      - name: Check the title
+        env:
+          # Passed through the environment, never interpolated into the script
+          TITLE: ${{ github.event.pull_request.title }}
+        run: bash .github/scripts/check-pr-title.sh "$TITLE"

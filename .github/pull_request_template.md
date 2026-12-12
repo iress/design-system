@@ -1,3 +1,5 @@
+<!-- Title: type(scope): description, eg. "fix(components): IressAlert - wrap long headings". See AGENTS.md. -->
+
 ## Issue
 
 <!-- Link the issue, eg. "Fixes #123". Delete if none. -->
