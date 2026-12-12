@@ -71,7 +71,7 @@
     "eslint-plugin-sonarjs": "^4.0.3",
     "glob": "^14.0.6",
     "jest-axe": "^10.0.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "lightningcss": "^1.33.0",
     "postcss": "^8.5.34",
     "prettier": "^3.10.1",
