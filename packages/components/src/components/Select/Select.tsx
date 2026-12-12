@@ -61,9 +61,8 @@ type SelectValue<
   TMultiple extends boolean = false,
   TNative extends boolean | Breakpoints = false,
 > = TNative extends false
-  ?
-      | ControlledValue<LabelValueMeta, TMultiple>
-      | ControlledValue<FormControlValue, TMultiple>
+  ? | ControlledValue<LabelValueMeta, TMultiple>
+    | ControlledValue<FormControlValue, TMultiple>
   : LabelValueMeta | FormControlValue;
 
 type SelectChangeEvent<
@@ -186,8 +185,7 @@ export type IressSelectProps<
    * The available options that the user can select from.
    */
   options:
-    | FormattedLabelValueMeta[]
-    | ((query: string) => Promise<LabelValueMeta[]>);
+    FormattedLabelValueMeta[] | ((query: string) => Promise<LabelValueMeta[]>);
 
   /**
    * Placeholder, shown when there is nothing selected.
@@ -376,8 +374,7 @@ const findOptionByValue = (
 const resolveValueToLabelValueMeta = (
   value: FormControlValue | LabelValueMeta,
   options:
-    | FormattedLabelValueMeta[]
-    | ((query: string) => Promise<LabelValueMeta[]>),
+    FormattedLabelValueMeta[] | ((query: string) => Promise<LabelValueMeta[]>),
 ): LabelValueMeta | undefined => {
   if (isLabelValueMeta(value)) return value;
   if (typeof options === 'function') return undefined;
@@ -395,8 +392,7 @@ const resolveSelectValueProp = <TMultiple extends boolean = false>(
     | ControlledValue<FormControlValue, TMultiple>
     | undefined,
   options:
-    | FormattedLabelValueMeta[]
-    | ((query: string) => Promise<LabelValueMeta[]>),
+    FormattedLabelValueMeta[] | ((query: string) => Promise<LabelValueMeta[]>),
 ): ControlledValue<LabelValueMeta, TMultiple> | undefined => {
   if (value === undefined) return undefined;
   if (Array.isArray(value)) {
@@ -413,8 +409,7 @@ const resolveSelectValueProp = <TMultiple extends boolean = false>(
     return resolved as ControlledValue<LabelValueMeta, TMultiple>;
   }
   return resolveValueToLabelValueMeta(value, options) as
-    | ControlledValue<LabelValueMeta, TMultiple>
-    | undefined;
+    ControlledValue<LabelValueMeta, TMultiple> | undefined;
 };
 
 const Select = <
@@ -490,12 +485,10 @@ const Select = <
   const { value, setValue, getValuesString, getLabelsString } = useSelectState({
     component: 'IressSelect',
     defaultValue: resolvedDefaultValue as
-      | ControlledValue<LabelValueMeta, TMultiple>
-      | undefined,
+      ControlledValue<LabelValueMeta, TMultiple> | undefined,
     multiple: multiSelect,
     value: resolvedValueProp as
-      | ControlledValue<LabelValueMeta, TMultiple>
-      | undefined,
+      ControlledValue<LabelValueMeta, TMultiple> | undefined,
   });
   const popoverRef = useRef<PopoverRef | null>(null);
   const selectRef = useRef<HTMLSelectElement | null>(null);

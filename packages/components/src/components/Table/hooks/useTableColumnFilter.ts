@@ -53,9 +53,7 @@ export const useTableColumnFilter = ({
     filterValue,
     filterableText: filterConfig.filterableText ?? 'filterable',
     filterFormat: (filterConfig.format ?? column.format) as
-      | TableCellFormats
-      | ((value: unknown) => ReactNode)
-      | undefined,
+      TableCellFormats | ((value: unknown) => ReactNode) | undefined,
     footer: filterConfig.footer,
     setFilter: (values: string[]) => {
       columnApi.setFilterValue(values.length ? values : undefined);

@@ -91,8 +91,7 @@ describe('PreviewSnippet', () => {
 
     // Get the callback function that was registered
     const callback = mockChannel.on.mock.calls[0]?.[1] as
-      | ((data: { source: string }) => void)
-      | undefined;
+      ((data: { source: string }) => void) | undefined;
 
     // Simulate automated snippet event
     callback?.({ source: 'const App = () => <div>Automated</div>;' });
@@ -121,8 +120,7 @@ describe('PreviewSnippet', () => {
 
     // Get the callback function that was registered
     const callback = mockChannel.on.mock.calls[0]?.[1] as
-      | ((data: { source: string }) => void)
-      | undefined;
+      ((data: { source: string }) => void) | undefined;
 
     // Simulate automated snippet event
     callback?.({ source: 'const App = () => <div>Automated</div>;' });
@@ -149,8 +147,7 @@ describe('PreviewSnippet', () => {
 
     // Get the callback function that was registered
     const callback = mockChannel.on.mock.calls[0]?.[1] as
-      | ((data: { source: string }) => void)
-      | undefined;
+      ((data: { source: string }) => void) | undefined;
 
     // Simulate automated snippet event
     callback?.({ source: 'const App = () => <div>Original</div>;' });
@@ -170,8 +167,7 @@ describe('PreviewSnippet', () => {
 
     // Get the callback function that was registered
     const callback = mockChannel.on.mock.calls[0]?.[1] as
-      | ((data: { source: string }) => void)
-      | undefined;
+      ((data: { source: string }) => void) | undefined;
 
     // Simulate automated snippet event with empty source
     callback?.({ source: '' });
@@ -184,8 +180,7 @@ describe('PreviewSnippet', () => {
 
     // Get the callback function that was registered
     const callback = mockChannel.on.mock.calls[0]?.[1] as
-      | ((data: { source?: string }) => void)
-      | undefined;
+      ((data: { source?: string }) => void) | undefined;
 
     // Simulate automated snippet event with no source
     callback?.({});

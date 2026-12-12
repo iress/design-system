@@ -16,11 +16,7 @@ const options: Config = {
 };
 
 type SupportedFallbacks =
-  | Type.Background
-  | Type.Border
-  | Type.Radius
-  | Type.Shadow
-  | Type.Typography;
+  Type.Background | Type.Border | Type.Radius | Type.Shadow | Type.Typography;
 
 const fallbackMapper: Record<
   SupportedFallbacks,
