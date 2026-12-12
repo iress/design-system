@@ -111,7 +111,6 @@
     "lint:mermaid": "tsx ./scripts/lint-mermaid.ts",
     "test": "yarn monorepo run test",
     "test:coverage": "yarn monorepo run test:coverage",
-    "test:ci": "yarn test:coverage",
     "translate": "tsx ./scripts/translate.ts",
     "translate:components": "tsx ./scripts/translate.ts --components",
     "translate:tokens": "tsx ./scripts/translate.ts --tokens",

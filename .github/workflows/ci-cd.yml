@@ -109,7 +109,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [lint, typecheck, test:ci, lint:mermaid, size, ai-docs-check]
+        check:
+          [lint, typecheck, test:coverage, lint:mermaid, size, ai-docs-check]
     steps:
       - uses: actions/checkout@v7
       - name: Setup Node.js
@@ -142,7 +143,7 @@ jobs:
           PUPPETEER_EXECUTABLE_PATH: '/usr/bin/chromium-browser'
           PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
         run: |
-          if [ "${{ matrix.check }}" = "test:ci" ]; then
+          if [ "${{ matrix.check }}" = "test:coverage" ]; then
             # Tests with retry logic for flaky tests
             MAX_ATTEMPTS=3
             ATTEMPT=1
@@ -150,7 +151,7 @@ jobs:
             while [ $ATTEMPT -le $MAX_ATTEMPTS ]; do
               echo "🧪 Test attempt $ATTEMPT of $MAX_ATTEMPTS..."
               
-              if yarn test:ci; then
+              if yarn test:coverage; then
                 echo "✅ Tests passed on attempt $ATTEMPT"
                 exit 0
               else

@@ -25,8 +25,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'html', 'json', 'json-summary'],
-      // Current level: never checked before. Raise it as tests are added.
-      thresholds: { lines: 74 },
+      thresholds: { lines: 80 },
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/vite-env.d.ts',
