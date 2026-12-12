@@ -6,9 +6,14 @@ name: PR title
 #
 # It makes no API calls, so it runs on standard GitHub-hosted runners, and on
 # pull requests from forks.
+#
+# It also runs for the merge queue, because required checks must report on the
+# queue's merge commit. The queue has no title to check (the pull request's was
+# checked before it was queued), so it passes there straight away.
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
+  merge_group:
 
 permissions:
   contents: read
@@ -19,7 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Skip in the merge queue
+        if: github.event_name == 'merge_group'
+        run: echo "The title was checked on the pull request before it was queued."
+
       - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
         with:
           sparse-checkout: |
             .github/scripts
@@ -28,6 +38,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Check the title
+        if: github.event_name == 'pull_request'
         env:
           # Passed through the environment, never interpolated into the script
           TITLE: ${{ github.event.pull_request.title }}
