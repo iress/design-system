@@ -42,8 +42,8 @@ SCOPE_LIST=${BASH_REMATCH[3]}
 if [ -n "$SCOPE_LIST" ]; then
   IFS=',' read -ra TITLE_SCOPES <<< "$SCOPE_LIST"
   for SCOPE in "${TITLE_SCOPES[@]}"; do
-    SCOPE=$(echo "$SCOPE" | xargs)
-    if ! echo "$SCOPES" | grep -qx "$SCOPE"; then
+    SCOPE=$(echo "$SCOPE" | tr -d '[:space:]')
+    if ! echo "$SCOPES" | grep -qxF -- "$SCOPE"; then
       fail "\"$SCOPE\" is not a valid scope. For a component, name it in the description instead, eg. fix(components): IressButton - …"
     fi
   done

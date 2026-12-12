@@ -81,6 +81,19 @@ upgrade_notes() {
   done
 }
 
+# Records a release that could not be created, so the job summary lists it
+# with a retry command, and the other packages still get theirs.
+record_failure() {
+  local output=$1
+  echo "$output"
+  FAILED+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
+  if echo "$output" | grep -q "IP allow list"; then
+    echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
+  else
+    echo "::error::Failed to create the release for $TAG_NAME."
+  fi
+}
+
 echo "Creating GitHub releases and tags..."
 
 IFS=';' read -ra RELEASES <<< "$RELEASE_INFO"
@@ -137,7 +150,11 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
   fi
 
   # Grouped by type, without maintenance pull requests (chore, ci, test, style)
-  RAW_NOTES=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG")
+  if ! RAW_NOTES=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG" 2>&1); then
+    record_failure "$RAW_NOTES"
+    rm -f "$NOTES_FILE"
+    continue
+  fi
   GENERATED=$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh")
   UPGRADE_NOTES=$(upgrade_notes "$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh" --pull-requests)")
   {
@@ -169,13 +186,7 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     --target "$TARGET_SHA" 2>&1); then
     echo "  ✅ Created release and tag: $TAG_NAME"
   else
-    echo "$OUTPUT"
-    FAILED+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
-    if echo "$OUTPUT" | grep -q "IP allow list"; then
-      echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
-    else
-      echo "::error::Failed to create the release for $TAG_NAME."
-    fi
+    record_failure "$OUTPUT"
   fi
   rm -f "$NOTES_FILE"
 done
