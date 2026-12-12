@@ -12,6 +12,14 @@ set -e
 #   GH_TOKEN=... .github/scripts/create-releases.sh "@iress-oss/ids-components|6.7.0|false|de7527ce"
 #
 # Releases that already exist are skipped, so the script is safe to re-run.
+#
+# The notes are GitHub's generated list of pull requests, grouped by their
+# Conventional Commits type without maintenance ones (chore, ci, test, style),
+# with any "Release notes" sections from their descriptions added at the top.
+# To see a release's notes without creating it, set DRY_RUN=1 (this also works
+# for releases that already exist):
+#
+#   DRY_RUN=1 .github/scripts/create-releases.sh "@iress-oss/ids-components|6.7.3|false|<sha>"
 
 RELEASE_INFO=$1
 
@@ -40,6 +48,52 @@ previous_tag() {
     sed "/./s|^|${package}@|"
 }
 
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+REPOSITORY="${GITHUB_REPOSITORY:-$(gh repo view --json nameWithOwner --jq .nameWithOwner)}"
+
+# GitHub's generated release notes: the pull requests merged since the previous tag
+generated_notes() {
+  local tag=$1 target=$2 previous=$3
+  local args=(-f "tag_name=$tag" -f "target_commitish=$target")
+  if [ -n "$previous" ]; then args+=(-f "previous_tag_name=$previous"); fi
+  gh api "repos/${REPOSITORY}/releases/generate-notes" "${args[@]}" --jq .body
+}
+
+# The "Release notes" sections of the given pull requests. Best effort: a pull
+# request that can't be read is skipped with a warning, so the release is
+# still created.
+upgrade_notes() {
+  local numbers=$1 number pr title section
+  for number in $(echo "$numbers" | sort -n -u); do
+    # One call per pull request: the title (never multi-line), then the description
+    if ! pr=$(gh pr view "$number" --repo "$REPOSITORY" --json title,body --jq '.title + "\n" + .body' 2>&1); then
+      echo "::warning::Could not read #$number for its release notes: $pr" >&2
+      continue
+    fi
+    title=${pr%%$'\n'*}
+    section=$(echo "${pr#*$'\n'}" | bash "$SCRIPT_DIR/release-notes-section.sh")
+    if [ -n "$section" ]; then
+      echo "### $title (#$number)"
+      echo ""
+      echo "$section"
+      echo ""
+    fi
+  done
+}
+
+# Records a release that could not be created, so the job summary lists it
+# with a retry command, and the other packages still get theirs.
+record_failure() {
+  local output=$1
+  echo "$output"
+  FAILED+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
+  if echo "$output" | grep -q "IP allow list"; then
+    echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
+  else
+    echo "::error::Failed to create the release for $TAG_NAME."
+  fi
+}
+
 echo "Creating GitHub releases and tags..."
 
 IFS=';' read -ra RELEASES <<< "$RELEASE_INFO"
@@ -57,7 +111,7 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     exit 1
   fi
 
-  if gh release view "$TAG_NAME" > /dev/null 2>&1; then
+  if [ -z "$DRY_RUN" ] && gh release view "$TAG_NAME" > /dev/null 2>&1; then
     echo "  ⏭️  $TAG_NAME already has a release, skipping"
     continue
   fi
@@ -89,29 +143,50 @@ for RELEASE_ENTRY in "${RELEASES[@]}"; do
     echo "---"
   } > "$NOTES_FILE"
 
-  NOTES_ARGS=(--generate-notes)
   if [ -n "$PREV_TAG" ]; then
     echo "  Generating release notes from $PREV_TAG to $TARGET_SHA..."
-    NOTES_ARGS+=(--notes-start-tag "$PREV_TAG")
   else
     echo "  First release - generating notes..."
+  fi
+
+  # Grouped by type, without maintenance pull requests (chore, ci, test, style)
+  if ! RAW_NOTES=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG" 2>&1); then
+    record_failure "$RAW_NOTES"
+    rm -f "$NOTES_FILE"
+    continue
+  fi
+  GENERATED=$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh")
+  UPGRADE_NOTES=$(upgrade_notes "$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh" --pull-requests)")
+  {
+    if [ -n "$UPGRADE_NOTES" ]; then
+      echo ""
+      echo "## ⚠️ Upgrade notes"
+      echo ""
+      echo "$UPGRADE_NOTES"
+      echo ""
+      echo "---"
+    fi
+    echo ""
+    echo "$GENERATED"
+  } >> "$NOTES_FILE"
+
+  if [ -n "$DRY_RUN" ]; then
+    echo "  DRY_RUN: notes for $TAG_NAME:"
+    echo ""
+    cat "$NOTES_FILE"
+    echo ""
+    rm -f "$NOTES_FILE"
+    continue
   fi
 
   if OUTPUT=$(gh release create "$TAG_NAME" \
     --title "$PACKAGE $VERSION" \
     --notes-file "$NOTES_FILE" \
-    "${NOTES_ARGS[@]}" \
     $PRERELEASE_FLAG \
     --target "$TARGET_SHA" 2>&1); then
     echo "  ✅ Created release and tag: $TAG_NAME"
   else
-    echo "$OUTPUT"
-    FAILED+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
-    if echo "$OUTPUT" | grep -q "IP allow list"; then
-      echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
-    else
-      echo "::error::Failed to create the release for $TAG_NAME."
-    fi
+    record_failure "$OUTPUT"
   fi
   rm -f "$NOTES_FILE"
 done
@@ -135,4 +210,8 @@ if [ ${#FAILED[@]} -gt 0 ]; then
   exit 1
 fi
 
-echo "✅ All GitHub releases created successfully"
+if [ -n "$DRY_RUN" ]; then
+  echo "DRY_RUN: no releases were created"
+else
+  echo "✅ All GitHub releases created successfully"
+fi

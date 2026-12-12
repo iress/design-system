@@ -393,6 +393,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      # Reads pull request descriptions for their "Release notes" sections
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
         with:

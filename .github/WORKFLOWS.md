@@ -137,7 +137,7 @@ Runs three validation checks in parallel:
 4. If version changes detected:
    - Publishes to npm with appropriate tag (`latest` for stable, or prerelease identifier)
    - Includes npm provenance for security
-   - Creates GitHub releases with auto-generated release notes
+   - Creates GitHub releases with auto-generated release notes (`.github/scripts/create-releases.sh`). The pull requests are grouped by their Conventional Commits type, maintenance ones (`chore`, `ci`, `test`, `style`) are counted instead of listed, and any "Release notes" sections from their descriptions are added at the top
    - Creates git tags for each published package
 
 **Benefits:**
@@ -384,6 +384,7 @@ The following packages can be published individually or all together:
 
 ## Other Workflows
 
+- `pr-title.yml`: checks pull request titles follow Conventional Commits (`type(scope): description`), as squash merges and the release notes use them. See `.github/scripts/check-pr-title.sh` for the types and scopes.
 - `cross-browser.yml`: Playwright checks against the built Storybook on Windows, macOS and Linux. Runs on pull requests that touch component, theme or e2e code, nightly, and manually. Informational, not a required check.
 - `assign-copilot.yml`: assigns an issue to the Copilot coding agent (Bug-Fixing Agent) when the `copilot-fix` label is added. See `.github/docs/COPILOT-AGENT-SETUP.md`.
 - `copilot-setup-steps.yml`: environment setup used by the Copilot coding agent.
