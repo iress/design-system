@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: 'weekly'
     cooldown:
-      default-days: 10
+      default-days: 14
     open-pull-requests-limit: 10
     reviewers:
       - 'iress/frontend-enablement'
@@ -65,7 +65,7 @@ updates:
     schedule:
       interval: 'weekly'
     cooldown:
-      default-days: 10
+      default-days: 14
     open-pull-requests-limit: 10
     reviewers:
       - 'iress/frontend-enablement'
@@ -123,7 +123,7 @@ updates:
     schedule:
       interval: 'weekly'
     cooldown:
-      default-days: 10
+      default-days: 14
     open-pull-requests-limit: 3
     reviewers:
       - 'iress/frontend-enablement'
