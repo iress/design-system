@@ -72,6 +72,34 @@ describe('getSchemaRequired', () => {
       expect(getSchemaRequired(union, 'contact.email')).toBeUndefined();
     });
 
+    it('treats tuple items past minItems as optional', () => {
+      const tuple = z.object({
+        range: z.tuple([z.string(), z.string().optional()]),
+      });
+      expect(getSchemaRequired(tuple, 'range.0')).toBe(true);
+      expect(getSchemaRequired(tuple, 'range.1')).toBe(false);
+    });
+
+    it('follows intersections', () => {
+      const intersection = z.object({
+        person: z
+          .object({ name: z.string() })
+          .and(z.object({ email: z.string().optional() })),
+      });
+      expect(getSchemaRequired(intersection, 'person.name')).toBe(true);
+      expect(getSchemaRequired(intersection, 'person.email')).toBe(false);
+    });
+
+    it('returns undefined inside a discriminated union', () => {
+      const union = z.object({
+        contact: z.discriminatedUnion('type', [
+          z.object({ type: z.literal('email'), email: z.string() }),
+          z.object({ type: z.literal('phone'), phone: z.string() }),
+        ]),
+      });
+      expect(getSchemaRequired(union, 'contact.email')).toBeUndefined();
+    });
+
     it('follows a nullable object', () => {
       const nullable = z.object({
         contact: z.object({ email: z.string() }).nullable(),
@@ -89,6 +117,7 @@ describe('getSchemaRequired', () => {
           range: {
             type: 'array',
             prefixItems: [{ type: 'string' }, { type: ['string', 'null'] }],
+            minItems: 2,
           },
         },
         required: ['contact', 'range'],

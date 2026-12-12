@@ -394,6 +394,7 @@ You can pass a callback function as the argument to validate, or you can pass an
 Instead of `rules`, you can validate the whole form with a schema. Pass it to the `schema` prop on `IressForm`. It accepts a schema from any library that implements [Standard Schema](https://standardschema.dev), such as Zod, Valibot, ArkType or Yup. Install the library you use; IDS does not include one.
 
 - Fields show the required indicator automatically, read from the schema. Optional, nullable and defaulted fields have no indicator, and neither do fields inside an optional object.
+- A required string still accepts an empty value: `z.string()` passes `''`. Add `.min(1)` when the field must be filled in.
 - `onSubmit` receives the schema's output, so transforms and defaults are applied. `defaultValues` and the form methods use the schema's input.
 - Define the schema outside your component, so it is only created once.
 - `schema` and `resolver` cannot be used together.
@@ -405,7 +406,7 @@ Required indicators need a schema that can describe itself as JSON Schema ([Stan
 
 ##### `showAsRequired`
 
-Some requirements cannot be read from a schema, such as a field that is only required when another field has a value (eg. a `superRefine` across fields). Use `showAsRequired` on `IressFormField` or `IressFormFieldset` to show or hide the indicator yourself. It changes the layout only, **not validation**, so keep the requirement in your schema too.
+Some requirements cannot be read from a schema, such as a field that is only required when another field has a value (eg. a `superRefine` across fields), or a field inside a union (eg. `z.discriminatedUnion`). Use `showAsRequired` on `IressFormField` or `IressFormFieldset` to show or hide the indicator yourself. It changes the layout only, **not validation**, so keep the requirement in your schema too.
 
 ```tsx
 <IressFormField

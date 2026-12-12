@@ -124,6 +124,38 @@ interface PathStep {
   required: boolean;
 }
 
+/**
+ * Finds a property on an object node or, for an intersection, on any of its
+ * `allOf` members. It is required if any member requires it, as an
+ * intersection must satisfy every member.
+ */
+const findProperty = (
+  root: JsonSchemaNode,
+  node: JsonSchemaNode,
+  part: string,
+): PathStep | undefined => {
+  const members = [
+    node,
+    ...(Array.isArray(node.allOf) ? node.allOf : [])
+      .filter(isNode)
+      .map((member) => resolveRef(root, member))
+      .filter((member): member is JsonSchemaNode => member !== undefined),
+  ];
+  const owner = members.find(
+    ({ properties }) => isNode(properties) && Object.hasOwn(properties, part),
+  );
+  const value = owner && (owner.properties as JsonSchemaNode)[part];
+  if (!isNode(value)) return undefined;
+
+  return {
+    node: value,
+    required: members.some(
+      (member) =>
+        Array.isArray(member.required) && member.required.includes(part),
+    ),
+  };
+};
+
 const isIndex = (part: string) => /^\d+$/.test(part);
 
 /** Follows one part of a field path, eg. `email` in `contact.email`. */
@@ -138,15 +170,18 @@ const followPart = (
     : { node: undefined, nullable: false };
   if (!node) return undefined;
 
-  const { properties, items, prefixItems } = node;
+  const { items, prefixItems, minItems } = node;
+  const property = findProperty(root, node, part);
   let next: unknown;
   let required = !nullable;
 
-  if (isNode(properties) && Object.hasOwn(properties, part)) {
-    next = properties[part];
-    required &&= Array.isArray(node.required) && node.required.includes(part);
+  if (property) {
+    next = property.node;
+    required &&= property.required;
   } else if (isIndex(part) && Array.isArray(prefixItems)) {
     next = prefixItems[Number(part)];
+    // Tuple items past `minItems` are optional
+    required &&= Number(part) < (typeof minItems === 'number' ? minItems : 0);
   } else if (isIndex(part)) {
     next = items;
   }
