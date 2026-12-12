@@ -22,9 +22,7 @@ export type Breakpoints = (typeof BREAKPOINTS)[number];
  * The container element to render floating elements into.
  */
 export type FloatingUIContainer =
-  | HTMLElement
-  | null
-  | RefObject<HTMLElement | null>;
+  HTMLElement | null | RefObject<HTMLElement | null>;
 
 /**
  * The alignment options for floating elements.
@@ -91,10 +89,7 @@ export type ResponsiveProp<T> = T | Partial<Record<Breakpoints | 'base', T>>;
  * A container that can be used for injecting stylesheets.
  */
 export type ShadowContainer =
-  | ShadowRoot
-  | HTMLElement
-  | RefObject<ShadowRoot | HTMLElement | null>
-  | null;
+  ShadowRoot | HTMLElement | RefObject<ShadowRoot | HTMLElement | null> | null;
 
 /**
  * All available size tokens in the design system.

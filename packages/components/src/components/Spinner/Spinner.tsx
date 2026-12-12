@@ -32,8 +32,7 @@ type IressSpinnerChattyProps = IressStyledProps<'span'> & {
 };
 
 export type IressSpinnerProps =
-  | IressSpinnerDefaultProps
-  | IressSpinnerChattyProps;
+  IressSpinnerDefaultProps | IressSpinnerChattyProps;
 
 /**
  * Displays an animated loading indicator to signal an ongoing process.

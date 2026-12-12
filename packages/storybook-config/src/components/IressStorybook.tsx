@@ -216,8 +216,7 @@ export const IressStorybook = ({
     props.context?.projectAnnotations?.parameters as Record<string, unknown>
   )?.docs as Record<string, unknown> | undefined;
   const componentVersions = docsParams?.componentVersions as
-    | Record<string, string>
-    | undefined;
+    Record<string, string> | undefined;
 
   return (
     <IressStorybookContext

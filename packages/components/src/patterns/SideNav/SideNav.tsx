@@ -90,8 +90,7 @@ export type SideNavSideMenuGroup = IressSideNavSideMenuGroup;
  * are unique across both types to avoid React reconciliation issues.
  */
 export type IressSideNavPanelItem =
-  | IressSideNavSubItem
-  | IressSideNavSideMenuGroup;
+  IressSideNavSubItem | IressSideNavSideMenuGroup;
 
 /**
  * @deprecated Use `IressSideNavPanelItem` instead. This type will be removed in a future release.
@@ -240,8 +239,7 @@ interface IressSideNavWithSideMenuItems extends IressSideNavBaseProps {
  * Props for the IressSideNav component.
  */
 export type IressSideNavProps =
-  | IressSideNavWithActiveItem
-  | IressSideNavWithSideMenuItems;
+  IressSideNavWithActiveItem | IressSideNavWithSideMenuItems;
 
 // ---------------------------------------------------------------------------
 // Component
