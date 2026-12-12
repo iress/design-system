@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openStory } from './helpers/openStory';
 
 /**
  * Reported in #1162: a long IressAlert heading did not wrap. The heading had
@@ -22,7 +23,7 @@ for (const width of VIEWPORT_WIDTHS) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 700 });
-    await page.goto(STORY_URL);
+    await openStory(page, STORY_URL);
 
     // Storybook adds its own role="alert" live region, so target the component.
     const alert = page.locator('.ids-alert');
@@ -84,7 +85,7 @@ for (const { width, sharesRow } of [
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 700 });
-    await page.goto(ACTIONS_STORY_URL);
+    await openStory(page, ACTIONS_STORY_URL);
 
     const alert = page.locator('.ids-alert').first();
     await expect(alert).toBeVisible();
@@ -156,7 +157,7 @@ for (const width of [800, 1100]) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 700 });
-    await page.goto(ACTIONS_STORY_URL);
+    await openStory(page, ACTIONS_STORY_URL);
 
     const alert = page.locator('.ids-alert').first();
     await expect(alert).toBeVisible();
@@ -240,7 +241,7 @@ test('a long heading wraps inside a narrow alert in a 1100px wide viewport', asy
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1100, height: 700 });
-  await page.goto(ACTIONS_STORY_URL);
+  await openStory(page, ACTIONS_STORY_URL);
 
   const alert = page.locator('.ids-alert').first();
   await expect(alert).toBeVisible();
