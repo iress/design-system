@@ -137,8 +137,8 @@ Runs three validation checks in parallel:
 4. If version changes detected:
    - Publishes to npm with appropriate tag (`latest` for stable, or prerelease identifier)
    - Includes npm provenance for security
-   - Creates GitHub releases with auto-generated release notes (`.github/scripts/create-releases.sh`). The pull requests are grouped by their Conventional Commits type, maintenance ones (`chore`, `ci`, `test`, `style`) are counted instead of listed, and any "Release notes" sections from their descriptions are added at the top
-   - Creates git tags for each published package
+   - Creates one GitHub release for the packages published together, with auto-generated release notes (`.github/scripts/create-releases.sh`). The release is on the tag of the main package published (components, then tokens, then theme-preset) and lists every package. The pull requests are grouped by their Conventional Commits type, maintenance ones (`chore`, `ci`, `test`, `style`) are counted instead of listed, and any "Release notes" sections from their descriptions are added at the top
+   - Creates git tags for each published package. Only the highest stable version of components is marked as the latest release
 
 **Benefits:**
 

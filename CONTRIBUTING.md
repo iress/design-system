@@ -155,7 +155,7 @@ Every push runs `.github/workflows/ci-cd.yml`. See
   merge queue.
 - To release a package, bump its version with
   `yarn workspace <package-name> version patch` (or `minor`, `major`). Merging
-  to `main` publishes it to npm and creates its GitHub release.
+  to `main` publishes it to npm and adds it to that publish's GitHub release.
 - To publish a canary build from a branch, put `[canary]` or
   `[canary:<package-name>]` in the commit message, or run the CI/CD workflow
   with `publish_canary`.
