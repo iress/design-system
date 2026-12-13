@@ -7,6 +7,7 @@ import {
   type FieldValues,
   useController,
   type UseControllerProps,
+  useFormContext,
   type UseFormStateReturn,
 } from 'react-hook-form';
 import {
@@ -90,8 +91,10 @@ export interface IressFormFieldProps<
 
   /**
    * Renders the field in a read-only state, replacing the input with a
-   * static display of the current value. Validation rules are skipped.
-   * Use `'locked'` when the field is read-only due to permissions.
+   * static display of the current value. The field's own `rules` are skipped.
+   * A form-level `schema` or `resolver` still validates the value, and its
+   * errors are shown; leave read-only fields out of the schema if they should
+   * not be validated. Use `'locked'` when the field is read-only due to permissions.
    */
   readOnly?: FormControlReadOnly;
 }
@@ -185,30 +188,36 @@ export const IressFormField = <T extends FieldValues, TOutput = T>({
     shouldUnregister,
   });
 
+  // A read-only field skips its rules, so an error they set while it was
+  // editable is stale (the next validation clears it) and isn't shown. With a
+  // schema or resolver, rules don't run, so errors are the resolver's and show.
+  const { control: formControl } = useFormContext<T>();
+  const hidesErrors = readOnly && !(control ?? formControl)._options.resolver;
+
   const errorMessage = useMemo(
     () =>
-      fieldState.error
+      fieldState.error && !hidesErrors
         ? getErrorTypeMessage(
             fieldState.error?.message,
             fieldState.error?.type as FormFieldErrorType,
             withCustomRules,
           )
         : '',
-    [fieldState.error, withCustomRules],
+    [fieldState.error, hidesErrors, withCustomRules],
   );
 
+  // Tell the form this field shows its own errors
+  const { registerErrorField } = form;
+  useEffect(() => registerErrorField?.(name), [name, registerErrorField]);
+
   useEffect(() => {
-    if (!readOnly) {
-      form.setErrorMessage(name, errorMessage);
-    } else {
-      form.setErrorMessage(name, '');
-    }
-  }, [errorMessage, form, name, readOnly]);
+    form.setErrorMessage(name, errorMessage);
+  }, [errorMessage, form, name]);
 
   const renderField = useFieldRenderProps<T>(field);
 
   const errorId = `${form.id}__${name}-error`;
-  const hasError = !!errorMessage && !readOnly;
+  const hasError = !!errorMessage;
 
   const controlProps = {
     ...renderField,
