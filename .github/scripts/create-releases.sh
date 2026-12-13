@@ -1,9 +1,17 @@
 #!/bin/bash
 set -e
 
-# Creates a GitHub release and tag for each published package.
+# Creates one GitHub release for the packages published together, and a git
+# tag for each package.
 #
 # Usage: create-releases.sh "<package>|<version>|<is-prerelease>[|<target-sha>];..."
+#
+# The release is on the tag of the main package published (components, then
+# tokens, then theme-preset, then the first given), and lists every package.
+# The other packages get their tags only, so there is one release (and one
+# notification) per publish, and Renovate and Dependabot still find the
+# release notes of the packages consumers upgrade most. Packages published from
+# different commits get a release each.
 #
 # In GitHub Actions each release targets GITHUB_SHA. To create releases from
 # your own machine (for example when the workflow was blocked), add the commit
@@ -11,7 +19,8 @@ set -e
 #
 #   GH_TOKEN=... .github/scripts/create-releases.sh "@iress-oss/ids-components|6.7.0|false|de7527ce"
 #
-# Releases that already exist are skipped, so the script is safe to re-run.
+# Releases and tags that already exist are skipped, so the script is safe to
+# re-run.
 #
 # The notes are GitHub's generated list of pull requests, grouped by their
 # Conventional Commits type without maintenance ones (chore, ci, test, style),
@@ -81,121 +90,216 @@ upgrade_notes() {
   done
 }
 
-# Records a release that could not be created, so the job summary lists it
-# with a retry command, and the other packages still get theirs.
+# Records packages whose release or tag could not be created, so the job
+# summary lists them with a retry command, and the other packages still get
+# theirs.
 record_failure() {
-  local output=$1
+  local output=$1 label=$2
+  shift 2
   echo "$output"
-  FAILED+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
+  FAILED+=("$@")
   if echo "$output" | grep -q "IP allow list"; then
-    echo "::error::The iress organisation's IP allow list blocked $TAG_NAME. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
+    echo "::error::The iress organisation's IP allow list blocked $label. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
   else
-    echo "::error::Failed to create the release for $TAG_NAME."
+    echo "::error::Failed to create $label."
   fi
+}
+
+# Lower is more important. The release is on the most important package's tag.
+package_rank() {
+  case $1 in
+    @iress-oss/ids-components) echo 1 ;;
+    @iress-oss/ids-tokens) echo 2 ;;
+    @iress-oss/ids-theme-preset) echo 3 ;;
+    *) echo 9 ;;
+  esac
+}
+
+# Whether a version is the highest stable version of a package, counting its
+# existing tags, so a 5.x release doesn't become "Latest" over 6.x.
+is_highest_version() {
+  local package=$1 version=$2 highest
+  highest=$({ git tag -l "${package}@*" | sed "s|^${package}@||"; echo "$version"; } |
+    grep -v -- '-' | sort -V | tail -1)
+  [ "$highest" = "$version" ]
+}
+
+tag_exists() {
+  gh api "repos/${REPOSITORY}/git/ref/tags/$1" > /dev/null 2>&1
+}
+
+# Creates the release for entries published from one commit
+release_commit() {
+  local target=$1
+  shift
+  local entries=("$@") entry package version is_prerelease best_rank=99 rank
+  local main_package main_version main_prerelease
+
+  for entry in "${entries[@]}"; do
+    IFS='|' read -r package version is_prerelease _ <<< "$entry"
+    rank=$(package_rank "$package")
+    if [ "$rank" -lt "$best_rank" ]; then
+      best_rank=$rank
+      main_package=$package main_version=$version main_prerelease=$is_prerelease
+    fi
+  done
+
+  local tag_name="${main_package}@${main_version}"
+  local release_type="Release" flags=()
+  if [ "$main_prerelease" = "true" ]; then
+    release_type="Pre-release"
+    flags+=(--prerelease)
+  fi
+  # Only the highest stable components version is "Latest", whichever package
+  # was released last
+  if [ "$main_package" = "@iress-oss/ids-components" ] &&
+    [ "$main_prerelease" != "true" ] &&
+    is_highest_version "$main_package" "$main_version"; then
+    flags+=(--latest)
+  else
+    flags+=(--latest=false)
+  fi
+
+  if [ -z "$DRY_RUN" ] && gh release view "$tag_name" > /dev/null 2>&1; then
+    echo "  ⏭️  $tag_name already has a release, skipping"
+  else
+    echo "Creating release for $tag_name..."
+    local previous notes_file raw_notes generated upgrade
+    previous=$(previous_tag "$main_package" "$main_version")
+    notes_file=$(mktemp)
+    {
+      echo "**$release_type** of \`$main_package\` version \`$main_version\`"
+      if [ ${#entries[@]} -gt 1 ]; then
+        echo ""
+        echo "## Packages"
+        echo ""
+        echo "| Package | Version |"
+        echo "| --- | --- |"
+        # The main package first
+        for entry in "${entries[@]}"; do
+          IFS='|' read -r package version _ _ <<< "$entry"
+          echo "$([ "$package" = "$main_package" ] && echo 0 || echo 1)|$package|$version"
+        done | sort -t '|' -k1,1 -k2,2 | while IFS='|' read -r _ package version; do
+          echo "| [\`$package\`](https://www.npmjs.com/package/${package}/v/${version}) | \`$version\` |"
+        done
+      fi
+      echo ""
+      echo "## Installation"
+      echo ""
+      echo "\`\`\`bash"
+      echo "npm install ${main_package}@${main_version}"
+      echo "\`\`\`"
+      echo ""
+      echo "📦 [View on npm](https://www.npmjs.com/package/${main_package}/v/${main_version})"
+      echo ""
+      echo "---"
+    } > "$notes_file"
+
+    if [ -n "$previous" ]; then
+      echo "  Generating release notes from $previous to $target..."
+    else
+      echo "  First release - generating notes..."
+    fi
+
+    # Grouped by type, without maintenance pull requests (chore, ci, test, style)
+    if ! raw_notes=$(generated_notes "$tag_name" "$target" "$previous" 2>&1); then
+      record_failure "$raw_notes" "the release for $tag_name" "${entries[@]}"
+      rm -f "$notes_file"
+      return
+    fi
+    generated=$(echo "$raw_notes" | bash "$SCRIPT_DIR/group-release-notes.sh")
+    upgrade=$(upgrade_notes "$(echo "$raw_notes" | bash "$SCRIPT_DIR/group-release-notes.sh" --pull-requests)")
+    {
+      if [ -n "$upgrade" ]; then
+        echo ""
+        echo "## ⚠️ Upgrade notes"
+        echo ""
+        echo "$upgrade"
+        echo ""
+        echo "---"
+      fi
+      echo ""
+      echo "$generated"
+    } >> "$notes_file"
+
+    if [ -n "$DRY_RUN" ]; then
+      echo "  DRY_RUN: notes for $tag_name (${flags[*]}):"
+      echo ""
+      cat "$notes_file"
+      echo ""
+    elif output=$(gh release create "$tag_name" \
+      --title "$main_package $main_version" \
+      --notes-file "$notes_file" \
+      "${flags[@]}" \
+      --target "$target" 2>&1); then
+      echo "  ✅ Created release and tag: $tag_name"
+    else
+      record_failure "$output" "the release for $tag_name" "${entries[@]}"
+      rm -f "$notes_file"
+      return
+    fi
+    rm -f "$notes_file"
+  fi
+
+  # The other packages get their tags only. The refs API needs the full SHA.
+  local sha output
+  for entry in "${entries[@]}"; do
+    IFS='|' read -r package version _ _ <<< "$entry"
+    [ "$package" = "$main_package" ] && continue
+    tag_name="${package}@${version}"
+    if [ -n "$DRY_RUN" ]; then
+      echo "  DRY_RUN: would tag $tag_name"
+    elif tag_exists "$tag_name"; then
+      echo "  ⏭️  $tag_name already exists, skipping"
+    elif ! sha=$(git rev-parse --verify "${target}^{commit}" 2>&1) ||
+      ! output=$(gh api "repos/${REPOSITORY}/git/refs" \
+        -f "ref=refs/tags/${tag_name}" -f "sha=${sha}" 2>&1); then
+      record_failure "${output:-$sha}" "the tag $tag_name" "$entry"
+    else
+      echo "  ✅ Created tag: $tag_name"
+    fi
+  done
 }
 
 echo "Creating GitHub releases and tags..."
 
 IFS=';' read -ra RELEASES <<< "$RELEASE_INFO"
 FAILED=()
+ENTRIES=()
+TARGETS=()
 
 for RELEASE_ENTRY in "${RELEASES[@]}"; do
   if [ -z "$RELEASE_ENTRY" ]; then continue; fi
 
   IFS='|' read -r PACKAGE VERSION IS_PRERELEASE TARGET_SHA <<< "$RELEASE_ENTRY"
-  TAG_NAME="${PACKAGE}@${VERSION}"
   TARGET_SHA="${TARGET_SHA:-$GITHUB_SHA}"
 
   if [ -z "$TARGET_SHA" ]; then
-    echo "❌ Error: no target commit for $TAG_NAME. Add it as a fourth field or set GITHUB_SHA."
+    echo "❌ Error: no target commit for ${PACKAGE}@${VERSION}. Add it as a fourth field or set GITHUB_SHA."
     exit 1
   fi
 
-  if [ -z "$DRY_RUN" ] && gh release view "$TAG_NAME" > /dev/null 2>&1; then
-    echo "  ⏭️  $TAG_NAME already has a release, skipping"
-    continue
-  fi
+  ENTRIES+=("${PACKAGE}|${VERSION}|${IS_PRERELEASE}|${TARGET_SHA}")
+  case " ${TARGETS[*]} " in
+    *" $TARGET_SHA "*) ;;
+    *) TARGETS+=("$TARGET_SHA") ;;
+  esac
+done
 
-  echo "Creating release for $TAG_NAME..."
-
-  if [ "$IS_PRERELEASE" = "true" ]; then
-    PRERELEASE_FLAG="--prerelease"
-    RELEASE_TYPE="Pre-release"
-  else
-    PRERELEASE_FLAG=""
-    RELEASE_TYPE="Release"
-  fi
-
-  PREV_TAG=$(previous_tag "$PACKAGE" "$VERSION")
-
-  NOTES_FILE=$(mktemp)
-  {
-    echo "**$RELEASE_TYPE** of \`$PACKAGE\` version \`$VERSION\`"
-    echo ""
-    echo "## Installation"
-    echo ""
-    echo "\`\`\`bash"
-    echo "npm install ${PACKAGE}@${VERSION}"
-    echo "\`\`\`"
-    echo ""
-    echo "📦 [View on npm](https://www.npmjs.com/package/${PACKAGE}/v/${VERSION})"
-    echo ""
-    echo "---"
-  } > "$NOTES_FILE"
-
-  if [ -n "$PREV_TAG" ]; then
-    echo "  Generating release notes from $PREV_TAG to $TARGET_SHA..."
-  else
-    echo "  First release - generating notes..."
-  fi
-
-  # Grouped by type, without maintenance pull requests (chore, ci, test, style)
-  if ! RAW_NOTES=$(generated_notes "$TAG_NAME" "$TARGET_SHA" "$PREV_TAG" 2>&1); then
-    record_failure "$RAW_NOTES"
-    rm -f "$NOTES_FILE"
-    continue
-  fi
-  GENERATED=$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh")
-  UPGRADE_NOTES=$(upgrade_notes "$(echo "$RAW_NOTES" | bash "$SCRIPT_DIR/group-release-notes.sh" --pull-requests)")
-  {
-    if [ -n "$UPGRADE_NOTES" ]; then
-      echo ""
-      echo "## ⚠️ Upgrade notes"
-      echo ""
-      echo "$UPGRADE_NOTES"
-      echo ""
-      echo "---"
-    fi
-    echo ""
-    echo "$GENERATED"
-  } >> "$NOTES_FILE"
-
-  if [ -n "$DRY_RUN" ]; then
-    echo "  DRY_RUN: notes for $TAG_NAME:"
-    echo ""
-    cat "$NOTES_FILE"
-    echo ""
-    rm -f "$NOTES_FILE"
-    continue
-  fi
-
-  if OUTPUT=$(gh release create "$TAG_NAME" \
-    --title "$PACKAGE $VERSION" \
-    --notes-file "$NOTES_FILE" \
-    $PRERELEASE_FLAG \
-    --target "$TARGET_SHA" 2>&1); then
-    echo "  ✅ Created release and tag: $TAG_NAME"
-  else
-    record_failure "$OUTPUT"
-  fi
-  rm -f "$NOTES_FILE"
+# One release per commit: normally every package was published from one
+for TARGET in "${TARGETS[@]}"; do
+  GROUP=()
+  for ENTRY in "${ENTRIES[@]}"; do
+    [ "${ENTRY##*|}" = "$TARGET" ] && GROUP+=("$ENTRY")
+  done
+  release_commit "$TARGET" "${GROUP[@]}"
 done
 
 if [ ${#FAILED[@]} -gt 0 ]; then
   RETRY_INFO=$(IFS=';'; echo "${FAILED[*]}")
   summary "## ❌ GitHub releases not created"
   summary ""
-  summary "The packages are published to npm, but these GitHub releases and tags are missing:"
+  summary "The packages are published to npm, but these GitHub releases or tags are missing:"
   summary ""
   for ENTRY in "${FAILED[@]}"; do
     IFS='|' read -r PACKAGE VERSION _ TARGET <<< "$ENTRY"
