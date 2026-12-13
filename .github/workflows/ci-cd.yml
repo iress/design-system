@@ -292,9 +292,12 @@ jobs:
     environment: npm-publishing
     # Merges that land close together would otherwise publish at the same time,
     # and the second run can try to publish a version the first just published.
+    # queue: max keeps every waiting release; by default a new one cancels the
+    # one already waiting.
     concurrency:
       group: stable-release-${{ github.ref }}
       cancel-in-progress: false
+      queue: max
     outputs:
       release_info: ${{ steps.publish.outputs.release_info }}
     permissions:
@@ -365,26 +368,25 @@ jobs:
               IS_PRERELEASE="false"
               echo "  NPM Tag: $NPM_TAG (stable)"
             fi
+            STATUS=0
             if npm view "$PACKAGE" version &>/dev/null; then
-              # The version check reads the registry's latest tag, which can lag
-              # for a few minutes after a publish. npm then rejects this version
-              # with a 409, which means it is already published: skip it.
-              if ! OUTPUT=$(yarn workspace "$PACKAGE" npm publish --tag "$NPM_TAG" --access public --provenance 2>&1); then
-                echo "$OUTPUT"
-                if grep -qiE "cannot publish over (the )?previously (published|staged) version" <<< "$OUTPUT"; then
-                  echo "  → $PACKAGE@$VERSION is already published, skipping"
-                  continue
-                fi
-                exit 1
-              fi
-              echo "$OUTPUT"
+              OUTPUT=$(yarn workspace "$PACKAGE" npm publish --tag "$NPM_TAG" --access public --provenance 2>&1) || STATUS=$?
             else
               echo "  ⚠️ New package — using npm publish directly for first publish"
               PKG_DIR=$(yarn workspaces list --json | jq -r "select(.name == \"$PACKAGE\") | .location")
-              pushd "$PKG_DIR" > /dev/null
-              NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc-new-pkg" \
-                npm publish --tag "$NPM_TAG" --access public --registry https://registry.npmjs.org/ --//registry.npmjs.org/:_authToken="$NODE_AUTH_TOKEN"
-              popd > /dev/null
+              OUTPUT=$(cd "$PKG_DIR" && NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc-new-pkg" \
+                npm publish --tag "$NPM_TAG" --access public --registry https://registry.npmjs.org/ --//registry.npmjs.org/:_authToken="$NODE_AUTH_TOKEN" 2>&1) || STATUS=$?
+            fi
+            echo "$OUTPUT"
+            if [ "$STATUS" -ne 0 ]; then
+              # The version check reads the registry's latest tag, which can lag
+              # for a few minutes after a publish. npm then rejects this version
+              # as already published: skip it.
+              if grep -qiE "cannot publish over (the )?previously (published|staged) version" <<< "$OUTPUT"; then
+                echo "  → $PACKAGE@$VERSION is already published, skipping"
+                continue
+              fi
+              exit "$STATUS"
             fi
             echo "  ✅ Published $PACKAGE@$VERSION with tag '$NPM_TAG'"
             RELEASE_INFO="${RELEASE_INFO}${PACKAGE}|${VERSION}|${IS_PRERELEASE};"
