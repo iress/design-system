@@ -90,14 +90,13 @@ upgrade_notes() {
   done
 }
 
-# Records packages whose release or tag could not be created, so the job
-# summary lists them with a retry command, and the other packages still get
-# theirs.
+# Reports a release or tag that could not be created. The caller adds the
+# packages to MISSING, for the job summary, and their whole commit's packages
+# to RETRY: re-running only a missing tag would make that package the main one
+# and create a second release.
 record_failure() {
   local output=$1 label=$2
-  shift 2
   echo "$output"
-  FAILED+=("$@")
   if echo "$output" | grep -q "IP allow list"; then
     echo "::error::The iress organisation's IP allow list blocked $label. Check this job ran on the iress-actions-runners group, or create the release from an allowed machine (see the job summary)."
   else
@@ -116,11 +115,18 @@ package_rank() {
 }
 
 # Whether a version is the highest stable version of a package, counting its
-# existing tags, so a 5.x release doesn't become "Latest" over 6.x.
+# existing tags and every version being released, so a 5.x release doesn't
+# become "Latest" over 6.x, and nor does 6.7.4 when backfilling 6.7.5 first.
 is_highest_version() {
-  local package=$1 version=$2 highest
-  highest=$({ git tag -l "${package}@*" | sed "s|^${package}@||"; echo "$version"; } |
-    grep -v -- '-' | sort -V | tail -1)
+  local package=$1 version=$2 highest entry name other
+  highest=$({
+    git tag -l "${package}@*" | sed "s|^${package}@||"
+    for entry in "${ENTRIES[@]}"; do
+      IFS='|' read -r name other _ _ <<< "$entry"
+      if [ "$name" = "$package" ]; then echo "$other"; fi
+    done
+    echo "$version"
+  } | grep -v -- '-' | sort -V | tail -1)
   [ "$highest" = "$version" ]
 }
 
@@ -203,7 +209,9 @@ release_commit() {
 
     # Grouped by type, without maintenance pull requests (chore, ci, test, style)
     if ! raw_notes=$(generated_notes "$tag_name" "$target" "$previous" 2>&1); then
-      record_failure "$raw_notes" "the release for $tag_name" "${entries[@]}"
+      record_failure "$raw_notes" "the release for $tag_name"
+      MISSING+=("${entries[@]}")
+      RETRY+=("${entries[@]}")
       rm -f "$notes_file"
       return
     fi
@@ -234,7 +242,9 @@ release_commit() {
       --target "$target" 2>&1); then
       echo "  ✅ Created release and tag: $tag_name"
     else
-      record_failure "$output" "the release for $tag_name" "${entries[@]}"
+      record_failure "$output" "the release for $tag_name"
+      MISSING+=("${entries[@]}")
+      RETRY+=("${entries[@]}")
       rm -f "$notes_file"
       return
     fi
@@ -242,7 +252,7 @@ release_commit() {
   fi
 
   # The other packages get their tags only. The refs API needs the full SHA.
-  local sha output
+  local sha output retry=""
   for entry in "${entries[@]}"; do
     IFS='|' read -r package version _ _ <<< "$entry"
     [ "$package" = "$main_package" ] && continue
@@ -254,17 +264,22 @@ release_commit() {
     elif ! sha=$(git rev-parse --verify "${target}^{commit}" 2>&1) ||
       ! output=$(gh api "repos/${REPOSITORY}/git/refs" \
         -f "ref=refs/tags/${tag_name}" -f "sha=${sha}" 2>&1); then
-      record_failure "${output:-$sha}" "the tag $tag_name" "$entry"
+      record_failure "${output:-$sha}" "the tag $tag_name"
+      MISSING+=("$entry")
+      retry=1
     else
       echo "  ✅ Created tag: $tag_name"
     fi
   done
+  # The release exists, so re-running the whole commit only adds missing tags
+  if [ -n "$retry" ]; then RETRY+=("${entries[@]}"); fi
 }
 
 echo "Creating GitHub releases and tags..."
 
 IFS=';' read -ra RELEASES <<< "$RELEASE_INFO"
-FAILED=()
+MISSING=()
+RETRY=()
 ENTRIES=()
 TARGETS=()
 
@@ -295,13 +310,13 @@ for TARGET in "${TARGETS[@]}"; do
   release_commit "$TARGET" "${GROUP[@]}"
 done
 
-if [ ${#FAILED[@]} -gt 0 ]; then
-  RETRY_INFO=$(IFS=';'; echo "${FAILED[*]}")
+if [ ${#MISSING[@]} -gt 0 ]; then
+  RETRY_INFO=$(IFS=';'; echo "${RETRY[*]}")
   summary "## ❌ GitHub releases not created"
   summary ""
   summary "The packages are published to npm, but these GitHub releases or tags are missing:"
   summary ""
-  for ENTRY in "${FAILED[@]}"; do
+  for ENTRY in "${MISSING[@]}"; do
     IFS='|' read -r PACKAGE VERSION _ TARGET <<< "$ENTRY"
     summary "- \`${PACKAGE}@${VERSION}\` (commit \`${TARGET}\`)"
   done
