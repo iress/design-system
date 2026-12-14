@@ -83,24 +83,6 @@ export const alert = sva({
       py: 'spacing.1',
       textStyle: 'typography.body.sm.medium',
 
-      '&.button__root--disabled_true': {
-        _hover: {
-          bg: 'colour.neutral.20',
-          color: 'colour.neutral.70',
-          boxShadow: 'none',
-        },
-      },
-      '&.button__root--mode_secondary.button__root--disabled_true': {
-        _hover: {
-          borderColor: 'colour.neutral.40',
-        },
-      },
-      '&.button__root--mode_tertiary.button__root--disabled_true': {
-        _hover: {
-          borderColor: 'colour.neutral.70',
-        },
-      },
-
       '&.button__root--mode_tertiary:not(:hover):not(.button__root--disabled_true)':
         {
           bg: 'colour.neutral.10',
