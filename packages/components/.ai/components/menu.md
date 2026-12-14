@@ -42,6 +42,7 @@ Also accepts all [styling props](../styling-props/overview.md) ([type definition
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| analytics | `[IressAnalytics](../../dist/components/MenuItem/MenuItem.d.ts)` | — | Adds a `data-analytics` attribute of `page-action` or `page-action-target`, for analytics tools to track the interaction. A `data-analytics` prop takes precedence. |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 | append | `ReactNode` | — | Section after menu item content. |
 | canToggle | `boolean` | — | When true, the item can be toggled even in single-select mode. |
@@ -698,6 +699,19 @@ export const RoutingLinkMenu = () => {
     </IressMenu>
   );
 };
+```
+
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools, instead of building the string yourself. It is `page-action`, or `page-action-target` with a `target`. If you also pass `data-analytics`, it takes precedence. `IressMenuItem` supports it.
+
+```tsx
+<IressMenuItem
+  analytics={{ page: 'actions', action: 'approve', target: 'item' }}
+>
+  Approve
+</IressMenuItem>;
+// Renders data-analytics="actions-approve-item"
 ```
 
 ### Testing

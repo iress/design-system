@@ -36,6 +36,7 @@ import { IressButton } from '@iress-oss/ids-components';
 | noWrap | `boolean` | `false` | Prevents text wrapping if set to true. |
 | status | `danger` , `success` | — | An optional status to assign to the button. - `success`: Indicates a successful or positive action. - `danger`: Indicates a dangerous or potentially negative action. |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| analytics | `[IressAnalytics](../../dist/components/Button/Button.d.ts)` | — | Adds a `data-analytics` attribute of `page-action` or `page-action-target`, for analytics tools to track the interaction. A `data-analytics` prop takes precedence. |
 | value | `[FormControlValue](../../dist/types.d.ts)` | — | The value of the button, when used in `IressButtonGroup`. |
 
 📄 [Full type definition](../../dist/components/Button/Button.d.ts)
@@ -563,6 +564,27 @@ It has one additional prop, `screenReaderText`, which is used to provide a scree
 
 ```tsx
 <IressCloseButton />;
+```
+
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools, instead of building the string yourself. It is `page-action`, or `page-action-target` with a `target`. If you also pass `data-analytics`, it takes precedence.
+
+```tsx
+<IressButton analytics={{ page: 'summary', action: 'save-draft' }}>
+  Save draft
+</IressButton>;
+// Renders data-analytics="summary-save-draft"
+```
+
+For your own elements, `getAnalyticsAttribute` builds the same value:
+
+```tsx
+import { getAnalyticsAttribute } from '@iress-oss/ids-components';
+
+<div
+  data-analytics={getAnalyticsAttribute({ page: 'summary', action: 'expand' })}
+/>;
 ```
 
 ### Testing

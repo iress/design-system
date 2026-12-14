@@ -19,6 +19,7 @@ import { IressLink } from '@iress-oss/ids-components';
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| analytics | `[IressAnalytics](../../dist/components/Link/Link.d.ts)` | — | Adds a `data-analytics` attribute of `page-action` or `page-action-target`, for analytics tools to track the interaction. A `data-analytics` prop takes precedence. |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 | active | `boolean` | — | Sets the active state of the link, usually used to indicate the link has activated a modal, popover or slideout. |
 | append | `ReactNode` | — | Content for the append slot. |
@@ -152,6 +153,17 @@ export const RoutingLink = () => (
     Iress
   </IressLink>
 );
+```
+
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools, instead of building the string yourself. It is `page-action`, or `page-action-target` with a `target`. If you also pass `data-analytics`, it takes precedence.
+
+```tsx
+<IressLink href="/help" analytics={{ page: 'summary', action: 'learn-more' }}>
+  Learn more
+</IressLink>;
+// Renders data-analytics="summary-learn-more"
 ```
 
 ### Testing

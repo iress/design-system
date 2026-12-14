@@ -81,6 +81,19 @@ Wide content such as a table scrolls horizontally within the card instead of ove
 
 <StoryEmbed id="components-card--wide-table" />
 
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools, instead of building the string yourself. It is `page-action`, or `page-action-target` with a `target`. If you also pass `data-analytics`, it takes precedence. Use it on cards people can click, such as `IressButtonCard` and `IressLinkCard`.
+
+```tsx
+<IressLinkCard
+  href="/accounts"
+  heading="Accounts"
+  analytics={{ page: 'dashboard', action: 'open', target: 'accounts' }}
+/>
+// Renders data-analytics="dashboard-open-accounts"
+```
+
 ### Testing
 
 Query the card by its test ID:
