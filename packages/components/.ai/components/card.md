@@ -234,7 +234,7 @@ export function CardWideTable() {
 
 ### Analytics
 
-Use `analytics` to add a `data-analytics` attribute for analytics tools, instead of building the string yourself. It is `page-action`, or `page-action-target` with a `target`. If you also pass `data-analytics`, it takes precedence. Use it on cards people can click, such as `IressButtonCard` and `IressLinkCard`.
+Use `analytics` on cards people can click to add a `data-analytics` attribute for analytics tools. See [Analytics](../foundations/analytics.md) for how to name each part.
 
 ```tsx
 <IressLinkCard

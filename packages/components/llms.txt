@@ -62,6 +62,7 @@
 ### Foundations
 
 - [Accessibility](.ai/foundations/accessibility.md) — Accessibility is everyone's responsibility. It ensures that all users, regardless of their abilities or disabilities, can access and interact with our components effectively. This document outlines the key practices for building accessible components we follow within IDS.
+- [Analytics](.ai/foundations/analytics.md) — How to mark up interactions for analytics tools with the analytics prop, and how to name them so reports line up across products.
 - [Content & Iconography](.ai/foundations/iconography.md) — Guidelines for writing clear interface text (microcopy) and using icons effectively across Iress products.
 - [Overview](.ai/foundations/overview.md) — What the Iress Design System is, why it exists, who it serves, and how this documentation is structured.
 - [Core Design Principles](.ai/foundations/principles.md) — The core design principles behind IDS — consistency, accessibility, clarity, and developer experience — and why they matter.

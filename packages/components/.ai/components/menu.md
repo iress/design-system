@@ -703,7 +703,7 @@ export const RoutingLinkMenu = () => {
 
 ### Analytics
 
-Use `analytics` to add a `data-analytics` attribute for analytics tools, instead of building the string yourself. It is `page-action`, or `page-action-target` with a `target`. If you also pass `data-analytics`, it takes precedence. `IressMenuItem` supports it.
+Use `analytics` to add a `data-analytics` attribute for analytics tools. See [Analytics](../foundations/analytics.md) for how to name each part.
 
 ```tsx
 <IressMenuItem
