@@ -83,11 +83,12 @@ export const alert = sva({
       py: 'spacing.1',
       textStyle: 'typography.body.sm.medium',
 
-      '&.button__root--mode_tertiary:not(:hover)': {
-        bg: 'colour.neutral.10',
-      },
+      '&.button__root--mode_tertiary:not(:hover):not(.button__root--disabled_true)':
+        {
+          bg: 'colour.neutral.10',
+        },
 
-      '&.button__root--mode_secondary': {
+      '&.button__root--mode_secondary:not(.button__root--disabled_true)': {
         bg: '[var(--alert-fill)]',
         borderColor: '[var(--alert-fill)]',
         color: '[var(--alert-onFill)]',
@@ -200,7 +201,7 @@ export const alert = sva({
           '--alert-onFill': '{colors.colour.neutral.20}',
         },
         action: {
-          '&.button__root--mode_tertiary': {
+          '&.button__root--mode_tertiary:not(.button__root--disabled_true)': {
             _hover: {
               bg: 'colour.neutral.30',
             },

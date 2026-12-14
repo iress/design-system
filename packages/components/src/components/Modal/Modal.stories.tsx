@@ -219,6 +219,48 @@ export const Status: StatusStory = {
   },
 };
 
+export const ActionStates: StatusStory = {
+  name: 'QA: Disabled and loading actions (#1199)',
+  tags: ['!autodocs'],
+  args: {
+    children: 'Are you sure?',
+    status: 'danger',
+    show: true,
+    static: true,
+    actions: [
+      { children: 'Tertiary disabled', mode: 'tertiary', disabled: true },
+      { children: 'Tertiary loading', mode: 'tertiary', loading: true },
+      { children: 'Secondary disabled', disabled: true },
+      { children: 'Secondary loading', loading: true },
+      { children: 'Secondary enabled' },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: `
+[#1199](https://github.com/iress/design-system/issues/1199) — hidden QA story for manual verification.
+
+**Expected behaviour:** Disabled and loading actions match the standalone buttons, including on hover.
+
+**How to test:** Compare the action colours with the standalone buttons and hover over the actions.
+        `,
+      },
+    },
+  },
+  render: (args) => (
+    <>
+      <IressModal {...args} data-testid="status-modal" />
+      <IressButton mode="tertiary" status="danger" disabled>
+        Reference tertiary
+      </IressButton>
+      <IressButton status="danger" disabled>
+        Reference secondary
+      </IressButton>
+    </>
+  ),
+};
+
 export const Static: Story = {
   args: {
     children: 'Modal content',
