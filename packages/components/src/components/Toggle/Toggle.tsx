@@ -57,8 +57,8 @@ export interface IressToggleProps extends Omit<IressStyledProps, 'onChange'> {
 }
 
 interface ToggleLabelProps extends IressUnstyledProps {
-  hiddenLabel?: IressToggleProps['hiddenLabel'];
-  layout?: IressToggleProps['layout'];
+  hiddenLabel?: NonNullable<IressToggleProps['hiddenLabel']>;
+  layout?: NonNullable<IressToggleProps['layout']>;
 }
 
 const ToggleLabel = ({

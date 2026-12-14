@@ -48,7 +48,7 @@ export interface IressSelectActivatorProps {
   /**
    * The width of the select.
    */
-  width?: IressInputProps['width'];
+  width?: NonNullable<IressInputProps['width']>;
 }
 
 interface SelectActivatorProps<TMultiple extends boolean = false>

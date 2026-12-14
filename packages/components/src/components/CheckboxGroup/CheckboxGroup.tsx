@@ -72,7 +72,7 @@ export interface IressCheckboxGroupProps<T = FormControlValue> extends Omit<
    * - `touch`: Provides a larger, button-like style, great for mobile devices.
    * - `undefined`: The default checkbox style.
    */
-  variant?: CheckboxVariants;
+  variant?: NonNullable<CheckboxVariants>;
 }
 
 export interface CheckboxGroupRef<

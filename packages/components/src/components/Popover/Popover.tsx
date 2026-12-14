@@ -134,7 +134,7 @@ export interface IressPopoverProps extends IressStyledProps {
   /**
    * Describes the type of content contained in the popover.
    */
-  type?: FloatingPopoverHookReturn['type'];
+  type?: NonNullable<FloatingPopoverHookReturn['type']>;
 
   /**
    * Whether the focus is virtual (using `aria-activedescendant`).

@@ -757,41 +757,26 @@ describe('IressModal', () => {
       });
     });
     describe('status', () => {
-      it('renders a status icon when status is set', async () => {
-        const screen = renderComponent({
-          defaultShow: true,
-          status: 'danger',
-          heading: 'Danger Modal',
-        });
+      it.each([
+        { status: 'danger', icon: 'report' },
+        { status: 'success', icon: 'check' },
+        { status: 'warning', icon: 'warning' },
+      ] as const)(
+        'renders the $icon status icon when status is $status',
+        async ({ status, icon }) => {
+          const screen = renderComponent({
+            defaultShow: true,
+            status,
+            heading: `${status} Modal`,
+          });
 
-        const statusIcon = await screen.findByTestId(`${TEST_ID}__status-icon`);
-        expect(statusIcon).toBeInTheDocument();
-        expect(statusIcon).toHaveTextContent('report');
-      });
-
-      it('renders success status icon', async () => {
-        const screen = renderComponent({
-          defaultShow: true,
-          status: 'success',
-          heading: 'Success Modal',
-        });
-
-        const statusIcon = await screen.findByTestId(`${TEST_ID}__status-icon`);
-        expect(statusIcon).toBeInTheDocument();
-        expect(statusIcon).toHaveTextContent('check');
-      });
-
-      it('renders warning status icon', async () => {
-        const screen = renderComponent({
-          defaultShow: true,
-          status: 'warning',
-          heading: 'Warning Modal',
-        });
-
-        const statusIcon = await screen.findByTestId(`${TEST_ID}__status-icon`);
-        expect(statusIcon).toBeInTheDocument();
-        expect(statusIcon).toHaveTextContent('warning');
-      });
+          const statusIcon = await screen.findByTestId(
+            `${TEST_ID}__status-icon`,
+          );
+          expect(statusIcon).toBeInTheDocument();
+          expect(statusIcon).toHaveTextContent(icon);
+        },
+      );
 
       it('renders a status header container', async () => {
         const screen = renderComponent({

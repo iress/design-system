@@ -67,24 +67,21 @@ describe('IressHide', () => {
   });
 
   describe('hiddenOn prop - cascading behavior', () => {
-    it('hides on xs breakpoint when xs is true', () => {
-      mockWindowResize('xs');
+    // xs: true cascades to all larger breakpoints unless overridden
+    it.each([
+      { breakpoint: 'xs', description: 'hides on xs breakpoint' },
+      { breakpoint: 'sm', description: 'cascades hidden state from xs to sm' },
+      {
+        breakpoint: 'lg',
+        description: 'cascades hidden state to larger breakpoints',
+      },
+    ] as const)('$description when xs is true', ({ breakpoint }) => {
+      mockWindowResize(breakpoint);
       render(
         <IressHide data-testid="test-component" hiddenOn={{ xs: true }}>
           Content
         </IressHide>,
       );
-      expect(screen.queryByTestId('test-component')).not.toBeInTheDocument();
-    });
-
-    it('cascades hidden state from xs to sm when not overridden', () => {
-      mockWindowResize('sm');
-      render(
-        <IressHide data-testid="test-component" hiddenOn={{ xs: true }}>
-          Content
-        </IressHide>,
-      );
-      // Since xs: true cascades to sm, content should be hidden on sm
       expect(screen.queryByTestId('test-component')).not.toBeInTheDocument();
     });
 
@@ -99,17 +96,6 @@ describe('IressHide', () => {
         </IressHide>,
       );
       expect(screen.getByTestId('test-component')).toBeInTheDocument();
-    });
-
-    it('cascades hidden state to larger breakpoints', () => {
-      mockWindowResize('lg');
-      render(
-        <IressHide data-testid="test-component" hiddenOn={{ xs: true }}>
-          Content
-        </IressHide>,
-      );
-      // xs: true cascades to all larger breakpoints
-      expect(screen.queryByTestId('test-component')).not.toBeInTheDocument();
     });
 
     it('respects explicit overrides at larger breakpoints', () => {

@@ -48,7 +48,7 @@ export interface IressProviderProps
    * Ignored when `noIconProvider` is true.
    * @default false
    */
-  noSubsetting?: IressIconProviderProps['noSubsetting'];
+  noSubsetting?: NonNullable<IressIconProviderProps['noSubsetting']>;
 
   /**
    * If you don't want to load the default Iress font from the CDN, set this to true.

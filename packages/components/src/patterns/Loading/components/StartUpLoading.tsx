@@ -45,7 +45,7 @@ export interface StartUpLoadingProps extends Omit<IressStyledProps, 'color'> {
   /**
    * If provided, will use this to set the `value` of the progress bar. If not provided, will use the `estimatedFinishTime` to calculate the progress.
    */
-  progress?: IressProgressProps<number | undefined>['value'];
+  progress?: NonNullable<IressProgressProps<number | undefined>['value']>;
 
   /**
    * This is a render prop that allows you to override the default progress rendering.

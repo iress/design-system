@@ -162,7 +162,7 @@ export interface MenuContextValue<
   /**
    * Add a numbered header style to the menu group. Only used when variant is 'side'.
    */
-  numbered?: IressMenuProps<T, TMultiple, TVariant>['numbered'];
+  numbered?: NonNullable<IressMenuProps<T, TMultiple, TVariant>['numbered']>;
 
   /**
    * The role of the menu. This is used by components such as `IressMenuItem` to determine which role to use.
@@ -170,7 +170,7 @@ export interface MenuContextValue<
    * - `list` means that sub-items should be `listitem`
    * - `listbox` means that sub-items should be `option`
    */
-  role?: IressMenuProps<T, TMultiple>['role'];
+  role?: NonNullable<IressMenuProps<T, TMultiple>['role']>;
 
   /**
    * Whether the menu supports selection.
@@ -187,7 +187,7 @@ export interface MenuContextValue<
   /**
    * The variant of the menu, which determines some opinionated styles for the menu items. This is used by components such as `IressMenuItem` to determine how to display itself.
    */
-  variant?: IressMenuProps<T, TMultiple, TVariant>['variant'];
+  variant?: TMultiple extends true ? never : TVariant;
 }
 
 function createMenuContext<

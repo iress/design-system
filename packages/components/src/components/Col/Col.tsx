@@ -11,7 +11,7 @@ export interface IressColProps extends IressStyledProps {
   /**
    * Individual alignment of column
    */
-  alignSelf?: IressCSSProps['alignSelf'];
+  alignSelf?: NonNullable<IressCSSProps['alignSelf']>;
 
   /**
    * Any content you would like to be contained in a column.

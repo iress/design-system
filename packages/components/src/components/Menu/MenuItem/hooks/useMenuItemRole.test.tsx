@@ -40,23 +40,18 @@ describe('useMenuItemRole', () => {
   });
 
   describe('inside menu', () => {
-    it('returns option if menu role=listbox', () => {
-      const hook = renderHookInMenu({ role: 'listbox' });
-      const role = hook.result.current;
-      expect(role).toBe('option');
-    });
-
-    it('returns menuitem if menu role=menu', () => {
-      const hook = renderHookInMenu({ role: 'menu' });
-      const role = hook.result.current;
-      expect(role).toBe('menuitem');
-    });
-
-    it('returns listitem if menu role=list', () => {
-      const hook = renderHookInMenu({ role: 'list' });
-      const role = hook.result.current;
-      expect(role).toBe('listitem');
-    });
+    it.each([
+      { menuRole: 'listbox', expected: 'option' },
+      { menuRole: 'menu', expected: 'menuitem' },
+      { menuRole: 'list', expected: 'listitem' },
+    ] as const)(
+      'returns $expected if menu role=$menuRole',
+      ({ menuRole, expected }) => {
+        const hook = renderHookInMenu({ role: menuRole });
+        const role = hook.result.current;
+        expect(role).toBe(expected);
+      },
+    );
   });
 
   describe('inside popover', () => {
