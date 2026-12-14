@@ -3,7 +3,8 @@ import { IressForm } from './Form';
 import { IressStack } from '../Stack';
 import { IressButton } from '../Button';
 import { type IressFieldProps } from '../Field';
-import React, { cloneElement } from 'react';
+import type React from 'react';
+import { cloneElement } from 'react';
 import { type IressFormFieldProps } from '@/main';
 import {
   SUPPORTED_CONTROLS,

@@ -3,7 +3,8 @@ import { type IressCloseButtonProps } from './CloseButton.types';
 import styles from './CloseButton.module.scss';
 import { IressButton } from '../Button';
 import { IressIcon } from '../../Icon';
-import React, { forwardRef } from 'react';
+import type React from 'react';
+import { forwardRef } from 'react';
 import { type ButtonRef } from '..';
 
 export const IressCloseButton = forwardRef(

@@ -10,7 +10,7 @@ export interface ValidateLoadingProps extends IressHTMLAttributes {
   /**
    * When true, button is in loading state. If provided a string, will be used as the loading text for screen readers.
    */
-  loading?: IressButtonProps['loading'];
+  loading?: NonNullable<IressButtonProps['loading']>;
 
   /**
    * Set the message to be displayed when the button is in the loading state.

@@ -44,6 +44,7 @@ const PopoverContentInner = ({
           {...restProps}
           className={classNames(className, styles.content)}
           hidden={!popover?.show}
+          // eslint-disable-next-line @typescript-eslint/unbound-method -- Floating UI types refs as methods, but they are stable callbacks that do not use `this`
           ref={popover?.api.refs.setFloating}
           {...floatingProps}
         >
