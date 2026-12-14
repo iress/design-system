@@ -29,7 +29,7 @@ export function Metadata({ meta }: MetadataProps) {
     <IressStack mb="md">
       {meta.import && (
         <IressInline gap="sm" verticalAlign="middle" pb="spacing.1">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Import
           </IressText>
           <IressInline verticalAlign="middle" gap="spacing.1">
@@ -59,7 +59,7 @@ export function Metadata({ meta }: MetadataProps) {
       )}
       {!!meta.features?.length && (
         <IressInline verticalAlign="middle">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Supports
           </IressText>
           {meta.features.map((feature) => (
@@ -68,6 +68,7 @@ export function Metadata({ meta }: MetadataProps) {
               mode="muted"
               element={Link}
               to={COMPONENT_FEATURES[feature].path}
+              prepend={<IressIcon name={COMPONENT_FEATURES[feature].icon} />}
             >
               {COMPONENT_FEATURES[feature].label}
             </IressButton>
@@ -76,7 +77,7 @@ export function Metadata({ meta }: MetadataProps) {
       )}
       {meta.github && (
         <IressInline verticalAlign="middle">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Github
           </IressText>
           {meta.github?.source && (
@@ -116,7 +117,7 @@ export function Metadata({ meta }: MetadataProps) {
       )}
       {hasDocs && (
         <IressInline verticalAlign="middle">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Docs
           </IressText>
           {meta.guidelines && (
