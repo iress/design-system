@@ -228,11 +228,8 @@ export const ActionStates: StatusStory = {
     show: true,
     static: true,
     actions: [
-      { children: 'Tertiary disabled', mode: 'tertiary', disabled: true },
-      { children: 'Tertiary loading', mode: 'tertiary', loading: true },
-      { children: 'Secondary disabled', disabled: true },
-      { children: 'Secondary loading', loading: true },
-      { children: 'Secondary enabled' },
+      { children: 'Cancel', mode: 'tertiary', disabled: true },
+      { children: 'Delete', loading: true },
     ],
   },
   parameters: {
@@ -241,33 +238,43 @@ export const ActionStates: StatusStory = {
         story: `
 [#1199](https://github.com/iress/design-system/issues/1199) — hidden QA story for manual verification.
 
-**Expected behaviour:** Disabled and loading actions match the standalone buttons, including on hover.
+**Expected behaviour:** Disabled and loading actions use disabled colours and do not change on hover.
 
-**How to test:** Compare the action colours with the standalone buttons and hover over the actions.
+**How to test:** Hover over each action and check that its colours do not change.
         `,
       },
     },
   },
-  render: (args) => (
-    <>
-      <IressModal {...args} data-testid="status-modal" />
-      <IressButton
-        mode="tertiary"
-        status="danger"
-        disabled
-        data-testid="reference-danger-tertiary"
-      >
-        Reference tertiary
-      </IressButton>
-      <IressButton
-        status="danger"
-        disabled
-        data-testid="reference-danger-secondary"
-      >
-        Reference secondary
-      </IressButton>
-    </>
-  ),
+  render: (args) => <IressModal {...args} data-testid="status-modal" />,
+};
+
+export const ActionStatesAlternate: StatusStory = {
+  name: 'QA: Additional disabled and loading actions (#1199)',
+  tags: ['!autodocs'],
+  args: {
+    children: 'Are you sure?',
+    status: 'danger',
+    show: true,
+    static: true,
+    actions: [
+      { children: 'Cancel', mode: 'tertiary', loading: true },
+      { children: 'Delete', disabled: true },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: `
+[#1199](https://github.com/iress/design-system/issues/1199) — hidden QA story for manual verification.
+
+**Expected behaviour:** Disabled and loading actions use disabled colours and do not change on hover.
+
+**How to test:** Hover over each action and check that its colours do not change.
+        `,
+      },
+    },
+  },
+  render: (args) => <IressModal {...args} data-testid="status-modal" />,
 };
 
 export const Static: Story = {

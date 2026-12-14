@@ -1,6 +1,6 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
-import { IressAlert, IressButton, type IressAlertProps } from '@/main';
+import { IressAlert, type IressAlertProps } from '@/main';
 import {
   componentStoryMeta,
   disableArgTypes,
@@ -121,9 +121,9 @@ export const ActionStates: Story = {
         story: `
 [#1199](https://github.com/iress/design-system/issues/1199) — hidden QA story for manual verification.
 
-**Expected behaviour:** Disabled and loading actions match the standalone buttons, including on hover.
+**Expected behaviour:** Disabled and loading actions use disabled colours and do not change on hover.
 
-**How to test:** Compare the action colours with the standalone buttons and hover over the actions.
+**How to test:** Hover over each action and check that only the enabled action changes colour.
         `,
       },
     },
@@ -132,31 +132,6 @@ export const ActionStates: Story = {
     <>
       <IressAlert {...args} status="danger" data-testid="danger-alert" />
       <IressAlert {...args} status="neutral" data-testid="neutral-alert" />
-      <IressButton
-        mode="tertiary"
-        status="danger"
-        disabled
-        data-testid="reference-danger-tertiary"
-      >
-        Reference tertiary
-      </IressButton>
-      <IressButton
-        status="danger"
-        disabled
-        data-testid="reference-danger-secondary"
-      >
-        Reference secondary
-      </IressButton>
-      <IressButton
-        mode="tertiary"
-        disabled
-        data-testid="reference-neutral-tertiary"
-      >
-        Reference tertiary
-      </IressButton>
-      <IressButton disabled data-testid="reference-neutral-secondary">
-        Reference secondary
-      </IressButton>
     </>
   ),
 };

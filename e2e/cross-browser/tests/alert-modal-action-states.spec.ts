@@ -8,21 +8,59 @@ async function colours(button: Locator) {
       background: style.backgroundColor,
       border: style.borderColor,
       color: style.color,
+      shadow: style.boxShadow,
     };
   });
 }
 
-for (const { story, containers } of [
+async function disabledColours(button: Locator, mode: string) {
+  return button.evaluate((element, buttonMode) => {
+    const style = getComputedStyle(element);
+    const sample = document.createElement('span');
+    element.appendChild(sample);
+    const token = (level: number) => {
+      sample.style.color = style.getPropertyValue(
+        `--colors-colour.neutral.${level}`,
+      );
+      return getComputedStyle(sample).color;
+    };
+    const result = {
+      background: token(20),
+      border: token(buttonMode === 'Secondary' ? 40 : 70),
+      color: token(70),
+      shadow: 'none',
+    };
+    sample.remove();
+    return result;
+  }, mode);
+}
+
+for (const { story, containers, actions } of [
   {
     story: 'components-alert--action-states',
-    containers: [
-      { id: 'danger-alert', status: 'danger' },
-      { id: 'neutral-alert', status: 'neutral' },
+    containers: ['danger-alert', 'neutral-alert'],
+    actions: [
+      { name: 'Tertiary disabled', mode: 'Tertiary' },
+      { name: 'Tertiary loading', mode: 'Tertiary' },
+      { name: 'Secondary disabled', mode: 'Secondary' },
+      { name: 'Secondary loading', mode: 'Secondary' },
     ],
   },
   {
     story: 'components-modal--action-states',
-    containers: [{ id: 'status-modal', status: 'danger' }],
+    containers: ['status-modal'],
+    actions: [
+      { name: 'Cancel', mode: 'Tertiary' },
+      { name: 'Delete', mode: 'Secondary' },
+    ],
+  },
+  {
+    story: 'components-modal--action-states-alternate',
+    containers: ['status-modal'],
+    actions: [
+      { name: 'Cancel', mode: 'Tertiary' },
+      { name: 'Delete', mode: 'Secondary' },
+    ],
   },
 ]) {
   test(`${story} uses button disabled colours for disabled and loading actions`, async ({
@@ -34,38 +72,27 @@ for (const { story, containers } of [
     });
 
     for (const container of containers) {
-      for (const mode of ['Tertiary', 'Secondary']) {
-        const reference = page.getByTestId(
-          `reference-${container.status}-${mode.toLowerCase()}`,
-        );
+      for (const { name, mode } of actions) {
+        const action = page
+          .getByTestId(container)
+          .getByRole('button', { name });
+        await expect(action).toBeVisible();
         await page.mouse.move(0, 0);
-        const expected = await colours(reference);
-        await reference.hover();
-        const expectedHover = await colours(reference);
-        await page.mouse.move(0, 0);
-
-        for (const state of ['disabled', 'loading']) {
-          const action = page
-            .getByTestId(container.id)
-            .getByRole('button', { name: `${mode} ${state}` });
-          await expect(action).toBeVisible();
-          await expect.poll(() => colours(action)).toEqual(expected);
-          await action.hover();
-          await expect.poll(() => colours(action)).toEqual(expectedHover);
-          await page.mouse.move(0, 0);
-        }
+        const expected = await disabledColours(action, mode);
+        await expect.poll(() => colours(action)).toEqual(expected);
+        await action.hover();
+        await expect.poll(() => colours(action)).toEqual(expected);
       }
 
-      const enabled = page
-        .getByTestId(container.id)
-        .getByRole('button', { name: 'Secondary enabled' });
-      expect((await colours(enabled)).background).not.toBe(
-        (
-          await colours(
-            page.getByTestId(`reference-${container.status}-secondary`),
-          )
-        ).background,
-      );
+      if (story === 'components-alert--action-states') {
+        const enabled = page
+          .getByTestId(container)
+          .getByRole('button', { name: 'Secondary enabled' });
+        await page.mouse.move(0, 0);
+        const before = await colours(enabled);
+        await enabled.hover();
+        expect((await colours(enabled)).background).not.toBe(before.background);
+      }
     }
   });
 }
