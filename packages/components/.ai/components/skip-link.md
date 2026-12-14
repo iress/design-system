@@ -13,6 +13,8 @@ import { IressSkipLink } from '@iress-oss/ids-components';
 - [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=skip-link&title=[SkipLink]+Bug:+)
 - [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=skip-link,enhancement&title=[SkipLink]+Feature:+)
 
+**Supports:** [Analytics](../foundations/analytics.md)
+
 ## Props
 
 > Required props are **bold**.

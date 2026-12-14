@@ -177,6 +177,11 @@ async function buildDoc(
     condition?: string;
   }> = [];
   const metaLinks: string[] = [];
+  let features: string[] = [];
+  let featureInfo: Record<
+    string,
+    { label: string; path: string; prop: string }
+  > = {};
 
   // Extract description from MDX meta for non-component types
   let title: string | undefined;
@@ -202,6 +207,8 @@ async function buildDoc(
         importStatement = typeof meta.import === 'string' ? meta.import : '';
         subComponents = meta.subComponents ?? [];
         additionalProps = meta.additionalProps ?? [];
+        features = meta.features ?? [];
+        featureInfo = packageMeta.COMPONENT_FEATURES ?? {};
 
         if (meta.storybook) metaLinks.push(`- [Storybook](${meta.storybook})`);
         if (meta.figma) metaLinks.push(`- [Figma](${meta.figma})`);
@@ -243,6 +250,16 @@ async function buildDoc(
       sections.push(metaLinks.join('\n') + '\n');
     }
 
+    if (features.length > 0) {
+      const links = features
+        .filter((feature) => featureInfo[feature])
+        .map(
+          (feature) =>
+            `[${featureInfo[feature].label}](..${featureInfo[feature].path}.md)`,
+        );
+      sections.push(`**Supports:** ${links.join(', ')}\n`);
+    }
+
     // Props table (from .d.ts)
     const props = extractProps(
       `Iress${name}`,
@@ -268,6 +285,7 @@ async function buildDoc(
     }
 
     // Sub-component props (declared in meta.subComponents)
+    const propNames = new Set((props ?? []).map((prop) => prop.name));
     if (subComponents.length > 0) {
       for (const subName of subComponents) {
         const subProps = extractProps(
@@ -275,9 +293,22 @@ async function buildDoc(
           type as 'components' | 'patterns',
         );
         if (subProps) {
+          subProps.forEach((prop) => propNames.add(prop.name));
           sections.push(`### ${subName} Props\n`);
           sections.push(renderPropsTable(subProps, subName, type) + '\n');
         }
+      }
+    }
+
+    // A feature's prop and the meta's `features` should agree
+    for (const [feature, { prop }] of Object.entries(featureInfo)) {
+      const hasProp = propNames.has(prop);
+      if (hasProp !== features.includes(feature)) {
+        console.warn(
+          hasProp
+            ? `  ⚠ ${name} has the \`${prop}\` prop: add '${feature}' to features in its meta`
+            : `  ⚠ ${name}'s meta lists '${feature}', but it has no \`${prop}\` prop`,
+        );
       }
     }
   }

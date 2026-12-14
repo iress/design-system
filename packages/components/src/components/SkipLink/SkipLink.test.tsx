@@ -30,3 +30,18 @@ describe('IressSkipLink', () => {
     });
   });
 });
+
+describe('IressSkipLink analytics', () => {
+  it('adds data-analytics from analytics', () => {
+    render(
+      <IressSkipLink
+        href="#main"
+        analytics={{ page: 'layout', action: 'skip-to-content' }}
+      />,
+    );
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'data-analytics',
+      'layout-skip-to-content',
+    );
+  });
+});

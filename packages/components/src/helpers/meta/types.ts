@@ -1,4 +1,5 @@
 import type { FC, LazyExoticComponent, ReactNode } from 'react';
+import type { ComponentFeature } from './features';
 
 /** Testing guidance for a component's accessible parts and test IDs. */
 export interface TestComponentMeta {
@@ -16,6 +17,11 @@ export interface ComponentMeta {
   description: string;
   /** Searchable/filterable tags. */
   tags: string[];
+  /**
+   * Features the component (or one of its sub-components) supports, eg.
+   * `analytics`. Shown on its guidelines page and in its AI docs.
+   */
+  features?: ComponentFeature[];
   /** Recommended queries and test IDs. */
   testMeta?: TestComponentMeta[];
   /** Lazy thumbnail displayed on documentation index pages. */

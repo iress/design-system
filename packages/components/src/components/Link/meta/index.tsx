@@ -25,6 +25,7 @@ export default {
   description:
     'Renders a navigational anchor styled consistently with the design system.',
   tags: ['navigation', 'text', 'interactive'],
+  features: ['analytics'],
   testMeta,
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressLink } from '@iress-oss/ids-components';",

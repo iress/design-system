@@ -13,6 +13,8 @@ import { IressLink } from '@iress-oss/ids-components';
 - [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=link&title=[Link]+Bug:+)
 - [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=link,enhancement&title=[Link]+Feature:+)
 
+**Supports:** [Analytics](../foundations/analytics.md)
+
 ## Props
 
 > Required props are **bold**.

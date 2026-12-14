@@ -36,6 +36,10 @@ for example `summary-save-draft` or `dashboard-open-account`.
 - [Card](../components/card.md), for cards people can click, such as
   `IressButtonCard` and `IressLinkCard`
 - [Menu](../components/menu.md) items
+- [Panel](../components/panel.md)
+- [Skip link](../components/skip-link.md)
+
+Each supported component's page lists Analytics under **Supports**.
 
 ---
 

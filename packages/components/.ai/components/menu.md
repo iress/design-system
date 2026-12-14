@@ -13,6 +13,8 @@ import { IressMenu } from '@iress-oss/ids-components';
 - [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=menu&title=[Menu]+Bug:+)
 - [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=menu,enhancement&title=[Menu]+Feature:+)
 
+**Supports:** [Analytics](../foundations/analytics.md)
+
 ## Props
 
 > Required props are **bold**.

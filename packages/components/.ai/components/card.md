@@ -13,6 +13,8 @@ import { IressCard } from '@iress-oss/ids-components';
 - [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=card&title=[Card]+Bug:+)
 - [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=card,enhancement&title=[Card]+Feature:+)
 
+**Supports:** [Analytics](../foundations/analytics.md)
+
 ## Props
 
 > Required props are **bold**.
@@ -278,6 +280,7 @@ const card = screen.getByTestId('my-card');
 | Clickable card    | Entire card is interactive                           |
 | Selected          | Visual highlight applied via `selected` prop         |
 | Stretch           | Card fills available height in a flex/grid container |
+| Analytics         | `analytics` applies even when it isn't clickable     |
 
 ### Accessibility
 

@@ -8,6 +8,8 @@ import {
   IressTooltip,
   IressStyled,
 } from '@iress-oss/ids-components';
+import { COMPONENT_FEATURES } from '@iress-oss/ids-components/meta';
+import { Link } from '@tanstack/react-router';
 import { withStorybookBranch } from '../storybookUrl';
 
 interface MetadataProps {
@@ -53,6 +55,23 @@ export function Metadata({ meta }: MetadataProps) {
               />
             </IressTooltip>
           </IressInline>
+        </IressInline>
+      )}
+      {!!meta.features?.length && (
+        <IressInline verticalAlign="middle">
+          <IressText element="strong" color="muted" width="input.4">
+            Supports
+          </IressText>
+          {meta.features.map((feature) => (
+            <IressButton
+              key={feature}
+              mode="muted"
+              element={Link}
+              to={COMPONENT_FEATURES[feature].path}
+            >
+              {COMPONENT_FEATURES[feature].label}
+            </IressButton>
+          ))}
         </IressInline>
       )}
       {meta.github && (

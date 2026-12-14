@@ -18,6 +18,7 @@ export default {
   heading: 'Button',
   description: 'A clickable element used to perform an action.',
   tags: ['form', 'action', 'interactive'],
+  features: ['analytics'],
   testMeta,
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressButton } from '@iress-oss/ids-components';",
