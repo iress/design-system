@@ -251,10 +251,19 @@ export const ActionStates: StatusStory = {
   render: (args) => (
     <>
       <IressModal {...args} data-testid="status-modal" />
-      <IressButton mode="tertiary" status="danger" disabled>
+      <IressButton
+        mode="tertiary"
+        status="danger"
+        disabled
+        data-testid="reference-danger-tertiary"
+      >
         Reference tertiary
       </IressButton>
-      <IressButton status="danger" disabled>
+      <IressButton
+        status="danger"
+        disabled
+        data-testid="reference-danger-secondary"
+      >
         Reference secondary
       </IressButton>
     </>

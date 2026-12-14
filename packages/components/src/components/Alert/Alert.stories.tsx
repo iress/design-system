@@ -132,10 +132,29 @@ export const ActionStates: Story = {
     <>
       <IressAlert {...args} status="danger" data-testid="danger-alert" />
       <IressAlert {...args} status="neutral" data-testid="neutral-alert" />
-      <IressButton mode="tertiary" status="danger" disabled>
+      <IressButton
+        mode="tertiary"
+        status="danger"
+        disabled
+        data-testid="reference-danger-tertiary"
+      >
         Reference tertiary
       </IressButton>
-      <IressButton status="danger" disabled>
+      <IressButton
+        status="danger"
+        disabled
+        data-testid="reference-danger-secondary"
+      >
+        Reference secondary
+      </IressButton>
+      <IressButton
+        mode="tertiary"
+        disabled
+        data-testid="reference-neutral-tertiary"
+      >
+        Reference tertiary
+      </IressButton>
+      <IressButton disabled data-testid="reference-neutral-secondary">
         Reference secondary
       </IressButton>
     </>
