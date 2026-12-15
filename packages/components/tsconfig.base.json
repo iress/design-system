@@ -45,6 +45,6 @@
       "@helpers/*": ["src/helpers/*"],
       "@theme-preset/*": ["../theme-preset/src/*"]
     },
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom/vitest"]
   }
 }
