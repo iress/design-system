@@ -24,10 +24,9 @@ describe('IressSlider', () => {
     expect(wrapper).toHaveClass('test-class', styles.slider);
 
     // TODO: Remove once we have Chromatic
-    expect(wrapper).toHaveStyle({
-      '--iress-thumb-value-offset':
-        'calc(0% + ((var(--iress-thumb-width) / 2) - 0px))',
-    });
+    expect(wrapper.style.getPropertyValue('--iress-thumb-value-offset')).toBe(
+      'calc(0% + ((var(--iress-thumb-width) / 2) - 0px))',
+    );
 
     const slider = screen.getByRole('slider');
     expect(slider).toHaveClass(styles.control);
@@ -61,10 +60,13 @@ describe('IressSlider', () => {
         expect(slider).toHaveValue('2');
 
         // TODO: Remove once we have Chromatic
-        expect(screen.getByTestId(TEST_ID)).toHaveStyle({
-          '--iress-thumb-value-offset':
-            'calc(20% + ((var(--iress-thumb-width) / 2) - 5.699999999999999px))',
-        });
+        expect(
+          screen
+            .getByTestId(TEST_ID)
+            .style.getPropertyValue('--iress-thumb-value-offset'),
+        ).toBe(
+          'calc(20% + ((var(--iress-thumb-width) / 2) - 5.699999999999999px))',
+        );
       });
     });
 
@@ -304,10 +306,13 @@ describe('IressSlider', () => {
         expect(slider).toHaveValue('2');
 
         // TODO: Remove once we have Chromatic
-        expect(screen.getByTestId(TEST_ID)).toHaveStyle({
-          '--iress-thumb-value-offset':
-            'calc(20% + ((var(--iress-thumb-width) / 2) - 5.699999999999999px))',
-        });
+        expect(
+          screen
+            .getByTestId(TEST_ID)
+            .style.getPropertyValue('--iress-thumb-value-offset'),
+        ).toBe(
+          'calc(20% + ((var(--iress-thumb-width) / 2) - 5.699999999999999px))',
+        );
       });
     });
   });

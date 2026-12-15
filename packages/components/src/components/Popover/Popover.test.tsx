@@ -470,7 +470,9 @@ describe('IressPopover', () => {
         });
 
         const content = screen.getByText(TEST_ID);
-        expect(content).toHaveStyle({ maxWidth: '20rem', width: '100%' });
+        // Read the inline style: jsdom 31 converts rem to px in computed styles
+        expect(content.style.maxWidth).toBe('20rem');
+        expect(content.style.width).toBe('100%');
 
         expect(idsLogger).toHaveBeenCalledTimes(1);
       });
