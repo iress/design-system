@@ -238,23 +238,16 @@ describe('IressField', () => {
   });
 
   describe('horizontal layout', () => {
-    it('applies horizontal styles when horizontal prop is true', () => {
+    it.each([
+      { horizontal: true, description: 'applies horizontal styles' },
+      { horizontal: false, description: 'does not apply horizontal styles' },
+    ])('$description when horizontal is $horizontal', ({ horizontal }) => {
       const screen = renderComponent({
-        horizontal: true,
+        horizontal,
       });
 
       const fieldElement = screen.getByTestId(TEST_ID);
-      const styles = field({ horizontal: true });
-      expect(fieldElement).toHaveClass(styles.root!);
-    });
-
-    it('does not apply horizontal styles when horizontal prop is false', () => {
-      const screen = renderComponent({
-        horizontal: false,
-      });
-
-      const fieldElement = screen.getByTestId(TEST_ID);
-      const styles = field({ horizontal: false });
+      const styles = field({ horizontal });
       expect(fieldElement).toHaveClass(styles.root!);
     });
 
@@ -294,17 +287,6 @@ describe('IressField', () => {
       expect(fieldElement).not.toHaveStyle({
         gridTemplateColumns: `${customWidth} 1fr`,
       });
-    });
-
-    it('renders label and field containers with correct CSS grid areas in horizontal mode', () => {
-      const screen = renderComponent({
-        horizontal: true,
-      });
-
-      const fieldElement = screen.getByTestId(TEST_ID);
-      const styles = field({ horizontal: true });
-
-      expect(fieldElement).toHaveClass(styles.root!);
     });
 
     it('accepts different CSS units for labelWidth', () => {

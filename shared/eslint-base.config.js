@@ -55,6 +55,10 @@ export async function createSonarConfig() {
       'sonarjs/deprecation': 'off',
       'sonarjs/function-return-type': 'off',
       'sonarjs/todo-tag': 'off',
+      // Only matters with exactOptionalPropertyTypes, which we don't use.
+      // Following it means wrapping prop types in NonNullable<>, which makes
+      // the generated props tables hard to read
+      'sonarjs/no-redundant-optional': 'off',
     },
   };
 }

@@ -276,6 +276,17 @@ It has one additional prop, `screenReaderText`, which is used to provide a scree
 
 <StoryEmbed id="components-button-closebutton--close-button" />
 
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools. See [Analytics](/foundations/analytics) for how to name each part.
+
+```tsx
+<IressButton analytics={{ page: 'summary', action: 'save-draft' }}>
+  Save draft
+</IressButton>
+// Renders data-analytics="summary-save-draft"
+```
+
 ### Testing
 
 Query buttons by their accessible role:

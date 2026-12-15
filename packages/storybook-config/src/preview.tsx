@@ -43,6 +43,7 @@ const RelaySize = () => {
       }
     };
 
+    // eslint-disable-next-line sonarjs/post-message -- the embedding page can be on any origin; this only reads a size request
     window.addEventListener('message', relaySize);
 
     // Auto-report size changes via ResizeObserver

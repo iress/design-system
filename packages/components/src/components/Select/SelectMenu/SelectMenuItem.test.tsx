@@ -304,11 +304,11 @@ describe('IressSelectMenuItem', () => {
     });
   });
 
-  describe.skip('accessibility', () => {
+  describe('accessibility', () => {
     it('should not have basic accessibility issues', async () => {
       const screen = renderComponent({});
       const results = await axe(screen.container);
-      expect(results).not.toHaveNoViolations();
+      expect(results).toHaveNoViolations();
     });
   });
 });

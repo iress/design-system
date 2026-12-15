@@ -9,6 +9,10 @@
  */
 
 export type { ComponentMeta, TestComponentMeta } from '@helpers/meta/types';
+export {
+  COMPONENT_FEATURES,
+  type ComponentFeature,
+} from '@helpers/meta/features';
 
 // Components
 export { default as alertMeta } from '@/components/Alert/meta';

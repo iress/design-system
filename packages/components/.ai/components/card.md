@@ -13,6 +13,8 @@ import { IressCard } from '@iress-oss/ids-components';
 - [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=card&title=[Card]+Bug:+)
 - [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=card,enhancement&title=[Card]+Feature:+)
 
+**Supports:** [Analytics](../foundations/analytics.md)
+
 ## Props
 
 > Required props are **bold**.
@@ -29,6 +31,7 @@ import { IressCard } from '@iress-oss/ids-components';
 | selected | `boolean` | — | When set to true, card appears selected. |
 | topRight | `ReactNode` | — | Slot positioned to the top right of the card, often used for an icon or action menu |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| analytics | `[IressAnalytics](../../dist/components/Card/Card.d.ts)` | — | Adds a `data-analytics` attribute of `page-action` or `page-action-target`, for analytics tools to track the interaction. A `data-analytics` prop takes precedence. |
 
 📄 [Full type definition](../../dist/components/Card/Card.d.ts)
 
@@ -231,6 +234,19 @@ export function CardWideTable() {
 }
 ```
 
+### Analytics
+
+Use `analytics` on cards people can click to add a `data-analytics` attribute for analytics tools. See [Analytics](../foundations/analytics.md) for how to name each part.
+
+```tsx
+<IressLinkCard
+  href="/accounts"
+  heading="Accounts"
+  analytics={{ page: 'dashboard', action: 'open', target: 'accounts' }}
+/>;
+// Renders data-analytics="dashboard-open-accounts"
+```
+
 ### Testing
 
 Query the card by its test ID:
@@ -264,6 +280,7 @@ const card = screen.getByTestId('my-card');
 | Clickable card    | Entire card is interactive                           |
 | Selected          | Visual highlight applied via `selected` prop         |
 | Stretch           | Card fills available height in a flex/grid container |
+| Analytics         | `analytics` applies even when it isn't clickable     |
 
 ### Accessibility
 

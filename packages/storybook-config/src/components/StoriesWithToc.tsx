@@ -71,12 +71,16 @@ export function useHashNavigation(onNavigate?: (hash: string) => void) {
     };
 
     const handleHashMessage = (event: MessageEvent<BroadcastHashEvent>) => {
+      // The parent may be on another origin (a composed Storybook), so trust
+      // the sending window rather than a fixed origin
+      if (event.source !== window.parent) return;
       if (event.data?.type !== 'UPDATE_HASH' || !event.data.hash) return;
       // The parent broadcasts location.hash, which includes the leading "#"
       const hash = event.data.hash.replace(/^#/, '');
       if (hash) navigate(hash);
     };
 
+    // eslint-disable-next-line sonarjs/post-message -- the embedding page can be on any origin; this only reads a hash from window.parent
     window.addEventListener('message', handleHashMessage);
 
     try {

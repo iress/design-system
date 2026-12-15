@@ -196,6 +196,7 @@ describe('autodocs templates', () => {
       window,
       new MessageEvent('message', {
         data: { type: 'UPDATE_HASH', hash: 'examples_example' },
+        source: window.parent,
       }),
     );
 

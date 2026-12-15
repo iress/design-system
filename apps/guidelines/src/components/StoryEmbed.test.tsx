@@ -43,10 +43,14 @@ const renderInView = (
   return { iframe, postMessage, user };
 };
 
-/** Sends a message to the page as if it came from `source`. */
-const receiveMessage = (source: Window | null, data: unknown) => {
+/** Sends a message to the page as if it came from `source` at `origin`. */
+const receiveMessage = (
+  source: Window | null,
+  data: unknown,
+  origin = STORYBOOK_ORIGIN,
+) => {
   act(() => {
-    window.dispatchEvent(new MessageEvent('message', { data, source }));
+    window.dispatchEvent(new MessageEvent('message', { data, source, origin }));
   });
 };
 
@@ -242,6 +246,18 @@ describe('StoryEmbed', () => {
     const { iframe } = renderInView();
 
     receiveMessage(window, { type: 'RELAY_SIZE', height: 240 });
+
+    expect(iframe.style.height).toBe('110px');
+  });
+
+  it('ignores messages from other origins', () => {
+    const { iframe } = renderInView();
+
+    receiveMessage(
+      iframe.contentWindow,
+      { type: 'RELAY_SIZE', height: 240 },
+      'https://example.com',
+    );
 
     expect(iframe.style.height).toBe('110px');
   });

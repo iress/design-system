@@ -9,11 +9,16 @@ import {
   type ComponentPropsWithoutRef,
 } from 'react';
 import { GlobalCSSClass } from '@/enums';
-import { type IressCSSProps, type IressTestProps } from '@/interfaces';
+import {
+  type IressAnalyticsProps,
+  type IressCSSProps,
+  type IressTestProps,
+} from '@/interfaces';
+import { getAnalyticsAttribute } from '@/helpers/utility/getAnalyticsAttribute';
 import { IressText } from '../Text';
 
 export interface InternalCardProps<E extends ElementType = 'div'>
-  extends IressCSSProps, IressTestProps {
+  extends IressCSSProps, IressTestProps, IressAnalyticsProps {
   /**
    * Main body of the card
    */
@@ -83,6 +88,7 @@ export type IressLinkCardProps = IressCardProps<'a'>;
  * ```
  */
 export const IressCard = <E extends ElementType = 'div'>({
+  analytics,
   element,
   className,
   selected,
@@ -125,6 +131,7 @@ export const IressCard = <E extends ElementType = 'div'>({
 
   return (
     <StyledElement
+      data-analytics={getAnalyticsAttribute(analytics)}
       {...nonStyleProps}
       className={cx(
         css(styles.root, otherStyleProps),

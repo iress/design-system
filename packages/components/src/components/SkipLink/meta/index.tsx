@@ -19,6 +19,7 @@ export default {
   description:
     'Provides a keyboard-accessible link to skip to the main content area.',
   tags: ['accessibility', 'navigation', 'link'],
+  features: ['analytics'],
   testMeta,
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressSkipLink } from '@iress-oss/ids-components';",

@@ -94,6 +94,17 @@ You can use the `element` prop to render a custom component as the link. This is
 
 <StoryEmbed id="components-link--element" />
 
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools. See [Analytics](/foundations/analytics) for how to name each part.
+
+```tsx
+<IressLink href="/help" analytics={{ page: 'summary', action: 'learn-more' }}>
+  Learn more
+</IressLink>
+// Renders data-analytics="summary-learn-more"
+```
+
 ### Testing
 
 Query links by their accessible role:

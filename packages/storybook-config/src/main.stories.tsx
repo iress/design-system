@@ -38,6 +38,7 @@ const Hash = () => {
       setBroadcastHash(event.data.hash);
     };
 
+    // eslint-disable-next-line sonarjs/post-message -- the embedding page can be on any origin; this only reads a hash
     window.addEventListener('message', saveParentHash);
 
     return () => {
@@ -169,6 +170,7 @@ const Size = () => {
       setSize(event.data.height);
     };
 
+    // eslint-disable-next-line sonarjs/post-message -- the embedding page can be on any origin; this only reads a size
     window.parent.addEventListener('message', saveSize);
 
     return () => {
@@ -275,6 +277,7 @@ const Panel = () => {
       setPanelHeight(event.data.height);
     };
 
+    // eslint-disable-next-line sonarjs/post-message -- the embedding page can be on any origin; this only reads a panel state
     window.parent.addEventListener('message', savePanelOpen);
 
     // eslint-disable-next-line sonarjs/post-message

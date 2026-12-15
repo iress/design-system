@@ -23,7 +23,7 @@ vi.mock('@iress-oss/ids-components', () => ({
   ),
   IressButton: (props: Record<string, unknown>) => (
     <a
-      href={props.href as string | undefined}
+      href={(props.href ?? props.to) as string | undefined}
       data-testid="ids-button"
       target={props.target as string | undefined}
       rel={props.rel as string | undefined}
@@ -134,5 +134,19 @@ describe('Metadata', () => {
     render(<Metadata meta={baseMeta} />);
     expect(screen.queryByText('Docs')).not.toBeInTheDocument();
     expect(screen.queryByText('Github')).not.toBeInTheDocument();
+  });
+
+  it('links each supported feature to its guidelines page', () => {
+    render(<Metadata meta={{ ...baseMeta, features: ['analytics'] }} />);
+    expect(screen.getByText('Supports')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Analytics' })).toHaveAttribute(
+      'href',
+      '/foundations/analytics',
+    );
+  });
+
+  it('leaves out the supports row when there are no features', () => {
+    render(<Metadata meta={baseMeta} />);
+    expect(screen.queryByText('Supports')).not.toBeInTheDocument();
   });
 });

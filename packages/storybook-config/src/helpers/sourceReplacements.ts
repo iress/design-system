@@ -9,7 +9,7 @@ export interface SourceReplacement {
  */
 export const DEFAULT_SOURCE_REPLACEMENTS: SourceReplacement[] = [
   { pattern: /container:[ \t]*\{\}/g, replacement: 'container: document.body' },
-  // eslint-disable-next-line sonarjs/slow-regex
+  // eslint-disable-next-line sonarjs/super-linear-regex
   { pattern: /[ \t]*ref=\{undefined\}/g, replacement: '' },
 ];
 

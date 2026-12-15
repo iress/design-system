@@ -68,7 +68,7 @@ export default {
 interface CssSparkProps {
   additionalStyles?: CSSProperties;
   cssVar: string;
-  property: keyof CSSStyleDeclaration;
+  property: 'fontFamily' | 'fontSize' | 'fontWeight' | 'lineHeight';
   trimmed?: boolean;
 }
 
@@ -93,8 +93,7 @@ const CssSpark = ({
           if (el) {
             const styles = window.getComputedStyle(el);
             if (styles[property] && styles[property] != prop) {
-              // eslint-disable-next-line @typescript-eslint/no-base-to-string
-              setProp(String(styles[property]));
+              setProp(styles[property]);
             }
           }
         }}

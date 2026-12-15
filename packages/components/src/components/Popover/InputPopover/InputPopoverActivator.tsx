@@ -84,7 +84,11 @@ export const InputPopoverActivator = ({
   );
 
   return (
-    <div {...restProps} ref={popover?.api.refs.setReference}>
+    <div
+      {...restProps}
+      // eslint-disable-next-line @typescript-eslint/unbound-method -- Floating UI types refs as methods, but they are stable callbacks that do not use `this`
+      ref={popover?.api.refs.setReference}
+    >
       {children &&
         popover &&
         cloneElement(
