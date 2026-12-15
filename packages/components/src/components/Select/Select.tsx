@@ -351,6 +351,17 @@ export interface SelectOptionsRenderProps<
   setQuery: (query: string) => void;
 }
 
+/** Popover props used only by the non-native select. */
+const POPOVER_ONLY_PROPS = new Set<string>([
+  'contentStyle',
+  'displayMode',
+  'fluid',
+  'focusStartIndex',
+  'nested',
+  'offset',
+  'onNavigate',
+]);
+
 const isLabelValueMeta = (
   value: FormControlValue | LabelValueMeta,
 ): value is LabelValueMeta =>
@@ -614,11 +625,22 @@ const Select = <
       );
     }
 
+    // Pass the remaining props, such as styling props, aria attributes and
+    // `required`, to the native select. Leave out the popover props, which
+    // only the non-native select uses and are not valid on a `select`.
+    const nativeProps = Object.fromEntries(
+      Object.entries(restProps).filter(([key]) => !POPOVER_ONLY_PROPS.has(key)),
+    );
+
     return (
       <NativeSelect
+        {...(nativeProps as Omit<
+          NativeSelectProps,
+          'onChange' | 'options' | 'value'
+        >)}
         className={cx(className, GlobalCSSClass.Select)}
-        data-testid={restProps['data-testid']}
         disabled={disabled}
+        required={required}
         id={id}
         name={name}
         onBlur={onBlur}
@@ -638,7 +660,6 @@ const Select = <
             ? ((placeholder as string) ?? '')
             : (placeholder as string)
         }
-        style={restProps.style}
         value={value as LabelValueMeta | undefined}
         width={width}
         ref={selectRef}
