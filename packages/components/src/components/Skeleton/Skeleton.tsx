@@ -26,7 +26,7 @@ export interface IressSkeletonProps<
   /**
    * Use `textStyle` to specify what the Skeleton should emulate. If set to `h1` a non-break space with the same font-size and line-height of a h1 will be rendered.
    */
-  textStyle?: NonNullable<IressCSSProps['textStyle']>;
+  textStyle?: IressCSSProps['textStyle'];
 
   /**
    * Sets the width of the skeleton bones. If no unit is specified it will default to pixels.

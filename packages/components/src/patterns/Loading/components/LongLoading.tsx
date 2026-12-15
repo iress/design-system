@@ -51,7 +51,7 @@ export interface LongLoadingProps extends IressStyledProps {
   /**
    * If provided, will use this to set the `value` of the progress bar. If not provided, will use the `estimatedFinishTime` to calculate the progress.
    */
-  progress?: NonNullable<IressProgressProps['value']>;
+  progress?: IressProgressProps['value'];
 
   /**
    * This is a render prop that allows you to override the default progress rendering.

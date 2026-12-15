@@ -2515,7 +2515,8 @@ import {
   IressInline,
   type IressInputProps,
 } from '@iress-oss/ids-components';
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 
 interface TranscriptFormValues {

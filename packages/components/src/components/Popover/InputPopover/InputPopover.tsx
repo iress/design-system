@@ -44,7 +44,7 @@ export interface IressInputPopoverProps
    * If `listbox`, it will add the combobox role to the popover activator.
    * @default listbox
    */
-  type?: NonNullable<IressPopoverProps['type']>;
+  type?: IressPopoverProps['type'];
 }
 
 const InputPopover = (

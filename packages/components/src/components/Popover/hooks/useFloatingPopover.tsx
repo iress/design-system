@@ -251,7 +251,7 @@ export interface FloatingPopoverHookReturn extends PopoverAriaHookReturn {
    * The type of the popover, which is used to determine the role of the popover.
    * It is used by components such as `IressMenu` to manage the aria attributes and keyboard navigation of the items.
    */
-  type?: NonNullable<FloatingPopoverHookProps['type']>;
+  type?: FloatingPopoverHookProps['type'];
 }
 
 /**

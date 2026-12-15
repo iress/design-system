@@ -9,7 +9,7 @@ type IressSpinnerDefaultProps = Omit<IressIconProps, 'name'> & {
    * Spin speed of spinner.
    * @default half
    **/
-  spin?: NonNullable<IressIconProps['spin']>;
+  spin?: IressIconProps['spin'];
 
   /**
    * Variant of spinner.

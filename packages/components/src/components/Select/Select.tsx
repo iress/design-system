@@ -234,7 +234,7 @@ export type IressSelectProps<
    * By default it will be set based on whether the options are asynchronous (undefined) or not (`listbox`), as asynchronous options passes the `listbox` role inside the component.
    * If you are customising using `renderLabel` or `renderOptions`, you may need to set this manually.
    */
-  type?: NonNullable<IressPopoverProps['type']>;
+  type?: IressPopoverProps['type'];
 
   /**
    * Value of selected option for controlled select.
@@ -268,7 +268,7 @@ export type IressSelectProps<
   /**
    * The width of the select.
    */
-  width?: NonNullable<IressInputProps['width']>;
+  width?: IressInputProps['width'];
 
   /**
    * Whether the popover should match the width of the activator element.

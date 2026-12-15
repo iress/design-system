@@ -79,7 +79,7 @@ export interface IressRadioGroupProps<T = FormControlValue> extends Omit<
    * - `touch`: Provides a larger, button-like style, great for mobile devices.
    * - `undefined`: The default radio style.
    */
-  variant?: NonNullable<CheckboxVariants>;
+  variant?: CheckboxVariants;
 }
 
 export type RadioGroupContextValue<T = FormControlValue> = Pick<

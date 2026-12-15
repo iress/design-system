@@ -42,7 +42,7 @@ export type NativeSelectProps = Omit<
   /**
    * The width of the select.
    */
-  width?: NonNullable<IressInputProps['width']>;
+  width?: IressInputProps['width'];
 };
 
 export const NativeSelect = forwardRef(

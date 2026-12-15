@@ -105,7 +105,7 @@ export type IressTableProps<
    * Add additional props to the row element.
    * Can be a props map or a function that returns an props map. The function is called with the row data.
    */
-  rowProps?: NonNullable<TableRowsProps<TRow>['rowProps']>;
+  rowProps?: TableRowsProps<TRow>['rowProps'];
 
   /**
    * Each object in the array contains the data for a row.

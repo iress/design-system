@@ -40,17 +40,17 @@ export interface IressTagInputProps extends Omit<
   /**
    * Emitted when a tag is deleted
    */
-  onTagDelete?: NonNullable<IressTagProps['onDelete']>;
+  onTagDelete?: IressTagProps['onDelete'];
 
   /**
    * Emitted when the combined tag delete button is clicked
    */
-  onTagDeleteAll?: NonNullable<IressTagProps['onDelete']>;
+  onTagDeleteAll?: IressTagProps['onDelete'];
 
   /**
    * Emitted when a tag's delete button is blurred
    */
-  onTagDeleteButtonBlur?: NonNullable<IressTagProps['onDeleteButtonBlur']>;
+  onTagDeleteButtonBlur?: IressTagProps['onDeleteButtonBlur'];
 
   /**
    * Text displayed next to tag count in tag when tag limit is exceeded
