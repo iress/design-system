@@ -70,7 +70,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "eslint-plugin-sonarjs": "^4.2.3",
     "glob": "^14.0.7",
-    "jest-axe": "^10.0.0",
+    "jest-axe": "^11.0.0",
     "jsdom": "^29.1.1",
     "lightningcss": "^1.33.0",
     "postcss": "^8.5.34",
