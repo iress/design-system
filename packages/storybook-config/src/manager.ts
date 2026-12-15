@@ -1,4 +1,3 @@
-import { createElement, type ReactNode } from 'react';
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 import { cssVars } from '@iress-oss/ids-tokens';
@@ -46,8 +45,7 @@ export const setUpManager = ({
   version,
 }: ManagerProps) => {
   const config = addons.getConfig();
-  // Keep references to the values `addons.setConfig` below replaces.
-  const configRenderLabel = config.sidebar?.renderLabel;
+  // Keep the filters set before this call, as `addons.setConfig` replaces them.
   const configFilters = { ...config.sidebar?.filters };
 
   if (guidelines) {
@@ -123,31 +121,6 @@ export const setUpManager = ({
         return '';
       },
       version,
-    },
-    sidebar: {
-      ...config.sidebar,
-      // Storybook 11 renders roots as plain tree rows, so style them as the
-      // section headings they were in Storybook 10.
-      renderLabel: (item, api, context): ReactNode => {
-        if (item.type === 'root') {
-          return createElement(
-            'span',
-            {
-              style: {
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-              },
-            },
-            item.name,
-          );
-        }
-
-        const label = configRenderLabel?.(item, api, context) as ReactNode;
-
-        return label ?? item.name;
-      },
     },
     tagBadges: [
       {
