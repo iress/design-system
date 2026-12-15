@@ -195,6 +195,19 @@ import { IressMenu, IressMenuItem } from '@iress-oss/ids-components';
 
 <StoryEmbed id="components-menu-menuitem--element" />
 
+### Analytics
+
+Use `analytics` to add a `data-analytics` attribute for analytics tools. See [Analytics](/foundations/analytics) for how to name each part.
+
+```tsx
+<IressMenuItem
+  analytics={{ page: 'actions', action: 'approve', target: 'item' }}
+>
+  Approve
+</IressMenuItem>
+// Renders data-analytics="actions-approve-item"
+```
+
 ### Testing
 
 Query menu items by their role:

@@ -98,8 +98,9 @@ export function StoryEmbed({
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (
+        event.origin !== new URL(iframeSrc).origin ||
         event.source !==
-        (iframeRef.current?.contentWindow as MessageEventSource | null)
+          (iframeRef.current?.contentWindow as MessageEventSource | null)
       )
         return;
 

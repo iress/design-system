@@ -1,9 +1,8 @@
 import { cleanup } from '@testing-library/react';
-import * as jestDomMatchers from '@testing-library/jest-dom/matchers';
+import '@testing-library/jest-dom/vitest';
 import { toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 
-expect.extend(jestDomMatchers);
 expect.extend(toHaveNoViolations);
 
 const idsLoggerMock = vi.fn();

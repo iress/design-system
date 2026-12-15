@@ -33,7 +33,7 @@ describe('TagInput', () => {
       // Add a tag using enter key
       await userEvent.type(input, 'Tag 2{enter}');
       expect(
-        screen.queryByRole('button', { name: 'Delete Tag 2' }),
+        screen.getByRole('button', { name: 'Delete Tag 2' }),
       ).toBeInTheDocument();
 
       // Delete a tag using backspace key
@@ -46,7 +46,7 @@ describe('TagInput', () => {
       await userEvent.type(input, 'Tag 3');
       await userEvent.tab();
       expect(
-        screen.queryByRole('button', { name: 'Delete Tag 3' }),
+        screen.getByRole('button', { name: 'Delete Tag 3' }),
       ).toBeInTheDocument();
     });
   });

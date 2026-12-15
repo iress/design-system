@@ -48,14 +48,16 @@ describe('getNonce', () => {
   });
 
   it('returns null in SSR/Node environments where document is undefined', () => {
-    const originalDocument = globalThis.document;
+    // Vitest 5 does not allow assigning to the global document, so stub its getter
+    const documentSpy = vi
+      .spyOn(globalThis, 'document', 'get')
+      .mockReturnValue(undefined as unknown as Document);
 
     try {
-      (globalThis as Record<string, unknown>).document = undefined;
-
+      expect(typeof document).toBe('undefined');
       expect(getNonce()).toBeNull();
     } finally {
-      globalThis.document = originalDocument;
+      documentSpy.mockRestore();
     }
   });
 });

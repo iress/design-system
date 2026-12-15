@@ -141,6 +141,7 @@ export const IressTooltip = ({
       className={classes.content}
       style={floatingStyles}
       data-testid={propagateTestid(testid, 'tooltip-text')}
+      // eslint-disable-next-line @typescript-eslint/unbound-method -- Floating UI types refs as methods, but they are stable callbacks that do not use `this`
       ref={refs.setFloating}
       {...getFloatingProps()}
     >
@@ -171,6 +172,7 @@ export const IressTooltip = ({
       <div
         className={classes.activator}
         data-testid={propagateTestid(testid, 'activator')}
+        // eslint-disable-next-line @typescript-eslint/unbound-method -- Floating UI types refs as methods, but they are stable callbacks that do not use `this`
         ref={refs.setReference}
         {...getReferenceProps()}
       >

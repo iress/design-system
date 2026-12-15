@@ -39,12 +39,14 @@ import {
 import { CompositeItem } from '@floating-ui/react';
 import { IressMenuDivider } from '../MenuDivider/MenuDivider';
 import type {
+  IressAnalyticsProps,
   IressCSSProps,
   IressCustomiseSlot,
   IressTestProps,
 } from '@/interfaces';
 import { GlobalCSSClass } from '@/enums';
 import { spreadUnlessUndefined } from '@/helpers/utility/spreadUnlessUndefined';
+import { getAnalyticsAttribute } from '@/helpers/utility/getAnalyticsAttribute';
 import { IressRadioMark } from '@/components/RadioMark';
 import type { MaterialSymbol } from 'material-symbols';
 import { IressIcon } from '@/components/Icon';
@@ -75,6 +77,11 @@ export interface MenuItemRenderProps<
   className?: string;
 
   /**
+   * Generated from the `analytics` prop, unless `data-analytics` is set.
+   */
+  'data-analytics'?: string;
+
+  /**
    * Handles the selection of the menu item.
    */
   onClick?: MouseEventHandler<ButtonInstance<C, THref>>;
@@ -94,6 +101,7 @@ export type IressMenuItemProps<
   C extends ElementType | undefined = undefined,
   THref extends string | undefined = undefined,
 > = IressCSSProps &
+  IressAnalyticsProps &
   IressTestProps &
   Omit<
     ComponentPropsWithoutRef<ButtonElement<C, THref>>,
@@ -199,6 +207,7 @@ const MenuItem = <
   THref extends string | undefined = undefined,
 >(
   {
+    analytics,
     append,
     canToggle,
     children,
@@ -418,6 +427,9 @@ const MenuItem = <
     [restProps],
   );
 
+  // A string, so an inline `analytics` object doesn't rebuild renderProps
+  const analyticsAttribute = getAnalyticsAttribute(analytics);
+
   const renderProps = useMemo<MenuItemRenderProps<C, THref>>(
     () => ({
       ...ariaProps,
@@ -438,6 +450,8 @@ const MenuItem = <
         css(styleProps),
         GlobalCSSClass.MenuItem,
       ),
+      // Props passed to the item (eg. data-analytics) override these
+      'data-analytics': analyticsAttribute,
       'data-testid': dataTestId,
       id: popoverItem.id,
       onClick: handleClick,
@@ -455,6 +469,7 @@ const MenuItem = <
       tabIndex: menu?.hasArrowKeyNav ? popoverItem.tabIndex : undefined,
     }),
     [
+      analyticsAttribute,
       append,
       ariaProps,
       children,

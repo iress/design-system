@@ -420,6 +420,13 @@
     "path": "foundations/accessibility.md"
   },
   {
+    "slug": "analytics",
+    "type": "foundations",
+    "name": "Analytics",
+    "description": "How to mark up interactions for analytics tools with the analytics prop, and how to name them so reports line up across products.",
+    "path": "foundations/analytics.md"
+  },
+  {
     "slug": "iconography",
     "type": "foundations",
     "name": "Content & Iconography",

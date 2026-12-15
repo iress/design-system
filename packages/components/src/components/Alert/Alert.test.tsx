@@ -67,6 +67,35 @@ describe('IressAlert', () => {
   });
 
   describe('footer', () => {
+    it.each(['danger', 'neutral'] as const)(
+      'keeps disabled %s action colours on hover without hiding focus',
+      (status) => {
+        const action = alertStyles.raw({ status }).action;
+        expect(action).toHaveProperty(
+          ['&.button__root--disabled_true', '_hover'],
+          { backgroundColor: 'colour.neutral.20', color: 'colour.neutral.70' },
+        );
+        expect(action).toHaveProperty(
+          ['&.button__root--disabled_true', '_focusVisible'],
+          { focusable: 'true' },
+        );
+        expect(action).toHaveProperty(
+          [
+            '&.button__root--mode_secondary.button__root--disabled_true',
+            '_hover',
+          ],
+          { borderColor: 'colour.neutral.40' },
+        );
+        expect(action).toHaveProperty(
+          [
+            '&.button__root--mode_tertiary.button__root--disabled_true',
+            '_hover',
+          ],
+          { borderColor: 'colour.neutral.70' },
+        );
+      },
+    );
+
     it('forwards data and ARIA attributes to action buttons', () => {
       const { getByRole } = render(
         <IressAlert

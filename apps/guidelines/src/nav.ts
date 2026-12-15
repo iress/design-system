@@ -85,6 +85,12 @@ export const NAV_ITEMS: SideNavItem[] = [
         element: Link,
       },
       {
+        key: 'analytics',
+        label: 'Analytics',
+        href: '/foundations/analytics',
+        element: Link,
+      },
+      {
         key: 'iconography',
         label: 'Content & Iconography',
         href: '/foundations/iconography',

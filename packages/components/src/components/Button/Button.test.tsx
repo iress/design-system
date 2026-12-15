@@ -286,6 +286,59 @@ describe('IressButton', () => {
   });
 });
 
+describe('IressButton analytics', () => {
+  it('adds data-analytics from analytics', () => {
+    render(
+      <IressButton analytics={{ page: 'summary', action: 'save-draft' }}>
+        Save draft
+      </IressButton>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute(
+      'data-analytics',
+      'summary-save-draft',
+    );
+  });
+
+  it('adds data-analytics to a button with an icon and a tooltip', () => {
+    render(
+      <IressButton
+        icon="add"
+        analytics={{ page: 'list', action: 'add', target: 'item' }}
+      >
+        Add
+      </IressButton>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute(
+      'data-analytics',
+      'list-add-item',
+    );
+  });
+
+  it('uses data-analytics over analytics', () => {
+    render(
+      <IressButton
+        analytics={{ page: 'summary', action: 'save-draft' }}
+        data-analytics="custom"
+      >
+        Save draft
+      </IressButton>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute(
+      'data-analytics',
+      'custom',
+    );
+  });
+
+  it('does not render analytics as an attribute', () => {
+    render(
+      <IressButton analytics={{ page: 'summary', action: 'save' }}>
+        Save
+      </IressButton>,
+    );
+    expect(screen.getByRole('button')).not.toHaveAttribute('analytics');
+  });
+});
+
 describe('accessibility', () => {
   it('should not have basic accessibility issues', async () => {
     const { container } = render(

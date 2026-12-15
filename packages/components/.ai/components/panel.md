@@ -13,6 +13,8 @@ import { IressPanel } from '@iress-oss/ids-components';
 - [Report issue](https://github.com/iress/design-system/issues/new?template=bug_report.md&labels=panel&title=[Panel]+Bug:+)
 - [Request feature](https://github.com/iress/design-system/issues/new?template=feature_request.md&labels=panel,enhancement&title=[Panel]+Feature:+)
 
+**Supports:** [Analytics](../foundations/analytics.md)
+
 ## Props
 
 > Required props are **bold**.
@@ -29,6 +31,7 @@ import { IressPanel } from '@iress-oss/ids-components';
 | selected | `boolean` | — | When set to true, card appears selected. |
 | topRight | `ReactNode` | — | Slot positioned to the top right of the card, often used for an icon or action menu |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
+| analytics | `[IressAnalytics](../../dist/components/Panel/Panel.d.ts)` | — | Adds a `data-analytics` attribute of `page-action` or `page-action-target`, for analytics tools to track the interaction. A `data-analytics` prop takes precedence. |
 
 📄 [Full type definition](../../dist/components/Panel/Panel.d.ts)
 

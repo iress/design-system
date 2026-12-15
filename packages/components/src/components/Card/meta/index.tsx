@@ -41,6 +41,7 @@ export default {
   description:
     'Groups related content and actions into a contained, visually distinct surface.',
   tags: ['layout', 'container', 'content'],
+  features: ['analytics'],
   testMeta,
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressCard } from '@iress-oss/ids-components';",

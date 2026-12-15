@@ -21,13 +21,19 @@ import {
   type ButtonRef,
   type ButtonRenderProps,
 } from '../Button';
-import { type IressCSSProps, type IressTestProps } from '@/interfaces';
+import {
+  type IressAnalyticsProps,
+  type IressCSSProps,
+  type IressTestProps,
+} from '@/interfaces';
+import { getAnalyticsAttribute } from '@/helpers/utility/getAnalyticsAttribute';
 import { GlobalCSSClass } from '@/enums';
 
 export type IressLinkProps<
   C extends ElementType | undefined = undefined,
   THref extends string | undefined = undefined,
 > = IressCSSProps &
+  IressAnalyticsProps &
   IressTestProps &
   Omit<ComponentPropsWithoutRef<ButtonElement<C, THref>>, 'element'> & {
     /**
@@ -79,6 +85,7 @@ const Link = <
 >(
   {
     active,
+    analytics,
     append,
     children,
     className,
@@ -162,6 +169,7 @@ const Link = <
     <Component
       aria-describedby={loading ? spinnerId : undefined}
       type={element || !nonStyleProps.href ? 'button' : undefined}
+      data-analytics={getAnalyticsAttribute(analytics)}
       {...renderProps}
       {...nonStyleProps}
       ref={ref}

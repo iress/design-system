@@ -146,6 +146,10 @@ export const IressFormFieldset = <
     [fieldState, withCustomRules],
   );
 
+  // Tell the form this fieldset shows its own errors
+  const { registerErrorField } = form;
+  useEffect(() => registerErrorField?.(name), [name, registerErrorField]);
+
   useEffect(() => {
     form.setErrorMessage(name, errorMessage);
   }, [errorMessage, form, name]);

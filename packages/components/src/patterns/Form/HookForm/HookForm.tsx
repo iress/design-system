@@ -29,6 +29,11 @@ import { cx } from '@/styled-system/css';
 import { GlobalCSSClass } from '@/enums';
 import { propagateTestid } from '@/helpers/utility/propagateTestid';
 import type { FormSchema } from '../helpers/formSchema';
+import {
+  type FormErrorMessage,
+  getUnmatchedErrors,
+} from '../helpers/getUnmatchedErrors';
+import { keepFormErrorsOnSubmit } from '../helpers/keepFormErrors';
 
 export interface IressHookFormProps<
   T extends FieldValues,
@@ -257,6 +262,22 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
   const { handleSubmit, reset, formState } = methods;
   const { isValid, submitCount } = formState;
 
+  // Errors no mounted field shows, eg. a schema refinement for the whole form
+  // Fields that show their own errors, counted as several can share a name
+  const errorFields = useRef(new Map<string, number>());
+  const registerErrorField = useCallback((name: string) => {
+    const fields = errorFields.current;
+    fields.set(name, (fields.get(name) ?? 0) + 1);
+    return () => {
+      const count = (fields.get(name) ?? 1) - 1;
+      if (count > 0) fields.set(name, count);
+      else fields.delete(name);
+    };
+  }, []);
+
+  const [formErrors, setFormErrors] = useState<FormErrorMessage[]>([]);
+  const syncedSubmitCount = useRef(0);
+
   const handleError = useCallback<SubmitErrorHandler<T>>(
     (errors) => {
       onError?.(errors);
@@ -267,6 +288,8 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
 
   const submitHandler = useCallback(
     (e?: FormEvent) => {
+      // So errors for the whole form block submitting, whichever resolver it uses
+      keepFormErrorsOnSubmit(methods.control);
       void handleSubmit((data) => {
         // Validation passed - clear all errors
         onSubmit?.(data);
@@ -274,7 +297,7 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
         messageQueue.current = {};
       }, handleError)(e);
     },
-    [handleError, handleSubmit, onSubmit],
+    [handleError, handleSubmit, methods.control, onSubmit],
   );
 
   const setMessageQueue = useCallback(
@@ -345,16 +368,43 @@ const HookForm = <T extends FieldValues, TContext = object, TOutput = T>(
     }
   }, [updateErrorSummaryOnSubmit, submitCount]);
 
+  // Keep the form-level errors up to date, or update them on submit only.
+  // It runs after the fields' effects, so the fields have registered.
+  // `formState` is new whenever the form's state (including its errors) changes.
+  useEffect(() => {
+    if (updateErrorSummaryOnSubmit) {
+      if (submitCount === syncedSubmitCount.current) return;
+      syncedSubmitCount.current = submitCount;
+    }
+    const next = getUnmatchedErrors(
+      formState.errors,
+      new Set(errorFields.current.keys()),
+    );
+    // Setting the same errors would still re-render the form, so compare first
+    if (JSON.stringify(next) !== JSON.stringify(formErrors))
+      setFormErrors(next);
+  }, [formErrors, formState, submitCount, updateErrorSummaryOnSubmit]);
+
   // Context for form fields to reference the form ID and error messages
   const formContext = useMemo<FormContextValue>(
     () => ({
       id,
       errorMessages,
+      formErrors,
+      registerErrorField,
       schema,
       setErrorMessage,
       setFocusOnError,
     }),
-    [errorMessages, id, schema, setErrorMessage, setFocusOnError],
+    [
+      errorMessages,
+      formErrors,
+      id,
+      registerErrorField,
+      schema,
+      setErrorMessage,
+      setFocusOnError,
+    ],
   );
 
   return (

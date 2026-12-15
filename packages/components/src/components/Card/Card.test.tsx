@@ -356,3 +356,41 @@ describe('IressLinkCard', () => {
     });
   });
 });
+
+describe('IressCard analytics', () => {
+  it('adds data-analytics from analytics', () => {
+    const { getByTestId } = renderCard({
+      analytics: { page: 'dashboard', action: 'open', target: 'account' },
+      onClick: vi.fn(),
+    });
+    expect(getByTestId(TEST_ID)).toHaveAttribute(
+      'data-analytics',
+      'dashboard-open-account',
+    );
+  });
+
+  it('adds data-analytics to a link card', () => {
+    const { getByRole } = render(
+      <IressLinkCard
+        href="/accounts"
+        heading="Accounts"
+        analytics={{ page: 'dashboard', action: 'open' }}
+      />,
+    );
+    expect(getByRole('link')).toHaveAttribute(
+      'data-analytics',
+      'dashboard-open',
+    );
+  });
+
+  it('uses data-analytics over analytics', () => {
+    const { getByTestId } = render(
+      <IressCard
+        analytics={{ page: 'dashboard', action: 'open' }}
+        data-analytics="custom"
+        data-testid={TEST_ID}
+      />,
+    );
+    expect(getByTestId(TEST_ID)).toHaveAttribute('data-analytics', 'custom');
+  });
+});

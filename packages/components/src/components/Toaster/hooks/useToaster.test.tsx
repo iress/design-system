@@ -150,37 +150,20 @@ describe('useToaster hook', () => {
   });
 
   describe('string toast messages', () => {
-    it('handles string messages for success toasts', async () => {
-      const screen = render(<WithStringToasts />, { wrapper: TestTopWrapper });
+    it.each(['success', 'error', 'info'])(
+      'handles string messages for %s toasts',
+      async (type) => {
+        const screen = render(<WithStringToasts />, {
+          wrapper: TestTopWrapper,
+        });
 
-      await userEvent.click(
-        screen.getByRole('button', { name: 'Show string success' }),
-      );
+        await userEvent.click(
+          screen.getByRole('button', { name: `Show string ${type}` }),
+        );
 
-      const toast = await screen.findByText('Simple success message');
-      expect(toast).toBeInTheDocument();
-    });
-
-    it('handles string messages for error toasts', async () => {
-      const screen = render(<WithStringToasts />, { wrapper: TestTopWrapper });
-
-      await userEvent.click(
-        screen.getByRole('button', { name: 'Show string error' }),
-      );
-
-      const toast = await screen.findByText('Simple error message');
-      expect(toast).toBeInTheDocument();
-    });
-
-    it('handles string messages for info toasts', async () => {
-      const screen = render(<WithStringToasts />, { wrapper: TestTopWrapper });
-
-      await userEvent.click(
-        screen.getByRole('button', { name: 'Show string info' }),
-      );
-
-      const toast = await screen.findByText('Simple info message');
-      expect(toast).toBeInTheDocument();
-    });
+        const toast = await screen.findByText(`Simple ${type} message`);
+        expect(toast).toBeInTheDocument();
+      },
+    );
   });
 });

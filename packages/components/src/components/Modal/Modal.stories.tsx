@@ -219,6 +219,35 @@ export const Status: StatusStory = {
   },
 };
 
+export const ActionStates: StatusStory = {
+  name: 'QA: Disabled and loading actions (#1199)',
+  tags: ['!autodocs'],
+  args: {
+    children: 'Are you sure?',
+    status: 'danger',
+    show: true,
+    static: true,
+    actions: [
+      { children: 'Cancel', mode: 'tertiary', disabled: true },
+      { children: 'Delete', loading: true },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: `
+[#1199](https://github.com/iress/design-system/issues/1199) — hidden QA story for manual verification.
+
+**Expected behaviour:** Disabled and loading actions use disabled colours and do not change on hover.
+
+**How to test:** Hover over each action and check that its colours do not change.
+        `,
+      },
+    },
+  },
+  render: (args) => <IressModal {...args} data-testid="status-modal" />,
+};
+
 export const Static: Story = {
   args: {
     children: 'Modal content',

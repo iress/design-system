@@ -102,6 +102,40 @@ export const Actions: Story = {
   },
 };
 
+export const ActionStates: Story = {
+  name: 'QA: Disabled and loading actions (#1199)',
+  tags: ['!autodocs'],
+  args: {
+    children: 'Alert content',
+    actions: [
+      { children: 'Tertiary disabled', mode: 'tertiary', disabled: true },
+      { children: 'Tertiary loading', mode: 'tertiary', loading: true },
+      { children: 'Secondary disabled', disabled: true },
+      { children: 'Secondary loading', loading: true },
+      { children: 'Secondary enabled' },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: `
+[#1199](https://github.com/iress/design-system/issues/1199) — hidden QA story for manual verification.
+
+**Expected behaviour:** Disabled and loading actions use disabled colours and do not change on hover.
+
+**How to test:** Hover over each action and check that only the enabled action changes colour.
+        `,
+      },
+    },
+  },
+  render: (args) => (
+    <>
+      <IressAlert {...args} status="danger" data-testid="danger-alert" />
+      <IressAlert {...args} status="neutral" data-testid="neutral-alert" />
+    </>
+  ),
+};
+
 export const MultiLine: Story = {
   render: (args) => <AlertMultiLine {...args} />,
   parameters: {
