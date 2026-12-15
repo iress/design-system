@@ -1,7 +1,9 @@
+import { createElement, type ReactNode } from 'react';
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 import { cssVars } from '@iress-oss/ids-tokens';
 import { type TagBadgeParameters } from 'storybook-addon-tag-badges/manager-helpers';
+import { getSidebarFilters } from './helpers/getSidebarFilters';
 
 type TagSuffixFn = (tag: string) => string;
 
@@ -44,6 +46,9 @@ export const setUpManager = ({
   version,
 }: ManagerProps) => {
   const config = addons.getConfig();
+  // Keep references to the values `addons.setConfig` below replaces.
+  const configRenderLabel = config.sidebar?.renderLabel;
+  const configFilters = { ...config.sidebar?.filters };
 
   if (guidelines) {
     const injectGuidelinesLink = () => {
@@ -70,6 +75,15 @@ export const setUpManager = ({
     const observer = new MutationObserver(injectGuidelinesLink);
     observer.observe(document.body, { childList: true, subtree: true });
   }
+
+  // Storybook 11 ignores `sidebar.filters` in the manager config, so register
+  // the filters (including any set before this call) through the API instead.
+  addons.register('IDS_SidebarFilters', (api) => {
+    void api.setFilters({
+      ...configFilters,
+      ...getSidebarFilters(),
+    });
+  });
 
   addons.setConfig({
     selectedPanel: 'storybook/docs/panel',
@@ -112,32 +126,27 @@ export const setUpManager = ({
     },
     sidebar: {
       ...config.sidebar,
-      filters: {
-        ...config.sidebar?.filters,
-        hideDefaultStory: (item): boolean => {
-          if (process.env.STORYBOOK_VRT === 'true') {
-            return true;
-          }
+      // Storybook 11 renders roots as plain tree rows, so style them as the
+      // section headings they were in Storybook 10.
+      renderLabel: (item, api, context): ReactNode => {
+        if (item.type === 'root') {
+          return createElement(
+            'span',
+            {
+              style: {
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+              },
+            },
+            item.name,
+          );
+        }
 
-          return item.name !== 'Default';
-        },
-        hideByTag: (item): boolean => {
-          return !item.tags?.includes('hideInSidebar');
-        },
-        vrt: (item): boolean => {
-          if (process.env.STORYBOOK_VRT !== 'true') {
-            return true;
-          }
+        const label = configRenderLabel?.(item, api, context) as ReactNode;
 
-          return item.type === 'story' && !item.tags?.includes('vrt:false');
-        },
-        mcp: (item): boolean => {
-          if (process.env.STORYBOOK_MCP !== 'true') {
-            return true;
-          }
-
-          return item.type === 'docs' && !item.tags?.includes('mcp:false');
-        },
+        return label ?? item.name;
       },
     },
     tagBadges: [

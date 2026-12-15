@@ -27,6 +27,8 @@ export const ToggleStories = ({
 
   return (
     <ToggleButton
+      variant="ghost"
+      padding="small"
       pressed={visible}
       key={ADDON_ID}
       ariaLabel={visible ? 'Hide stories' : 'Show stories'}

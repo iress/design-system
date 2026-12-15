@@ -34,16 +34,6 @@ const preview: Preview = {
     options: {
       ...(basePreview.parameters?.options as Record<string, unknown>),
       selectedPanel: 'storybook/docs/panel',
-      storySort: {
-        order: [
-          'Introduction',
-          'Foundations',
-          'Patterns',
-          'Components',
-          'Styling props',
-          'Resources',
-        ],
-      },
     },
   },
 };

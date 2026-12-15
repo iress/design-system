@@ -19,23 +19,9 @@ addons.register(ADDON_ID, (api) => {
     render: ({ active }) => <ToggleStories active={active} api={api} />,
   });
 
-  const addonsConfig = addons.getConfig();
-
-  addons.setConfig({
-    ...addonsConfig,
-    sidebar: {
-      ...addonsConfig.sidebar,
-      filters: {
-        ...addonsConfig.sidebar?.filters,
-        [ADDON_ID]: (item): boolean => {
-          if (addonConfig?.disable?.()) {
-            return true;
-          }
-
-          const isVisible = Boolean(window.localStorage.getItem(ADDON_ID));
-          return isSidebarItemVisible(item, isVisible);
-        },
-      },
-    },
+  // Storybook 11 ignores `sidebar.filters` in the manager config, so set the filter through the API.
+  void api.setFilter(ADDON_ID, (item) => {
+    const isVisible = Boolean(window.localStorage.getItem(ADDON_ID));
+    return isSidebarItemVisible(item, isVisible);
   });
 });

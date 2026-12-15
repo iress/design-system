@@ -70,6 +70,8 @@ export const OpenInCodeSandbox = ({
 
   return (
     <Button
+      variant="ghost"
+      padding="small"
       key={ADDON_ID}
       ariaLabel="Open in CodeSandbox"
       onClick={() => {
