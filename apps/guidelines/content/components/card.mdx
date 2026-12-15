@@ -81,6 +81,19 @@ Wide content such as a table scrolls horizontally within the card instead of ove
 
 <StoryEmbed id="components-card--wide-table" />
 
+### Analytics
+
+Use `analytics` on cards people can click to add a `data-analytics` attribute for analytics tools. See [Analytics](/foundations/analytics) for how to name each part.
+
+```tsx
+<IressLinkCard
+  href="/accounts"
+  heading="Accounts"
+  analytics={{ page: 'dashboard', action: 'open', target: 'accounts' }}
+/>
+// Renders data-analytics="dashboard-open-accounts"
+```
+
 ### Testing
 
 Query the card by its test ID:
@@ -107,6 +120,7 @@ const card = screen.getByTestId('my-card');
 | Clickable card    | Entire card is interactive                           |
 | Selected          | Visual highlight applied via `selected` prop         |
 | Stretch           | Card fills available height in a flex/grid container |
+| Analytics         | `analytics` applies even when it isn't clickable     |
 
 ### Accessibility
 
