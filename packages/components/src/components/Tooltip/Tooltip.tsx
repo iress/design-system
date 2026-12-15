@@ -78,6 +78,7 @@ export const IressTooltip: TooltipWithEnums = ({
       <div
         className={styles.activator}
         data-testid={propagateTestid(testid, 'activator')}
+        // eslint-disable-next-line @typescript-eslint/unbound-method -- Floating UI types refs as methods, but they are stable callbacks that do not use `this`
         ref={refs.setReference}
         {...getReferenceProps()}
       >
@@ -88,7 +89,7 @@ export const IressTooltip: TooltipWithEnums = ({
           className={styles.content}
           style={floatingStyles}
           data-testid={propagateTestid(testid, 'tooltip-text')}
-          // eslint-disable-next-line react-hooks/refs -- false positive: https://github.com/floating-ui/floating-ui/discussions/3405
+          // eslint-disable-next-line react-hooks/refs, @typescript-eslint/unbound-method -- false positive: https://github.com/floating-ui/floating-ui/discussions/3405. Floating UI types refs as methods, but they are stable callbacks that do not use `this`
           ref={refs.setFloating}
           {...getFloatingProps()}
         >

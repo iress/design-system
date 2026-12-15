@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { type Tab } from '../TabSet.types';
 import { idsLogger } from '@helpers/utility/idsLogger';
 import { LoggerLevels } from '@/enums';

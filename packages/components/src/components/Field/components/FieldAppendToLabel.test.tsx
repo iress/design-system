@@ -74,7 +74,7 @@ describe('FieldAppendToLabel', () => {
         });
 
         expect(
-          screen.queryByTestId(`${PARENT_TEST_ID}__hint`),
+          screen.getByTestId(`${PARENT_TEST_ID}__hint`),
         ).toBeInTheDocument();
 
         const hint = screen.getByText('A hint');

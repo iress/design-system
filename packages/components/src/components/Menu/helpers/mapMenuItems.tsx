@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { type MenuItem } from '../MenuItem/MenuItem.types';
 import { idsLogger } from '@helpers/utility/idsLogger';
 import { propagateTestid } from '@helpers/utility/propagateTestid';
