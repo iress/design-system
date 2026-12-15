@@ -2500,4 +2500,129 @@ describe('IressSelect', () => {
       expect(combobox).not.toHaveTextContent('Option 1');
     });
   });
+
+  describe('native', () => {
+    const NATIVE_OPTIONS = [
+      { value: 'option1', label: 'Option 1' },
+      { value: 'option2', label: 'Option 2' },
+    ];
+
+    it('passes required to the native select', () => {
+      render(
+        <IressSelect
+          native
+          required
+          data-testid="native-select"
+          options={NATIVE_OPTIONS}
+        />,
+      );
+
+      expect(screen.getByTestId('native-select__select')).toBeRequired();
+    });
+
+    it('applies styling props to the native select', () => {
+      render(
+        <IressSelect
+          native
+          p="lg"
+          data-testid="native-select"
+          options={NATIVE_OPTIONS}
+        />,
+      );
+
+      expect(screen.getByTestId('native-select')).toHaveClass('p_spacing.6');
+    });
+
+    it('passes aria and other select attributes to the native select', () => {
+      const onFocus = vi.fn();
+
+      render(
+        <IressSelect
+          native
+          aria-describedby="native-select-hint"
+          aria-invalid
+          aria-label="Choose an option"
+          autoFocus
+          data-testid="native-select"
+          form="native-select-form"
+          onFocus={onFocus}
+          options={NATIVE_OPTIONS}
+        />,
+      );
+
+      const select = screen.getByTestId('native-select__select');
+      expect(select).toHaveAttribute('aria-describedby', 'native-select-hint');
+      expect(select).toHaveAttribute('aria-invalid', 'true');
+      expect(select).toHaveAccessibleName('Choose an option');
+      expect(select).toHaveAttribute('form', 'native-select-form');
+      expect(select).toHaveFocus();
+      expect(onFocus).toHaveBeenCalled();
+    });
+
+    it('does not pass popover props to the native select', () => {
+      const popoverProps = {
+        contentStyle: { p: 'md' },
+        displayMode: 'overlay',
+        fluid: true,
+        focusStartIndex: 'first',
+        nested: true,
+        offset: 4,
+        onNavigate: vi.fn(),
+      } as unknown as IressSelectProps<false, true>;
+
+      render(
+        <IressSelect
+          native
+          {...popoverProps}
+          data-testid="native-select"
+          options={NATIVE_OPTIONS}
+        />,
+      );
+
+      const select = screen.getByTestId('native-select__select');
+      for (const attribute of [
+        'contentstyle',
+        'displaymode',
+        'fluid',
+        'focusstartindex',
+        'nested',
+        'offset',
+      ]) {
+        expect(select).not.toHaveAttribute(attribute);
+      }
+    });
+
+    it('links the validation error to the native select in a form field', async () => {
+      interface TestFormData {
+        selection: string;
+      }
+
+      render(
+        <IressForm<TestFormData> mode="onBlur">
+          <IressFormField<TestFormData>
+            label="Select an option"
+            name="selection"
+            rules={{ required: 'Please select an option' }}
+            render={(properties) => (
+              <IressSelect
+                native
+                {...properties}
+                data-testid="native-select"
+                options={[{ value: '', label: ' ' }, ...NATIVE_OPTIONS]}
+              />
+            )}
+          />
+          <IressButton>Next</IressButton>
+        </IressForm>,
+      );
+
+      const select = screen.getByTestId('native-select__select');
+      select.focus();
+      await userEvent.tab();
+
+      await screen.findByText('Please select an option');
+      expect(select).toHaveAttribute('aria-invalid', 'true');
+      expect(select).toHaveAccessibleDescription(/Please select an option/);
+    });
+  });
 });
