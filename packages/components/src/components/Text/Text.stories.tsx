@@ -7,7 +7,9 @@ import {
   disableArgTypes,
   reactNodeArgType,
   withSource,
+  optionsArgType,
 } from '@iress-oss/ids-storybook-config';
+import { TEXT_ELEMENTS } from './Text.constants';
 import componentMeta from './meta';
 
 import { TextElement } from './mocks/TextElement';
@@ -29,6 +31,8 @@ export default {
   component: IressText,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      element: optionsArgType(TEXT_ELEMENTS),
+
       children: reactNodeArgType,
     },
     parameters: {

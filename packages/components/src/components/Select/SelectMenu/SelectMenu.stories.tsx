@@ -6,6 +6,8 @@ import {
   addToStorybookCategory,
   reactNodeArgType,
   stylingProps,
+  booleanArgType,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 
 type Story = StoryObj<typeof IressSelectMenu>;
@@ -23,6 +25,10 @@ export default {
   title: 'Components/Select/Subcomponents/Menu',
   component: IressSelectMenu,
   argTypes: {
+    defaultSelected: customTypeArgType('FormControlValue | FormControlValue[]'),
+    multiSelect: booleanArgType,
+    selected: customTypeArgType('LabelValueMeta | LabelValueMeta[]'),
+
     children: reactNodeArgType,
     ...stylingProps,
     ...addToStorybookCategory<IressSelectMenuProps>('Menu props', [

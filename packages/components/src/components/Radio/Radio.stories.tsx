@@ -4,7 +4,9 @@ import {
   componentStoryMeta,
   reactNodeArgType,
   withSource,
+  optionsArgType,
 } from '@iress-oss/ids-storybook-config';
+import { CHECKBOX_VARIANTS } from '../Checkbox/Checkbox.constants';
 import componentMeta from './meta';
 
 import { RadioVariants } from './mocks/RadioVariants';
@@ -19,6 +21,9 @@ export default {
   component: IressRadio,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      heading: reactNodeArgType,
+      variant: optionsArgType(CHECKBOX_VARIANTS),
+
       children: reactNodeArgType,
     },
   }),

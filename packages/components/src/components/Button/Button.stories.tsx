@@ -6,6 +6,7 @@ import {
   stylingProps,
   withSource,
   withBreakpointLabel,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import { IressText } from '../Text';
 import { IressIcon } from '../Icon';
@@ -37,6 +38,9 @@ export default {
   component: IressButton,
   tags: ['updated'],
   argTypes: {
+    element: customTypeArgType('ElementType'),
+    href: customTypeArgType('string'),
+
     append: reactNodeArgType,
     children: reactNodeArgType,
     prepend: reactNodeArgType,

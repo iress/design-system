@@ -20,7 +20,7 @@ import { IressText } from '@iress-oss/ids-components';
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
-| element | `[IressTextElements](../../dist/components/Text/Text.d.ts)` | — | The HTML element that should be rendered. |
+| element | `a` , `blockquote` , `caption` , `cite` , `code` , `div` , `em` , `h1` , `h2` , `h3` , `h4` , `h5` , `h6` , `mark` , `p` , `pre` , `small` , `span` , `strong` | — | The HTML element that should be rendered. |
 
 📄 [Full type definition](../../dist/components/Text/Text.d.ts)
 

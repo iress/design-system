@@ -22,13 +22,13 @@ import { cx } from '@/styled-system/css';
 import { GlobalCSSClass } from '@/enums';
 import { usePopover } from '../Popover';
 import { IressTooltipProvider } from '../Tooltip';
+import { type MENU_VARIANTS } from './Menu.constants';
 
 /**
  * Menu component that provides context for its child menu items, headings, dividers, and text.
  * Does not apply to `multiSelect`, as the presence of checkboxes is determined by the `multiSelect` prop on the parent MenuItem instead to allow for more flexible combinations of single and multi select items within the same menu.
  */
-export type IressMenuVariants =
-  'subdraw' | 'radio' | 'side' | 'rail' | undefined;
+export type IressMenuVariants = (typeof MENU_VARIANTS)[number] | undefined;
 
 /**
  * @deprecated Use `IressMenuVariants` instead. This type will be removed in a future release.

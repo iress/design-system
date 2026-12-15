@@ -10,6 +10,7 @@ import {
   disableArgTypes,
   withSource,
   reactNodeArgType,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -25,6 +26,12 @@ export default {
     argTypes: {
       ...disableArgTypes(['children', 'onChange']),
       children: reactNodeArgType,
+      onChange: {
+        ...disableArgTypes(['onChange']).onChange,
+        ...customTypeArgType(
+          '(e: ChangeEvent<HTMLInputElement>, value?: FormControlValue) => void',
+        ),
+      },
     },
   }),
 } as Meta<typeof IressRadioGroup>;

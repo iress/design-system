@@ -5,6 +5,7 @@ import {
   reactNodeArgType,
   stylingProps,
   withSource,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import { TableFormattedValueExample } from './mocks/TableFormattedValueExample';
 import TableFormattedValueExampleSource from './mocks/TableFormattedValueExample.tsx?raw';
@@ -25,6 +26,8 @@ export default {
   component: IressTableFormattedValue,
   tags: ['updated'],
   argTypes: {
+    row: customTypeArgType('object'),
+
     children: reactNodeArgType,
     ...stylingProps,
   },

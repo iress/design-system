@@ -9,6 +9,7 @@ import {
   componentStoryMeta,
   reactNodeArgType,
   withSource,
+  booleanArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 import { ButtonGroupOnChange } from './mocks/ButtonGroupOnChange';
@@ -22,6 +23,8 @@ export default {
   component: IressButtonGroup,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      multiple: booleanArgType,
+
       children: reactNodeArgType,
     },
   }),

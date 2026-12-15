@@ -12,6 +12,8 @@ import {
   disableArgTypes,
   STORYBOOK_ONLY_CATEGORY,
   reactNodeArgType,
+  customTypeArgType,
+  optionsArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -28,6 +30,9 @@ export default {
   component: IressValidationMessage,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      element: optionsArgType(['a', 'div']),
+      linkToTarget: customTypeArgType('string'),
+
       children: reactNodeArgType,
       prefix: reactNodeArgType,
     },

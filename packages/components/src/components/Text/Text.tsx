@@ -4,27 +4,9 @@ import { text } from './Text.styles';
 import { type FC, useMemo } from 'react';
 import { cx } from '@/styled-system/css';
 import { GlobalCSSClass } from '@/enums';
+import { type TEXT_ELEMENTS } from './Text.constants';
 
-export type IressTextElements =
-  | 'p'
-  | 'div'
-  | 'span'
-  | 'h1'
-  | 'h2'
-  | 'h3'
-  | 'h4'
-  | 'h5'
-  | 'h6'
-  | 'code'
-  | 'small'
-  | 'cite'
-  | 'caption'
-  | 'strong'
-  | 'em'
-  | 'a'
-  | 'blockquote'
-  | 'mark'
-  | 'pre';
+export type IressTextElements = (typeof TEXT_ELEMENTS)[number];
 
 /**
  * @deprecated Use `IressTextElements` instead. This type will be removed in a future release.
