@@ -92,69 +92,30 @@ describe('IressStack', () => {
   });
 
   describe('horizontalAlign prop', () => {
-    it('should apply center horizontal alignment', () => {
-      const { getByTestId } = renderComponent({ horizontalAlign: 'center' });
-      const component = getByTestId('test-component');
+    it.each(['center', 'left', 'right'] as const)(
+      'should apply %s horizontal alignment',
+      (value) => {
+        const { getByTestId } = renderComponent({ horizontalAlign: value });
+        const component = getByTestId('test-component');
 
-      expect(component).toHaveClass('fha_center');
-    });
-
-    it('should apply left horizontal alignment', () => {
-      const { getByTestId } = renderComponent({ horizontalAlign: 'left' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fha_left');
-    });
-
-    it('should apply right horizontal alignment', () => {
-      const { getByTestId } = renderComponent({ horizontalAlign: 'right' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fha_right');
-    });
+        expect(component).toHaveClass(`fha_${value}`);
+      },
+    );
   });
 
   describe('verticalAlign prop', () => {
-    it('should apply top vertical alignment', () => {
-      const { getByTestId } = renderComponent({ verticalAlign: 'top' });
+    it.each([
+      'top',
+      'middle',
+      'bottom',
+      'between',
+      'around',
+      'evenly',
+    ] as const)('should apply %s vertical alignment', (value) => {
+      const { getByTestId } = renderComponent({ verticalAlign: value });
       const component = getByTestId('test-component');
 
-      expect(component).toHaveClass('fva_top');
-    });
-
-    it('should apply middle vertical alignment', () => {
-      const { getByTestId } = renderComponent({ verticalAlign: 'middle' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fva_middle');
-    });
-
-    it('should apply bottom vertical alignment', () => {
-      const { getByTestId } = renderComponent({ verticalAlign: 'bottom' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fva_bottom');
-    });
-
-    it('should apply between vertical alignment', () => {
-      const { getByTestId } = renderComponent({ verticalAlign: 'between' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fva_between');
-    });
-
-    it('should apply around vertical alignment', () => {
-      const { getByTestId } = renderComponent({ verticalAlign: 'around' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fva_around');
-    });
-
-    it('should apply evenly vertical alignment', () => {
-      const { getByTestId } = renderComponent({ verticalAlign: 'evenly' });
-      const component = getByTestId('test-component');
-
-      expect(component).toHaveClass('fva_evenly');
+      expect(component).toHaveClass(`fva_${value}`);
     });
   });
 

@@ -91,6 +91,7 @@ describe('story navigation', () => {
       window,
       new MessageEvent('message', {
         data: { type: 'UPDATE_HASH', hash: 'api' },
+        source: window.parent,
       }),
     );
     expect(onNavigate).toHaveBeenLastCalledWith('api');
@@ -100,10 +101,30 @@ describe('story navigation', () => {
       window,
       new MessageEvent('message', {
         data: { type: 'UPDATE_HASH', hash: 'examples_first_story' },
+        source: window.parent,
       }),
     );
     expect(onNavigate).toHaveBeenCalledTimes(2);
     target.remove();
+  });
+
+  it('ignores hash messages that do not come from the parent window', () => {
+    const otherFrame = document.createElement('iframe');
+    document.body.appendChild(otherFrame);
+    const onNavigate = vi.fn();
+    renderHook(() => useHashNavigation(onNavigate));
+    onNavigate.mockClear();
+
+    fireEvent(
+      window,
+      new MessageEvent('message', {
+        data: { type: 'UPDATE_HASH', hash: 'api' },
+        source: otherFrame.contentWindow,
+      }),
+    );
+
+    expect(onNavigate).not.toHaveBeenCalled();
+    otherFrame.remove();
   });
 
   it('waits for navigation messages when the initial parent hash is inaccessible', () => {
@@ -141,6 +162,7 @@ describe('story navigation', () => {
       window,
       new MessageEvent('message', {
         data: { type: 'UPDATE_HASH', hash: '#examples' },
+        source: window.parent,
       }),
     );
     expect(onNavigate).toHaveBeenCalledWith('examples');
@@ -154,6 +176,7 @@ describe('story navigation', () => {
       window,
       new MessageEvent('message', {
         data: { type: 'UPDATE_HASH', hash: 'examples_late_story' },
+        source: window.parent,
       }),
     );
     vi.advanceTimersByTime(400);
@@ -186,6 +209,7 @@ describe('story navigation', () => {
       window,
       new MessageEvent('message', {
         data: { type: 'UPDATE_HASH', hash: 'api' },
+        source: window.parent,
       }),
     );
     expect(latest).toHaveBeenCalledWith('api');

@@ -111,7 +111,7 @@ describe('usePopover hook', () => {
       );
 
       // activeIndex should be accessible (initially null)
-      expect(activeIndex).toBe(null);
+      expect(activeIndex).toBeNull();
     });
 
     it('should allow programmatically controlling popover state', async () => {
@@ -291,7 +291,7 @@ describe('usePopover hook', () => {
 
       // Verify resetActiveIndex method is available
       expect(hasResetMethod).toBe(true);
-      expect(currentActiveIndex).toBe(null);
+      expect(currentActiveIndex).toBeNull();
 
       // Verify the reset button is accessible
       const resetButton = screen.getByRole('button', { name: 'Reset Index' });

@@ -27,21 +27,21 @@ interface WithSourceOptions {
 function extractExportedJSX(code: string): string {
   // Match: export function X(...) { ... return (...) }
   const fnPattern =
-    // eslint-disable-next-line sonarjs/slow-regex
+    // eslint-disable-next-line sonarjs/super-linear-regex
     /export function \w+\([^)]*\)\s*\{[\s\S]*?return\s*\(\s*([\s\S]*)\s*\);\s*\}/;
   const fnMatch = fnPattern.exec(code);
   if (fnMatch) return fnMatch[1];
 
   // Match: export const X = (...) => { ... return (...) }
   const arrowReturnPattern =
-    // eslint-disable-next-line sonarjs/slow-regex
+    // eslint-disable-next-line sonarjs/super-linear-regex
     /export const \w+\s*=\s*(?:\([^)]*\)|[^=]*)\s*=>\s*\{[\s\S]*?return\s*\(\s*([\s\S]*)\s*\);\s*\}/;
   const arrowReturnMatch = arrowReturnPattern.exec(code);
   if (arrowReturnMatch) return arrowReturnMatch[1];
 
   // Match: export const X = (...) => (...)
   const arrowExprPattern =
-    // eslint-disable-next-line sonarjs/slow-regex
+    // eslint-disable-next-line sonarjs/super-linear-regex
     /export const \w+\s*=\s*(?:\([^)]*\)|[^=]*)\s*=>\s*\(\s*([\s\S]*)\s*\);?\s*$/;
   const arrowExprMatch = arrowExprPattern.exec(code);
   if (arrowExprMatch) return arrowExprMatch[1];

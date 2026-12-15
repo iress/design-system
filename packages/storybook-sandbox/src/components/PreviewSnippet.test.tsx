@@ -38,9 +38,15 @@ describe('PreviewSnippet', () => {
     vi.clearAllMocks();
   });
 
-  it('renders without crashing', () => {
-    render(<PreviewSnippet />);
-    expect(true).toBe(true);
+  it('renders nothing and only listens for snippets without a context', () => {
+    const { container } = render(<PreviewSnippet />);
+
+    expect(container).toBeEmptyDOMElement();
+    expect(mockChannel.on).toHaveBeenCalledWith(
+      SNIPPET_RENDERED,
+      expect.any(Function),
+    );
+    expect(mockChannel.emit).not.toHaveBeenCalled();
   });
 
   it('emits custom code when provided in parameters', () => {
