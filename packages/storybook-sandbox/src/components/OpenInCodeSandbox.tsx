@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ADDON_ID, PREVIEW_SNIPPET } from '../constants';
 import { useParameter, type API } from 'storybook/manager-api';
-import { IconButton } from 'storybook/internal/components';
+import { Button } from 'storybook/internal/components';
 import { getSandboxUrl } from '../helpers/getSandboxUrl';
 import type { AddonConfig, DocsConfig } from '../types';
 import { transformCodeWithParameters } from '../helpers/transformCode';
@@ -69,9 +69,9 @@ export const OpenInCodeSandbox = ({
   }
 
   return (
-    <IconButton
+    <Button
       key={ADDON_ID}
-      title="Open in CodeSandbox"
+      ariaLabel="Open in CodeSandbox"
       onClick={() => {
         window.open(
           getSandboxUrl({
@@ -103,6 +103,6 @@ export const OpenInCodeSandbox = ({
       }}
     >
       <SandboxIcon />
-    </IconButton>
+    </Button>
   );
 };

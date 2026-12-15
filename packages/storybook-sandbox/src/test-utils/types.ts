@@ -26,10 +26,10 @@ export interface MockStoryContext extends Partial<
   };
 }
 
-export interface MockIconButtonProps {
+export interface MockButtonProps {
+  ariaLabel?: string;
   children?: React.ReactNode;
   onClick?: () => void;
-  title?: string;
 }
 
 export interface MockCanvasAction {

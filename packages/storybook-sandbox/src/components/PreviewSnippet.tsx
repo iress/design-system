@@ -43,11 +43,13 @@ export const PreviewSnippet = ({ context }: PreviewSnippetProps) => {
         return;
       }
 
-      // If the transform parameter has been set `parameters.docs.source.transform`, emit the transformed snippet
+      // If the transform parameter has been set `parameters.docs.source.transform`, emit the transformed snippet.
+      // The transform can return a promise, so wait for it before emitting.
       if (sourceConfig?.transform && context) {
-        addons
-          .getChannel()
-          ?.emit(PREVIEW_SNIPPET, sourceConfig?.transform(source, context));
+        void Promise.resolve(sourceConfig.transform(source, context)).then(
+          (transformed) =>
+            addons.getChannel()?.emit(PREVIEW_SNIPPET, transformed),
+        );
       } else {
         // otherwise, emit the automated snippet
         addons.getChannel()?.emit(PREVIEW_SNIPPET, source);

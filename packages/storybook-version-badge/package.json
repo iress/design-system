@@ -1,6 +1,6 @@
 {
   "name": "@iress-oss/ids-storybook-version-badge",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A Storybook addon that displays the current version of your design system in the Storybook toolbar.",
   "keywords": [
     "storybook-addons"
@@ -35,8 +35,8 @@
     "watch": "tsup --watch"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/react-vite": "^10.6.9",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/react-vite": "^11.0.0",
     "@types/node": "^26.1.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -54,7 +54,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.4",
-    "storybook": "^10.6.9",
+    "storybook": "^11.0.0",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",
@@ -63,7 +63,7 @@
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
-    "storybook": "^10"
+    "storybook": "^11"
   },
   "bundler": {
     "managerEntries": [

@@ -1,6 +1,6 @@
 {
   "name": "@iress-oss/ids-storybook-sandbox",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "A Storybook addon that adds integration with Code Sandbox to your Storybook stories.",
   "keywords": [
     "storybook-addons"
@@ -44,8 +44,8 @@
     "lz-string": "^1.5.0"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/react-vite": "^10.6.9",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/react-vite": "^11.0.0",
     "@types/node": "^26.1.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -63,17 +63,17 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.4",
-    "storybook": "^10.6.9",
+    "storybook": "^11.0.0",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",
     "vitest": "^4.1.12"
   },
   "peerDependencies": {
-    "@storybook/addon-docs": "^10",
+    "@storybook/addon-docs": "^11",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19",
-    "storybook": "^10"
+    "storybook": "^11"
   },
   "bundler": {
     "managerEntries": [

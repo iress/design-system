@@ -19,16 +19,16 @@ vi.mock('storybook/manager-api', () => ({
 }));
 
 vi.mock('storybook/internal/components', () => ({
-  IconButton: ({
+  Button: ({
+    ariaLabel,
     children,
     onClick,
-    title,
   }: {
+    ariaLabel?: string;
     children?: React.ReactNode;
     onClick?: () => void;
-    title?: string;
   }) => (
-    <button onClick={onClick} title={title} data-testid="icon-button">
+    <button onClick={onClick} aria-label={ariaLabel} data-testid="button">
       {children}
     </button>
   ),
@@ -94,12 +94,12 @@ describe('OpenInCodeSandbox', () => {
 
   it('renders icon button when active', () => {
     render(<OpenInCodeSandbox api={mockApi as never} />);
-    expect(screen.getByTestId('icon-button')).toBeInTheDocument();
+    expect(screen.getByTestId('button')).toBeInTheDocument();
   });
 
   it('does not render when inactive', () => {
     render(<OpenInCodeSandbox api={mockApi as never} active={false} />);
-    expect(screen.queryByTestId('icon-button')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('button')).not.toBeInTheDocument();
   });
 
   it('sets up event listener for preview snippet', () => {
@@ -125,7 +125,7 @@ describe('OpenInCodeSandbox', () => {
   it('opens CodeSandbox with default template when clicked', () => {
     render(<OpenInCodeSandbox api={mockApi as never} />);
 
-    fireEvent.click(screen.getByTestId('icon-button'));
+    fireEvent.click(screen.getByTestId('button'));
 
     expect(getSandboxUrl).toHaveBeenCalledWith({
       files: expect.objectContaining({
@@ -165,7 +165,7 @@ describe('OpenInCodeSandbox', () => {
 
     render(<OpenInCodeSandbox api={mockApi as never} />);
 
-    fireEvent.click(screen.getByTestId('icon-button'));
+    fireEvent.click(screen.getByTestId('button'));
 
     expect(getSandboxUrl).toHaveBeenCalledWith({
       files: expect.objectContaining({
@@ -218,7 +218,7 @@ describe('OpenInCodeSandbox', () => {
 
     render(<OpenInCodeSandbox api={mockApi as never} />);
 
-    fireEvent.click(screen.getByTestId('icon-button'));
+    fireEvent.click(screen.getByTestId('button'));
 
     expect(getSandboxUrl).toHaveBeenCalledWith({
       files: expect.objectContaining({
@@ -250,7 +250,7 @@ describe('OpenInCodeSandbox', () => {
 
     render(<OpenInCodeSandbox api={mockApi as never} />);
 
-    fireEvent.click(screen.getByTestId('icon-button'));
+    fireEvent.click(screen.getByTestId('button'));
 
     expect(getSandboxUrl).toHaveBeenCalledWith({
       files: expect.objectContaining({
@@ -277,7 +277,7 @@ describe('OpenInCodeSandbox', () => {
 
     render(<OpenInCodeSandbox api={mockApi as never} />);
 
-    fireEvent.click(screen.getByTestId('icon-button'));
+    fireEvent.click(screen.getByTestId('button'));
 
     expect(getSandboxUrl).toHaveBeenCalledWith({
       files: expect.objectContaining({
@@ -308,7 +308,7 @@ describe('OpenInCodeSandbox', () => {
 
     rerender(<OpenInCodeSandbox api={mockApi as never} />);
 
-    fireEvent.click(screen.getByTestId('icon-button'));
+    fireEvent.click(screen.getByTestId('button'));
 
     expect(getSandboxUrl).toHaveBeenCalledWith({
       files: expect.objectContaining({

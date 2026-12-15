@@ -5,7 +5,7 @@ import { type API } from 'storybook/manager-api';
 import { isSidebarItemVisible } from '../helpers/isSidebarItemVisible';
 import { useState } from 'react';
 import type { AddonConfig } from '../types';
-import { IconButton } from 'storybook/internal/components';
+import { ToggleButton } from 'storybook/internal/components';
 
 interface ToggleStoriesProps extends AddonConfig {
   active?: boolean;
@@ -26,10 +26,10 @@ export const ToggleStories = ({
   }
 
   return (
-    <IconButton
-      active={visible}
+    <ToggleButton
+      pressed={visible}
       key={ADDON_ID}
-      title={visible ? 'Hide stories' : 'Show stories'}
+      ariaLabel={visible ? 'Hide stories' : 'Show stories'}
       onClick={() => {
         if (disable?.()) {
           return;
@@ -51,13 +51,13 @@ export const ToggleStories = ({
         if (api.getRefs() && Object.keys(api.getRefs()).length > 0) {
           window.location.reload();
         } else {
-          void api.experimental_setFilter(ADDON_ID, (item) =>
+          void api.setFilter(ADDON_ID, (item) =>
             isSidebarItemVisible(item, toggledVisible),
           );
         }
       }}
     >
       <BookIcon />
-    </IconButton>
+    </ToggleButton>
   );
 };

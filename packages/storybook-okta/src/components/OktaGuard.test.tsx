@@ -75,7 +75,7 @@ vi.mock('../../hooks/useAddonConfigForManager', () => ({
 }));
 
 // Mock Storybook theming to avoid matchMedia issues
-vi.mock('storybook/theming', () => ({
+vi.mock('storybook/theming/emotion', () => ({
   themes: {
     light: {},
     dark: {},

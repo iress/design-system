@@ -135,7 +135,7 @@ describe('PreviewSnippet', () => {
     expect(mockChannel.emit).not.toHaveBeenCalled();
   });
 
-  it('applies transform function when provided', () => {
+  it('applies transform function when provided', async () => {
     const mockTransform = vi.fn((source: string) => `transformed: ${source}`);
     const context: {
       parameters: { docs: { source: { transform: typeof mockTransform } } };
@@ -162,9 +162,38 @@ describe('PreviewSnippet', () => {
       'const App = () => <div>Original</div>;',
       context,
     );
-    expect(mockChannel.emit).toHaveBeenCalledWith(
+    await vi.waitFor(() =>
+      expect(mockChannel.emit).toHaveBeenCalledWith(
+        PREVIEW_SNIPPET,
+        'transformed: const App = () => <div>Original</div>;',
+      ),
+    );
+  });
+
+  it('waits for an async transform function before emitting', async () => {
+    const mockTransform = vi.fn((source: string) =>
+      Promise.resolve(`transformed: ${source}`),
+    );
+    const context = {
+      parameters: { docs: { source: { transform: mockTransform } } },
+    };
+
+    render(<PreviewSnippet context={context as never} />);
+
+    const callback = mockChannel.on.mock.calls[0]?.[1] as
+      ((data: { source: string }) => void) | undefined;
+
+    callback?.({ source: 'const App = () => <div>Original</div>;' });
+
+    await vi.waitFor(() =>
+      expect(mockChannel.emit).toHaveBeenCalledWith(
+        PREVIEW_SNIPPET,
+        'transformed: const App = () => <div>Original</div>;',
+      ),
+    );
+    expect(mockChannel.emit).not.toHaveBeenCalledWith(
       PREVIEW_SNIPPET,
-      'transformed: const App = () => <div>Original</div>;',
+      expect.any(Promise),
     );
   });
 

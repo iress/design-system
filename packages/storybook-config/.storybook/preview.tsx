@@ -9,7 +9,7 @@ import {
   type PreviewWeb,
 } from 'storybook/internal/preview-api';
 import type Channel from 'storybook/internal/channels';
-import { convert, ThemeProvider, themes } from 'storybook/theming';
+import { convert, ThemeProvider, themes } from 'storybook/theming/emotion';
 import { IressStorybook } from '../src/components/IressStorybook';
 
 const loaders = [

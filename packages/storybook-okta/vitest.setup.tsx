@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest';
 import { userEvent } from '@testing-library/user-event';
 import { cleanup } from '@testing-library/react';
 import { type ComponentProps, type CSSProperties, forwardRef } from 'react';
-import { type StorybookTheme } from 'storybook/theming';
+import { type StorybookTheme } from 'storybook/theming/emotion';
 
 type DeepPartial<T> = T extends object
   ? {
@@ -16,7 +16,7 @@ interface StylesProps {
 }
 
 // Mock Storybook theming to avoid theme context issues in tests
-vi.mock('storybook/theming', () => ({
+vi.mock('storybook/theming/emotion', () => ({
   styled: {
     div: (styles: CSSProperties | ((props: StylesProps) => CSSProperties)) => {
       return forwardRef<HTMLDivElement, ComponentProps<'div'>>((props, ref) => {
