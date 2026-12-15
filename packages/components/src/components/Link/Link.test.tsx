@@ -158,6 +158,39 @@ describe('IressLink', () => {
   });
 });
 
+describe('IressLink analytics', () => {
+  it('adds data-analytics from analytics', () => {
+    render(
+      <IressLink
+        href="/help"
+        analytics={{ page: 'summary', action: 'learn-more' }}
+      >
+        Learn more
+      </IressLink>,
+    );
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'data-analytics',
+      'summary-learn-more',
+    );
+  });
+
+  it('uses data-analytics over analytics', () => {
+    render(
+      <IressLink
+        href="/help"
+        analytics={{ page: 'summary', action: 'learn-more' }}
+        data-analytics="custom"
+      >
+        Learn more
+      </IressLink>,
+    );
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'data-analytics',
+      'custom',
+    );
+  });
+});
+
 describe('accessibility', () => {
   it('should not have basic accessibility issues', async () => {
     const { container } = render(

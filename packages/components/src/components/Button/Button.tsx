@@ -21,7 +21,12 @@ import { type ButtonGroupItemProps, useButtonGroupItem } from '../ButtonGroup';
 import { splitCssProps } from '@/styled-system/jsx';
 import { css, cx } from '@/styled-system/css';
 import { button } from '@/styled-system/recipes';
-import { type IressCSSProps, type IressTestProps } from '@/interfaces';
+import {
+  type IressAnalyticsProps,
+  type IressCSSProps,
+  type IressTestProps,
+} from '@/interfaces';
+import { getAnalyticsAttribute } from '@/helpers/utility/getAnalyticsAttribute';
 import { usePopover } from '../Popover';
 import type { MaterialSymbol } from 'material-symbols';
 import { IressIcon } from '../Icon';
@@ -64,7 +69,11 @@ export interface InternalButtonProps<
   C extends ElementType | undefined = undefined,
   THref extends string | undefined = undefined,
 >
-  extends IressCSSProps, IressTestProps, ButtonGroupItemProps {
+  extends
+    IressCSSProps,
+    IressTestProps,
+    IressAnalyticsProps,
+    ButtonGroupItemProps {
   /**
    * Sets the active state of the button, usually used to indicate the button has activated a modal, popover or slideout.
    */
@@ -183,6 +192,7 @@ const Button = <
 >(
   {
     active,
+    analytics,
     append,
     children,
     className,
@@ -321,6 +331,7 @@ const Button = <
           aria-label={childrenLabel}
           aria-describedby={loading ? spinnerId : undefined}
           type={element || !nonStyleProps.href ? 'button' : undefined}
+          data-analytics={getAnalyticsAttribute(analytics)}
           {...renderProps}
           {...buttonGroupItem?.props}
           {...nonStyleProps}
@@ -335,6 +346,7 @@ const Button = <
     <Component
       aria-describedby={loading ? spinnerId : undefined}
       type={element || !nonStyleProps.href ? 'button' : undefined}
+      data-analytics={getAnalyticsAttribute(analytics)}
       {...renderProps}
       {...buttonGroupItem?.props}
       {...nonStyleProps}

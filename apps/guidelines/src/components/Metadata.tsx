@@ -8,6 +8,8 @@ import {
   IressTooltip,
   IressStyled,
 } from '@iress-oss/ids-components';
+import { COMPONENT_FEATURES } from '@iress-oss/ids-components/meta';
+import { Link } from '@tanstack/react-router';
 import { withStorybookBranch } from '../storybookUrl';
 
 interface MetadataProps {
@@ -27,7 +29,7 @@ export function Metadata({ meta }: MetadataProps) {
     <IressStack mb="md">
       {meta.import && (
         <IressInline gap="sm" verticalAlign="middle" pb="spacing.1">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Import
           </IressText>
           <IressInline verticalAlign="middle" gap="spacing.1">
@@ -55,9 +57,27 @@ export function Metadata({ meta }: MetadataProps) {
           </IressInline>
         </IressInline>
       )}
+      {!!meta.features?.length && (
+        <IressInline verticalAlign="middle">
+          <IressText element="strong" color="muted" width="input.6">
+            Supports
+          </IressText>
+          {meta.features.map((feature) => (
+            <IressButton
+              key={feature}
+              mode="muted"
+              element={Link}
+              to={COMPONENT_FEATURES[feature].path}
+              prepend={<IressIcon name={COMPONENT_FEATURES[feature].icon} />}
+            >
+              {COMPONENT_FEATURES[feature].label}
+            </IressButton>
+          ))}
+        </IressInline>
+      )}
       {meta.github && (
         <IressInline verticalAlign="middle">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Github
           </IressText>
           {meta.github?.source && (
@@ -97,7 +117,7 @@ export function Metadata({ meta }: MetadataProps) {
       )}
       {hasDocs && (
         <IressInline verticalAlign="middle">
-          <IressText element="strong" color="muted" width="input.4">
+          <IressText element="strong" color="muted" width="input.6">
             Docs
           </IressText>
           {meta.guidelines && (

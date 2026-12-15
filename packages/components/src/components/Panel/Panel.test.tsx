@@ -21,3 +21,20 @@ describe('IressPanel', () => {
     });
   });
 });
+
+describe('IressPanel analytics', () => {
+  it('adds data-analytics from analytics', () => {
+    render(
+      <IressPanel
+        data-testid="panel"
+        analytics={{ page: 'dashboard', action: 'view', target: 'summary' }}
+      >
+        Content
+      </IressPanel>,
+    );
+    expect(screen.getByTestId('panel')).toHaveAttribute(
+      'data-analytics',
+      'dashboard-view-summary',
+    );
+  });
+});

@@ -97,6 +97,24 @@ When you need to find the right IDS component for a UI element, read [references
 
 When you need to apply spacing, colour, visibility, or typography props, read [references/styling-props.md](references/styling-props.md) for the full `IressCSSProps` reference and accepted values.
 
+## Analytics
+
+When the user asks to track, tag or instrument an interaction, use the `analytics` prop, not a hand-written `data-analytics` attribute. It is supported on `IressButton` (and `IressCloseButton`), `IressLink`, `IressCard` (and `IressButtonCard`, `IressLinkCard`), `IressMenuItem`, `IressPanel` and `IressSkipLink`.
+
+```tsx
+<IressButton analytics={{ page: 'summary', action: 'save-draft' }}>
+  Save draft
+</IressButton>
+// Renders data-analytics="summary-save-draft"
+```
+
+- The shape is `{ page, action, target? }`, and renders `page-action` or `page-action-target`. Use lowercase kebab-case names that describe what the person does, not the text on screen, and never include personal or client data.
+- If `page` or `action` is empty, no attribute is rendered.
+- An explicit `data-analytics` takes precedence over `analytics`. Only use it to keep a name that existing reports rely on.
+- For other elements, build the same value with `getAnalyticsAttribute({ page, action, target })`.
+
+Read `node_modules/@iress-oss/ids-components/.ai/foundations/analytics.md` for the naming guidance.
+
 ## Responsive Layout
 
 **Always produce responsive output.** Even when the UI description only mentions a desktop layout, every translation should adapt to smaller screens. IDS uses a 12-column grid with 6 breakpoints (`xs`, `sm`, `md`, `lg`, `xl`, `xxl`).

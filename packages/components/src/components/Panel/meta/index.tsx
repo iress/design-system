@@ -14,6 +14,7 @@ export default {
   description:
     'Provides a sectioned container for grouping related content with an optional heading.',
   tags: ['layout', 'container', 'content'],
+  features: ['analytics'],
   testMeta,
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressPanel } from '@iress-oss/ids-components';",

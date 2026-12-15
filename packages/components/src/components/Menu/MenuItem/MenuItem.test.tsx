@@ -99,3 +99,38 @@ describe('IressMenuItem', () => {
     });
   });
 });
+
+describe('IressMenuItem analytics', () => {
+  it('adds data-analytics from analytics', () => {
+    render(
+      <IressMenu>
+        <IressMenuItem
+          analytics={{ page: 'actions', action: 'approve', target: 'item' }}
+        >
+          Approve
+        </IressMenuItem>
+      </IressMenu>,
+    );
+    expect(screen.getByRole('button', { name: 'Approve' })).toHaveAttribute(
+      'data-analytics',
+      'actions-approve-item',
+    );
+  });
+
+  it('uses data-analytics over analytics', () => {
+    render(
+      <IressMenu>
+        <IressMenuItem
+          analytics={{ page: 'actions', action: 'approve' }}
+          data-analytics="custom"
+        >
+          Approve
+        </IressMenuItem>
+      </IressMenu>,
+    );
+    expect(screen.getByRole('button', { name: 'Approve' })).toHaveAttribute(
+      'data-analytics',
+      'custom',
+    );
+  });
+});

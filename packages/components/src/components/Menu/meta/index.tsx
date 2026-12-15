@@ -55,6 +55,7 @@ export default {
   heading: 'Menu',
   description: 'Displays a list of navigational or actionable items.',
   tags: ['navigation', 'dropdown', 'interactive'],
+  features: ['analytics'],
   testMeta,
   Thumbnail: lazy(() => import('./Thumbnail')),
   import: "import { IressMenu } from '@iress-oss/ids-components';",

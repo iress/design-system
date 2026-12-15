@@ -473,6 +473,24 @@ export interface IressCSSProps {
   width?: ResponsiveProp<SizeToken | 'auto'>;
 }
 
+export interface IressAnalytics {
+  /** The page or section the interaction is on, eg. `summary`. */
+  page: string;
+  /** What the user does, eg. `save-draft`. */
+  action: string;
+  /** What the action applies to, eg. `item`. */
+  target?: string;
+}
+
+export interface IressAnalyticsProps {
+  /**
+   * Adds a `data-analytics` attribute of `page-action` or `page-action-target`,
+   * for analytics tools to track the interaction. A `data-analytics` prop
+   * takes precedence.
+   */
+  analytics?: IressAnalytics;
+}
+
 export interface IressTestProps {
   /**
    * The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.
