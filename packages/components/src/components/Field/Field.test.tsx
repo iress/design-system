@@ -300,9 +300,8 @@ describe('IressField', () => {
         });
 
         const fieldElement = screen.getByTestId(`${TEST_ID}-${width}`);
-        expect(fieldElement).toHaveStyle({
-          gridTemplateColumns: `${width} 1fr`,
-        });
+        // Read the inline style: jsdom converts rem to px in computed styles
+        expect(fieldElement.style.gridTemplateColumns).toBe(`${width} 1fr`);
       });
     });
   });
