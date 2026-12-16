@@ -80,6 +80,9 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
         run: |
+          # The checkout belongs to the runner user and this container runs as
+          # root, so git refuses the repository without this.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           head="$(git rev-parse HEAD)"
           if [ "$EVENT" = "push" ]; then
             # On main, the new commit is the base that pull requests compare with.
