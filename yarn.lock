@@ -1432,8 +1432,8 @@ __metadata:
     vitest: "npm:^5.1.2"
     zod: "npm:^4.6.7"
   peerDependencies:
-    react: ^17 || ^18 || ^19
-    react-dom: ^17 || ^18 || ^19
+    react: ^18 || ^19
+    react-dom: ^18 || ^19
     react-hook-form: ^7.55.0
   peerDependenciesMeta:
     react:
