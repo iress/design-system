@@ -147,7 +147,8 @@ Every push runs `.github/workflows/ci-cd.yml`. See
 
 - Your pull request gets lint, typecheck, tests, bundle size, the `.ai/` docs
   check and Chromatic. Changes to component, theme or token source also run the
-  cross-browser checks.
+  cross-browser checks, and the visual regression checks, a backup for
+  Chromatic (see [`e2e/visual-regression`](e2e/visual-regression/README.md)).
 - Every branch gets a guidelines site preview, linked in a comment on its pull
   request.
 - To merge, you need the `Validated` and GitGuardian checks and an approval
@@ -212,4 +213,4 @@ Each package `.ai/` folder has an `index.json` manifest:
 | `.agents/skills/`        | AI agent skills (figma-to-ids, ui-translation, ui-doctor, etc.) |
 | `scripts/translate.ts`   | Documentation generation pipeline                               |
 | `scripts/dev-watcher.ts` | Auto-regenerates .ai/ on content/story changes                  |
-| `.github/workflows/`     | CI/CD, guidelines previews and cross-browser checks             |
+| `.github/workflows/`     | CI/CD, guidelines previews, cross-browser and visual checks     |
