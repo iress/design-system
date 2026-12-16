@@ -65,7 +65,7 @@
     "boxen": "^8.0.1",
     "chalk": "^6.0.1",
     "chokidar": "^5.0.0",
-    "concurrently": "^10.0.3",
+    "concurrently": "^10.1.0",
     "eslint": "^10.16.0",
     "eslint-plugin-file-progress": "^4.0.0",
     "eslint-plugin-jsdoc": "^65.6.3",
