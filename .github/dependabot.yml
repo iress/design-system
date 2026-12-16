@@ -104,6 +104,15 @@ updates:
     commit-message:
       prefix: 'chore'
       include: 'scope'
+    # 5.x stays on Storybook 10. Moving to 11 needs the story and config
+    # migration from main (#1202) ported to the v5 components (see #1205).
+    ignore:
+      - dependency-name: '*storybook*'
+        update-types: ['version-update:semver-major']
+      # The IDS Storybook addons are 0.x, so a minor version can be breaking,
+      # and their next minors need Storybook 11.
+      - dependency-name: '@iress-oss/ids-storybook-*'
+        update-types: ['version-update:semver-minor']
     groups:
       storybook:
         patterns:
