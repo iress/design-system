@@ -104,6 +104,7 @@ docker run --rm --ipc=host -e CI=1 \
 
 `.github/workflows/visual-regression.yml` builds the components Storybook for the pull request and for its merge base, and compares them in the Playwright Docker image. No baselines are stored. It runs on pull requests that touch component, theme, token or Storybook code, and via workflow_dispatch. It is informational (not a required check), and fails when a story changed or didn't render so the change is visible.
 
+- The check shows an annotation with the counts and a link to download the `visual-regression-report` artifact (unzip it and open `index.html`), and the run's summary lists the changed stories.
 - Stories with `parameters: { chromatic: { disableSnapshot: true } }` are skipped, and `chromatic.delay` is honoured, as in Chromatic.
 - When a story differs, both screenshots are taken again until they stop changing. A story that never settles is reported as unstable, not changed.
 - The `mcr.microsoft.com/playwright` image tag in the workflow must match `@playwright/test` in `e2e/visual-regression/package.json`.

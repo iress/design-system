@@ -114,16 +114,18 @@ jobs:
           --head "${GITHUB_WORKSPACE}/storybooks/storybook-head"
           --out report
           --fail-on-change
-      - name: Write summary
-        if: always()
-        run: |
-          if [ -f report/summary.md ]; then
-            cat report/summary.md >> "$GITHUB_STEP_SUMMARY"
-          fi
       - name: Upload report
+        id: report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: visual-regression-report
           path: e2e/visual-regression/report
           retention-days: 7
+      # An annotation on the check with the counts and a link to the report,
+      # and the job summary. No GitHub API calls, so it runs on this runner.
+      - name: Report results
+        if: always()
+        env:
+          ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
+        run: node annotate.mjs report "$ARTIFACT_URL"
