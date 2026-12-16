@@ -54,7 +54,7 @@ describe('useTable hook', () => {
     expect(api).toHaveProperty('getRowModel');
     expect(api).toHaveProperty('getHeaderGroups');
     expect(api).toHaveProperty('getAllColumns');
-    expect(api).toHaveProperty('getState');
+    expect(api).toHaveProperty('state');
   });
 
   it('should allow retrieving column configuration by key', () => {

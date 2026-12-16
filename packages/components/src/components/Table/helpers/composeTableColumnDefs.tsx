@@ -1,9 +1,8 @@
 import {
   createColumnHelper,
-  type FilterFn,
   type FilterFnOption,
   type SortDirection,
-  type SortingFnOption,
+  type SortFnOption,
 } from '@tanstack/react-table';
 import {
   IressTableFormattedValue,
@@ -12,6 +11,9 @@ import {
 import { formatObjectKey } from '@helpers/formatting/formatObjectKey';
 import type { IressCSSProps } from '@/interfaces';
 import type { ReactNode } from 'react';
+import { type IressTableFeatures, tableInArrayFilterFn } from './tableFeatures';
+
+export { tableInArrayFilterFn };
 
 export interface IressTableColumnFilter<TRow extends object> {
   /**
@@ -37,9 +39,9 @@ export interface IressTableColumnFilter<TRow extends object> {
    * Set to `false` to disable client-side filtering for this column. The filter
    * UI will still be shown, but all rows will pass through unchanged. Combine
    * with `onChange` to implement server-side filtering.
-   * @link [API Docs](https://tanstack.com/table/v8/docs/api/features/column-filtering#filterfn)
+   * @link [API Docs](https://tanstack.com/table/latest/docs/framework/react/guide/column-filtering)
    */
-  filterFn?: FilterFnOption<TRow> | false;
+  filterFn?: FilterFnOption<IressTableFeatures, TRow> | false;
 
   /**   * Custom footer content rendered at the bottom of the filter popover.
    * Useful for adding actions like "Edit" buttons or additional controls.
@@ -149,10 +151,9 @@ export interface IressTableColumn<
   /**
    * The sorting function to use when sorting the column.
    * If not provided, the default sorting function will be used based on the original row data.
-   * @link [API Docs](https://tanstack.com/table/v8/docs/api/features/sorting#sortingfn)
-   + @link [Guide](https://tanstack.com/table/v8/docs/guide/sorting)
+   * @link [Guide](https://tanstack.com/table/latest/docs/framework/react/guide/sorting)
    */
-  sortFn?: SortingFnOption<TRow>;
+  sortFn?: SortFnOption<IressTableFeatures, TRow>;
 
   /**
    * Text to be read by a screen reader when a column is sortable (but not currently sorted).
@@ -174,33 +175,23 @@ export type TableColumn<TRow extends object, TVal = never> = IressTableColumn<
   TVal
 >;
 
-/**
- * Filter function that checks if the cell value is included in the array of selected filter values.
- */
-export const tableInArrayFilterFn = <TRow extends object>(
-  row: Parameters<FilterFn<TRow>>[0],
-  columnId: string,
-  filterValue: unknown[],
-): boolean => {
-  if (!filterValue?.length) return true;
-  return filterValue.includes(row.getValue(columnId));
-};
-
 export const composeTableColumnDefs = <TRow extends object, TVal = never>(
   rows: TRow[],
   columns?: IressTableColumn<TRow, TVal>[],
 ) => {
-  const columnHelper = createColumnHelper<TRow>();
+  const columnHelper = createColumnHelper<IressTableFeatures, TRow>();
 
   if (!columns) {
-    return Object.keys(rows[0] ?? {}).map((key) =>
-      columnHelper.accessor((row: TRow) => row[key as keyof TRow], {
-        id: key,
-        cell: (info) => info.getValue(),
-        header: () => formatObjectKey(key),
-        enableSorting: false,
-        enableColumnFilter: false,
-      }),
+    return columnHelper.columns(
+      Object.keys(rows[0] ?? {}).map((key) =>
+        columnHelper.accessor((row: TRow) => row[key as keyof TRow], {
+          id: key,
+          cell: (info) => info.getValue(),
+          header: () => formatObjectKey(key),
+          enableSorting: false,
+          enableColumnFilter: false,
+        }),
+      ),
     );
   }
 
@@ -208,7 +199,7 @@ export const composeTableColumnDefs = <TRow extends object, TVal = never>(
     (column) => [column.key, column],
   );
 
-  return columnEntries.map(([key, column]) => {
+  const columnDefs = columnEntries.map(([key, column]) => {
     const enableSorting = !!column?.sort || !!column?.sortFn;
     const enableColumnFilter = !!normalizeColumnFilter(column?.filter);
 
@@ -227,7 +218,7 @@ export const composeTableColumnDefs = <TRow extends object, TVal = never>(
     };
 
     if (column?.sortFn) {
-      columnOptions.sortingFn = column.sortFn;
+      columnOptions.sortFn = column.sortFn;
     }
 
     if (enableColumnFilter) {
@@ -243,6 +234,8 @@ export const composeTableColumnDefs = <TRow extends object, TVal = never>(
       columnOptions as never, // The typing is weird, cannot get it to work without the never cast, its typed properly above anyway
     );
   });
+
+  return columnHelper.columns(columnDefs);
 };
 
 const getFormatFromValue = (value: unknown): TableCellFormats | undefined => {

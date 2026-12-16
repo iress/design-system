@@ -43,15 +43,15 @@ function renderHookInTable(
         value={
           {
             api: {
-              getState: () => ({
+              state: {
                 sorting: [{ id: 'test', desc: false }],
-              }),
+              },
             },
             getColumnByKey: (key: string) =>
               (wrapperProps.columns ?? columns).find(
                 (column) => column.key === key,
               ),
-          } as TableContextValue<object, unknown>
+          } as unknown as TableContextValue<object, unknown>
         }
       >
         {children}

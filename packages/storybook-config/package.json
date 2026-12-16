@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.1",
-    "@iress-oss/ids-components": "^6.10.0",
+    "@iress-oss/ids-components": "^7.0.0",
     "@iress-oss/ids-storybook-okta": "^0.2.0",
     "@iress-oss/ids-storybook-sandbox": "^0.3.0",
     "@iress-oss/ids-storybook-toggle-stories": "^0.2.0",

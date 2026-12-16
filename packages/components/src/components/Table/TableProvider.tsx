@@ -4,22 +4,17 @@ import {
   type PropsWithChildren,
   useMemo,
 } from 'react';
-import {
-  getCoreRowModel,
-  getFilteredRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getSortedRowModel,
-  type Table,
-  useReactTable,
-} from '@tanstack/react-table';
+import { type ReactTable, useTable } from '@tanstack/react-table';
 import { composeTableInitialSorting } from './helpers/composeTableInitialSorting';
 import { composeTableInitialColumnFilters } from './helpers/composeTableInitialColumnFilters';
 import {
   composeTableColumnDefs,
-  tableInArrayFilterFn,
   type IressTableColumn,
 } from './helpers/composeTableColumnDefs';
+import {
+  iressTableFeatures,
+  type IressTableFeatures,
+} from './helpers/tableFeatures';
 
 export interface TableProviderProps<
   TRow extends object,
@@ -30,7 +25,7 @@ export interface TableProviderProps<
 }
 
 export interface TableContextValue<TRow extends object, TVal = unknown> {
-  api: Table<TRow>;
+  api: ReactTable<IressTableFeatures, TRow>;
   getColumnByKey: (key: string) => IressTableColumn<TRow, TVal> | undefined;
 }
 
@@ -55,17 +50,10 @@ export const TableProvider = <TRow extends object, TVal = unknown>({
     return composeTableColumnDefs(rows, columns);
   }, [columns, rows]);
 
-  const api = useReactTable({
+  const api = useTable({
+    features: iressTableFeatures,
     columns: columnDefinitions,
     data: rows,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
-    filterFns: {
-      inArray: tableInArrayFilterFn,
-    },
     initialState: {
       sorting: composeTableInitialSorting(columns),
       columnFilters: composeTableInitialColumnFilters(columns),
@@ -78,7 +66,7 @@ export const TableProvider = <TRow extends object, TVal = unknown>({
       getColumnByKey: (key) => columns?.find((column) => column.key === key),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only update when columns and rows change
-    [rows, columns, api.getState().sorting, api.getState().columnFilters],
+    [rows, columns, api.state.sorting, api.state.columnFilters],
   );
 
   const { Provider } = getTableContext<TRow, TVal>();

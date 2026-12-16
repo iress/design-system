@@ -1,10 +1,14 @@
 import { type Column } from '@tanstack/react-table';
+import { type IressTableFeatures } from '../helpers/tableFeatures';
 import { type TableSortButtonProps } from '../components/TableSortButton';
 import { useContext } from 'react';
 import { TableContext } from '../TableProvider';
 
 export interface TableColumnSortHookProps {
-  columnApi?: Pick<Column<object, unknown>, 'getCanSort' | 'toggleSorting'>;
+  columnApi?: Pick<
+    Column<IressTableFeatures, object, unknown>,
+    'getCanSort' | 'toggleSorting'
+  >;
   columnKey: string;
 }
 
@@ -25,9 +29,9 @@ export const useTableColumnSort = ({
 
   if (!column || !canSort || !columnApi?.getCanSort()) return undefined;
 
-  const currentSort = table?.api
-    .getState()
-    .sorting.find((sort) => sort.id === columnKey);
+  const currentSort = table?.api.state.sorting.find(
+    (sort) => sort.id === columnKey,
+  );
   const ariaSort = currentSort?.desc ? 'descending' : 'ascending';
 
   return {

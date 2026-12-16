@@ -1,6 +1,7 @@
 import { composeTableColumnDefs } from './composeTableColumnDefs';
 import { AccessorFnColumnDef, CellContext } from '@tanstack/react-table';
 import { ReactNode } from 'react';
+import type { IressTableFeatures } from './tableFeatures';
 import { render } from '@testing-library/react';
 
 type AccessorFn = AccessorFnColumnDef<never, never>['accessorFn'];
@@ -51,7 +52,7 @@ describe('composeTableColumnDefs', () => {
     expect(header?.()).toBe('Test');
 
     const cell = columnDefs?.[0]?.cell as (
-      info: CellContext<object, object[keyof object]>,
+      info: CellContext<IressTableFeatures, object, object[keyof object]>,
     ) => ReactNode;
     const screen = render(
       cell?.({
@@ -84,7 +85,7 @@ describe('composeTableColumnDefs', () => {
         enableColumnFilter: false,
         header: expect.any(Function) as HeaderFn,
         id: 'test',
-        sortingFn: sortFn,
+        sortFn: sortFn,
       },
     ]);
   });
@@ -208,7 +209,7 @@ describe('composeTableColumnDefs', () => {
     );
 
     const cell = columnDefs?.[0]?.cell as (
-      info: CellContext<object, object[keyof object]>,
+      info: CellContext<IressTableFeatures, object, object[keyof object]>,
     ) => ReactNode;
 
     const screen = render(
