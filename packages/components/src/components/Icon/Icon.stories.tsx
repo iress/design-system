@@ -4,7 +4,10 @@ import { IressInline } from '../Inline';
 import {
   componentStoryMeta,
   withSource,
+  optionsArgType,
+  booleanArgType,
 } from '@iress-oss/ids-storybook-config';
+import { ICON_TYPES } from './Icon.constants';
 import { IressLink } from '../Link';
 import { IressIconProvider } from './IconProvider';
 import componentMeta from './meta';
@@ -25,7 +28,12 @@ type Story = StoryObj<IressIconProps>;
 export default {
   title: 'Components/Icon',
   component: IressIcon,
-  ...componentStoryMeta(componentMeta),
+  ...componentStoryMeta(componentMeta, {
+    argTypes: {
+      fixedWidth: booleanArgType,
+      type: optionsArgType(ICON_TYPES),
+    },
+  }),
 } as Meta<typeof IressIcon>;
 
 export const Default: Story = {

@@ -1,0 +1,22 @@
+/** The HTML elements `IressText` can render. */
+export const TEXT_ELEMENTS = [
+  'p',
+  'div',
+  'span',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'code',
+  'small',
+  'cite',
+  'caption',
+  'strong',
+  'em',
+  'a',
+  'blockquote',
+  'mark',
+  'pre',
+] as const;

@@ -5,7 +5,10 @@ import {
   componentStoryMeta,
   disableArgTypes,
   withSource,
+  booleanArgType,
+  optionsArgType,
 } from '@iress-oss/ids-storybook-config';
+import { MENU_VARIANTS } from './Menu.constants';
 import componentMeta from './meta';
 
 import { MenuBasic } from './mocks/MenuBasic';
@@ -34,7 +37,13 @@ type Story = StoryObj<IressMenuProps>;
 export default {
   title: 'Components/Menu',
   component: IressMenu,
-  ...componentStoryMeta(componentMeta),
+  ...componentStoryMeta(componentMeta, {
+    argTypes: {
+      multiSelect: booleanArgType,
+      numbered: booleanArgType,
+      variant: optionsArgType(MENU_VARIANTS),
+    },
+  }),
 } as Meta<typeof IressMenu>;
 
 export const Default: Story = {

@@ -218,7 +218,7 @@ Key constraints:
 
 - React peer dependency is `^17 || ^18 || ^19` (devDependencies use React 19)
 - Panda CSS version must stay compatible with `@iress-oss/ids-theme-preset`
-- Storybook addons must match the Storybook major version (currently 10.x)
+- Storybook addons must match the Storybook major version (currently 11.x)
 - `@typescript-eslint/*` packages must be on the same minor version
 
 ### 6. CI/CD & Releases

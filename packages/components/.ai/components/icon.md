@@ -28,7 +28,7 @@ import { IressIcon } from '@iress-oss/ids-components';
 | flip | `both` , `horizontal` , `vertical` | — | Flip the icon horizontally, vertically or both axes. |
 | set | `fab`, `fal`  | `'fal'` | The icon set to be used (Font Awesome only): - `fal`: Font Awesome Light - `fab`: Font Awesome Brand @deprecated Font Awesome is deprecated. Please migrate to Material Symbols. |
 | spin | `half`, 1 , 2 , 3  | — | Accepts a numeric value for speed for one rotation. |
-| type | `IconType` | — | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
+| type | `fontawesome`, `material`  | — | The icon provider to use Note: Font Awesome is deprecated. Please migrate to Material Symbols. |
 
 📄 [Full type definition](../../dist/components/Icon/Icon.d.ts)
 

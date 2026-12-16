@@ -131,6 +131,50 @@ export const customTypeArgType = (typeSummary: string): ArgTypes[string] => ({
 });
 
 /**
+ * ArgType configuration for boolean props whose type is a generic, such as
+ * `multiple?: TMultiple` where `TMultiple extends boolean`.
+ * Storybook 11's docgen shows these as the generic name, without a control.
+ */
+export const booleanArgType: ArgTypes[string] = {
+  control: 'boolean',
+  table: {
+    type: { summary: 'boolean' },
+  },
+};
+
+/** The most options shown as radio buttons before the control becomes a select. */
+const MAX_RADIO_OPTIONS = 5;
+
+/**
+ * Helper function to document a prop that accepts one of a fixed list of values.
+ * Sets the type summary, the options and a radio (or select, for longer lists) control.
+ *
+ * Use it for props whose type is a generic, such as `type?: P` where
+ * `P extends IconType`, which Storybook 11's docgen shows as the generic name.
+ * Pass the same constant the type is derived from, so the docs cannot drift.
+ *
+ * @example
+ * ```tsx
+ * argTypes: {
+ *   type: optionsArgType(ICON_TYPES),
+ * }
+ * ```
+ */
+export const optionsArgType = (
+  options: readonly (string | number)[],
+): ArgTypes[string] => ({
+  options: [...options],
+  control: options.length > MAX_RADIO_OPTIONS ? 'select' : 'radio',
+  table: {
+    type: {
+      summary: options
+        .map((option) => (typeof option === 'string' ? `"${option}"` : option))
+        .join(' | '),
+    },
+  },
+});
+
+/**
  * Args that are Storybook-internal and should be hidden from controls and generated source.
  * These are typically workarounds for rendering in the Storybook iframe (e.g., `container: document.body`).
  *

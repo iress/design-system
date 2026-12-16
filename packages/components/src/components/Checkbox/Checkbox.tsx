@@ -30,8 +30,10 @@ import { GlobalCSSClass } from '@/enums';
 import { splitCssProps, styled } from '@/styled-system/jsx';
 import { IressText } from '../Text';
 import { useNoDefaultValueInForms } from '@/patterns/Form/hooks/useNoDefaultValueInForms';
+import { type CHECKBOX_VARIANTS } from './Checkbox.constants';
 
-export type IressCheckboxVariants = 'card' | 'touch' | undefined;
+export type IressCheckboxVariants =
+  (typeof CHECKBOX_VARIANTS)[number] | undefined;
 
 /**
  * @deprecated Use `IressCheckboxVariants` instead. This type will be removed in a future release.

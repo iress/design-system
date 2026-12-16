@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { VersionBadge } from './VersionBadge';
-import { convert, ThemeProvider, themes } from 'storybook/theming';
+import { convert, ThemeProvider, themes } from 'storybook/theming/emotion';
 import type { API } from 'storybook/manager-api';
 
 // Mock API for testing

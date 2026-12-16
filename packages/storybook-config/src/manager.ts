@@ -2,6 +2,7 @@ import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 import { cssVars } from '@iress-oss/ids-tokens';
 import { type TagBadgeParameters } from 'storybook-addon-tag-badges/manager-helpers';
+import { getSidebarFilters } from './helpers/getSidebarFilters';
 
 type TagSuffixFn = (tag: string) => string;
 
@@ -44,6 +45,8 @@ export const setUpManager = ({
   version,
 }: ManagerProps) => {
   const config = addons.getConfig();
+  // Keep the filters set before this call, as `addons.setConfig` replaces them.
+  const configFilters = { ...config.sidebar?.filters };
 
   if (guidelines) {
     const injectGuidelinesLink = () => {
@@ -70,6 +73,15 @@ export const setUpManager = ({
     const observer = new MutationObserver(injectGuidelinesLink);
     observer.observe(document.body, { childList: true, subtree: true });
   }
+
+  // Storybook 11 ignores `sidebar.filters` in the manager config, so register
+  // the filters (including any set before this call) through the API instead.
+  addons.register('IDS_SidebarFilters', (api) => {
+    void api.setFilters({
+      ...configFilters,
+      ...getSidebarFilters(),
+    });
+  });
 
   addons.setConfig({
     selectedPanel: 'storybook/docs/panel',
@@ -109,36 +121,6 @@ export const setUpManager = ({
         return '';
       },
       version,
-    },
-    sidebar: {
-      ...config.sidebar,
-      filters: {
-        ...config.sidebar?.filters,
-        hideDefaultStory: (item): boolean => {
-          if (process.env.STORYBOOK_VRT === 'true') {
-            return true;
-          }
-
-          return item.name !== 'Default';
-        },
-        hideByTag: (item): boolean => {
-          return !item.tags?.includes('hideInSidebar');
-        },
-        vrt: (item): boolean => {
-          if (process.env.STORYBOOK_VRT !== 'true') {
-            return true;
-          }
-
-          return item.type === 'story' && !item.tags?.includes('vrt:false');
-        },
-        mcp: (item): boolean => {
-          if (process.env.STORYBOOK_MCP !== 'true') {
-            return true;
-          }
-
-          return item.type === 'docs' && !item.tags?.includes('mcp:false');
-        },
-      },
     },
     tagBadges: [
       {

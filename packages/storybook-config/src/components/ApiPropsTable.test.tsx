@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ApiPropsTable } from './ApiPropsTable';
 
@@ -8,15 +8,47 @@ const table = vi.hoisted(() => ({
   lastProps: {},
 }));
 
+const docgen = vi.hoisted(() => ({
+  subscribe: vi.fn(),
+  merge: vi.fn(),
+}));
+
 vi.mock('@storybook/addon-docs/blocks', () => ({
-  useOf: () => ({ preparedMeta: { argTypes: table.argTypes } }),
+  useOf: () => ({
+    preparedMeta: {
+      id: 'components-button',
+      argTypes: table.argTypes,
+      parameters: { docs: {} },
+      initialArgs: { children: 'Button' },
+    },
+  }),
   PureArgsTable: (props: Record<string, unknown>) => {
     table.lastProps = props;
-    return <div>Props table</div>;
+    return <div>{props.isLoading ? 'Loading props' : 'Props table'}</div>;
   },
 }));
 
+vi.mock('storybook/preview-api', () => ({
+  getService: () => ({ queries: { docgen: { subscribe: docgen.subscribe } } }),
+}));
+
+vi.mock('storybook/internal/docs-tools', () => ({
+  mergeServiceArgTypes: docgen.merge,
+}));
+
+// Helper Functions
+const setDocgenServer = (enabled: boolean) => {
+  (globalThis as { FEATURES?: { docgenServer?: boolean } }).FEATURES = {
+    docgenServer: enabled,
+  };
+};
+
 describe('ApiPropsTable', () => {
+  afterEach(() => {
+    delete (globalThis as { FEATURES?: unknown }).FEATURES;
+    vi.clearAllMocks();
+  });
+
   it('sorts props alphabetically without editable controls', () => {
     table.argTypes = { mode: { name: 'mode' } };
     render(<ApiPropsTable />);
@@ -47,5 +79,45 @@ describe('ApiPropsTable', () => {
 
     await userEvent.click(screen.getByRole('switch'));
     expect(table.lastProps).toMatchObject({ args: { stylingProps: true } });
+  });
+
+  describe('with server-side docgen', () => {
+    it('shows a loading table until docgen has loaded', () => {
+      setDocgenServer(true);
+      render(<ApiPropsTable />);
+
+      expect(screen.getByText('Loading props')).toBeInTheDocument();
+      expect(docgen.subscribe).toHaveBeenCalledWith(
+        { id: 'components-button' },
+        expect.any(Function),
+      );
+    });
+
+    it('adds the props found by docgen to the declared arg types', () => {
+      setDocgenServer(true);
+      table.argTypes = { append: { name: 'append' } };
+      const payload = { name: 'IressButton' };
+      docgen.merge.mockReturnValue({
+        active: { name: 'active' },
+        append: { name: 'append' },
+      });
+      render(<ApiPropsTable />);
+
+      const onState = docgen.subscribe.mock.calls[0]?.[1] as (
+        state: Record<string, unknown>,
+      ) => void;
+      act(() => onState({ data: payload, isInitialLoading: false }));
+
+      expect(docgen.merge).toHaveBeenCalledWith({
+        payload,
+        storyId: 'components-button',
+        parameters: { docs: {} },
+        initialArgs: { children: 'Button' },
+        customArgTypes: { append: { name: 'append' } },
+      });
+      expect(table.lastProps).toMatchObject({
+        rows: { active: { name: 'active' }, append: { name: 'append' } },
+      });
+    });
   });
 });

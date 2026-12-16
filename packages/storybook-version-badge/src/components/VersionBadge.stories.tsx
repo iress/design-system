@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { VersionBadge } from './VersionBadge';
-import { ThemeProvider } from 'storybook/theming';
+import { ThemeProvider } from 'storybook/theming/emotion';
 
 type Story = StoryObj<typeof VersionBadge>;
 

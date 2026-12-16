@@ -21,6 +21,7 @@ import {
   reactNodeArgType,
   withJsxTransformer,
   withSource,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 import { CardAllSlots } from './mocks/CardAllSlots';
@@ -37,6 +38,8 @@ export default {
   component: IressCard,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      element: customTypeArgType('ElementType'),
+
       children: reactNodeArgType,
       footer: reactNodeArgType,
       heading: reactNodeArgType,

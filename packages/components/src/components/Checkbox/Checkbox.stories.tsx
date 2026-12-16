@@ -5,7 +5,10 @@ import {
   componentStoryMeta,
   reactNodeArgType,
   withSource,
+  booleanArgType,
+  optionsArgType,
 } from '@iress-oss/ids-storybook-config';
+import { CHECKBOX_VARIANTS } from './Checkbox.constants';
 import componentMeta from './meta';
 
 import { CheckboxVariants } from './mocks/CheckboxVariants';
@@ -24,6 +27,10 @@ export default {
   component: IressCheckbox,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      heading: reactNodeArgType,
+      hiddenLabel: booleanArgType,
+      variant: optionsArgType(CHECKBOX_VARIANTS),
+
       children: reactNodeArgType,
     },
   }),

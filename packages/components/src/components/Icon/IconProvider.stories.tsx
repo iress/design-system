@@ -1,7 +1,13 @@
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { IressIconProvider, type IressIconProviderProps } from './IconProvider';
 import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
-import { stylingProps, withSource } from '@iress-oss/ids-storybook-config';
+import { ICON_TYPES } from './Icon.constants';
+import {
+  stylingProps,
+  withSource,
+  optionsArgType,
+  booleanArgType,
+} from '@iress-oss/ids-storybook-config';
 import { IconProviderDynamicLoading } from './mocks/IconProviderDynamicLoading';
 import IconProviderDynamicLoadingSource from './mocks/IconProviderDynamicLoading.tsx?raw';
 
@@ -19,6 +25,9 @@ export default {
   title: 'Components/Icon/Provider',
   component: IressIconProvider,
   argTypes: {
+    noSubsetting: booleanArgType,
+    type: optionsArgType(ICON_TYPES),
+
     ...stylingProps,
   },
   parameters: {

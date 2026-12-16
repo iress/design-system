@@ -4,6 +4,7 @@ import type { TestComponentMeta } from '@iress-oss/ids-storybook-config';
 import {
   reactNodeArgType,
   stylingProps,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 
 type Story = StoryObj<IressTabProps<undefined>>;
@@ -22,6 +23,8 @@ export default {
   component: IressTab,
   tags: ['updated'],
   argTypes: {
+    href: customTypeArgType('string'),
+
     children: reactNodeArgType,
     ...stylingProps,
   },

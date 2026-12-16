@@ -4,6 +4,7 @@ import {
   componentStoryMeta,
   reactNodeArgType,
   withSource,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -19,6 +20,9 @@ export default {
   component: IressInputCurrency,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      defaultValue: customTypeArgType('string | number | null'),
+      value: customTypeArgType('string | number | null'),
+
       append: reactNodeArgType,
       prepend: reactNodeArgType,
     },

@@ -6,6 +6,7 @@ import {
   withJsxTransformer,
   withSource,
   reactNodeArgType,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -34,6 +35,9 @@ export default {
   component: IressInput,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      defaultValue: customTypeArgType('FormControlValue'),
+      value: customTypeArgType('FormControlValue'),
+
       append: reactNodeArgType,
       prepend: reactNodeArgType,
     },

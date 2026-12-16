@@ -7,6 +7,20 @@ const config = getMainConfig({
   tsConfigWithAlias: 'tsconfig.base.json',
 });
 
+// Storybook 11 reads the sort order from main, not `parameters.options.storySort` in the preview.
+config.storySorts = [
+  {
+    order: [
+      'Introduction',
+      'Foundations',
+      'Patterns',
+      'Components',
+      'Styling props',
+      'Resources',
+    ],
+  },
+];
+
 config.typescript = {
   reactDocgen: 'react-docgen-typescript',
   reactDocgenTypescriptOptions: {

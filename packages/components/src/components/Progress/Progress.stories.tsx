@@ -4,6 +4,7 @@ import { IressProgress } from '.';
 import {
   componentStoryMeta,
   withSource,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -15,7 +16,12 @@ type Story = StoryObj<typeof IressProgress>;
 export default {
   title: 'Components/Progress',
   component: IressProgress,
-  ...componentStoryMeta(componentMeta),
+  ...componentStoryMeta(componentMeta, {
+    argTypes: {
+      'data-testid': customTypeArgType('string'),
+      min: customTypeArgType('number'),
+    },
+  }),
 } as Meta<typeof IressProgress>;
 
 export const Default: Story = {

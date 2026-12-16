@@ -1,6 +1,6 @@
 import React from 'react';
 import type { PropsWithChildren } from 'react';
-import { styled } from 'storybook/theming';
+import { styled } from 'storybook/theming/emotion';
 
 const CenteredDiv = styled.div(({ theme }) => {
   return {

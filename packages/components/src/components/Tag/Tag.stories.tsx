@@ -8,6 +8,7 @@ import {
   withSource,
   withJsxTransformer,
   reactNodeArgType,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -27,6 +28,8 @@ export default {
   component: IressTag,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      element: customTypeArgType('ElementType'),
+
       children: reactNodeArgType,
       deleteButton: reactNodeArgType,
     },

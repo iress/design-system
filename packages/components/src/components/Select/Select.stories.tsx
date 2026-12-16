@@ -42,6 +42,8 @@ import {
   mergeStorybookConfig,
   withSource,
   withBreakpointLabel,
+  booleanArgType,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import componentMeta from './meta';
 
@@ -56,6 +58,15 @@ export default {
   },
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      defaultValue: customTypeArgType(
+        'FormControlValue | FormControlValue[] | LabelValueMeta | LabelValueMeta[]',
+      ),
+      multiSelect: booleanArgType,
+      multiSelectLimit: customTypeArgType('number'),
+      value: customTypeArgType(
+        'FormControlValue | FormControlValue[] | LabelValueMeta | LabelValueMeta[]',
+      ),
+
       errorText: reactNodeArgType,
       footer: reactNodeArgType,
       header: reactNodeArgType,

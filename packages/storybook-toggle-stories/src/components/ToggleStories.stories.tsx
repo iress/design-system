@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ToggleStories } from './ToggleStories';
 import { fn } from 'storybook/test';
-import { ThemeProvider } from 'storybook/theming';
+import { ThemeProvider } from 'storybook/theming/emotion';
 
 type Story = StoryObj<typeof ToggleStories>;
 
@@ -55,7 +55,7 @@ export const Active: Story = {
   args: {
     active: true,
     api: {
-      experimental_setFilter: fn(),
+      setFilter: fn(),
     } as never,
   },
 };
@@ -64,7 +64,7 @@ export const Disabled: Story = {
   args: {
     active: true,
     api: {
-      experimental_setFilter: fn(),
+      setFilter: fn(),
     } as never,
     disable: () => true,
   },

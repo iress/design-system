@@ -8,10 +8,10 @@ import type { MaterialSymbol } from 'material-symbols';
 import { FontLoader } from './components/FontLoader';
 import { useDynamicFontSubsetting } from './hooks/useDynamicFontSubsetting';
 import type { ShadowContainer } from '@/types';
-import { MATERIAL_SYMBOLS } from './Icon.constants';
+import { type ICON_TYPES, MATERIAL_SYMBOLS } from './Icon.constants';
 import type { IressTestProps } from '@/interfaces';
 
-export type IconType = 'fontawesome' | 'material';
+export type IconType = (typeof ICON_TYPES)[number];
 
 export interface IconContextValue<P extends IconType = IconType> {
   /**

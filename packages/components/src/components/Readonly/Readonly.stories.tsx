@@ -8,6 +8,7 @@ import {
   disableArgTypes,
   reactNodeArgType,
   withSource,
+  customTypeArgType,
 } from '@iress-oss/ids-storybook-config';
 import { ReadonlyEditToggle } from './mocks/ReadonlyEditToggle';
 import ReadonlyEditToggleSource from './mocks/ReadonlyEditToggle.tsx?raw';
@@ -20,6 +21,9 @@ export default {
   component: IressReadonly,
   ...componentStoryMeta(componentMeta, {
     argTypes: {
+      defaultValue: customTypeArgType('FormControlValue'),
+      value: customTypeArgType('FormControlValue'),
+
       ...disableArgTypes(['children']),
       children: reactNodeArgType,
     },
