@@ -18,7 +18,7 @@ import {
 export const tableInArrayFilterFn = (
   row: { getValue: (columnId: string) => unknown },
   columnId: string,
-  filterValue: unknown[],
+  filterValue: unknown[] | undefined,
 ): boolean => {
   if (!filterValue?.length) return true;
   return filterValue.includes(row.getValue(columnId));

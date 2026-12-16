@@ -1,5 +1,9 @@
 import { renderHook } from '@testing-library/react';
-import type { ReactTable } from '@tanstack/react-table';
+import type {
+  ColumnFiltersState,
+  ReactTable,
+  SortingState,
+} from '@tanstack/react-table';
 import { PropsWithChildren } from 'react';
 import { IressTableColumn } from '../helpers/composeTableColumnDefs';
 import {
@@ -20,12 +24,15 @@ const columnApi = {
     ]),
 };
 
+const sorting: SortingState = [];
+const columnFilters: ColumnFiltersState = [];
+
 const mockApi = {
   state: {
-    sorting: [],
-    columnFilters: [],
+    sorting,
+    columnFilters,
   },
-} as unknown as ReactTable<IressTableFeatures, object>;
+} as ReactTable<IressTableFeatures, object>;
 
 const columns: IressTableColumn<object, unknown>[] = [
   {

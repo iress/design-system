@@ -51,7 +51,7 @@ function renderHookInTable(
               (wrapperProps.columns ?? columns).find(
                 (column) => column.key === key,
               ),
-          } as unknown as TableContextValue<object, unknown>
+          } as TableContextValue<object, unknown>
         }
       >
         {children}
