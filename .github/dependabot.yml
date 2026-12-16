@@ -15,6 +15,11 @@ updates:
     commit-message:
       prefix: 'chore'
       include: 'scope'
+    # Panda 2 needs a planned migration: it changes the generated CSS and
+    # what the theme preset's users must configure (see #1224).
+    ignore:
+      - dependency-name: '@pandacss/*'
+        update-types: ['version-update:semver-major']
     groups:
       storybook:
         patterns:
@@ -113,6 +118,9 @@ updates:
       # and their next minors need Storybook 11.
       - dependency-name: '@iress-oss/ids-storybook-*'
         update-types: ['version-update:semver-minor']
+      # Panda 2 needs a planned migration (see #1224).
+      - dependency-name: '@pandacss/*'
+        update-types: ['version-update:semver-major']
     groups:
       storybook:
         patterns:
