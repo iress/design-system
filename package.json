@@ -97,6 +97,7 @@
     "build": "yarn monorepo run build && yarn translate",
     "size": "size-limit",
     "size:check": "size-limit --json",
+    "check:css": "tsx packages/components/scripts/check-css.ts",
     "dev": "concurrently \"wait-on tcp:6006 && wait-on tcp:6007 && yarn storybook\" \"yarn packages/components dev:no-open\" \"yarn packages/tokens dev:no-open\" \"yarn apps/guidelines dev:no-open\" \"yarn dev:ai\"",
     "dev:ai": "tsx ./scripts/dev-watcher.ts",
     "dev:kill": "kill $(lsof -ti tcp:6005) || true; kill $(lsof -ti tcp:6006) || true; kill $(lsof -ti tcp:6007) || true; kill $(lsof -ti tcp:5555) || true",

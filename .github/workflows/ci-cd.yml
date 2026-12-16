@@ -110,7 +110,15 @@ jobs:
       fail-fast: false
       matrix:
         check:
-          [lint, typecheck, test:coverage, lint:mermaid, size, ai-docs-check]
+          [
+            lint,
+            typecheck,
+            test:coverage,
+            lint:mermaid,
+            size,
+            check:css,
+            ai-docs-check,
+          ]
     steps:
       - uses: actions/checkout@v7
       - name: Setup Node.js
@@ -179,7 +187,7 @@ jobs:
             fi
             echo "✅ .ai/ docs are up to date."
           else
-            # Run other checks normally (lint, typecheck, lint:mermaid, size) without retry
+            # Run other checks normally (lint, typecheck, lint:mermaid, size, check:css) without retry
             yarn ${{ matrix.check }}
           fi
 
