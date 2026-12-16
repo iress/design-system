@@ -1,12 +1,14 @@
 import { defineConfig } from '@playwright/test';
 import { resolve } from 'node:path';
+import settings from './vrt.config.mjs';
 
 /**
  * Screenshots every story in a built Storybook, as a backup for Chromatic.
  *
  * Run twice: against the base build with `VRT_MODE=baseline` and
  * `--update-snapshots=all` to write the baselines, then against the head build
- * with BASE_STORYBOOK_DIR set to compare with them. See AGENTS.md.
+ * with BASE_STORYBOOK_DIR set to compare with them. Settings are in
+ * vrt.config.mjs. See README.md.
  *
  * - STORYBOOK_DIR: the Storybook build to screenshot
  * - BASE_STORYBOOK_DIR: the base build, for the compare run. It is served too,
@@ -55,6 +57,8 @@ export default defineConfig({
       animations: 'disabled',
       caret: 'hide',
       scale: 'css',
+      threshold: settings.screenshot.threshold,
+      maxDiffPixels: settings.screenshot.maxDiffPixels,
     },
   },
   reporter: isBaseline
@@ -66,7 +70,7 @@ export default defineConfig({
       ],
   use: {
     baseURL: `http://127.0.0.1:${port}`,
-    viewport: { width: 1280, height: 800 },
+    viewport: settings.viewport,
     deviceScaleFactor: 1,
     reducedMotion: 'reduce',
   },

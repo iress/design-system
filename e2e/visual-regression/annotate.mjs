@@ -84,8 +84,13 @@ const report = JSON.parse(readFileSync(resultsFile, 'utf8'));
 const stories = [];
 for (const suite of report.suites) {
   for (const spec of specs(suite)) {
-    for (const test of spec.tests)
-      stories.push({ id: spec.title, ...classify(test) });
+    for (const test of spec.tests) {
+      stories.push({
+        id: spec.title,
+        blank: test.annotations.some((a) => a.type === 'vrt-blank'),
+        ...classify(test),
+      });
+    }
   }
 }
 
@@ -101,12 +106,17 @@ const counts = {
   skipped: of('skipped').length,
   unchanged: of('unchanged').length,
 };
+// Blank is separate from the results above: a blank story is still compared.
+const blank = stories.filter((s) => s.blank);
 
 const parts = Object.entries(counts)
   .filter(([status, n]) => n > 0 || status === 'changed')
   .map(([status, n]) => `${n} ${status}`);
+if (blank.length) parts.push(`${blank.length} blank`);
 annotate(
-  counts.changed || counts['failed to render'] ? 'warning' : 'notice',
+  counts.changed || counts['failed to render'] || blank.length
+    ? 'warning'
+    : 'notice',
   `${parts.join(', ')} of ${stories.length} stories.${link}`,
 );
 
@@ -133,11 +143,9 @@ writeSummary(
   [
     '## Visual regression',
     '',
-    `| ${Object.keys(counts).join(' | ')} |`,
-    `| ${Object.keys(counts)
-      .map(() => '---')
-      .join(' | ')} |`,
-    `| ${Object.values(counts).join(' | ')} |`,
+    `| ${[...Object.keys(counts), 'blank'].join(' | ')} |`,
+    `| ${[...Object.keys(counts), 'blank'].map(() => '---').join(' | ')} |`,
+    `| ${[...Object.values(counts), blank.length].join(' | ')} |`,
     '',
     ...list(
       'Changed stories',
@@ -150,6 +158,10 @@ writeSummary(
       of('failed to render').map((s) => `- \`${s.id}\`: ${s.message}`),
     ),
     ...list(
+      'Blank: these paint nothing, which usually means they failed to render. If one is blank on purpose, add it to `knownBlankStories` in `e2e/visual-regression/vrt.config.mjs`',
+      blank.map((s) => `- \`${s.id}\``),
+    ),
+    ...list(
       'New stories',
       of('new').map((s) => `- \`${s.id}\``),
     ),
@@ -158,7 +170,7 @@ writeSummary(
       removed.map((id) => `- \`${id}\``),
     ),
     ...list(
-      'Unstable, so not compared (set `chromatic: { disableSnapshot: true }` to skip a story)',
+      'Unstable, so not compared (to leave a story out, set `chromatic: { disableSnapshot: true }` on it, or add it to `skipStories` in `e2e/visual-regression/vrt.config.mjs`)',
       of('unstable').map((s) => `- \`${s.id}\``),
     ),
     `${download}, unzip it, and run \`npx playwright show-report <folder>\`. ${imagesNote}`,

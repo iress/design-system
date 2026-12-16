@@ -38,8 +38,13 @@ so commits that only change other files share a cache.
 | New              | The story is only in the head build                                                        |
 | Removed          | The story is only in the base build                                                        |
 | Unstable         | It matched on its one retry, or a fresh base screenshot no longer matches its own baseline |
-| Skipped          | The story sets `chromatic: { disableSnapshot: true }`                                      |
+| Skipped          | The story sets `chromatic: { disableSnapshot: true }`, or is in `skipStories`              |
 | Failed to render | The story showed Storybook's error display                                                 |
+
+Separately, a story is reported as **blank** when it paints nothing (no text,
+images, form controls, backgrounds, borders or shadows), which usually means it
+failed to render, eg. a broken build. It is still compared. Stories that are
+blank on purpose are listed in `knownBlankStories` in `vrt.config.mjs`.
 
 The check fails when a story changed or failed to render, so the change is
 visible. There's no approval step: review the report and merge as usual.
@@ -60,6 +65,20 @@ The report is Playwright's HTML report. Unzip it and run
 `npx playwright show-report <folder>`. It only has images for stories that
 changed (expected, actual and diff), are new or are unstable, so a run with no
 changes has none.
+
+## Settings
+
+`vrt.config.mjs` has the settings that may need changing, each with a comment:
+
+- `viewport`: the browser size for every screenshot
+- `settleMs`, `paintMs` and `networkIdleTimeoutMs`: how long to wait before a
+  screenshot
+- `screenshot`: the `toHaveScreenshot` `threshold` and `maxDiffPixels`
+- `skipStories`: stories to leave out here but keep in Chromatic
+- `knownBlankStories`: stories that paint nothing on purpose
+
+Changing this folder changes the cache key, so the next run screenshots the
+base again with the new settings.
 
 ## Skipping a story or waiting longer
 

@@ -1,11 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-
-/** How long the story must keep its size and position to count as settled. */
-const SETTLE_MS = 300;
-/** Extra wait after the layout settles, for paints that don't move the layout. */
-const PAINT_MS = 400;
+import settings from '../vrt.config.mjs';
 
 const FREEZE_CSS = `*, *::before, *::after {
   animation: none !important; transition: none !important; caret-color: transparent !important;
@@ -96,13 +92,15 @@ async function openStory(page: Page, id: string, origin = '') {
       await document.fonts.ready;
       return { failed, chromatic };
     },
-    { storyId: id, settleMs: SETTLE_MS },
+    { storyId: id, settleMs: settings.settleMs },
   );
 
   // Images and late requests, eg. a Card's media, don't always move the
   // layout, so wait for them too. Then wait for any fonts they needed.
   await page
-    .waitForLoadState('networkidle', { timeout: 10_000 })
+    .waitForLoadState('networkidle', {
+      timeout: settings.networkIdleTimeoutMs,
+    })
     .catch(() => {});
   await page.evaluate(async () => {
     await Promise.all(
@@ -117,8 +115,61 @@ async function openStory(page: Page, id: string, origin = '') {
     );
     await document.fonts.ready;
   });
-  await page.waitForTimeout(PAINT_MS + (info.chromatic.delay ?? 0));
+  await page.waitForTimeout(settings.paintMs + (info.chromatic.delay ?? 0));
   return info;
+}
+
+/**
+ * Whether the story paints nothing visible: no text, images, form controls,
+ * backgrounds, borders or shadows. Runs in the browser. Includes shadow roots
+ * and portals, and ignores what's hidden, transparent or 1x1 (eg. content that
+ * is only for screen readers).
+ */
+function paintsNothing() {
+  const ignored =
+    '#storybook-docs, .sb-errordisplay, .sb-nopreview, .sb-preparing-story, .sb-preparing-docs, script, style, noscript';
+  const transparent = (colour: string) =>
+    !colour || colour === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(colour);
+  const elements: Element[] = [];
+  const walk = (root: ParentNode) => {
+    for (const el of root.querySelectorAll('*')) {
+      elements.push(el);
+      if (el.shadowRoot) walk(el.shadowRoot);
+    }
+  };
+  walk(document.body);
+
+  return !elements.some((el) => {
+    if (el.closest(ignored)) return false;
+    const rect = el.getBoundingClientRect();
+    // By area, so a 1px line counts but a 1x1 screen-reader-only element doesn't.
+    if (rect.width < 1 || rect.height < 1 || rect.width * rect.height <= 4) {
+      return false;
+    }
+    // Includes ancestors' opacity and visibility.
+    if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
+      return false;
+    }
+    const style = getComputedStyle(el);
+    const hasText = [...el.childNodes].some(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+    );
+    const replaced =
+      /^(img|svg|canvas|video|input|textarea|select|hr|iframe|picture)$/i.test(
+        el.tagName,
+      );
+    const painted =
+      !transparent(style.backgroundColor) ||
+      style.backgroundImage !== 'none' ||
+      style.boxShadow !== 'none' ||
+      (['Top', 'Right', 'Bottom', 'Left'] as const).some(
+        (side) =>
+          parseFloat(style[`border${side}Width`]) > 0 &&
+          style[`border${side}Style`] !== 'none' &&
+          !transparent(style[`border${side}Color`]),
+      );
+    return hasText || replaced || painted;
+  });
 }
 
 /**
@@ -142,10 +193,24 @@ async function baseIsStable(page: Page, id: string, name: string) {
 
 for (const id of stories.filter((story) => !only || story.includes(only))) {
   test(id, async ({ page }, testInfo) => {
+    test.skip(
+      settings.skipStories.includes(id),
+      'In skipStories in vrt.config.mjs',
+    );
     const { failed, chromatic } = await openStory(page, id);
 
     test.skip(!!chromatic.disableSnapshot, 'chromatic.disableSnapshot');
     expect(failed, 'The story failed to render').toBe(false);
+
+    // A story that paints nothing usually failed to render, eg. a broken build.
+    // It's still compared; this only reports it.
+    if (
+      !isBaseline &&
+      !settings.knownBlankStories.includes(id) &&
+      (await page.evaluate(paintsNothing))
+    ) {
+      testInfo.annotations.push({ type: 'vrt-blank', description: id });
+    }
 
     const name = `${id}.png`;
     if (!isBaseline && !existsSync(testInfo.snapshotPath(name))) {
