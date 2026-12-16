@@ -197,6 +197,72 @@ describe('PreviewSnippet', () => {
     );
   });
 
+  it('does not let an older transform overwrite a newer snippet', async () => {
+    const resolvers: ((value: string) => void)[] = [];
+    const mockTransform = vi.fn(
+      () =>
+        new Promise<string>((resolve) => {
+          resolvers.push(resolve);
+        }),
+    );
+    const context = {
+      parameters: { docs: { source: { transform: mockTransform } } },
+    };
+
+    render(<PreviewSnippet context={context as never} />);
+
+    const callback = mockChannel.on.mock.calls[0]?.[1] as
+      ((data: { source: string }) => void) | undefined;
+
+    callback?.({ source: 'first' });
+    callback?.({ source: 'second' });
+
+    // Resolve the transforms in reverse order
+    resolvers[1]?.('transformed: second');
+    resolvers[0]?.('transformed: first');
+
+    await vi.waitFor(() =>
+      expect(mockChannel.emit).toHaveBeenCalledWith(
+        PREVIEW_SNIPPET,
+        'transformed: second',
+      ),
+    );
+    await Promise.resolve();
+    expect(mockChannel.emit).not.toHaveBeenCalledWith(
+      PREVIEW_SNIPPET,
+      'transformed: first',
+    );
+  });
+
+  it('does not emit a transform that resolves after unmounting', async () => {
+    let resolveTransform: ((value: string) => void) | undefined;
+    const mockTransform = vi.fn(
+      () =>
+        new Promise<string>((resolve) => {
+          resolveTransform = resolve;
+        }),
+    );
+    const context = {
+      parameters: { docs: { source: { transform: mockTransform } } },
+    };
+
+    const { unmount } = render(<PreviewSnippet context={context as never} />);
+
+    const callback = mockChannel.on.mock.calls[0]?.[1] as
+      ((data: { source: string }) => void) | undefined;
+
+    callback?.({ source: 'previous story' });
+    unmount();
+    resolveTransform?.('transformed: previous story');
+
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(mockChannel.emit).not.toHaveBeenCalledWith(
+      PREVIEW_SNIPPET,
+      'transformed: previous story',
+    );
+  });
+
   it('does not emit when source is empty', () => {
     render(<PreviewSnippet />);
 
