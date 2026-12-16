@@ -100,30 +100,10 @@ docker run --rm --ipc=host -e CI=1 \
 
 ## Visual regression checks
 
-`e2e/visual-regression/` is a backup for Chromatic: a Playwright test per story (`tests/stories.spec.ts`, generated from the build's `index.json`) that uses `toHaveScreenshot`. Like `e2e/cross-browser/`, it is a standalone npm project, and it serves the build with `../cross-browser/serve.mjs`.
+`e2e/visual-regression/` is a backup for Chromatic: Playwright screenshots of every components story, comparing a pull request with its merge base, in `.github/workflows/visual-regression.yml`. It is informational, not a required check. See `e2e/visual-regression/README.md` for how it works and how to run it.
 
-It runs twice. The baseline run screenshots the base build with `--update-snapshots=all`, and writes the baselines to a temporary folder. The compare run screenshots the head build and compares with them. No baselines are stored in the repository.
-
-`.github/workflows/visual-regression.yml` builds the components Storybook for the pull request and for its merge base, and runs both in the Playwright Docker image. It runs on pull requests that touch component, theme, token or Storybook code, and via workflow_dispatch. It is informational (not a required check), and fails when a story changed or didn't render so the change is visible.
-
-- Pushes to `main` that change that code save the base Storybook and its baselines with `actions/cache`, keyed by the git tree hashes of the inputs (the component, theme, token and Storybook packages, `yarn.lock`, `e2e/visual-regression`) and the Playwright image. A pull request whose merge base has the same inputs restores them instead of building and screenshotting the base. Without a cache (eg. it was evicted after 7 days unused), the pull request does both itself.
-- The check shows an annotation with the counts and a link to download the report, named after the pull request and commit (eg. `visual-regression-pr-1231-83ec50e4`). It is Playwright's HTML report: unzip it and run `npx playwright show-report <folder>`. Playwright only keeps images for stories that changed, are new or are unstable, so a run with no changes has none. The run's summary lists the changed stories.
-- Stories with `parameters: { chromatic: { disableSnapshot: true } }` are skipped, and `chromatic.delay` is honoured, as in Chromatic. Stories only in the head build are reported as new.
-- A story is reported as unstable, not changed, when it differs and then matches on its one retry, or when the base build no longer matches its own baseline (eg. a story that changes over time).
-- The `mcr.microsoft.com/playwright` image tag in the workflow must match `@playwright/test` in `e2e/visual-regression/package.json`.
-
-To compare two builds locally (`build-storybook` writes `packages/components/storybook-static`; build the base on another checkout):
-
-```bash
-cd e2e/visual-regression
-npm ci                       # use npm here, not Yarn
-npx playwright install chromium
-STORYBOOK_DIR=<base storybook-static> npm run baseline
-STORYBOOK_DIR=../../packages/components/storybook-static BASE_STORYBOOK_DIR=<base storybook-static> npm run compare
-npx playwright show-report
-```
-
-Add `VRT_ONLY=<part of a story id>` to run some stories only. Local screenshots use your machine's fonts, so compare two local builds with each other, not with CI's.
+- To skip a story or give it longer, use the Chromatic parameters (`chromatic: { disableSnapshot: true }` or `chromatic: { delay: 500 }`). They apply to both.
+- It is a standalone npm project like `e2e/cross-browser/`: use npm there, not Yarn. The Playwright image tag in the workflow must match `@playwright/test` in its `package.json`.
 
 ## Type checking
 
@@ -220,7 +200,7 @@ The guidelines build publishes `/llms.txt`, an index linking to the package `.ai
 
 GitHub Actions workflow in `.github/workflows/ci-cd.yml`. Runs on all pushes and merge groups. Supports canary releases via workflow_dispatch.
 
-Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above), and the visual regression backup for Chromatic in `.github/workflows/visual-regression.yml` (see Visual regression checks above).
+Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above), and the visual regression backup for Chromatic in `.github/workflows/visual-regression.yml` (see `e2e/visual-regression/README.md`).
 
 The guidelines site is published to the `gh-pages` branch by the `Deploy Guidelines` job: `main` at the site root, and every other branch at `preview/<branch>/`, with the link commented on the branch's pull request. `.github/workflows/guidelines-preview.yml` comments the link when a pull request opens, publishes the preview again when one reopens, and removes it when the branch is deleted or the pull request closes. Jobs that call the GitHub API or push must run on the `iress-actions-runners` runner group, because the organisation's IP allow list blocks standard GitHub-hosted runners.
 
