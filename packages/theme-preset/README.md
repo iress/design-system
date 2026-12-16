@@ -74,14 +74,22 @@ export default defineConfig({
   presets: [idsPreset],
   include: ['./src/**/*.{ts,tsx}'],
   outdir: './styled-system',
-  hooks: {
-    'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
-    'cssgen:done': ({ artifact, content }) => {
-      // Chain both cleanup hooks: strip alias classes first, then IDS static CSS.
-      const afterAliasStrip = cssgenDoneHook(artifact, content) ?? content;
-      return staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip;
+  // Panda 2 only accepts hooks in a plugin. Panda 1 supports this too.
+  plugins: [
+    {
+      name: 'ids-hooks',
+      hooks: {
+        'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
+        'cssgen:done': ({ artifact, content }) => {
+          // Chain both cleanup hooks: strip alias classes first, then IDS static CSS.
+          const afterAliasStrip = cssgenDoneHook(artifact, content) ?? content;
+          return (
+            staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip
+          );
+        },
+      },
     },
-  },
+  ],
 });
 ```
 

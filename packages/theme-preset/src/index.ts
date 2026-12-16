@@ -1,4 +1,4 @@
-import { definePreset } from '@pandacss/dev';
+import { definePreset, type Preset } from '@pandacss/dev';
 
 import { globalCss } from './globalCss';
 
@@ -33,7 +33,10 @@ import { materialSymbols } from './utilities/materialSymbols';
 import { flexHorizontalAlign } from './utilities/horizontalAlign';
 import { flexVerticalAlign } from './utilities/verticalAlign';
 
-const idsThemePreset = definePreset({
+// Panda 2 infers the literal type of the preset, which refers to internal
+// csstype types that a declaration file can't name. Keep the published type
+// as Preset, as it was with Panda 1.
+const idsThemePreset: Preset = definePreset({
   name: 'theme-preset',
 
   globalCss,

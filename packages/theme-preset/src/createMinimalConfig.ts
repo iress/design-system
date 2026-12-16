@@ -12,7 +12,7 @@ import { staticCssStripHook } from './hooks/staticCssStripHook';
  * staticCss to avoid duplicating CSS already shipped by IDS components.
  * Panda will still generate CSS for utilities your code actually uses.
  *
- * The `cssgen:done` hook runs two passes over the generated styles.css:
+ * The `cssgen:done` hook (in the `ids-theme-preset` plugin) runs two passes over the generated styles.css:
  * 1. `cssgenDoneHook` — strips spacing alias classes (e.g. `gap_sm`) that
  *    were generated before runtime alias resolution could redirect them to the
  *    canonical token class.
@@ -22,22 +22,33 @@ import { staticCssStripHook } from './hooks/staticCssStripHook';
  */
 export function createMinimalConfig(): Pick<
   Config,
-  'presets' | 'preflight' | 'staticCss' | 'globalCss' | 'hooks'
+  'presets' | 'preflight' | 'staticCss' | 'globalCss' | 'plugins'
 > {
   return {
     presets: [idsThemePreset],
     preflight: false,
     staticCss: { css: [] },
     globalCss: {},
-    hooks: {
-      'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
-      'cssgen:done': ({ artifact, content }) => {
-        // Run alias stripping first, then strip IDS static-CSS classes.
-        // `??` (not `||`) ensures an empty-string return is treated as valid
-        // CSS content rather than falling back to the unmodified input.
-        const afterAliasStrip = cssgenDoneHook(artifact, content) ?? content;
-        return staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip;
+    // Hooks go in a plugin: Panda 2 removed the root `hooks` option, and
+    // Panda 1 supports plugins too.
+    plugins: [
+      {
+        name: 'ids-theme-preset',
+        hooks: {
+          'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
+          'cssgen:done': ({ artifact, content }) => {
+            // Run alias stripping first, then strip IDS static-CSS classes.
+            // `??` (not `||`) ensures an empty-string return is treated as
+            // valid CSS content rather than falling back to the unmodified
+            // input.
+            const afterAliasStrip =
+              cssgenDoneHook(artifact, content) ?? content;
+            return (
+              staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip
+            );
+          },
+        },
       },
-    },
+    ],
   };
 }

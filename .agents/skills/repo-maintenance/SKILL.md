@@ -8,7 +8,7 @@ description: >
   update tokens, fix CI, review a PR, cut a release, update dependencies,
   check bundle size, or perform any repo maintenance task.
 license: Apache-2.0
-compatibility: Node 22, Yarn 4 (Berry), React 17–19, TypeScript, Panda CSS
+compatibility: Node 22, Yarn 4 (Berry), React 18–19, TypeScript, Panda CSS
 metadata:
   author: iress
   version: '1.0'
@@ -216,7 +216,7 @@ yarn size                # check bundle impact
 
 Key constraints:
 
-- React peer dependency is `^17 || ^18 || ^19` (devDependencies use React 19)
+- React peer dependency is `^18 || ^19` (devDependencies use React 19)
 - Panda CSS version must stay compatible with `@iress-oss/ids-theme-preset`
 - Storybook addons must match the Storybook major version (currently 11.x)
 - `@typescript-eslint/*` packages must be on the same minor version
