@@ -1,13 +1,11 @@
-// Reports the result of compare.mjs on the GitHub check: an annotation with the
-// counts and a link to the report artifact, and the job summary.
+// Reports the visual regression results on the GitHub check: an annotation with
+// the counts and a link to the report artifact, and the job summary.
 //
-// Usage: node annotate.mjs <report dir> [artifact url]
+// Usage: node annotate.mjs <results.json> <base storybook> <head storybook> [artifact url]
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [reportDir = 'report', artifactUrl = ''] = process.argv.slice(2);
-const resultsFile = join(reportDir, 'results.json');
-const summaryFile = join(reportDir, 'summary.md');
+const [resultsFile, baseDir, headDir, artifactUrl = ''] = process.argv.slice(2);
 const link = artifactUrl ? ` Report: ${artifactUrl}` : '';
 
 /** Workflow commands end at a newline, and use % as an escape character. */
@@ -23,42 +21,136 @@ const writeSummary = (text) => {
   }
 };
 
-if (!existsSync(resultsFile)) {
+const storyIds = (dir) => {
+  const file = dir && join(dir, 'index.json');
+  if (!file || !existsSync(file)) return [];
+  return Object.values(JSON.parse(readFileSync(file, 'utf8')).entries)
+    .filter((entry) => entry.type === 'story')
+    .map((entry) => entry.id);
+};
+
+if (!resultsFile || !existsSync(resultsFile)) {
   annotate(
     'error',
     `The comparison didn't finish, so there are no results.${link}`,
   );
   writeSummary(
-    `## Visual regression\n\nThe comparison didn't finish. See the **Compare screenshots** step log.\n`,
+    "## Visual regression\n\nThe comparison didn't finish. See the **Compare with the base** step log.\n",
   );
   process.exit(0);
 }
 
-const results = JSON.parse(readFileSync(resultsFile, 'utf8'));
-const count = (status) => results.filter((r) => r.status === status).length;
-const counts = {
-  changed: count('changed'),
-  new: count('new'),
-  removed: count('removed'),
-  'failed to render': count('error'),
-  unstable: count('unstable'),
-  skipped: count('skipped'),
-  unchanged: count('unchanged'),
+// eslint-disable-next-line no-control-regex
+const stripAnsi = (text) => text.replace(/\u001b\[[0-9;]*m/g, '');
+
+function* specs(suite) {
+  for (const spec of suite.specs ?? []) yield spec;
+  for (const child of suite.suites ?? []) yield* specs(child);
+}
+
+/** Sorts each story into changed, new, unstable, skipped, failed or unchanged. */
+const classify = (test) => {
+  const result = test.results.at(-1) ?? {
+    status: 'skipped',
+    errors: [],
+    attachments: [],
+  };
+  const vrt = test.annotations.find((a) => a.type === 'vrt')?.description;
+  if (vrt) return { status: vrt };
+  // Differed, then matched on retry.
+  if (test.status === 'flaky') return { status: 'unstable' };
+  if (result.status === 'skipped') return { status: 'skipped' };
+  if (result.status === 'passed') return { status: 'unchanged' };
+
+  const message = stripAnsi(
+    result.errors.map((e) => e.message ?? '').join('\n'),
+  );
+  if (result.attachments.some((a) => a.name.endsWith('-diff.png'))) {
+    const pixels = message.match(/([\d,]+) pixels \(ratio ([\d.]+)/);
+    return { status: 'changed', pixels: pixels?.[1], ratio: pixels?.[2] };
+  }
+  // toHaveScreenshot failed without a diff: the screenshot never settled.
+  if (message.includes('toHaveScreenshot')) return { status: 'unstable' };
+  return { status: 'failed to render', message: message.split('\n')[0] };
 };
+
+const report = JSON.parse(readFileSync(resultsFile, 'utf8'));
+const stories = [];
+for (const suite of report.suites) {
+  for (const spec of specs(suite)) {
+    for (const test of spec.tests)
+      stories.push({ id: spec.title, ...classify(test) });
+  }
+}
+
+const headIds = new Set(storyIds(headDir));
+const removed = storyIds(baseDir).filter((id) => !headIds.has(id));
+const of = (status) => stories.filter((s) => s.status === status);
+const counts = {
+  changed: of('changed').length,
+  new: of('new').length,
+  removed: removed.length,
+  'failed to render': of('failed to render').length,
+  unstable: of('unstable').length,
+  skipped: of('skipped').length,
+  unchanged: of('unchanged').length,
+};
+
 const parts = Object.entries(counts)
   .filter(([status, n]) => n > 0 || status === 'changed')
   .map(([status, n]) => `${n} ${status}`);
-
 annotate(
   counts.changed || counts['failed to render'] ? 'warning' : 'notice',
-  `${parts.join(', ')} of ${results.length} stories.${link}`,
+  `${parts.join(', ')} of ${stories.length} stories.${link}`,
 );
 
-let summary = existsSync(summaryFile) ? readFileSync(summaryFile, 'utf8') : '';
-if (artifactUrl) {
-  summary = summary.replace(
-    'Download the **visual-regression-report** artifact',
-    `[Download the **visual-regression-report** artifact](${artifactUrl})`,
-  );
-}
-writeSummary(summary);
+const list = (title, items) =>
+  items.length
+    ? [
+        `**${title}**`,
+        '',
+        ...items.slice(0, 50),
+        items.length > 50 ? `- …and ${items.length - 50} more` : '',
+        '',
+      ]
+    : [];
+const download = artifactUrl
+  ? `[Download the **visual-regression-report** artifact](${artifactUrl})`
+  : 'Download the **visual-regression-report** artifact';
+
+writeSummary(
+  [
+    '## Visual regression',
+    '',
+    `| ${Object.keys(counts).join(' | ')} |`,
+    `| ${Object.keys(counts)
+      .map(() => '---')
+      .join(' | ')} |`,
+    `| ${Object.values(counts).join(' | ')} |`,
+    '',
+    ...list(
+      'Changed stories',
+      of('changed').map(
+        (s) => `- \`${s.id}\`: ${s.pixels ?? '?'} pixels different`,
+      ),
+    ),
+    ...list(
+      'Failed to render',
+      of('failed to render').map((s) => `- \`${s.id}\`: ${s.message}`),
+    ),
+    ...list(
+      'New stories',
+      of('new').map((s) => `- \`${s.id}\``),
+    ),
+    ...list(
+      'Removed stories',
+      removed.map((id) => `- \`${id}\``),
+    ),
+    ...list(
+      'Unstable, so not compared (set `chromatic: { disableSnapshot: true }` to skip a story)',
+      of('unstable').map((s) => `- \`${s.id}\``),
+    ),
+    `${download}, unzip it, and run \`npx playwright show-report <folder>\` to see the expected, actual and diff images.`,
+    '',
+  ].join('\n'),
+);

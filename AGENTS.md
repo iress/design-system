@@ -100,13 +100,15 @@ docker run --rm --ipc=host -e CI=1 \
 
 ## Visual regression checks
 
-`e2e/visual-regression/` is a backup for Chromatic. `compare.mjs` screenshots every story in two Storybook builds and reports the ones that look different, with base, head and diff images in `report/index.html`. Like `e2e/cross-browser/`, it is a standalone npm project.
+`e2e/visual-regression/` is a backup for Chromatic: a Playwright test per story (`tests/stories.spec.ts`, generated from the build's `index.json`) that uses `toHaveScreenshot`. Like `e2e/cross-browser/`, it is a standalone npm project, and it serves the build with `../cross-browser/serve.mjs`.
 
-`.github/workflows/visual-regression.yml` builds the components Storybook for the pull request and for its merge base, and compares them in the Playwright Docker image. No baselines are stored. It runs on pull requests that touch component, theme, token or Storybook code, and via workflow_dispatch. It is informational (not a required check), and fails when a story changed or didn't render so the change is visible.
+It runs twice. The baseline run screenshots the base build with `--update-snapshots=all`, and writes the baselines to a temporary folder. The compare run screenshots the head build and compares with them. No baselines are stored in the repository.
 
-- The check shows an annotation with the counts and a link to download the `visual-regression-report` artifact (unzip it and open `index.html`), and the run's summary lists the changed stories.
-- Stories with `parameters: { chromatic: { disableSnapshot: true } }` are skipped, and `chromatic.delay` is honoured, as in Chromatic.
-- When a story differs, both screenshots are taken again until they stop changing. A story that never settles is reported as unstable, not changed.
+`.github/workflows/visual-regression.yml` builds the components Storybook for the pull request and for its merge base, and runs both in the Playwright Docker image. It runs on pull requests that touch component, theme, token or Storybook code, and via workflow_dispatch. It is informational (not a required check), and fails when a story changed or didn't render so the change is visible.
+
+- The check shows an annotation with the counts and a link to download the `visual-regression-report` artifact, Playwright's HTML report with the expected, actual and diff images (unzip it and run `npx playwright show-report <folder>`). The run's summary lists the changed stories.
+- Stories with `parameters: { chromatic: { disableSnapshot: true } }` are skipped, and `chromatic.delay` is honoured, as in Chromatic. Stories only in the head build are reported as new.
+- A story is reported as unstable, not changed, when it differs and then matches on its one retry, or when the base build no longer matches its own baseline (eg. a story that changes over time).
 - The `mcr.microsoft.com/playwright` image tag in the workflow must match `@playwright/test` in `e2e/visual-regression/package.json`.
 
 To compare two builds locally (`build-storybook` writes `packages/components/storybook-static`; build the base on another checkout):
@@ -115,10 +117,12 @@ To compare two builds locally (`build-storybook` writes `packages/components/sto
 cd e2e/visual-regression
 npm ci                       # use npm here, not Yarn
 npx playwright install chromium
-node compare.mjs --base <base storybook-static> --head ../../packages/components/storybook-static
+STORYBOOK_DIR=<base storybook-static> npm run baseline
+STORYBOOK_DIR=../../packages/components/storybook-static BASE_STORYBOOK_DIR=<base storybook-static> npm run compare
+npx playwright show-report
 ```
 
-Local screenshots use your machine's fonts, so compare two local builds with each other, not with CI's.
+Add `VRT_ONLY=<part of a story id>` to run some stories only. Local screenshots use your machine's fonts, so compare two local builds with each other, not with CI's.
 
 ## Type checking
 

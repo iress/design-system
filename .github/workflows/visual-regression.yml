@@ -107,20 +107,29 @@ jobs:
           path: storybooks
       - name: Install Playwright
         run: npm ci --no-audit --no-fund
-      - name: Compare screenshots
-        run: >
-          node compare.mjs
-          --base "${GITHUB_WORKSPACE}/storybooks/storybook-base"
-          --head "${GITHUB_WORKSPACE}/storybooks/storybook-head"
-          --out report
-          --fail-on-change
+      # Paths come from $GITHUB_WORKSPACE and $RUNNER_TEMP, not ${{ github.* }}
+      # expressions, which give the host's paths in a container job.
+      - name: Screenshot the base
+        run: |
+          # A story whose base screenshot never settles gets no baseline, and the
+          # next step reports it as unstable, so failures here don't stop the job.
+          VRT_MODE=baseline \
+          STORYBOOK_DIR="${GITHUB_WORKSPACE}/storybooks/storybook-base" \
+          VRT_SNAPSHOTS="${RUNNER_TEMP}/vrt-baselines" \
+            npx playwright test --update-snapshots=all || true
+      - name: Compare with the base
+        run: |
+          STORYBOOK_DIR="${GITHUB_WORKSPACE}/storybooks/storybook-head" \
+          BASE_STORYBOOK_DIR="${GITHUB_WORKSPACE}/storybooks/storybook-base" \
+          VRT_SNAPSHOTS="${RUNNER_TEMP}/vrt-baselines" \
+            npx playwright test
       - name: Upload report
         id: report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: visual-regression-report
-          path: e2e/visual-regression/report
+          path: e2e/visual-regression/playwright-report
           retention-days: 7
       # An annotation on the check with the counts and a link to the report,
       # and the job summary. No GitHub API calls, so it runs on this runner.
@@ -128,4 +137,8 @@ jobs:
         if: always()
         env:
           ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
-        run: node annotate.mjs report "$ARTIFACT_URL"
+        run: >
+          node annotate.mjs playwright-report/results.json
+          "${GITHUB_WORKSPACE}/storybooks/storybook-base"
+          "${GITHUB_WORKSPACE}/storybooks/storybook-head"
+          "$ARTIFACT_URL"
