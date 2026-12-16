@@ -25,6 +25,29 @@ describe('staticCssStripHook', () => {
       expect(result).toContain('.cursor_pointer{cursor:pointer}');
     });
 
+    it('strips classes from unminified CSS', () => {
+      const css = [
+        '.gap_spacing\\.2 {',
+        '  gap: var(--spacing-spacing\\.2);',
+        '}',
+        '.span_6 {',
+        '  flex-basis: 50%;',
+        '}',
+        '.c_colour\\.primary\\.text {',
+        '  color: var(--colors-colour\\.primary\\.text);',
+        '}',
+        '.cursor_pointer {',
+        '  cursor: pointer;',
+        '}',
+      ].join('\n');
+
+      const result = staticCssStripHook('styles.css', css);
+      expect(result).not.toContain('.gap_spacing');
+      expect(result).not.toContain('.span_6');
+      expect(result).not.toContain('.c_colour');
+      expect(result).toContain('.cursor_pointer {');
+    });
+
     it('strips breakpoint-prefixed responsive spacing classes', () => {
       const css =
         '.xs\\:gap_spacing\\.0{gap:var(--spacing-spacing\\.0)}' +

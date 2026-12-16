@@ -47,7 +47,7 @@ export function staticCssStripHook(
   //   .gap_spacing\.2{...}            canonical spacing
   //   .xs\:gap_spacing\.2{...}        responsive breakpoint-prefixed
   //   .mt_-spacing\.2{...}            negative margin
-  css = css.replace(/\.(?:[a-z]+\\:)?[a-z]+_-?spacing\\\.\d+\{[^}]*\}/g, '');
+  css = css.replace(/\.(?:[a-z]+\\:)?[a-z]+_-?spacing\\\.\d+\s*\{[^}]*\}/g, '');
 
   // Strip textStyle classes for IDS typography compositions.
   //
@@ -80,7 +80,7 @@ export function staticCssStripHook(
   // noGutter (IressRow), scrollable, stretch, fha (flexHorizontalAlign),
   // fva (flexVerticalAlign).
   css = css.replace(
-    /\.(?:[a-z]+\\:)?(focusable|span|offset|gutter|noGutter|scrollable|stretch|fha|fva)_[^\s{]+\{[^}]*\}/g,
+    /\.(?:[a-z]+\\:)?(focusable|span|offset|gutter|noGutter|scrollable|stretch|fha|fva)_[^\s{]+\s*\{[^}]*\}/g,
     '',
   );
 
@@ -93,24 +93,24 @@ export function staticCssStripHook(
   //
   // An optional breakpoint prefix handles responsive variants (srOnly is in
   // `responsiveProps`), e.g. `.xs\:sr_true{...}`.
-  css = css.replace(/(?<!\()\.(?:[a-z]+\\:)?sr_[^\s{]+\{[^}]*\}/g, '');
+  css = css.replace(/(?<!\()\.(?:[a-z]+\\:)?sr_[^\s{]+\s*\{[^}]*\}/g, '');
 
   // Strip responsive visibility utility classes (hideBelow / hideFrom).
   //
   // These utilities generate breakpoint-scoped display:none rules inside
   // @media blocks. Only the exact IDS breakpoint values are targeted.
-  css = css.replace(/\.hide_(xs|sm|md|lg|xl|xxl)\{[^}]*\}/g, '');
+  css = css.replace(/\.hide_(xs|sm|md|lg|xl|xxl)\s*\{[^}]*\}/g, '');
 
   // Strip IDS colour token utility classes.
   //
   // Only targets classes whose value uses the IDS colour token path format
   // (`colour.*`), which is distinct from generic colour values. Safe to strip
   // because any class matching this pattern is already in IDS's style.css.
-  css = css.replace(/\.bg_colour\\\.[^\s{]+\{[^}]*\}/g, '');
-  css = css.replace(/\.c_colour\\\.[^\s{]+\{[^}]*\}/g, '');
+  css = css.replace(/\.bg_colour\\\.[^\s{]+\s*\{[^}]*\}/g, '');
+  css = css.replace(/\.c_colour\\\.[^\s{]+\s*\{[^}]*\}/g, '');
 
   // Strip IDS radius token utility classes (borderRadius with IDS radii).
-  css = css.replace(/\.rounded_radius\\\.[^\s{]+\{[^}]*\}/g, '');
+  css = css.replace(/\.rounded_radius\\\.[^\s{]+\s*\{[^}]*\}/g, '');
 
   return css;
 }

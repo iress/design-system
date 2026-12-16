@@ -21,6 +21,21 @@ describe('cssgenDoneHook', () => {
     expect(result).not.toContain('.p_xs{');
   });
 
+  it('removes alias classes from unminified CSS', () => {
+    const css = [
+      '.gap_spacing\\.2 {',
+      '  gap: var(--spacing-spacing\\.2);',
+      '}',
+      '.gap_sm {',
+      '  gap: var(--spacing-sm);',
+      '}',
+    ].join('\n');
+
+    const result = cssgenDoneHook('styles.css', css);
+    expect(result).toContain('.gap_spacing\\.2 {');
+    expect(result).not.toContain('.gap_sm');
+  });
+
   it('removes negative alias utility classes', () => {
     const css = '.mt_-sm{margin-top:calc(var(--spacing-sm) * -1)}';
     const result = cssgenDoneHook('styles.css', css);
