@@ -1,11 +1,17 @@
 // Reports the visual regression results on the GitHub check: an annotation with
 // the counts and a link to the report artifact, and the job summary.
 //
-// Usage: node annotate.mjs <results.json> <base storybook> <head storybook> [artifact url]
+// Usage: node annotate.mjs <results.json> <base storybook> <head storybook> [artifact url] [report name]
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [resultsFile, baseDir, headDir, artifactUrl = ''] = process.argv.slice(2);
+const [
+  resultsFile,
+  baseDir,
+  headDir,
+  artifactUrl = '',
+  reportName = 'visual regression',
+] = process.argv.slice(2);
 const link = artifactUrl ? ` Report: ${artifactUrl}` : '';
 
 /** Workflow commands end at a newline, and use % as an escape character. */
@@ -115,8 +121,13 @@ const list = (title, items) =>
       ]
     : [];
 const download = artifactUrl
-  ? `[Download the **visual-regression-report** artifact](${artifactUrl})`
-  : 'Download the **visual-regression-report** artifact';
+  ? `[Download the **${reportName}** report](${artifactUrl})`
+  : `Download the **${reportName}** report from this run's artifacts`;
+// Playwright only keeps images for tests that didn't pass.
+const imagesNote =
+  counts.changed || counts.new || counts.unstable
+    ? 'It has the expected, actual and diff images for changed stories, and screenshots of new and unstable ones.'
+    : 'Nothing changed, so it has no images: Playwright only keeps them for stories that changed, are new or are unstable.';
 
 writeSummary(
   [
@@ -150,7 +161,7 @@ writeSummary(
       'Unstable, so not compared (set `chromatic: { disableSnapshot: true }` to skip a story)',
       of('unstable').map((s) => `- \`${s.id}\``),
     ),
-    `${download}, unzip it, and run \`npx playwright show-report <folder>\` to see the expected, actual and diff images.`,
+    `${download}, unzip it, and run \`npx playwright show-report <folder>\`. ${imagesNote}`,
     '',
   ].join('\n'),
 );
