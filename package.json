@@ -82,7 +82,7 @@
     "react": "^19.3.1",
     "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.3.1",
-    "size-limit": "^12.1.0",
+    "size-limit": "^14.3.0",
     "storybook": "^11.0.0",
     "storybook-addon-tag-badges": "^4.1.0",
     "ts-dedent": "^2.3.0",
