@@ -37,7 +37,10 @@ export const radio = sva({
     },
     mark: {
       focusable: 'group',
-      color: '[currentColor]',
+      // `&&` so this wins over IressRadioMark's own colour.
+      '&&': {
+        color: '[currentColor]',
+      },
       flexShrink: 0,
       '.group:has(input:disabled) &': {
         opacity: '[0.5]',

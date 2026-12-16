@@ -23,7 +23,10 @@ export const selectLabel = sva({
     },
     contents: {
       textStyle: 'inherit',
-      color: '[inherit]',
+      // `&&` so this wins over IressText's own colour.
+      '&&': {
+        color: '[inherit]',
+      },
       backgroundColor: 'transparent',
       textAlign: 'left',
       borderWidth: '0',

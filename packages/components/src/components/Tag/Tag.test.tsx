@@ -79,7 +79,7 @@ describe('IressTag', () => {
     );
 
     const component = screen.getByTestId('bordered-tag');
-    expect(component).toHaveClass(tag({ bordered: true }).root!);
+    expect(component).toHaveClass(tag({ bordered: true }).root);
   });
 
   it('should render the delete button if onDelete is provided', () => {
@@ -154,7 +154,7 @@ describe('IressTag', () => {
     );
 
     const component = screen.getByTestId('status-tag');
-    expect(component).toHaveClass(tag({ mode: status }).root!);
+    expect(component).toHaveClass(tag({ mode: status }).root);
   });
 });
 

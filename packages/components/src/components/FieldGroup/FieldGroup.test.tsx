@@ -37,13 +37,13 @@ describe('IressFieldGroup', () => {
 
     const field = screen.getByRole('group', { name: TEST_LABEL });
     expect(field).toHaveClass(
-      fieldGroup().root!,
+      fieldGroup().root,
       'hash-brown',
       GlobalCSSClass.FieldGroup,
     );
 
     const legend = screen.getByText(TEST_LABEL);
-    expect(legend.closest('legend')).toHaveClass(fieldGroup().legend!);
+    expect(legend.closest('legend')).toHaveClass(fieldGroup().legend);
 
     expect(screen.queryByTestId(`${TEST_ID}__hint`)).not.toBeInTheDocument();
     expect(screen.queryByTestId(`${TEST_ID}__error`)).not.toBeInTheDocument();
@@ -99,7 +99,7 @@ describe('IressFieldGroup', () => {
 
         expect(styles.hint?.mt).toBe('spacing.1');
         expect(hasHintClasses.legend).not.toBe(baseClasses.legend);
-        expect(legend).toHaveClass(hasHintClasses.legend!);
+        expect(legend).toHaveClass(hasHintClasses.legend);
       });
     });
 
@@ -135,7 +135,7 @@ describe('IressFieldGroup', () => {
         });
 
         const field = screen.getByRole('group');
-        expect(field).toHaveClass(fieldGroup({ inline: true }).root!);
+        expect(field).toHaveClass(fieldGroup({ inline: true }).root);
       });
     });
 
@@ -146,7 +146,7 @@ describe('IressFieldGroup', () => {
         });
 
         const field = screen.getByRole('group');
-        expect(field).toHaveClass(fieldGroup({ join: true }).root!);
+        expect(field).toHaveClass(fieldGroup({ join: true }).root);
       });
     });
 
@@ -170,11 +170,9 @@ describe('IressFieldGroup', () => {
         });
 
         const field = screen.getByRole('group');
-        expect(field).toHaveClass(
-          fieldGroup({ removeErrorMargin: true }).root!,
-        );
+        expect(field).toHaveClass(fieldGroup({ removeErrorMargin: true }).root);
         expect(field).not.toHaveClass(
-          fieldGroup({ removeErrorMargin: false }).root!,
+          fieldGroup({ removeErrorMargin: false }).root,
         );
       });
 
@@ -183,7 +181,7 @@ describe('IressFieldGroup', () => {
 
         const field = screen.getByRole('group');
         expect(field).toHaveClass(
-          fieldGroup({ removeErrorMargin: false }).root!,
+          fieldGroup({ removeErrorMargin: false }).root,
         );
       });
     });

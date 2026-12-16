@@ -31,7 +31,7 @@ describe('FieldFooter', () => {
 
         const errorMessages = screen.getByTestId('test');
         expect(errorMessages).toBeInTheDocument();
-        expect(errorMessages.parentElement).toHaveClass(field().footer!);
+        expect(errorMessages.parentElement).toHaveClass(field().footer);
 
         const error = screen.getByText('Another error');
         expect(error).toBeInTheDocument();
@@ -44,7 +44,7 @@ describe('FieldFooter', () => {
 
         const supplementary = screen.getByText('Hello');
         expect(supplementary).toBeInTheDocument();
-        expect(supplementary).toHaveClass(field().supplementary!);
+        expect(supplementary).toHaveClass(field().supplementary);
       });
 
       it('does not render supplementary if there is an error', () => {

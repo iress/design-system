@@ -46,8 +46,8 @@ describe('IressLoading pattern="long"', () => {
 
     // Loading should be delayed by default
     const loader = screen.getByTestId('loader');
-    expect(loader).toHaveClass(hiddenStyles.root!);
-    expect(loader).not.toHaveClass(shownStyles.root!);
+    expect(loader).toHaveClass(hiddenStyles.root);
+    expect(loader).not.toHaveClass(shownStyles.root);
 
     // Expect the ... to display after the text while its loading
     expect(line1Holder).toHaveTextContent('Finding applications...');
@@ -55,7 +55,7 @@ describe('IressLoading pattern="long"', () => {
 
     // Be default there is a delay of 500ms before the indicator is shown
     await act(() => vi.advanceTimersByTime(501));
-    expect(loader).toHaveClass(shownStyles.root!);
+    expect(loader).toHaveClass(shownStyles.root);
 
     // Make sure the progress bar is not at 0
     expect(progress).not.toHaveValue(0);
@@ -87,7 +87,7 @@ describe('IressLoading pattern="long"', () => {
 
     // longer wait time in this component so the check list can be checked off
     await act(() => vi.advanceTimersByTime(1300));
-    expect(loader).not.toHaveClass(shownStyles.root!);
+    expect(loader).not.toHaveClass(shownStyles.root);
 
     vi.useRealTimers();
   });
@@ -115,7 +115,7 @@ describe('IressLoading pattern="long"', () => {
         // The progress bar and text should be in the document as we are loading
         expect(progress).toBeInTheDocument();
         expect(line1).toBeInTheDocument();
-        expect(loader).not.toHaveClass(errorStyles.root!);
+        expect(loader).not.toHaveClass(errorStyles.root);
 
         rerender(
           <LongLoading
@@ -136,7 +136,7 @@ describe('IressLoading pattern="long"', () => {
         // Error message should be in the document
         const error = screen.getByText('Something went wrong');
         expect(error).toBeInTheDocument();
-        expect(loader).toHaveClass(errorStyles.root!);
+        expect(loader).toHaveClass(errorStyles.root);
 
         vi.useRealTimers();
       });

@@ -29,12 +29,12 @@ describe('IressLoading pattern="component"', () => {
 
     // Loading should be delayed by default
     const loader = screen.getByTestId('loader');
-    expect(loader).toHaveClass(hiddenStyles.root!);
-    expect(loader).not.toHaveClass(shownStyles.root!);
+    expect(loader).toHaveClass(hiddenStyles.root);
+    expect(loader).not.toHaveClass(shownStyles.root);
 
     // By default there is a delay of 0ms before the skeleton is shown
     await act(() => vi.advanceTimersByTime(0));
-    expect(loader).toHaveClass(shownStyles.root!);
+    expect(loader).toHaveClass(shownStyles.root);
 
     rerender(
       <ComponentLoading pattern="component" loaded>
@@ -63,12 +63,12 @@ describe('IressLoading pattern="component"', () => {
     expect(update).toBeInTheDocument();
 
     // Message should be delayed by default
-    expect(update).toHaveClass(hiddenStyles.message!);
-    expect(update).not.toHaveClass(shownMessageStyles.message!);
+    expect(update).toHaveClass(hiddenStyles.message);
+    expect(update).not.toHaveClass(shownMessageStyles.message);
 
     // By default there is a delay of 1000ms before the update message is shown
     await act(() => vi.advanceTimersByTime(1001));
-    expect(update).toHaveClass(shownMessageStyles.message!);
+    expect(update).toHaveClass(shownMessageStyles.message);
 
     vi.useRealTimers();
   });

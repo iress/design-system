@@ -43,11 +43,11 @@ describe('IressMenuText', () => {
 
     const wrapper = screen.getByTestId(TEST_ID);
     expect(wrapper).toBeInTheDocument();
-    expect(wrapper).toHaveClass(classes.root!, GlobalCSSClass.MenuText);
+    expect(wrapper).toHaveClass(classes.root, GlobalCSSClass.MenuText);
 
     const text = screen.getByText('Test');
     expect(text).toBeInTheDocument();
-    expect(text).toHaveClass(classes.contents!);
+    expect(text).toHaveClass(classes.contents);
   });
 
   describe('props', () => {
@@ -60,7 +60,7 @@ describe('IressMenuText', () => {
         const append = screen.getByText('Append');
         expect(append).toBeInTheDocument();
         expect(append).toHaveClass(
-          menuItem({ hasAppendOrPrepend: true }).append!,
+          menuItem({ hasAppendOrPrepend: true }).append,
         );
       });
     });

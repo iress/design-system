@@ -80,7 +80,7 @@ describe('IressTabs', () => {
     expect(container).toBeInTheDocument();
     expect(container).toHaveClass(
       'test-class',
-      tabSet().root!,
+      tabSet().root,
       GlobalCSSClass.TabSet,
     );
   });
@@ -182,7 +182,7 @@ describe('IressTabs', () => {
         });
 
         const container = screen.getByTestId(TEST_ID);
-        expect(container).toHaveClass(tabSet({ layout: 'top-center' }).root!);
+        expect(container).toHaveClass(tabSet({ layout: 'top-center' }).root);
       });
 
       it('applies stretch layout', () => {
@@ -191,7 +191,7 @@ describe('IressTabs', () => {
         });
 
         const container = screen.getByTestId(TEST_ID);
-        expect(container).toHaveClass(tabSet({ layout: 'top-stretch' }).root!);
+        expect(container).toHaveClass(tabSet({ layout: 'top-stretch' }).root);
       });
     });
 
@@ -205,10 +205,10 @@ describe('IressTabs', () => {
         const tablist = screen.getByRole('tablist');
         const secondaryActiveIndicatorClass = tabSet({
           type: 'secondary',
-        }).activeIndicator!;
+        }).activeIndicator;
         const primaryActiveIndicatorClass = tabSet({
           type: 'primary',
-        }).activeIndicator!;
+        }).activeIndicator;
         const activeIndicator = tablist.children[0];
 
         expect(activeIndicator).toBeInTheDocument();

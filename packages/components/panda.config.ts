@@ -3,6 +3,7 @@ import themePreset from '@iress-oss/ids-theme-preset';
 import {
   codegenPrepareHook,
   cssgenDoneHook,
+  writeCssgenResult,
 } from '@iress-oss/ids-theme-preset/hooks';
 
 export default defineConfig({
@@ -46,8 +47,8 @@ export default defineConfig({
       name: 'ids-components',
       hooks: {
         'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
-        'cssgen:done': ({ artifact, content }) =>
-          cssgenDoneHook(artifact, content),
+        'cssgen:done': (args) =>
+          writeCssgenResult(args, cssgenDoneHook(args.artifact, args.content)),
       },
     },
   ],

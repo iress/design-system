@@ -4,8 +4,11 @@ export const selectSearchInput = sva({
   slots: ['root'],
   base: {
     root: {
-      // Performance: CSS containment limits style recalculation scope
-      contain: 'layout style paint',
+      // Performance: CSS containment limits style recalculation scope.
+      // `&&` so this wins over IressInput's own containment.
+      '&&': {
+        contain: 'layout style paint',
+      },
       zIndex: '[100]',
       // `clip` (not `hidden`) so the browser can't scroll this element when the
       // input is focused in a narrow popover, which would push the icon out.

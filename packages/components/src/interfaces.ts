@@ -6,8 +6,8 @@ import type {
   SpacingToken,
   Statuses,
   SizeToken,
+  UtilityValues,
 } from './types';
-import type { UtilityValues } from './styled-system/types/prop-type';
 
 /**
  * This interface is used to ensure that the ref returned by a component is compatible with React Hook Form.

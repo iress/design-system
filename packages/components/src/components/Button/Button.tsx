@@ -241,7 +241,7 @@ const Button = <
     active:
       active ?? popover?.isActiveActivator(elementRef.current as HTMLElement),
     compact: isCompact,
-    fluid: fluid === true ? 'true' : fluid,
+    fluid,
     inButtonGroup: !!buttonGroupItem,
     mode: buttonMode,
     iconOnly: !!icon,

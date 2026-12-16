@@ -60,7 +60,7 @@ describe('IressContextualMenu', () => {
     const trigger = screen.getByTestId('menu__activator');
 
     expect(root).toHaveClass(GlobalCSSClass.ContextualMenu);
-    expect(trigger).toHaveClass(classes.trigger!);
+    expect(trigger).toHaveClass(classes.trigger);
   });
 
   it('exposes size and theme attributes', () => {

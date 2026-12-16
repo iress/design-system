@@ -37,7 +37,7 @@ describe('IressSpinner', () => {
       );
 
       const spinner = screen.getByTestId('test-chatty-spinner');
-      expect(spinner).toHaveClass(chatty().root!, GlobalCSSClass.Spinner);
+      expect(spinner).toHaveClass(chatty().root, GlobalCSSClass.Spinner);
     });
 
     it('has correct aria-label for chatty variant', () => {

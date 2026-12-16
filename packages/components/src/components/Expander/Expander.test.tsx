@@ -88,12 +88,12 @@ describe('IressExpander', () => {
       const component = screen.getByTestId('test-component');
       expect(component).toHaveClass(
         cssClass,
-        expander().root!,
+        expander().root,
         GlobalCSSClass.Expander,
       );
 
       const activator = screen.getByTestId('test-component__activator');
-      expect(activator).toHaveClass(expander().activator!);
+      expect(activator).toHaveClass(expander().activator);
     });
 
     it('renders a button of type "button"', () => {
@@ -217,10 +217,10 @@ describe('IressExpander', () => {
           </IressExpander>,
         );
         const component = screen.getByTestId('test-component');
-        expect(component).toHaveClass(expander({ mode: 'link' }).root!);
+        expect(component).toHaveClass(expander({ mode: 'link' }).root);
 
         const activator = screen.getByTestId('test-component__activator');
-        expect(activator).toHaveClass(expander({ mode: 'link' }).activator!);
+        expect(activator).toHaveClass(expander({ mode: 'link' }).activator);
       });
     });
 

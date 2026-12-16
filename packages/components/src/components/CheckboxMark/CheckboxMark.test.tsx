@@ -18,7 +18,7 @@ describe('IressCheckboxMark', () => {
 
       const component = getByTestId(TEST_ID);
       expect(component).toHaveClass('test-class', GlobalCSSClass.CheckboxMark);
-      expect(component).toHaveClass(checkboxMark({}).root!);
+      expect(component).toHaveClass(checkboxMark({}).root);
     });
   });
 
@@ -29,7 +29,7 @@ describe('IressCheckboxMark', () => {
       });
 
       const component = getByTestId(TEST_ID);
-      expect(component).toHaveClass(checkboxMark({ checked: true }).root!);
+      expect(component).toHaveClass(checkboxMark({ checked: true }).root);
     });
 
     it('applies the correct stroke color class to the checked mark', () => {
@@ -39,7 +39,7 @@ describe('IressCheckboxMark', () => {
 
       const checkedMarks = container.querySelectorAll('path');
       expect(checkedMarks?.[1]).toHaveClass(
-        checkboxMark({ checked: true }).checkedMark!,
+        checkboxMark({ checked: true }).checkedMark,
       );
     });
   });
@@ -51,9 +51,7 @@ describe('IressCheckboxMark', () => {
       });
 
       const component = getByTestId(TEST_ID);
-      expect(component).toHaveClass(
-        checkboxMark({ indeterminate: true }).root!,
-      );
+      expect(component).toHaveClass(checkboxMark({ indeterminate: true }).root);
     });
 
     it('renders the correct classes if indeterminate and checked are true', () => {
@@ -64,7 +62,7 @@ describe('IressCheckboxMark', () => {
 
       const component = getByTestId(TEST_ID);
       expect(component).toHaveClass(
-        checkboxMark({ checked: true, indeterminate: true }).root!,
+        checkboxMark({ checked: true, indeterminate: true }).root,
       );
     });
   });

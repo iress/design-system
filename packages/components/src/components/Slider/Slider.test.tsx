@@ -23,7 +23,7 @@ describe('IressSlider', () => {
     const wrapper = screen.getByTestId(TEST_ID);
     expect(wrapper).toHaveClass(
       'test-class',
-      sliderStyles().root!,
+      sliderStyles().root,
       GlobalCSSClass.Slider,
     );
     expect(wrapper).toHaveStyle({
@@ -31,11 +31,11 @@ describe('IressSlider', () => {
     });
 
     const slider = screen.getByRole('slider');
-    expect(slider).toHaveClass(sliderStyles().control!);
+    expect(slider).toHaveClass(sliderStyles().control);
     expect(slider).toHaveValue('0');
 
     const status = screen.getByRole('status');
-    expect(status).toHaveClass(sliderStyles().thumbValue!);
+    expect(status).toHaveClass(sliderStyles().thumbValue);
     expect(status).toHaveTextContent('0');
   });
 

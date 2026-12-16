@@ -33,7 +33,7 @@ describe('IressCard', () => {
     const component = screen.getByTestId(TEST_ID);
     expect(component).toHaveClass(
       'test-class',
-      card().root!,
+      card().root,
       GlobalCSSClass.Card,
     );
     expect(screen.getByText('Test text')).toBeInTheDocument();
@@ -66,7 +66,7 @@ describe('IressCard', () => {
         const screen = renderCard({ stretch: true });
         const component = screen.getByTestId(TEST_ID);
 
-        expect(component).toHaveClass(card({ stretch: true }).root!);
+        expect(component).toHaveClass(card({ stretch: true }).root);
       });
     });
 
@@ -75,7 +75,7 @@ describe('IressCard', () => {
         const screen = renderCard({ selected: true });
         const component = screen.getByTestId(TEST_ID);
 
-        expect(component).toHaveClass(card({ selected: true }).root!);
+        expect(component).toHaveClass(card({ selected: true }).root);
       });
     });
 
@@ -84,14 +84,14 @@ describe('IressCard', () => {
         const screen = renderCard({ noBorder: true });
         const component = screen.getByTestId(TEST_ID);
 
-        expect(component).toHaveClass(card({ noBorder: true }).root!);
+        expect(component).toHaveClass(card({ noBorder: true }).root);
       });
 
       it('applies default border styling when noBorder is false', () => {
         const screen = renderCard({ noBorder: false });
         const component = screen.getByTestId(TEST_ID);
 
-        expect(component).toHaveClass(card({ noBorder: false }).root!);
+        expect(component).toHaveClass(card({ noBorder: false }).root);
       });
     });
   });
@@ -178,7 +178,7 @@ describe('IressCard', () => {
         const footer = screen.getByText('Test text');
         const footerContainer = screen.getByTestId(`${TEST_ID}__footer`);
         expect(footerContainer).toContainElement(footer);
-        expect(footerContainer).toHaveClass(card({ hasSlots: true }).footer!);
+        expect(footerContainer).toHaveClass(card({ hasSlots: true }).footer);
       });
     });
 
@@ -193,7 +193,7 @@ describe('IressCard', () => {
         const headingContainer = screen.getByTestId(`${TEST_ID}__heading`);
         expect(headingContainer).toContainElement(heading);
         expect(headingContainer).toHaveClass(
-          card({ hasSlots: true, hasHeading: true }).heading!,
+          card({ hasSlots: true, hasHeading: true }).heading,
         );
       });
 
@@ -207,7 +207,7 @@ describe('IressCard', () => {
         const headingContainer = screen.getByTestId(`${TEST_ID}__heading`);
         expect(headingContainer).toContainElement(heading);
         expect(headingContainer).toHaveClass(
-          card({ hasSlots: true, hasHeading: true }).heading!,
+          card({ hasSlots: true, hasHeading: true }).heading,
         );
       });
     });
@@ -222,7 +222,7 @@ describe('IressCard', () => {
         const mediaContainer = screen.getByTestId(`${TEST_ID}__media`);
         expect(mediaContainer).toContainElement(media);
         expect(mediaContainer).toHaveClass(
-          card({ hasSlots: true, hasMedia: true }).media!,
+          card({ hasSlots: true, hasMedia: true }).media,
         );
       });
     });
@@ -246,7 +246,7 @@ describe('IressCard', () => {
         });
 
         const component = screen.getByTestId(TEST_ID);
-        expect(component).toHaveClass(card({ clickable: true }).root!);
+        expect(component).toHaveClass(card({ clickable: true }).root);
       });
     });
 
@@ -271,7 +271,7 @@ describe('IressCard', () => {
         const prependContainer = screen.getByTestId(`${TEST_ID}__prepend`);
         expect(prependContainer).toContainElement(prepend);
         expect(prependContainer).toHaveClass(
-          card({ hasSlots: true, hasPrepend: true }).prepend!,
+          card({ hasSlots: true, hasPrepend: true }).prepend,
         );
       });
     });
@@ -286,7 +286,7 @@ describe('IressCard', () => {
         const topRightContainer = screen.getByTestId(`${TEST_ID}__topRight`);
         expect(topRightContainer).toContainElement(topRight);
         expect(topRightContainer).toHaveClass(
-          card({ hasSlots: true }).topRight!,
+          card({ hasSlots: true }).topRight,
         );
       });
     });

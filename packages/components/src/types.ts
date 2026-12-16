@@ -7,9 +7,16 @@ import type {
 } from '@/constants';
 import type { IressCSSProps, IressTestProps } from './interfaces';
 import type {
+  CssGlobals,
+  CssVars,
+  OffsetValue,
+  ScrollableValue,
   SpacingToken as PureSpacingToken,
   SizeToken as PureSizeToken,
-} from '@/styled-system/tokens';
+  SpanValue,
+  TextStyleValue,
+  Tokens,
+} from '@/styled-system/types';
 import type { Placement } from '@floating-ui/react';
 import type { RefObject } from 'react';
 
@@ -121,6 +128,40 @@ export type SpacingToken = Exclude<
   | `-field.${string}`
   | `-slider.${string}`
 >;
+
+/**
+ * The values Panda generates for a custom utility, without the extras Panda 2
+ * adds to every value type: CSS-wide keywords, CSS variables, and the
+ * `[value]`, `value/50` and `value!` escape hatches.
+ */
+type UtilityOwnValues<T> = Exclude<
+  T,
+  | CssGlobals
+  | CssVars
+  | `[${string}]`
+  | `${string}/${string}`
+  | `${string}!`
+  | `${string}!important`
+>;
+
+/**
+ * The values accepted by the Panda utilities that IDS styling props are based
+ * on. Panda 1 generated this as `UtilityValues`; Panda 2 removed it, so IDS
+ * keeps its own copy to keep the same prop types.
+ */
+export interface UtilityValues {
+  borderRadius: Tokens['radii'];
+  // Panda 2 adds virtual colorPalette.* tokens, which IDS doesn't use.
+  color: Exclude<Tokens['colors'], `colorPalette.${string}`>;
+  hideBelow: Tokens['breakpoints'];
+  hideFrom: Tokens['breakpoints'];
+  offset: UtilityOwnValues<OffsetValue>;
+  scrollable: UtilityOwnValues<ScrollableValue>;
+  span: UtilityOwnValues<SpanValue>;
+  srOnly: boolean;
+  // `inherit` is an IDS text style as well as a CSS-wide keyword.
+  textStyle: UtilityOwnValues<TextStyleValue> | 'inherit';
+}
 
 /**
  * The validation statuses used in feedback components.

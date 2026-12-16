@@ -37,7 +37,7 @@ describe('IressRadio', () => {
     const component = screen.getByTestId(TEST_ID);
     expect(component).toHaveClass(
       'test-class',
-      radioStyles().root!,
+      radioStyles().root,
       GlobalCSSClass.Radio,
     );
 
@@ -187,7 +187,7 @@ describe('IressRadio', () => {
           </IressRadio>,
         );
         const radio = screen.getByRole('radio');
-        expect(radio).toHaveClass(radioStyles({ variant: 'touch' }).input!);
+        expect(radio).toHaveClass(radioStyles({ variant: 'touch' }).input);
       });
 
       it('adds the card class when variant prop is card', () => {
@@ -202,7 +202,7 @@ describe('IressRadio', () => {
           </IressRadio>,
         );
         const radioMark = screen.queryByTestId(`${TEST_ID}__radioMark`);
-        expect(radioMark).toHaveClass(radioStyles({ variant: 'card' }).mark!);
+        expect(radioMark).toHaveClass(radioStyles({ variant: 'card' }).mark);
       });
     });
   });

@@ -38,7 +38,7 @@ describe('IressCheckbox', () => {
       it('adds the checked class', () => {
         const screen = render(<IressCheckbox name="test-checkbox" checked />);
         const checkbox = screen.getByRole('checkbox');
-        expect(checkbox).toHaveClass(checkboxStyles({ checked: true }).input!);
+        expect(checkbox).toHaveClass(checkboxStyles({ checked: true }).input);
       });
 
       it('uses the id passed in by the consumer if it is set', () => {
@@ -154,7 +154,7 @@ describe('IressCheckbox', () => {
         );
         const checkbox = screen.getByRole('checkbox');
         expect(checkbox).toHaveClass(
-          checkboxStyles({ variant: 'touch' }).input!,
+          checkboxStyles({ variant: 'touch' }).input,
         );
       });
 
@@ -171,7 +171,7 @@ describe('IressCheckbox', () => {
         );
         const checkboxMark = screen.queryByTestId(`${TEST_ID}__checkboxMark`);
         expect(checkboxMark).toHaveClass(
-          checkboxStyles({ variant: 'card' }).mark!,
+          checkboxStyles({ variant: 'card' }).mark,
         );
       });
     });

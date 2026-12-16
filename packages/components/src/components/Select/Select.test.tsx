@@ -38,7 +38,7 @@ describe('IressSelect', () => {
     );
 
     const select = screen.getByTestId('test-component');
-    expect(select).toHaveClass(classes.root!);
+    expect(select).toHaveClass(classes.root);
 
     const combobox = screen.getByRole('combobox');
     expect(combobox).toBeInTheDocument();
@@ -135,7 +135,7 @@ describe('IressSelect', () => {
           name: 'Australia',
         });
         expect(australia).toHaveClass(
-          menuItem({ isActiveInPopover: true }).root!,
+          menuItem({ isActiveInPopover: true }).root,
         );
 
         const heading = screen.getByRole('heading', { name: 'All countries' });
@@ -227,7 +227,7 @@ describe('IressSelect', () => {
         // first option should be highlighted
         // TODO: this should be aria-activedescendant, but floating ui is not setting it on first load when autoHighlight is true, so using the class instead
         expect(options[0]).toHaveClass(
-          menuItem({ isActiveInPopover: true }).root!,
+          menuItem({ isActiveInPopover: true }).root,
         );
       });
 
@@ -482,7 +482,7 @@ describe('IressSelect', () => {
         );
 
         const element = screen.getByTestId('test-component');
-        expect(element).toHaveClass(classes.root!);
+        expect(element).toHaveClass(classes.root);
 
         const combobox = screen.getByRole('combobox');
         // For empty multiselect, the content is empty, not "Selected: None"
@@ -1718,7 +1718,7 @@ describe('IressSelect', () => {
         const element = screen.getByTestId(`test-component-${width}`);
         const classes = select({ width });
 
-        expect(element).toHaveClass(classes.root!);
+        expect(element).toHaveClass(classes.root);
 
         unmount();
       });
@@ -1740,7 +1740,7 @@ describe('IressSelect', () => {
         const element = screen.getByTestId(`test-component-${width}`);
         const classes = select({ width });
 
-        expect(element).toHaveClass(classes.root!);
+        expect(element).toHaveClass(classes.root);
 
         unmount();
       });
@@ -1760,7 +1760,7 @@ describe('IressSelect', () => {
       const element = screen.getByTestId('test-component');
       const classes = select({ width: '6' });
 
-      expect(element).toHaveClass(classes.root!);
+      expect(element).toHaveClass(classes.root);
 
       // Verify it still functions as a multi-select
       const activator = screen.getByRole('combobox');
@@ -1790,7 +1790,7 @@ describe('IressSelect', () => {
 
       const element = screen.getByTestId('test-component');
       const classes = select();
-      expect(element).toHaveClass(classes.root!);
+      expect(element).toHaveClass(classes.root);
     });
   });
 

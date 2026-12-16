@@ -19,7 +19,7 @@ describe('IressLink', () => {
         `test-class ${link().root}`,
         GlobalCSSClass.Link,
       );
-      expect(text).toHaveClass(link().content!);
+      expect(text).toHaveClass(link().content);
     });
   });
 

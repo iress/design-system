@@ -34,7 +34,7 @@ import { IressSlideout } from '@iress-oss/ids-components';
 | onExited | `(() => void)` | — | Emitted when the slideout has closed. |
 | position | `left` , `right` | `right` | Position of the slideout relative to the page. `left` or `right`. |
 | show | `boolean` | — | When set to `true` the slideout will be visible. Use for controlled slideouts. |
-| size | `md`, `sm`  | `sm` | Accepts a single `SlideoutSize`. Slideouts will display at 100% for mobile screens (<576px). |
+| size | `md` , `sm` | `sm` | Accepts a single `SlideoutSize`. Slideouts will display at 100% for mobile screens (<576px). |
 | data-testid | `string` | — | The data-testid attribute is used to target elements in automated tests if no identifier is available. In some components it is propagated to child elements.  Notes: - Please use this prop sparingly and only when no other identifier is available, as per the guiding principles of Testing Library. - Only use this prop for your tests @see https://testing-library.com/docs/queries/bytestid |
 
 📄 [Full type definition](../../dist/components/Slideout/Slideout.d.ts)

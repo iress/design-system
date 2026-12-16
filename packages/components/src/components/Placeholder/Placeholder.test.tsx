@@ -12,7 +12,7 @@ describe('IressPlaceholder', () => {
 
       const component = screen.getByText('Placeholder');
       expect(component).toBeInTheDocument();
-      expect(component).toHaveClass('test-class', placeholder().root!);
+      expect(component).toHaveClass('test-class', placeholder().root);
       expect(component).toHaveStyle({ width: 'auto', height: 'auto' });
     });
   });

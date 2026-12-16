@@ -36,7 +36,10 @@ export const field = sva({
       mt: 'spacing.1',
     },
     footerIcon: {
-      verticalAlign: '[-1.5px]',
+      // `&&` so this wins over IressIcon's own vertical alignment.
+      '&&': {
+        verticalAlign: '[-1.5px]',
+      },
     },
     supplementary: {
       fontSize: 'inherit',

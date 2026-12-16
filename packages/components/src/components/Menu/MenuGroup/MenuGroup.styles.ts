@@ -28,13 +28,14 @@ export const menuGroup = sva({
       width: '12/12',
       display: 'flex',
       alignItems: 'center',
-      gap: 'spacing.3',
       px: 'spacing.4',
-      py: 'spacing.3',
       color: 'colour.neutral.70',
       cursor: 'pointer',
 
+      // `&&` so these win over IressMenuItem's own spacing and text style.
       '&&': {
+        gap: 'spacing.3',
+        py: 'spacing.3',
         textStyle: 'typography.heading.4',
       },
 

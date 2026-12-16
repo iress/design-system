@@ -32,7 +32,7 @@ describe('IressToggle', () => {
     render(<IressToggle hiddenLabel>{labelText}</IressToggle>);
     const label = screen.getByText(labelText);
     expect(label).toBeInTheDocument();
-    expect(label).toHaveClass(toggle({ hiddenLabel: true }).label!);
+    expect(label).toHaveClass(toggle({ hiddenLabel: true }).label);
   });
 
   it('renders label for everyone when hiddenLabel is false', () => {
@@ -40,7 +40,7 @@ describe('IressToggle', () => {
     render(<IressToggle>{labelText}</IressToggle>);
     const label = screen.getByText(labelText);
     expect(label).toBeInTheDocument();
-    expect(label).not.toHaveClass(toggle({ hiddenLabel: true }).label!);
+    expect(label).not.toHaveClass(toggle({ hiddenLabel: true }).label);
   });
 
   it.each(layouts)('renders with %s layout', (layout) => {
@@ -51,7 +51,7 @@ describe('IressToggle', () => {
     );
 
     const element = screen.getByTestId('test-id');
-    expect(element).toHaveClass(toggle({ layout }).toggleBase!);
+    expect(element).toHaveClass(toggle({ layout }).toggleBase);
     expect(element).toBeInstanceOf(HTMLDivElement);
   });
 
@@ -63,11 +63,11 @@ describe('IressToggle', () => {
       const toggleButton = screen.getByRole('switch');
       if (isChecked) {
         expect(toggleButton).toHaveClass(
-          toggle({ checked: true }).toggleButton!,
+          toggle({ checked: true }).toggleButton,
         );
       } else {
         expect(toggleButton).not.toHaveClass(
-          toggle({ checked: true }).toggleButton!,
+          toggle({ checked: true }).toggleButton,
         );
       }
     },
@@ -110,13 +110,13 @@ describe('interactions & events', () => {
 
     // Toggle is not checked as default.
     expect(toggleElement).not.toHaveClass(
-      toggle({ checked: true }).toggleButton!,
+      toggle({ checked: true }).toggleButton,
     );
 
     await userEvent.click(toggleElement);
 
     // Toggle is checked after the click.
-    expect(toggleElement).toHaveClass(toggle({ checked: true }).toggleButton!);
+    expect(toggleElement).toHaveClass(toggle({ checked: true }).toggleButton);
     expect(toggleElement.getAttribute('aria-checked')).toBe('true');
   });
 });

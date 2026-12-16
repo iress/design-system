@@ -39,13 +39,13 @@ describe('IressField', () => {
     const input = screen.getByRole('textbox', { name: TEST_LABEL });
 
     expect(fieldElement).toHaveClass(
-      field().root!,
+      field().root,
       GlobalCSSClass.Field,
       'hash-brown',
     );
     expect(input).toBeInTheDocument();
 
-    expect(label.closest('label')).toHaveClass(field().label!);
+    expect(label.closest('label')).toHaveClass(field().label);
 
     expect(screen.queryByTestId(`${TEST_ID}__hint`)).not.toBeInTheDocument();
     expect(screen.queryByTestId(`${TEST_ID}__error`)).not.toBeInTheDocument();
@@ -111,7 +111,7 @@ describe('IressField', () => {
 
         expect(hasHintClasses.label).not.toBe(baseClasses.label);
         expect(styles.hint?.mb).toBe('spacing.1');
-        expect(label).toHaveClass(hasHintClasses.label!);
+        expect(label).toHaveClass(hasHintClasses.label);
       });
     });
 
@@ -219,7 +219,7 @@ describe('IressField', () => {
         });
 
         const fieldElement = screen.getByTestId(TEST_ID);
-        const expectedClasses = field({ removeErrorMargin: true }).root!;
+        const expectedClasses = field({ removeErrorMargin: true }).root;
 
         expect(fieldElement).toHaveClass(expectedClasses);
       });
@@ -230,7 +230,7 @@ describe('IressField', () => {
         });
 
         const fieldElement = screen.getByTestId(TEST_ID);
-        const expectedClasses = field({ removeErrorMargin: false }).root!;
+        const expectedClasses = field({ removeErrorMargin: false }).root;
 
         expect(fieldElement).toHaveClass(expectedClasses);
       });
@@ -248,7 +248,7 @@ describe('IressField', () => {
 
       const fieldElement = screen.getByTestId(TEST_ID);
       const styles = field({ horizontal });
-      expect(fieldElement).toHaveClass(styles.root!);
+      expect(fieldElement).toHaveClass(styles.root);
     });
 
     it('applies custom label width when labelWidth prop is provided in horizontal mode', () => {
