@@ -1324,14 +1324,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iress-oss/ids-components@npm:^6.10.0, @iress-oss/ids-components@workspace:*, @iress-oss/ids-components@workspace:packages/components":
+"@iress-oss/ids-components@npm:^6.11.0, @iress-oss/ids-components@workspace:*, @iress-oss/ids-components@workspace:packages/components":
   version: 0.0.0-use.local
   resolution: "@iress-oss/ids-components@workspace:packages/components"
   dependencies:
     "@floating-ui/react": "npm:^0.27.20"
     "@fortawesome/fontawesome-common-types": "npm:^0.2.36"
     "@hookform/resolvers": "npm:^7.0.10"
-    "@iress-oss/ids-theme-preset": "npm:^6.2.0"
+    "@iress-oss/ids-theme-preset": "npm:^6.3.0"
     "@iress-oss/ids-tokens": "npm:^6.0.1"
     "@pandacss/dev": "npm:^2.6.0"
     "@standard-schema/spec": "npm:^1.1.0"
@@ -1373,6 +1373,7 @@ __metadata:
     react-hook-form: "npm:^7.92.0"
     rimraf: "npm:^6.1.4"
     storybook: "npm:^11.0.0"
+    ts-morph: "npm:27.0.2"
     typescript: "npm:~6.0.3"
     use-debounce: "npm:^10.1.1"
     vite: "npm:^8.4.1"
@@ -1400,7 +1401,7 @@ __metadata:
   resolution: "@iress-oss/ids-storybook-config@workspace:packages/storybook-config"
   dependencies:
     "@chromatic-com/storybook": "npm:^5.6.1"
-    "@iress-oss/ids-components": "npm:^6.10.0"
+    "@iress-oss/ids-components": "npm:^6.11.0"
     "@iress-oss/ids-storybook-okta": "npm:^0.2.0"
     "@iress-oss/ids-storybook-sandbox": "npm:^0.3.0"
     "@iress-oss/ids-storybook-toggle-stories": "npm:^0.2.0"
@@ -1620,7 +1621,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@iress-oss/ids-theme-preset@npm:^6.2.0, @iress-oss/ids-theme-preset@workspace:packages/theme-preset":
+"@iress-oss/ids-theme-preset@npm:^6.3.0, @iress-oss/ids-theme-preset@workspace:packages/theme-preset":
   version: 0.0.0-use.local
   resolution: "@iress-oss/ids-theme-preset@workspace:packages/theme-preset"
   dependencies:
@@ -1698,7 +1699,7 @@ __metadata:
   resolution: "@iress/design-system-monorepo@workspace:."
   dependencies:
     "@chromatic-com/storybook": "npm:^5.6.1"
-    "@iress-oss/ids-components": "npm:^6.10.0"
+    "@iress-oss/ids-components": "npm:^6.11.0"
     "@iress-oss/ids-storybook-config": "npm:^0.8.0"
     "@iress-oss/ids-storybook-okta": "npm:^0.2.0"
     "@iress-oss/ids-storybook-sandbox": "npm:^0.3.0"
@@ -4307,6 +4308,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ts-morph/common@npm:~0.28.1":
+  version: 0.28.1
+  resolution: "@ts-morph/common@npm:0.28.1"
+  dependencies:
+    minimatch: "npm:^10.0.1"
+    path-browserify: "npm:^1.0.1"
+    tinyglobby: "npm:^0.2.14"
+  checksum: 10c0/d51276d840997e0f8f83e04f8b1689135bb12588a7ddbed575f87848d5737eeae31e242685d6449de27573e8ed30892157fea643393cb875e175f2711200bc50
+  languageName: node
+  linkType: hard
+
 "@tybys/wasm-util@npm:^0.10.3":
   version: 0.10.3
   resolution: "@tybys/wasm-util@npm:0.10.3"
@@ -5955,6 +5967,13 @@ __metadata:
   version: 2.1.1
   resolution: "clsx@npm:2.1.1"
   checksum: 10c0/c4c8eb865f8c82baab07e71bfa8897c73454881c4f99d6bc81585aecd7c441746c1399d08363dc096c550cceaf97bd4ce1e8854e1771e9998d9f94c4fe075839
+  languageName: node
+  linkType: hard
+
+"code-block-writer@npm:^13.0.3":
+  version: 13.0.3
+  resolution: "code-block-writer@npm:13.0.3"
+  checksum: 10c0/87db97b37583f71cfd7eced8bf3f0a0a0ca53af912751a734372b36c08cd27f3e8a4878ec05591c0cd9ae11bea8add1423e132d660edd86aab952656dd41fd66
   languageName: node
   linkType: hard
 
@@ -12458,7 +12477,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyglobby@npm:^0.2.17":
+"tinyglobby@npm:^0.2.14, tinyglobby@npm:^0.2.17":
   version: 0.2.17
   resolution: "tinyglobby@npm:0.2.17"
   dependencies:
@@ -12612,6 +12631,16 @@ __metadata:
   version: 0.1.13
   resolution: "ts-interface-checker@npm:0.1.13"
   checksum: 10c0/232509f1b84192d07b81d1e9b9677088e590ac1303436da1e92b296e9be8e31ea042e3e1fd3d29b1742ad2c959e95afe30f63117b8f1bc3a3850070a5142fea7
+  languageName: node
+  linkType: hard
+
+"ts-morph@npm:27.0.2":
+  version: 27.0.2
+  resolution: "ts-morph@npm:27.0.2"
+  dependencies:
+    "@ts-morph/common": "npm:~0.28.1"
+    code-block-writer: "npm:^13.0.3"
+  checksum: 10c0/224715cc6d97b8ff5afd3986f9629f912a0ebd83eaecbdca91c35cf10a98f607c663f666e7ea5e6afab00563d00dc80fa7a13552cc7f1cef735261c3217d0863
   languageName: node
   linkType: hard
 

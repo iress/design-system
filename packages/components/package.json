@@ -1,6 +1,6 @@
 {
   "name": "@iress-oss/ids-components",
-  "version": "6.10.0",
+  "version": "6.11.0",
   "description": "Iress React Component Library",
   "license": "Apache-2.0",
   "type": "module",
@@ -45,7 +45,7 @@
   },
   "devDependencies": {
     "@hookform/resolvers": "^7.0.10",
-    "@iress-oss/ids-theme-preset": "^6.2.0",
+    "@iress-oss/ids-theme-preset": "^6.3.0",
     "@iress-oss/ids-tokens": "^6.0.1",
     "@pandacss/dev": "^2.6.0",
     "@testing-library/dom": "^10.4.2",
@@ -80,6 +80,7 @@
     "react-hook-form": "^7.92.0",
     "rimraf": "^6.1.4",
     "storybook": "^11.0.0",
+    "ts-morph": "27.0.2",
     "typescript": "~6.0.3",
     "vite": "^8.4.1",
     "vite-bundle-visualizer": "^1.2.1",
