@@ -32,7 +32,7 @@ export const tableInArrayFilterFn = (
  * The built-in filter and sort functions are registered so columns can refer
  * to them by name, eg. `sortFn: 'alphanumeric'` or `filterFn: 'includesString'`.
  */
-export const iressTableFeatures = tableFeatures({
+const features = tableFeatures({
   rowSortingFeature,
   columnFilteringFeature,
   columnFacetingFeature,
@@ -51,5 +51,11 @@ export const iressTableFeatures = tableFeatures({
 /**
  * The TanStack Table features type used by `IressTable`. Use it as the first
  * type parameter of TanStack types, eg. `Row<IressTableFeatures, MyRow>`.
+ *
+ * It is an interface, not a type alias, so that docs and type errors show its
+ * name rather than every feature it contains.
  */
-export type IressTableFeatures = typeof iressTableFeatures;
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- see above
+export interface IressTableFeatures extends Readonly<typeof features> {}
+
+export const iressTableFeatures: IressTableFeatures = features;
