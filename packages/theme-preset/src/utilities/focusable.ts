@@ -35,7 +35,7 @@ export const focusable = defineUtility({
             background: `var(--iress-background-hover, ${cssVars.colour.neutral[20]})`,
             borderColor: `var(--iress-border-color--hover, ${cssVars.colour.neutral[70]})`,
           },
-        'input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus':
+        '& input:focus, & textarea:focus, & select:focus, & [contenteditable="true"]:focus':
           {
             outline: 'none',
           },

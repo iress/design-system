@@ -41,8 +41,14 @@ export default defineConfig({
   strictTokens: true,
   strictPropertyValues: true,
 
-  hooks: {
-    'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
-    'cssgen:done': ({ artifact, content }) => cssgenDoneHook(artifact, content),
-  },
+  plugins: [
+    {
+      name: 'ids-components',
+      hooks: {
+        'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
+        'cssgen:done': ({ artifact, content }) =>
+          cssgenDoneHook(artifact, content),
+      },
+    },
+  ],
 });

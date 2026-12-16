@@ -1,4 +1,4 @@
-import type { Artifact } from '@pandacss/types';
+import type { CodegenPrepareArtifact } from '@pandacss/types';
 import { SPACING_ALIAS_MAP } from './spacingAliasMap';
 
 /**
@@ -6,8 +6,13 @@ import { SPACING_ALIAS_MAP } from './spacingAliasMap';
  * gap="sm" produces class `gap_spacing.2` (reusing the canonical class)
  * instead of generating a duplicate `gap_sm` class.
  */
-export function codegenPrepareHook(artifacts: Artifact[]): Artifact[] | void {
-  const cssFnArtifact = artifacts.find((a) => a.id === 'css-fn');
+export function codegenPrepareHook(
+  artifacts: CodegenPrepareArtifact[],
+): CodegenPrepareArtifact[] | void {
+  // The css() runtime is the `css-fn` artifact in Panda 1 and `css` in Panda 2.
+  const cssFnArtifact = artifacts.find(
+    (a) => a.id === 'css-fn' || a.id === 'css',
+  );
   if (!cssFnArtifact?.files) return;
 
   const cssFile = cssFnArtifact.files.find((f) =>
@@ -48,7 +53,7 @@ const __resolveAlias__ = (prop, v) => __spacingProps__.has(prop) ? (__spacingAli
 
   cssFile.code =
     injection +
-    cssFile.code!.replace(
+    cssFile.code.replace(
       /withoutSpace\(value\)/,
       'withoutSpace(__resolveAlias__(key, value))',
     );

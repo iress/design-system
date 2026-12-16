@@ -1626,7 +1626,8 @@ __metadata:
   dependencies:
     "@iress-oss/ids-tokens": "npm:^6.0.1"
     "@pandacss/dev": "npm:^2.6.0"
-    "@pandacss/types": "npm:^1.11.4"
+    "@pandacss/preset-base": "npm:^2.6.0"
+    "@pandacss/types": "npm:^2.6.0"
     "@typescript-eslint/eslint-plugin": "npm:^8.74.0"
     "@typescript-eslint/parser": "npm:^8.74.0"
     eslint: "npm:^10.16.0"
@@ -1636,7 +1637,7 @@ __metadata:
     typescript: "npm:~6.0.3"
     vitest: "npm:^5.1.2"
   peerDependencies:
-    "@pandacss/dev": ">=1.8.0"
+    "@pandacss/dev": ">=2.6.0"
     vite: ">=5.0.0"
   peerDependenciesMeta:
     "@pandacss/dev":
@@ -3013,17 +3014,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pandacss/types@npm:2.6.0":
+"@pandacss/preset-base@npm:^2.6.0":
   version: 2.6.0
-  resolution: "@pandacss/types@npm:2.6.0"
-  checksum: 10c0/473c1fae19cc256e4ac0dad6d5e70d7b8fe40c08219f10ba65bccf052e9be23170046998ad1fcb5b2fe8f89e974db609943fb4c99ff593c02f7c6992175389b3
+  resolution: "@pandacss/preset-base@npm:2.6.0"
+  dependencies:
+    "@pandacss/types": "npm:2.6.0"
+  checksum: 10c0/cf322fb3ac0905236de17e41dc5a8531f1ea2aa34703777a76555ba16e97544e2d0465637cae242accc4c87b3dcc61ce6709cb2017b4da0b273f4375a1af6b42
   languageName: node
   linkType: hard
 
-"@pandacss/types@npm:^1.11.4":
-  version: 1.11.4
-  resolution: "@pandacss/types@npm:1.11.4"
-  checksum: 10c0/047347d889045fc858899a33e929a33a9927608acd838519a8abf45b542872397b023b4aee112e81c738b5205931e6daa6a635acb61a4b469b70eba1077a6eac
+"@pandacss/types@npm:2.6.0, @pandacss/types@npm:^2.6.0":
+  version: 2.6.0
+  resolution: "@pandacss/types@npm:2.6.0"
+  checksum: 10c0/473c1fae19cc256e4ac0dad6d5e70d7b8fe40c08219f10ba65bccf052e9be23170046998ad1fcb5b2fe8f89e974db609943fb4c99ff593c02f7c6992175389b3
   languageName: node
   linkType: hard
 

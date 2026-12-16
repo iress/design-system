@@ -1,5 +1,8 @@
-import { type SystemStyleObject } from '@pandacss/dev';
-import { defineSlotRecipe } from '@pandacss/dev';
+import {
+  defineSlotRecipe,
+  type SlotRecipeConfig,
+  type SystemStyleObject,
+} from '@pandacss/dev';
 
 const slots = ['root', 'prepend', 'append', 'spinner'] as const;
 
@@ -17,7 +20,9 @@ const fluidStyles: SystemStyleObject = {
  *
  * [Learn more](https://panda-css.com/docs/concepts/recipes#atomic-recipe-or-cva)
  */
-export const buttonRecipe = defineSlotRecipe({
+// Typed as SlotRecipeConfig: Panda 2 infers a literal type that a declaration
+// file can't name.
+export const buttonRecipe: SlotRecipeConfig = defineSlotRecipe({
   className: 'button',
   description: 'Button styles',
   slots,
@@ -33,7 +38,6 @@ export const buttonRecipe = defineSlotRecipe({
       boxSizing: 'border-box',
       cursor: 'pointer',
       display: 'inline-flex',
-      fontKerning: '[none]',
       gap: 'spacing.2',
       justifyContent: 'center',
       maxWidth: '12/12',

@@ -17,6 +17,14 @@ import { HORIZONTAL_ALIGNS, TEXT_ALIGNS, VERTICAL_ALIGNS } from './constants';
  */
 
 /**
+ * Panda 2 skips a utility's `transform` for a numeric string in staticCss
+ * (`'6'` becomes `span: 6px`), but not for a number. The class name is the
+ * same, eg. `span_6`, so list numeric keys as numbers.
+ */
+const toStaticValues = (keys: string[]) =>
+  keys.map((key) => (/^\d+$/.test(key) ? Number(key) : key));
+
+/**
  * Properties that need responsive variants (used at different breakpoints).
  * These generate classes for base + each breakpoint (7× per value).
  */
@@ -46,8 +54,8 @@ const responsiveProps = {
   width: ['*'],
 
   // Only available in IressCol
-  offset: Object.keys(offsetCompositions),
-  span: Object.keys(spanCompositions),
+  offset: toStaticValues(Object.keys(offsetCompositions)),
+  span: toStaticValues(Object.keys(spanCompositions)),
 
   // Only available in IressRow
   gutter: SPACING_TOKENS,

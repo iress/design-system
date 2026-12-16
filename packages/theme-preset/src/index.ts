@@ -1,4 +1,5 @@
-import { definePreset } from '@pandacss/dev';
+import { definePreset, type Preset } from '@pandacss/dev';
+import presetBase from '@pandacss/preset-base';
 
 import { globalCss } from './globalCss';
 
@@ -33,8 +34,16 @@ import { materialSymbols } from './utilities/materialSymbols';
 import { flexHorizontalAlign } from './utilities/horizontalAlign';
 import { flexVerticalAlign } from './utilities/verticalAlign';
 
-const idsThemePreset = definePreset({
+// Panda 2 infers the literal type of the preset, which refers to internal
+// csstype types that a declaration file can't name. Keep the published type
+// as Preset, as it was with Panda 1.
+const idsThemePreset: Preset = definePreset({
   name: 'theme-preset',
+
+  // Panda 2 no longer adds preset-base for you. Include it here, so configs
+  // that only list this preset keep the base utilities, shorthands (`px`,
+  // `mt`) and conditions.
+  presets: [presetBase],
 
   globalCss,
 
@@ -104,9 +113,12 @@ const idsThemePreset = definePreset({
       textStyles,
       animationStyles,
       recipes: {
+        text: textRecipe,
+      },
+      // Panda 1 found the slots in recipes; Panda 2 only reads them here.
+      slotRecipes: {
         button: buttonRecipe,
         table: tableRecipe,
-        text: textRecipe,
       },
     },
   },
