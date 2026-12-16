@@ -13,8 +13,6 @@ import type { IressCSSProps } from '@/interfaces';
 import type { ReactNode } from 'react';
 import { type IressTableFeatures, tableInArrayFilterFn } from './tableFeatures';
 
-export { tableInArrayFilterFn };
-
 export interface IressTableColumnFilter<TRow extends object> {
   /**
    * Pre-filters the column with these values on initial render.

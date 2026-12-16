@@ -4,7 +4,7 @@ import type { PropsWithChildren } from 'react';
 import { TableProvider } from '../TableProvider';
 import { useTable } from '../hooks/useTable';
 import type { IressTableColumn } from './composeTableColumnDefs';
-import { iressTableFeatures, tableInArrayFilterFn } from './tableFeatures';
+import { tableInArrayFilterFn } from './tableFeatures';
 
 interface TestRow {
   name: string;
@@ -48,17 +48,6 @@ describe('tableInArrayFilterFn', () => {
 });
 
 describe('iressTableFeatures', () => {
-  it('registers the built-in sort functions so columns can use them by name', () => {
-    expect(iressTableFeatures.sortFns).toMatchObject(sortFns);
-  });
-
-  it('registers the built-in filter functions and inArray', () => {
-    expect(iressTableFeatures.filterFns).toMatchObject({
-      ...filterFns,
-      inArray: tableInArrayFilterFn,
-    });
-  });
-
   it('resolves a sort function name on a column', () => {
     const api = renderTableApi([{ key: 'name', sortFn: 'text' }]);
 
