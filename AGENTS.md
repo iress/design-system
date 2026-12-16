@@ -116,6 +116,15 @@ Budgets are defined in `.size-limit.json`. The `ci-cd.yml` workflow checks bundl
 The components JS budget is 430 kB gzipped, including documentation metadata and
 lazy thumbnails from the `/meta` export.
 
+## Published CSS
+
+```bash
+yarn build
+yarn check:css               # checks the CSS the packages publish is valid
+```
+
+`packages/components/scripts/check-css.ts` fails when `packages/components/dist/style.css` or `packages/tokens/build/css-vars.css` doesn't parse, when a declaration's property isn't a CSS property, or when a property is the name of an IDS utility (Panda writes `span: 6px` when it skips a utility's `transform`). None of these fail the build or the tests. It runs in the `ci-cd.yml` validation matrix.
+
 ## Linting
 
 ```bash
