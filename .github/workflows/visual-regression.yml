@@ -1,0 +1,129 @@
+name: Visual regression
+
+# A backup for Chromatic: screenshots every components story in the pull
+# request and in its merge base, and reports the stories that look different.
+# Baselines aren't stored anywhere: both Storybooks are built in the same run
+# and compared in the same Playwright image, so the results don't depend on
+# the runner's fonts or browser.
+#
+# When it runs:
+#   - pull requests that change component, theme, token or Storybook code
+#     (informational, not a required check). It fails when a story changed or
+#     didn't render, so the change is visible; review the report and merge as
+#     usual.
+#   - manually via workflow_dispatch, comparing the branch with its merge base
+#     on main
+#
+# Stories with `parameters: { chromatic: { disableSnapshot: true } }` are
+# skipped, as they are in Chromatic.
+on:
+  pull_request:
+    paths:
+      - 'packages/components/src/**'
+      - 'packages/components/.storybook/**'
+      - 'packages/theme-preset/src/**'
+      - 'packages/tokens/src/**'
+      - 'packages/storybook-config/src/**'
+      - 'e2e/visual-regression/**'
+      - '.github/workflows/visual-regression.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  build-storybook:
+    name: Build Storybook (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        target: [base, head]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The pull request's own commit, not the merge commit GitHub creates.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Check out the merge base
+        if: matrix.target == 'base'
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+        run: |
+          base="$(git merge-base HEAD "origin/${BASE_REF}")"
+          echo "Comparing with ${BASE_REF} at ${base}"
+          git checkout --quiet "${base}"
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Build packages
+        run: yarn build
+      - name: Build Storybook
+        run: yarn workspace @iress-oss/ids-components run build-storybook
+      - name: Upload Storybook
+        uses: actions/upload-artifact@v7
+        with:
+          name: storybook-${{ matrix.target }}
+          path: packages/components/storybook-static
+          retention-days: 3
+
+  compare:
+    name: Compare screenshots
+    needs: build-storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The tag must match @playwright/test in e2e/visual-regression/package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    defaults:
+      run:
+        working-directory: e2e/visual-regression
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Download Storybooks
+        uses: actions/download-artifact@v8
+        with:
+          pattern: storybook-*
+          path: storybooks
+      - name: Install Playwright
+        run: npm ci --no-audit --no-fund
+      - name: Compare screenshots
+        run: >
+          node compare.mjs
+          --base "${GITHUB_WORKSPACE}/storybooks/storybook-base"
+          --head "${GITHUB_WORKSPACE}/storybooks/storybook-head"
+          --out report
+          --fail-on-change
+      - name: Write summary
+        if: always()
+        run: |
+          if [ -f report/summary.md ]; then
+            cat report/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-regression-report
+          path: e2e/visual-regression/report
+          retention-days: 7

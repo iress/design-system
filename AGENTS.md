@@ -98,6 +98,27 @@ docker run --rm --ipc=host -e CI=1 \
 - To chase an intermittent failure, repeat one spec: add `--repeat-each=20 --grep "120px"`. Adding `--cpus=2` to `docker run` gets closer to the runner's speed.
 - The image's fonts differ from the GitHub runner's, so specs that depend on text width can give different results. For example, the alert heading wrap at 375px fails in the image but passes in CI. Treat CI as the reference for those.
 
+## Visual regression checks
+
+`e2e/visual-regression/` is a backup for Chromatic. `compare.mjs` screenshots every story in two Storybook builds and reports the ones that look different, with base, head and diff images in `report/index.html`. Like `e2e/cross-browser/`, it is a standalone npm project.
+
+`.github/workflows/visual-regression.yml` builds the components Storybook for the pull request and for its merge base, and compares them in the Playwright Docker image. No baselines are stored. It runs on pull requests that touch component, theme, token or Storybook code, and via workflow_dispatch. It is informational (not a required check), and fails when a story changed or didn't render so the change is visible.
+
+- Stories with `parameters: { chromatic: { disableSnapshot: true } }` are skipped, and `chromatic.delay` is honoured, as in Chromatic.
+- When a story differs, both screenshots are taken again until they stop changing. A story that never settles is reported as unstable, not changed.
+- The `mcr.microsoft.com/playwright` image tag in the workflow must match `@playwright/test` in `e2e/visual-regression/package.json`.
+
+To compare two builds locally (`build-storybook` writes `packages/components/storybook-static`; build the base on another checkout):
+
+```bash
+cd e2e/visual-regression
+npm ci                       # use npm here, not Yarn
+npx playwright install chromium
+node compare.mjs --base <base storybook-static> --head ../../packages/components/storybook-static
+```
+
+Local screenshots use your machine's fonts, so compare two local builds with each other, not with CI's.
+
 ## Type checking
 
 ```bash
@@ -193,7 +214,7 @@ The guidelines build publishes `/llms.txt`, an index linking to the package `.ai
 
 GitHub Actions workflow in `.github/workflows/ci-cd.yml`. Runs on all pushes and merge groups. Supports canary releases via workflow_dispatch.
 
-Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above).
+Cross-browser Playwright checks run separately in `.github/workflows/cross-browser.yml` (see Cross-browser checks above), and the visual regression backup for Chromatic in `.github/workflows/visual-regression.yml` (see Visual regression checks above).
 
 The guidelines site is published to the `gh-pages` branch by the `Deploy Guidelines` job: `main` at the site root, and every other branch at `preview/<branch>/`, with the link commented on the branch's pull request. `.github/workflows/guidelines-preview.yml` comments the link when a pull request opens, publishes the preview again when one reopens, and removes it when the branch is deleted or the pull request closes. Jobs that call the GitHub API or push must run on the `iress-actions-runners` runner group, because the organisation's IP allow list blocks standard GitHub-hosted runners.
 
