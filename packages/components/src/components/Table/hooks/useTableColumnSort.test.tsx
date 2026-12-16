@@ -43,9 +43,9 @@ function renderHookInTable(
         value={
           {
             api: {
-              getState: () => ({
+              state: {
                 sorting: [{ id: 'test', desc: false }],
-              }),
+              },
             },
             getColumnByKey: (key: string) =>
               (wrapperProps.columns ?? columns).find(
