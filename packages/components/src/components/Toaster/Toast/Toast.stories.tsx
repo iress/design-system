@@ -60,9 +60,6 @@ export default {
       options: Object.keys(actionOptions),
       mapping: actionOptions,
     },
-    status: {
-      defaultValue: 'error',
-    },
   },
 } as Meta<typeof IressToast>;
 
