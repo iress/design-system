@@ -1,0 +1,13 @@
+{
+  "name": "ids-visual-regression",
+  "private": true,
+  "description": "Playwright screenshot tests for every story in a built Storybook, comparing a pull request with its merge base. A backup for Chromatic. Not part of the Yarn workspaces; install with npm.",
+  "type": "module",
+  "scripts": {
+    "baseline": "VRT_MODE=baseline playwright test --update-snapshots=all",
+    "compare": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
