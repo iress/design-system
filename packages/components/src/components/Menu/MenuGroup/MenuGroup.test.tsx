@@ -300,3 +300,23 @@ describe('IressMenuGroup subdraw variant', () => {
     });
   });
 });
+
+describe('IressMenuGroup style props', () => {
+  it('applies style props as styles in the side variant', () => {
+    render(
+      <IressMenu variant="side">
+        <IressMenuGroup
+          label="Group"
+          data-testid="group"
+          bg="colour.neutral.20"
+        >
+          <IressMenuItem>Item</IressMenuItem>
+        </IressMenuGroup>
+      </IressMenu>,
+    );
+
+    const group = screen.getByTestId('group');
+    expect(group).toHaveClass('bg_colour.neutral.20');
+    expect(group).not.toHaveAttribute('bg');
+  });
+});

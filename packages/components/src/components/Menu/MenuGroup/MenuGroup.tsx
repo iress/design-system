@@ -18,7 +18,8 @@ import { IressIcon } from '@/components/Icon';
 import { propagateTestid } from '@/helpers/utility/propagateTestid';
 import { menuGroup } from './MenuGroup.styles';
 import { useControlledState, useIdIfNeeded } from '@/hooks';
-import { cx } from '@/styled-system/css';
+import { css, cx } from '@/styled-system/css';
+import { splitCssProps } from '@/styled-system/jsx';
 import { GlobalCSSClass } from '@/enums';
 import { IressMenuHeading } from '../MenuHeading/MenuHeading';
 
@@ -155,19 +156,23 @@ export const IressMenuGroup = <
 
   // Side variant - numbered header with expandable drawer
   if (variant == 'side') {
-    const classes = menuGroup({
+    const variants = {
       // The same check IressMenuItem uses for its gap, for an item without
       // append or prepend.
       itemSetsGap: !!(menu?.multiSelect ?? menu?.numbered),
       numbered: menu?.numbered,
       open: active,
-    });
+    };
+    const classes = menuGroup(variants);
+    // Style props go into the root's styles, not onto the div as attributes.
+    const [styleProps, nonStyleProps] = splitCssProps(restProps);
+    const rootClassName = css(menuGroup.raw(variants).root, styleProps);
 
     return (
       <>
         <div
-          className={cx(classes.root, className)}
-          {...restProps}
+          className={cx(rootClassName, className)}
+          {...nonStyleProps}
           data-testid={dataTestId}
         >
           <IressMenuItem

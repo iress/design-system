@@ -318,3 +318,16 @@ describe('IressInput', () => {
     });
   });
 });
+
+describe('IressInput style props', () => {
+  it("wins over the wrapper's own styles", () => {
+    const screen = render(<IressInput borderRadius="radius.system.layout" />);
+
+    const wrapper = screen.container.querySelector(
+      `.${GlobalCSSClass.FormElementInner}`,
+    );
+    expect(wrapper).toHaveClass('bdr_radius.system.layout');
+    // Separate classes would leave CSS rule order to decide which one wins.
+    expect(wrapper).not.toHaveClass('bdr_radius.system.form');
+  });
+});
