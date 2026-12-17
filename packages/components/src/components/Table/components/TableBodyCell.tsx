@@ -1,12 +1,16 @@
 import { type IressTestProps } from '@/interfaces';
 import { type PropsWithChildren } from 'react';
 import { type Cell } from '@tanstack/react-table';
+import { type IressTableFeatures } from '../helpers/tableFeatures';
 import { useTableColumnStyles } from '../hooks/useTableColumnStyles';
 
 export interface TableBodyCellProps<TRow extends object = never>
   extends PropsWithChildren, IressTestProps {
   additionalHeaders?: string;
-  cellApi: Pick<Cell<TRow, unknown>, 'column' | 'row' | 'id'>;
+  cellApi: Pick<
+    Cell<IressTableFeatures, TRow, unknown>,
+    'column' | 'row' | 'id'
+  >;
   hiddenHeader?: boolean;
   index: number;
   scope?: 'row' | 'col';

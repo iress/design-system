@@ -1,0 +1,297 @@
+name: Visual regression
+
+# A backup for Chromatic: screenshots every components story in the pull
+# request and in its merge base, and reports the stories that look different.
+# Both sets of screenshots are taken in the same Playwright image, so the
+# results don't depend on the runner's fonts or browser.
+#
+# When it runs:
+#   - pull requests that change component, theme, token or Storybook code
+#     (informational, not a required check). It fails when a story changed or
+#     didn't render, so the change is visible; review the report and merge as
+#     usual.
+#   - pushes to main that change that code, to cache the base Storybook and its
+#     screenshots, so pull requests don't have to build and screenshot their
+#     merge base. Without a cache, a pull request does both itself.
+#   - manually via workflow_dispatch, comparing the branch with its merge base
+#     on main
+#
+# Stories with `parameters: { chromatic: { disableSnapshot: true } }` are
+# skipped, as they are in Chromatic.
+on:
+  pull_request:
+    paths:
+      - 'packages/components/**'
+      - 'packages/theme-preset/**'
+      - 'packages/tokens/**'
+      - 'packages/storybook-config/**'
+      - 'e2e/visual-regression/**'
+      - 'yarn.lock'
+      - '.github/workflows/visual-regression.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/components/**'
+      - 'packages/theme-preset/**'
+      - 'packages/tokens/**'
+      - 'packages/storybook-config/**'
+      - 'e2e/visual-regression/**'
+      - 'yarn.lock'
+      - '.github/workflows/visual-regression.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Don't cancel a run on main: it saves the baselines pull requests use.
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+  # Part of the cache key. Keep it the same as the jobs' container images, whose
+  # tag must match @playwright/test in e2e/visual-regression/package.json.
+  PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.65.2-noble
+
+jobs:
+  key:
+    name: Find the base
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The same image as the jobs that save and restore the cache, so the lookup
+    # uses the same cache version (it includes the compression method).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+    outputs:
+      base-sha: ${{ steps.base.outputs.sha }}
+      head-sha: ${{ steps.base.outputs.head }}
+      cache-key: ${{ steps.base.outputs.key }}
+      cached: ${{ steps.lookup.outputs.cache-hit == 'true' }}
+      targets: ${{ steps.targets.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Find the base commit and its cache key
+        id: base
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+        run: |
+          # The checkout belongs to the runner user and this container runs as
+          # root, so git refuses the repository without this.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          head="$(git rev-parse HEAD)"
+          if [ "$EVENT" = "push" ]; then
+            # On main, the new commit is the base that pull requests compare with.
+            base="$head"
+          else
+            base="$(git merge-base HEAD "origin/${BASE_REF}")"
+          fi
+          # Key the cache by what the screenshots depend on, not by commit, so
+          # any commit with the same inputs (eg. one that only changes docs)
+          # reuses it. Git tree hashes, so nothing needs checking out.
+          inputs="$(git rev-parse \
+            "${base}:packages/components" \
+            "${base}:packages/theme-preset" \
+            "${base}:packages/tokens" \
+            "${base}:packages/storybook-config" \
+            "${base}:yarn.lock" \
+            "${head}:e2e/visual-regression")"
+          hash="$(printf '%s\n%s\n' "$inputs" "$PLAYWRIGHT_IMAGE" | sha256sum | cut -c1-32)"
+          echo "Base ${base}, cache key vrt-${hash}"
+          {
+            echo "sha=${base}"
+            echo "head=${head}"
+            echo "key=vrt-${hash}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Check for cached baselines
+        id: lookup
+        uses: actions/cache/restore@v6
+        with:
+          path: vrt-cache
+          key: ${{ steps.base.outputs.key }}
+          lookup-only: true
+      - name: Choose the Storybooks to build
+        id: targets
+        env:
+          EVENT: ${{ github.event_name }}
+          CACHED: ${{ steps.lookup.outputs.cache-hit == 'true' }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            if [ "$CACHED" = "true" ]; then targets='[]'; else targets='["base"]'; fi
+          elif [ "$CACHED" = "true" ]; then
+            targets='["head"]'
+          else
+            targets='["base","head"]'
+          fi
+          echo "Building: ${targets}"
+          echo "targets=${targets}" >> "$GITHUB_OUTPUT"
+
+  build-storybook:
+    name: Build Storybook (${{ matrix.target }})
+    needs: key
+    if: needs.key.outputs.targets != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        target: ${{ fromJSON(needs.key.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.target == 'base' && needs.key.outputs.base-sha || needs.key.outputs.head-sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Build packages
+        run: yarn build
+      - name: Build Storybook
+        run: yarn workspace @iress-oss/ids-components run build-storybook
+      - name: Upload Storybook
+        uses: actions/upload-artifact@v7
+        with:
+          name: storybook-${{ matrix.target }}
+          path: packages/components/storybook-static
+          retention-days: 3
+
+  # On main: screenshot the new commit and cache the result for pull requests.
+  save-baselines:
+    name: Save baselines
+    needs: [key, build-storybook]
+    if: github.event_name == 'push' && needs.key.outputs.cached != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Download Storybook
+        uses: actions/download-artifact@v8
+        with:
+          name: storybook-base
+          path: vrt-cache/storybook
+      - name: Install Playwright
+        working-directory: e2e/visual-regression
+        run: npm ci --no-audit --no-fund
+      # Paths come from $GITHUB_WORKSPACE, not ${{ github.workspace }}, which
+      # gives the host's path in a container job.
+      - name: Screenshot the base
+        working-directory: e2e/visual-regression
+        run: |
+          VRT_MODE=baseline \
+          STORYBOOK_DIR="${GITHUB_WORKSPACE}/vrt-cache/storybook" \
+          VRT_SNAPSHOTS="${GITHUB_WORKSPACE}/vrt-cache/baselines" \
+            npx playwright test --update-snapshots=all || true
+      - name: Cache the baselines
+        uses: actions/cache/save@v6
+        with:
+          path: vrt-cache
+          key: ${{ needs.key.outputs.cache-key }}
+
+  compare:
+    name: Compare screenshots
+    needs: [key, build-storybook]
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    defaults:
+      run:
+        working-directory: e2e/visual-regression
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.key.outputs.head-sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Restore cached baselines
+        if: needs.key.outputs.cached == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: vrt-cache
+          key: ${{ needs.key.outputs.cache-key }}
+          fail-on-cache-miss: true
+      - name: Download the base Storybook
+        if: needs.key.outputs.cached != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: storybook-base
+          path: vrt-cache/storybook
+      - name: Download the head Storybook
+        uses: actions/download-artifact@v8
+        with:
+          name: storybook-head
+          path: storybook-head
+      - name: Install Playwright
+        run: npm ci --no-audit --no-fund
+      # Paths come from $GITHUB_WORKSPACE, not ${{ github.workspace }}, which
+      # gives the host's path in a container job.
+      - name: Screenshot the base
+        if: needs.key.outputs.cached != 'true'
+        run: |
+          # A story whose base screenshot never settles gets no baseline, and the
+          # next step reports it as unstable, so failures here don't stop the job.
+          VRT_MODE=baseline \
+          STORYBOOK_DIR="${GITHUB_WORKSPACE}/vrt-cache/storybook" \
+          VRT_SNAPSHOTS="${GITHUB_WORKSPACE}/vrt-cache/baselines" \
+            npx playwright test --update-snapshots=all || true
+      - name: Compare with the base
+        run: |
+          STORYBOOK_DIR="${GITHUB_WORKSPACE}/storybook-head" \
+          BASE_STORYBOOK_DIR="${GITHUB_WORKSPACE}/vrt-cache/storybook" \
+          VRT_SNAPSHOTS="${GITHUB_WORKSPACE}/vrt-cache/baselines" \
+            npx playwright test
+      # eg. visual-regression-pr-1231-83ec50e4, or the branch for a manual run.
+      - name: Name the report
+        id: name
+        if: always()
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ needs.key.outputs.head-sha }}
+        run: |
+          if [ -n "$PR" ]; then
+            label="pr-${PR}"
+          else
+            # Artifact names can't contain / and a few other characters.
+            label="$(printf '%s' "$REF" | tr -c 'A-Za-z0-9._-' '-')"
+          fi
+          echo "name=visual-regression-${label}-$(printf '%s' "$SHA" | cut -c1-8)" >> "$GITHUB_OUTPUT"
+      - name: Upload report
+        id: report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: e2e/visual-regression/playwright-report
+          retention-days: 7
+      # An annotation on the check with the counts and a link to the report,
+      # and the job summary. No GitHub API calls, so it runs on this runner.
+      - name: Report results
+        if: always()
+        env:
+          ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
+          REPORT_NAME: ${{ steps.name.outputs.name }}
+        run: >
+          node annotate.mjs playwright-report/results.json
+          "${GITHUB_WORKSPACE}/vrt-cache/storybook"
+          "${GITHUB_WORKSPACE}/storybook-head"
+          "$ARTIFACT_URL" "$REPORT_NAME"

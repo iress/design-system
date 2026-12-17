@@ -63,6 +63,11 @@ export default defineConfig({
         'react-dom/client',
         'react/jsx-runtime',
         'react-hook-form',
+        // TanStack Table v9 uses use-sync-external-store, which is CommonJS and
+        // calls require('react'). Bundling it leaves that require in the ESM
+        // output, which throws in the browser, so the consumer's bundler
+        // resolves it instead.
+        '@tanstack/react-table',
       ],
       input: Object.fromEntries(
         // https://rollupjs.org/configuration-options/#input

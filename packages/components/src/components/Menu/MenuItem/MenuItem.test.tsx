@@ -134,3 +134,14 @@ describe('IressMenuItem analytics', () => {
     );
   });
 });
+
+describe('IressMenuItem style props', () => {
+  it("wins over the item's own styles", () => {
+    render(<IressMenuItem py="spacing.1">Test</IressMenuItem>);
+
+    const item = screen.getByRole('button', { name: 'Test' });
+    expect(item).toHaveClass('py_spacing.1');
+    // Separate classes would leave CSS rule order to decide which one wins.
+    expect(item).not.toHaveClass('py_spacing.2');
+  });
+});

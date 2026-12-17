@@ -1,12 +1,16 @@
 import { tableCell } from '../Table.styles';
 import { type CSSProperties, useContext } from 'react';
 import { type Column } from '@tanstack/react-table';
+import { type IressTableFeatures } from '../helpers/tableFeatures';
 import { TableContext } from '../TableProvider';
 import { css } from '@/styled-system/css';
 import { splitCssProps } from '@/styled-system/jsx';
 
 export interface TableColumnStylesHookProps {
-  columnApi?: Pick<Column<object, unknown>, 'getCanSort' | 'toggleSorting'>;
+  columnApi?: Pick<
+    Column<IressTableFeatures, object, unknown>,
+    'getCanSort' | 'toggleSorting'
+  >;
   columnKey: string;
 }
 

@@ -357,39 +357,40 @@ const MenuItem = <
     popoverVirtualNode,
   );
 
-  const classes = useMemo(
-    () =>
-      menuItem({
-        active: !!popover?.isActiveActivator(elementRef.current as HTMLElement),
-        hasAppendOrPrepend: !!(
-          append ??
-          prependProp ??
-          menu?.multiSelect ??
-          menu?.numbered
-        ),
-        isActiveInPopover,
-        layout: menu?.layout,
-        multiSelect: !!menu?.multiSelect,
-        noWrap: menu?.noWrap,
-        numbered: menu?.numbered,
-        role,
-        selected,
-        variant: menu?.variant,
-      }),
-    [
-      append,
+  // The raw styles too, so style props can be merged with the root's styles
+  // and win over them (separate classes would depend on CSS rule order).
+  const { classes, styles } = useMemo(() => {
+    const variants: Parameters<typeof menuItem>[0] = {
+      active: !!popover?.isActiveActivator(elementRef.current as HTMLElement),
+      hasAppendOrPrepend: !!(
+        append ??
+        prependProp ??
+        menu?.multiSelect ??
+        menu?.numbered
+      ),
       isActiveInPopover,
-      menu?.layout,
-      menu?.multiSelect,
-      menu?.noWrap,
-      menu?.numbered,
-      menu?.variant,
-      popover,
-      prependProp,
+      layout: menu?.layout,
+      multiSelect: !!menu?.multiSelect,
+      noWrap: menu?.noWrap,
+      numbered: menu?.numbered,
       role,
       selected,
-    ],
-  );
+      variant: menu?.variant,
+    };
+    return { classes: menuItem(variants), styles: menuItem.raw(variants) };
+  }, [
+    append,
+    isActiveInPopover,
+    menu?.layout,
+    menu?.multiSelect,
+    menu?.noWrap,
+    menu?.numbered,
+    menu?.variant,
+    popover,
+    prependProp,
+    role,
+    selected,
+  ]);
 
   const prepend = useMemo(() => {
     if (menu?.multiSelect) {
@@ -446,8 +447,7 @@ const MenuItem = <
       ),
       className: cx(
         className,
-        classes.root,
-        css(styleProps),
+        css(styles.root, styleProps),
         GlobalCSSClass.MenuItem,
       ),
       // Props passed to the item (eg. data-analytics) override these
@@ -476,7 +476,7 @@ const MenuItem = <
       className,
       classes.append,
       classes.contents,
-      classes.root,
+      styles.root,
       dataTestId,
       handleClick,
       handleKeyDown,

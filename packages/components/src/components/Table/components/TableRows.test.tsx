@@ -3,6 +3,7 @@ import { axe } from 'jest-axe';
 import { TableRows } from './TableRows';
 import { TableHeader } from './TableHeader';
 import { Row } from '@tanstack/react-table';
+import type { IressTableFeatures } from '../helpers/tableFeatures';
 import { TableProvider } from '../TableProvider';
 
 describe('TableRows', () => {
@@ -101,7 +102,7 @@ describe('TableRows', () => {
           <tbody>
             <TableRows
               tableId="id"
-              rowProps={(row: Row<{ hello?: string }>) => {
+              rowProps={(row: Row<IressTableFeatures, { hello?: string }>) => {
                 return {
                   className:
                     row.original.hello === 'world' ? 'hello' : 'otherHello',

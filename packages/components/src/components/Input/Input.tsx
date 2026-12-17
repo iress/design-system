@@ -309,7 +309,8 @@ const Input = <
       )}
       data-testid={inputProps['data-testid']}
     >
-      {/* Merge the style props with the wrapper styles, so they win over it. */}
+      {/* Merge the style props after the wrapper's styles, so a style prop
+          (eg. borderRadius) wins over the wrapper's own value. */}
       <div
         className={cx(
           css(styles.wrapper, styleProps),
