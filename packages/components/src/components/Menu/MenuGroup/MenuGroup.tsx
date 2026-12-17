@@ -156,6 +156,9 @@ export const IressMenuGroup = <
   // Side variant - numbered header with expandable drawer
   if (variant == 'side') {
     const classes = menuGroup({
+      // The same check IressMenuItem uses for its gap, for an item without
+      // append or prepend.
+      itemSetsGap: !!(menu?.multiSelect ?? menu?.numbered),
       numbered: menu?.numbered,
       open: active,
     });

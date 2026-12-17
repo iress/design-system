@@ -309,10 +309,11 @@ const Input = <
       )}
       data-testid={inputProps['data-testid']}
     >
-      {/* Merge the style props with the wrapper styles, so they win over it. */}
+      {/* The wrapper's own styles win over style props that set the same
+          property (eg. borderRadius), as they did before Panda 2. */}
       <div
         className={cx(
-          css(styles.wrapper, styleProps),
+          css(styleProps, styles.wrapper),
           GlobalCSSClass.FormElementInner,
         )}
       >
