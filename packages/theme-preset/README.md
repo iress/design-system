@@ -68,6 +68,7 @@ import {
   codegenPrepareHook,
   cssgenDoneHook,
   staticCssStripHook,
+  writeCssgenResult,
 } from '@iress-oss/ids-theme-preset/hooks';
 
 export default defineConfig({
@@ -80,11 +81,14 @@ export default defineConfig({
       name: 'ids-hooks',
       hooks: {
         'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
-        'cssgen:done': ({ artifact, content }) => {
+        'cssgen:done': (args) => {
+          const { artifact, content } = args;
           // Chain both cleanup hooks: strip alias classes first, then IDS static CSS.
           const afterAliasStrip = cssgenDoneHook(artifact, content) ?? content;
-          return (
-            staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip
+          // Panda 2 ignores the returned CSS, so this also writes it to the file.
+          return writeCssgenResult(
+            args,
+            staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip,
           );
         },
       },
@@ -98,6 +102,7 @@ export default defineConfig({
 | `codegenPrepareHook` | Injects spacing alias resolution into the Panda CSS runtime so that `gap="sm"` reuses the canonical token class instead of generating a duplicate alias class.                                                                                              |
 | `cssgenDoneHook`     | Strips leftover spacing alias utility classes and `:root` variable definitions from the final CSS.                                                                                                                                                          |
 | `staticCssStripHook` | Strips IDS static-CSS utility classes (spacing tokens, textStyle, custom utilities, colour tokens, etc.) from the generated CSS. Used by `createMinimalConfig` to prevent duplicating CSS that is already shipped by `@iress-oss/ids-components` style.css. |
+| `writeCssgenResult`  | Applies a `cssgen:done` hook's CSS for Panda 1 and 2. Panda 2 ignores the returned CSS, so this also writes it to the file the Panda CLI generated.                                                                                                         |
 
 ## Exports
 

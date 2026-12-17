@@ -44,7 +44,7 @@ describe('IressAvatar', () => {
           </IressAvatar>,
         );
         const badge = screen.getByRole('img', { name: 'BC' });
-        expect(badge).toHaveClass(avatar({ badgeMode: 'danger' }).root!);
+        expect(badge).toHaveClass(avatar({ badgeMode: 'danger' }).root);
       });
     });
 
@@ -63,14 +63,14 @@ describe('IressAvatar', () => {
       it('accepts a numeric mode', () => {
         render(<IressAvatar mode={20}>BC</IressAvatar>);
         expect(screen.getByRole('img', { name: 'BC' })).toHaveClass(
-          avatar({ mode: '20' }).root!,
+          avatar({ mode: '20' }).root,
         );
       });
 
       it('accepts a status mode', () => {
         render(<IressAvatar mode="success">BC</IressAvatar>);
         expect(screen.getByRole('img', { name: 'BC' })).toHaveClass(
-          avatar({ mode: 'success' }).root!,
+          avatar({ mode: 'success' }).root,
         );
       });
     });
@@ -79,7 +79,7 @@ describe('IressAvatar', () => {
       it('renders compact avatar', () => {
         render(<IressAvatar compact>BC</IressAvatar>);
         expect(screen.getByRole('img', { name: 'BC' })).toHaveClass(
-          avatar({ compact: true }).root!,
+          avatar({ compact: true }).root,
         );
       });
     });

@@ -1,4 +1,5 @@
 import './styled-system/styles.css';
+import type { ColorToken as PandaColorToken } from './styled-system/types';
 
 /* Generator: React components */
 export * from './components/Alert';
@@ -75,4 +76,8 @@ export * from './helpers/utility/getAnalyticsAttribute';
 
 export * from './hooks';
 
-export type { ColorToken } from './styled-system/tokens';
+/**
+ * The colour tokens in the design system. Panda 2 also adds virtual
+ * `colorPalette.*` tokens, which IDS doesn't use.
+ */
+export type ColorToken = Exclude<PandaColorToken, `colorPalette.${string}`>;

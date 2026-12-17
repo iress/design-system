@@ -83,7 +83,7 @@ describe('Toaster', () => {
           );
           const expectedClasses = toasterStyles({ position });
 
-          expect(toasterHolder).toHaveClass(expectedClasses.root!);
+          expect(toasterHolder).toHaveClass(expectedClasses.root);
         },
       );
     });

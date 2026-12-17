@@ -197,7 +197,7 @@ describe('IressRadioGroup', () => {
         });
 
         screen.getAllByRole('radio').forEach((checkbox) => {
-          expect(checkbox).toHaveClass(radioStyles({ variant: 'card' }).input!);
+          expect(checkbox).toHaveClass(radioStyles({ variant: 'card' }).input);
         });
       });
 
@@ -207,9 +207,7 @@ describe('IressRadioGroup', () => {
         });
 
         screen.getAllByRole('radio').forEach((checkbox) => {
-          expect(checkbox).toHaveClass(
-            radioStyles({ variant: 'touch' }).input!,
-          );
+          expect(checkbox).toHaveClass(radioStyles({ variant: 'touch' }).input);
         });
       });
     });

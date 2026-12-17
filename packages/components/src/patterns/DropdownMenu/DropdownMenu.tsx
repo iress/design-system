@@ -360,8 +360,8 @@ const DropdownMenu = <TMultiple extends boolean = false>(
         align={align}
         className={cx(
           className,
-          css(styleProps),
-          classes.root,
+          // Merged, so the style props win over the root's styles.
+          css(styles.root, styleProps),
           GlobalCSSClass.Filter,
         )}
         container={container}

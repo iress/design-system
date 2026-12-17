@@ -206,11 +206,11 @@ describe('IressSlideout', () => {
     expect(closeButton).toBeInTheDocument();
 
     expect(slideout).toHaveClass(
-      slideoutStyles({ status: 'open' }).root!,
+      slideoutStyles({ status: 'open' }).root,
       GlobalCSSClass.Slideout,
     );
-    expect(content).toHaveClass(slideoutStyles({}).content!);
-    expect(closeButton).toHaveClass(slideoutStyles({}).closeButton!);
+    expect(content).toHaveClass(slideoutStyles({}).content);
+    expect(closeButton).toHaveClass(slideoutStyles({}).closeButton);
   });
 
   it('renders the component with the correct data-testids', async () => {
@@ -614,7 +614,7 @@ describe('IressSlideout', () => {
         });
 
         const footer = await screen.findByText('Footer');
-        expect(footer).toHaveClass(slideoutStyles({}).footer!);
+        expect(footer).toHaveClass(slideoutStyles({}).footer);
       });
     });
 
@@ -640,9 +640,7 @@ describe('IressSlideout', () => {
         });
 
         const slideout = await screen.findByRole(TEST_ROLE);
-        expect(slideout).not.toHaveClass(
-          slideoutStyles({ mode: 'push' }).root!,
-        );
+        expect(slideout).not.toHaveClass(slideoutStyles({ mode: 'push' }).root);
       });
 
       it('does not allow push without an eleToPush', async () => {
@@ -654,7 +652,7 @@ describe('IressSlideout', () => {
         const slideout = await screen.findByRole(TEST_ROLE);
         await waitFor(() => expect(slideout).toHaveFocus());
         expect(slideout).toHaveClass(
-          slideoutStyles({ mode: 'overlay', status: 'open' }).root!,
+          slideoutStyles({ mode: 'overlay', status: 'open' }).root,
         );
       });
 
@@ -672,7 +670,7 @@ describe('IressSlideout', () => {
         // Need to wait for transition to finish
         await waitFor(() => {
           expect(slideout).toHaveClass(
-            slideoutStyles({ mode: 'push', status: 'open' }).root!,
+            slideoutStyles({ mode: 'push', status: 'open' }).root,
           );
         });
       });
@@ -781,8 +779,8 @@ describe('IressSlideout', () => {
         const content = await screen.findByText('Content');
         const footer = await screen.findByText('Footer');
 
-        expect(content).toHaveClass(slideoutStyles({}).content!);
-        expect(footer).toHaveClass(slideoutStyles({}).footer!);
+        expect(content).toHaveClass(slideoutStyles({}).content);
+        expect(footer).toHaveClass(slideoutStyles({}).footer);
       });
     });
 
@@ -797,7 +795,7 @@ describe('IressSlideout', () => {
 
         await waitFor(() => {
           expect(slideout).toHaveClass(
-            slideoutStyles({ position: 'left', status: 'open' }).root!,
+            slideoutStyles({ position: 'left', status: 'open' }).root,
           );
         });
       });
@@ -826,7 +824,7 @@ describe('IressSlideout', () => {
         // Need to wait for transition to finish
         await waitFor(() => {
           expect(slideout).toHaveClass(
-            slideoutStyles({ size: 'md', status: 'open' }).root!,
+            slideoutStyles({ size: 'md', status: 'open' }).root,
           );
         });
       });

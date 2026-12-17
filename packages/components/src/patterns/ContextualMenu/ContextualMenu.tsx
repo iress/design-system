@@ -119,13 +119,14 @@ export const IressContextualMenu = ({
   );
 
   const classes = contextualMenu({ bordered, size, theme });
+  // Merged with the style props, so they win over the root's styles.
+  const styles = contextualMenu.raw({ bordered, size, theme });
 
   return (
     <styled.div
       className={cx(
-        css(styleProps),
+        css(styles.root, styleProps),
         className,
-        classes.root,
         GlobalCSSClass.ContextualMenu,
       )}
       data-size={size}

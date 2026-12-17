@@ -24,7 +24,7 @@ describe('IressLoading pattern="validate"', () => {
       loading({
         pattern: 'validate',
         showMessage: true,
-      }).message!,
+      }).message,
     );
 
     vi.useRealTimers();

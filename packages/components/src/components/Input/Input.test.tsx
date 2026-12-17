@@ -112,8 +112,8 @@ describe('IressInput', () => {
       const inputElement = screen.getByRole('textbox');
 
       const styles = input({ width: '10' });
-      expect(wrapper).toHaveClass(styles.wrapper!);
-      expect(inputElement).toHaveClass(styles.formControl!);
+      expect(wrapper).toHaveClass(styles.wrapper);
+      expect(inputElement).toHaveClass(styles.formControl);
     });
 
     it('adds the width class to the wrapper when its a percentage', () => {
@@ -123,7 +123,7 @@ describe('IressInput', () => {
 
       const wrapper = screen.getByTestId('test-input').firstChild;
       const styles = input({ width: '25%' });
-      expect(wrapper).toHaveClass(styles.wrapper!);
+      expect(wrapper).toHaveClass(styles.wrapper);
     });
 
     it('preserves clear button space for fixed width clearable inputs', async () => {
@@ -231,7 +231,7 @@ describe('IressInput', () => {
 
       expect(textarea).toBeInTheDocument();
       const styles = input({ autoGrow: true, isTextarea: true });
-      expect(wrapper).toHaveClass(styles.wrapper!);
+      expect(wrapper).toHaveClass(styles.wrapper);
     });
 
     it('should default autoGrow to 5 when set to true', () => {
@@ -244,7 +244,7 @@ describe('IressInput', () => {
       expect(textarea).toBeInTheDocument();
       // The component should treat autoGrow=true as autoGrow=5
       const styles = input({ autoGrow: true, isTextarea: true });
-      expect(wrapper).toHaveClass(styles.wrapper!);
+      expect(wrapper).toHaveClass(styles.wrapper);
     });
   });
 
@@ -316,5 +316,18 @@ describe('IressInput', () => {
       expect(actionButton).toBeInTheDocument();
       expect(actionButton).toHaveTextContent('Custom Action');
     });
+  });
+});
+
+describe('IressInput style props', () => {
+  it("wins over the wrapper's own styles", () => {
+    const screen = render(<IressInput borderRadius="radius.system.layout" />);
+
+    const wrapper = screen.container.querySelector(
+      `.${GlobalCSSClass.FormElementInner}`,
+    );
+    expect(wrapper).toHaveClass('bdr_radius.system.layout');
+    // Separate classes would leave CSS rule order to decide which one wins.
+    expect(wrapper).not.toHaveClass('bdr_radius.system.form');
   });
 });

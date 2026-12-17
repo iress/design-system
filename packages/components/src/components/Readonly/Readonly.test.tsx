@@ -22,13 +22,13 @@ describe('IressReadonly', () => {
     expect(wrapper).toBeInTheDocument();
     expect(wrapper).toHaveClass(
       'test-class',
-      readonly().root!,
+      readonly().root,
       GlobalCSSClass.Readonly,
     );
 
     const input = screen.getByText('Value');
     expect(input).toBeInTheDocument();
-    expect(input).toHaveClass(readonly().formControl!);
+    expect(input).toHaveClass(readonly().formControl);
   });
 
   describe('props', () => {
@@ -85,7 +85,7 @@ describe('IressReadonly', () => {
         });
 
         const append = screen.getByText('Hello there');
-        expect(append).toHaveClass(readonly().addon!);
+        expect(append).toHaveClass(readonly().addon);
       });
     });
 
@@ -128,7 +128,7 @@ describe('IressReadonly', () => {
         });
 
         const prepend = screen.getByText('Hello there');
-        expect(prepend).toHaveClass(readonly().addon!);
+        expect(prepend).toHaveClass(readonly().addon);
       });
     });
 
@@ -143,8 +143,8 @@ describe('IressReadonly', () => {
         const wrapper = screen.getByTestId('test-input').firstChild;
         const input = screen.getByText('Value');
 
-        expect(wrapper).toHaveClass(readonly({ width: '10' }).wrapper!);
-        expect(input).toHaveClass(readonly({ width: '10' }).formControl!);
+        expect(wrapper).toHaveClass(readonly({ width: '10' }).wrapper);
+        expect(input).toHaveClass(readonly({ width: '10' }).formControl);
       });
 
       it('adds the width class to the wrapper when its a percentage', () => {
@@ -155,7 +155,7 @@ describe('IressReadonly', () => {
         });
 
         const wrapper = screen.getByTestId('test-input').firstChild;
-        expect(wrapper).toHaveClass(readonly({ width: '25%' }).wrapper!);
+        expect(wrapper).toHaveClass(readonly({ width: '25%' }).wrapper);
       });
     });
 
@@ -175,7 +175,7 @@ describe('IressReadonly', () => {
         });
 
         const wrapper = screen.getByTestId('test-component').firstChild;
-        expect(wrapper).toHaveClass(readonly({ locked: true }).wrapper!);
+        expect(wrapper).toHaveClass(readonly({ locked: true }).wrapper);
         expect(screen.getByText('Locked value')).toBeInTheDocument();
       });
     });

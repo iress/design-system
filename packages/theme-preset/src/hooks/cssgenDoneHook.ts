@@ -18,7 +18,7 @@ export function cssgenDoneHook(
     // Remove alias utility classes that reference var(--spacing-ALIAS)
     css = css.replace(
       new RegExp(
-        `\\.[^\\s,{}]+_-?${alias}\\{[^}]*var\\(--spacing-${alias}\\)[^}]*\\}`,
+        `\\.[^\\s,{}]+_-?${alias}\\s*\\{[^}]*var\\(--spacing-${alias}\\)[^}]*\\}`,
         'g',
       ),
       '',

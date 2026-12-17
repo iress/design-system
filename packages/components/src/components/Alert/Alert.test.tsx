@@ -25,7 +25,7 @@ describe('IressAlert', () => {
       getByText('Content');
       const component = getByTestId('test-component');
       expect(component).toHaveClass(
-        alertStyles({ status: 'info' }).alert!,
+        alertStyles({ status: 'info' }).alert,
         GlobalCSSClass.Alert,
       );
     });
@@ -36,7 +36,7 @@ describe('IressAlert', () => {
       );
 
       const component = getByTestId('test-component');
-      expect(component).toHaveClass(alertStyles({ status: 'info' }).alert!);
+      expect(component).toHaveClass(alertStyles({ status: 'info' }).alert);
     });
 
     it('renders no heading and no footer by default', () => {
@@ -147,7 +147,7 @@ describe('IressAlert', () => {
 
         const { getByTestId, getByRole } = screen;
         const component = getByTestId('test-component');
-        expect(component).toHaveClass(alertStyles({ status: 'info' }).alert!);
+        expect(component).toHaveClass(alertStyles({ status: 'info' }).alert);
 
         const footer = getByTestId('footer');
         expect(footer).toBeInTheDocument();
@@ -197,7 +197,7 @@ describe('IressAlert', () => {
         );
 
         const component = getByTestId('test-component');
-        expect(component).toHaveClass(alertStyles({ status }).alert!);
+        expect(component).toHaveClass(alertStyles({ status }).alert);
         const icon = getByRole('img');
         expect(icon).toHaveAttribute('aria-label', `${status}: `);
         expect(icon).toHaveTextContent(ALERT_ICONS[status]);
@@ -216,7 +216,7 @@ describe('IressAlert', () => {
 
       const component = screen.getByTestId('test-component');
       expect(component).toHaveClass(
-        alertStyles({ status: 'info', multiLine: true }).alert!,
+        alertStyles({ status: 'info', multiLine: true }).alert,
       );
     });
 
@@ -229,7 +229,7 @@ describe('IressAlert', () => {
 
       const component = screen.getByTestId('test-component');
       expect(component).toHaveClass(
-        alertStyles({ status: 'info', multiLine: false }).alert!,
+        alertStyles({ status: 'info', multiLine: false }).alert,
       );
     });
 
@@ -243,7 +243,7 @@ describe('IressAlert', () => {
       const component = screen.getByTestId('test-component');
       // multiLine defaults to false
       expect(component).toHaveClass(
-        alertStyles({ status: 'info', multiLine: false }).alert!,
+        alertStyles({ status: 'info', multiLine: false }).alert,
       );
     });
   });

@@ -44,7 +44,7 @@ describe('IressAvatarGroup', () => {
 
       const avatars = container.querySelectorAll(`.${GlobalCSSClass.Avatar}`);
       avatars.forEach((a) => {
-        expect(a).toHaveClass(avatar({ compact: true }).root!);
+        expect(a).toHaveClass(avatar({ compact: true }).root);
       });
     });
   });

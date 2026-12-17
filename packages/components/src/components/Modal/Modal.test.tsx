@@ -716,7 +716,7 @@ describe('IressModal', () => {
         const dialog = await screen.findByRole('dialog');
 
         // Static modals should have the static class
-        expect(backdrop).toHaveClass(modal({ static: true }).backdrop!);
+        expect(backdrop).toHaveClass(modal({ static: true }).backdrop);
 
         // Static modals should not lock scroll (this is handled by FloatingOverlay)
         // The lockScroll prop is set to false when static is true

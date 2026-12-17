@@ -30,9 +30,9 @@ import {
   type FormControlValue,
   type FormElementWidths,
 } from '@/types';
-import { cx } from '@/styled-system/css';
+import { css, cx } from '@/styled-system/css';
 import { input } from './Input.styles';
-import { splitCssProps, styled } from '@/styled-system/jsx';
+import { splitCssProps } from '@/styled-system/jsx';
 import { useNoDefaultValueInForms } from '@/patterns/Form/hooks/useNoDefaultValueInForms';
 import {
   IressButton,
@@ -286,7 +286,7 @@ const Input = <
     onChange?.(e, newValue);
   };
 
-  const classes = input({
+  const variants = {
     alignRight,
     autoGrow: !!autoGrow,
     inline,
@@ -294,7 +294,9 @@ const Input = <
     stretched: !!styleProps.stretch,
     variant,
     width,
-  });
+  };
+  const classes = input(variants);
+  const styles = input.raw(variants);
   const clearButtonVisible = clearable && !!validValue;
 
   return (
@@ -307,9 +309,13 @@ const Input = <
       )}
       data-testid={inputProps['data-testid']}
     >
-      <styled.div
-        className={cx(classes.wrapper, GlobalCSSClass.FormElementInner)}
-        {...styleProps}
+      {/* Merge the style props after the wrapper's styles, so a style prop
+          (eg. borderRadius) wins over the wrapper's own value. */}
+      <div
+        className={cx(
+          css(styles.wrapper, styleProps),
+          GlobalCSSClass.FormElementInner,
+        )}
       >
         {prepend && (
           <div className={cx(classes.addon, GlobalCSSClass.InputAddon)}>
@@ -375,7 +381,7 @@ const Input = <
             {append}
           </div>
         )}
-      </styled.div>
+      </div>
       {actions?.map((action, index) => (
         <IressButton
           {...action}

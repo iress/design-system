@@ -12,7 +12,10 @@ export const select = sva({
     root: {
       // Performance: CSS containment (no paint to allow focus ring/shadow)
       contain: 'style',
-      display: 'block',
+      // `&&` so this wins over IressPopover's inline-block.
+      '&&': {
+        display: 'block',
+      },
     },
     popoverContent: {
       minWidth: '[fit-content]',

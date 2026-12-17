@@ -44,7 +44,7 @@ describe('IressPopover', () => {
 
     const popoverElement = screen.getByTestId(TEST_ID);
     expect(popoverElement).toHaveClass(
-      classes.root!,
+      classes.root,
       'test-class',
       GlobalCSSClass.Popover,
     );
@@ -57,7 +57,7 @@ describe('IressPopover', () => {
 
     const content = screen.getByText(TEST_ID);
     expect(content).not.toBeVisible();
-    expect(content).toHaveClass(classes.content!);
+    expect(content).toHaveClass(classes.content);
   });
 
   it('renders the component with the correct attributes and classes (shown)', async () => {
@@ -373,7 +373,7 @@ describe('IressPopover', () => {
 
         const content = screen.getByText(TEST_ID);
         expect(content).toHaveClass(
-          popover({ matchActivatorWidth: true }).content!,
+          popover({ matchActivatorWidth: true }).content,
         );
       });
     });

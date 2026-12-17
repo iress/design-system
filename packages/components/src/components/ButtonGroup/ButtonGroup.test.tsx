@@ -51,7 +51,7 @@ describe('IressButtonGroup', () => {
     );
 
     const group = screen.getByRole('group', { name: TEST_LABEL });
-    expect(group).toHaveClass(classes.values!);
+    expect(group).toHaveClass(classes.values);
 
     const buttons = screen.getAllByRole('button');
     expect(buttons.length).toBe(TEST_CHILDREN.length);
@@ -84,7 +84,7 @@ describe('IressButtonGroup', () => {
         });
 
         const label = screen.getByText('Test label');
-        expect(label).toHaveClass(buttonGroup().label!);
+        expect(label).toHaveClass(buttonGroup().label);
 
         const group = screen.getByRole('group', { name: 'Test label' });
         expect(group).toBeInTheDocument();
@@ -136,7 +136,7 @@ describe('IressButtonGroup', () => {
         });
 
         const label = screen.getByText(TEST_LABEL);
-        expect(label).toHaveClass(buttonGroup({ hiddenLabel: true }).label!);
+        expect(label).toHaveClass(buttonGroup({ hiddenLabel: true }).label);
       });
     });
 
@@ -147,7 +147,7 @@ describe('IressButtonGroup', () => {
         });
 
         const group = screen.getByRole('group', { name: TEST_LABEL });
-        expect(group).toHaveClass(buttonGroup({ compact: true }).values!);
+        expect(group).toHaveClass(buttonGroup({ compact: true }).values);
       });
 
       it('renders child buttons in their compact size', () => {

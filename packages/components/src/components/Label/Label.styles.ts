@@ -24,6 +24,12 @@ export const label = sva({
       fontSize: '[.7em]',
     },
   },
+  // Declared so the compound variant below can use them as booleans. They
+  // add no styles of their own.
+  variants: {
+    hasAppend: { true: {} },
+    hiddenLabel: { true: {} },
+  },
   compoundVariants: [
     {
       hasAppend: true,

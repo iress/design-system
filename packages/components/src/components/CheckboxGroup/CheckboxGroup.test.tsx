@@ -221,7 +221,7 @@ describe('IressCheckboxGroup', () => {
 
         screen.getAllByRole('checkbox').forEach((checkbox) => {
           expect(checkbox).toHaveClass(
-            checkboxStyles({ variant: 'card' }).input!,
+            checkboxStyles({ variant: 'card' }).input,
           );
         });
       });
@@ -233,7 +233,7 @@ describe('IressCheckboxGroup', () => {
 
         screen.getAllByRole('checkbox').forEach((checkbox) => {
           expect(checkbox).toHaveClass(
-            checkboxStyles({ variant: 'touch' }).input!,
+            checkboxStyles({ variant: 'touch' }).input,
           );
         });
       });

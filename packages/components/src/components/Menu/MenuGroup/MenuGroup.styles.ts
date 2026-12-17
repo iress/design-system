@@ -28,12 +28,11 @@ export const menuGroup = sva({
       width: '12/12',
       display: 'flex',
       alignItems: 'center',
-      gap: 'spacing.3',
       px: 'spacing.4',
-      py: 'spacing.3',
       color: 'colour.neutral.70',
       cursor: 'pointer',
 
+      // `&&` so this wins over IressMenuItem's own text style.
       '&&': {
         textStyle: 'typography.heading.4',
       },
@@ -54,6 +53,15 @@ export const menuGroup = sva({
     },
   },
   variants: {
+    // IressMenuItem sets its own gap in numbered and multi-select menus. Only
+    // set this one when it doesn't, so the two never conflict.
+    itemSetsGap: {
+      false: {
+        activator: {
+          gap: 'spacing.3',
+        },
+      },
+    },
     numbered: {
       true: {
         root: {

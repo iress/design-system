@@ -3,6 +3,7 @@ import idsThemePreset from './index';
 import { codegenPrepareHook } from './hooks/codegenPrepareHook';
 import { cssgenDoneHook } from './hooks/cssgenDoneHook';
 import { staticCssStripHook } from './hooks/staticCssStripHook';
+import { writeCssgenResult } from './hooks/writeCssgenResult';
 
 /**
  * Returns Panda CSS config overrides for packages that already include
@@ -36,15 +37,17 @@ export function createMinimalConfig(): Pick<
         name: 'ids-theme-preset',
         hooks: {
           'codegen:prepare': ({ artifacts }) => codegenPrepareHook(artifacts),
-          'cssgen:done': ({ artifact, content }) => {
+          'cssgen:done': (args) => {
+            const { artifact, content } = args;
             // Run alias stripping first, then strip IDS static-CSS classes.
             // `??` (not `||`) ensures an empty-string return is treated as
             // valid CSS content rather than falling back to the unmodified
             // input.
             const afterAliasStrip =
               cssgenDoneHook(artifact, content) ?? content;
-            return (
-              staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip
+            return writeCssgenResult(
+              args,
+              staticCssStripHook(artifact, afterAliasStrip) ?? afterAliasStrip,
             );
           },
         },

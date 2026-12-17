@@ -17,7 +17,7 @@ describe('LabelBase', () => {
 
     const label = screen.getByTestId(TEST_ID);
     expect(label).toHaveClass(
-      labelStyles().root!,
+      labelStyles().root,
       'hash-brown',
       GlobalCSSClass.Label,
       GlobalCSSClass.FormLabel,
@@ -73,7 +73,7 @@ describe('LabelBase', () => {
 
         expect(labelText).toBeInTheDocument();
 
-        expect(label).toHaveClass(labelStyles({ hiddenLabel: true }).root!);
+        expect(label).toHaveClass(labelStyles({ hiddenLabel: true }).root);
         expect(screen.queryByText('*')).not.toBeInTheDocument();
         expect(labelText).toHaveClass(css({ srOnly: true }));
       });
@@ -99,7 +99,7 @@ describe('LabelBase', () => {
         );
 
         const asterisk = screen.getByText('*');
-        expect(asterisk).toHaveClass(labelStyles().required!);
+        expect(asterisk).toHaveClass(labelStyles().required);
         expect(asterisk).toHaveAttribute('aria-hidden', 'true');
       });
     });

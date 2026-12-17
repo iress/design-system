@@ -57,7 +57,7 @@ describe('IressMenu', () => {
     const menuElement = screen.getByRole('list');
     expect(menuElement).toBeInTheDocument();
     expect(menuElement).toHaveClass(
-      menu().root!,
+      menu().root,
       'test-class',
       GlobalCSSClass.Menu,
     );

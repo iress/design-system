@@ -26,7 +26,7 @@ describe('IressTooltip', () => {
     it('renders the correct classes', () => {
       const screen = renderComponent();
       expect(screen.getByTestId(TEST_ID)).toHaveClass(
-        tooltip().root!,
+        tooltip().root,
         GlobalCSSClass.Tooltip,
       );
     });
@@ -87,8 +87,8 @@ describe('IressTooltip', () => {
 
       const content = screen.getByTestId(`${TEST_ID}__tooltip-text`);
       const spans = content.querySelectorAll('span');
-      expect(spans[0]).toHaveClass(tooltip({ variant: 'rich' }).richName!);
-      expect(spans[1]).toHaveClass(tooltip({ variant: 'rich' }).richMeta!);
+      expect(spans[0]).toHaveClass(tooltip({ variant: 'rich' }).richName);
+      expect(spans[1]).toHaveClass(tooltip({ variant: 'rich' }).richMeta);
     });
 
     it('sets the correct data-testids', () => {

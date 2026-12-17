@@ -65,7 +65,10 @@ export const dropdownMenu = sva({
     popoverContent: {
       maxHeight: 'overlay.sm',
       scrollable: 'y',
-      maxWidth: '[none]',
+      // `&&` so this wins over IressPopover's max width.
+      '&&': {
+        maxWidth: '[none]',
+      },
     },
   },
   variants: {},
