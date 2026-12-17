@@ -7,13 +7,14 @@ import { table } from '../Table.styles';
 import { type PropsWithChildren, useContext } from 'react';
 import { type IressTestProps } from '@/interfaces';
 import { type Column } from '@tanstack/react-table';
+import { type IressTableFeatures } from '../helpers/tableFeatures';
 import { TableContext } from '../TableProvider';
 
 export interface TableHeaderCellProps
   extends PropsWithChildren, IressTestProps {
   additionalHeaders?: string;
   columnApi: Pick<
-    Column<object, unknown>,
+    Column<IressTableFeatures, object, unknown>,
     | 'getCanSort'
     | 'toggleSorting'
     | 'id'

@@ -11,5 +11,6 @@ export type {
   /** @deprecated Use `IressTableColumnFilter` instead. */
   TableColumnFilter,
 } from './helpers/composeTableColumnDefs';
+export type { IressTableFeatures } from './helpers/tableFeatures';
 
 export * from './hooks/useTable';

@@ -1,4 +1,5 @@
 import { type Column } from '@tanstack/react-table';
+import { type IressTableFeatures } from '../helpers/tableFeatures';
 import { type ReactNode, useContext, useMemo } from 'react';
 import { TableContext } from '../TableProvider';
 import { type TableCellFormats } from '../TableFormattedValue/TableFormattedValue';
@@ -6,7 +7,7 @@ import { normalizeColumnFilter } from '../helpers/composeTableColumnDefs';
 
 export interface TableColumnFilterHookProps {
   columnApi?: Pick<
-    Column<object, unknown>,
+    Column<IressTableFeatures, object, unknown>,
     | 'getCanFilter'
     | 'setFilterValue'
     | 'getFilterValue'

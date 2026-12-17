@@ -1,4 +1,5 @@
 import { flexRender, type Row } from '@tanstack/react-table';
+import { type IressTableFeatures } from '../helpers/tableFeatures';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { TableBodyCell } from './TableBodyCell';
 import { propagateTestid } from '@helpers/utility/propagateTestid';
@@ -16,7 +17,8 @@ export interface TableRowsProps<TRow extends object = never> extends Partial<
   hiddenHeader?: boolean;
   scope?: 'row' | 'col';
   rowProps?:
-    IressStyledProps<'tr'> | ((row: Row<TRow>) => IressStyledProps<'tr'>);
+    | IressStyledProps<'tr'>
+    | ((row: Row<IressTableFeatures, TRow>) => IressStyledProps<'tr'>);
   tableId: string;
   testId?: string;
   virtualise?: boolean | TableVirtualiseOptions;
@@ -34,7 +36,7 @@ const VirtualTableRows = <TRow extends object = never>({
   virtualise,
   scrollContainerRef,
   rows,
-}: TableRowsProps<TRow> & { rows: Row<TRow>[] }) => {
+}: TableRowsProps<TRow> & { rows: Row<IressTableFeatures, TRow>[] }) => {
   const virtualiseOptions =
     typeof virtualise === 'object' ? virtualise : undefined;
 
