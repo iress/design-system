@@ -1157,9 +1157,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hookform/resolvers@npm:^7.0.10":
-  version: 7.0.10
-  resolution: "@hookform/resolvers@npm:7.0.10"
+"@hookform/resolvers@npm:^7.0.12":
+  version: 7.0.12
+  resolution: "@hookform/resolvers@npm:7.0.12"
   dependencies:
     "@standard-schema/utils": "npm:^0.3.0"
   peerDependencies:
@@ -1234,7 +1234,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/4aa057fdf35d4b555d12bb57840d008f01b8a2b19b88688d979c18db90a26e90cf0407369856083b56019d1201454c37ebe3a48d8b8ac7652f0f0c33d434ffc7
+  checksum: 10c0/cb7e7696017a1343cc46b5762e1b4f7f610cda07adbc3bb851487b973c76ac00f3680930291f8ad61a4632d041b7c34a78188313caf31b7cff92880b13632665
   languageName: node
   linkType: hard
 
@@ -1330,13 +1330,13 @@ __metadata:
   dependencies:
     "@floating-ui/react": "npm:^0.27.20"
     "@fortawesome/fontawesome-common-types": "npm:^0.2.36"
-    "@hookform/resolvers": "npm:^7.0.10"
+    "@hookform/resolvers": "npm:^7.0.12"
     "@iress-oss/ids-theme-preset": "npm:^6.3.0"
     "@iress-oss/ids-tokens": "npm:^6.0.1"
     "@pandacss/dev": "npm:^2.6.0"
     "@standard-schema/spec": "npm:^1.1.0"
     "@tanstack/react-table": "npm:^9.3.1"
-    "@tanstack/react-virtual": "npm:^3.14.31"
+    "@tanstack/react-virtual": "npm:^3.14.32"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -1359,19 +1359,19 @@ __metadata:
     eslint-plugin-react-refresh: "npm:^0.5.8"
     eslint-plugin-sonarjs: "npm:^4.2.3"
     fuzzysort: "npm:^3.1.0"
-    glob: "npm:^15.0.0"
+    glob: "npm:^15.0.3"
     jest-axe: "npm:^11.0.0"
     jsdom: "npm:^31.0.1"
     known-css-properties: "npm:^0.37.0"
     lightningcss: "npm:^1.33.0"
-    material-symbols: "npm:^0.49.0"
+    material-symbols: "npm:^0.50.0"
     postcss: "npm:^8.5.34"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     query-selector-shadow-dom: "npm:^1.0.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-dropzone: "npm:^15.0.0"
-    react-hook-form: "npm:^7.92.0"
+    react-hook-form: "npm:^7.93.0"
     rimraf: "npm:^6.1.4"
     storybook: "npm:^11.0.3"
     ts-morph: "npm:28.0.0"
@@ -1434,7 +1434,7 @@ __metadata:
     happy-dom: "npm:^21.0.4"
     jsdom: "npm:^31.0.1"
     json5: "npm:^2.2.3"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     radash: "npm:^12.1.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -1494,7 +1494,7 @@ __metadata:
     eslint-plugin-file-progress: "npm:^4.0.0"
     eslint-plugin-mdx: "npm:^3.10.1"
     eslint-plugin-prettier: "npm:^5.5.7"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     rimraf: "npm:^6.1.4"
@@ -1532,7 +1532,7 @@ __metadata:
     eslint-plugin-mdx: "npm:^3.10.1"
     eslint-plugin-prettier: "npm:^5.5.7"
     lz-string: "npm:^1.5.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     rimraf: "npm:^6.1.4"
@@ -1570,7 +1570,7 @@ __metadata:
     eslint-plugin-file-progress: "npm:^4.0.0"
     eslint-plugin-mdx: "npm:^3.10.1"
     eslint-plugin-prettier: "npm:^5.5.7"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     rimraf: "npm:^6.1.4"
@@ -1606,7 +1606,7 @@ __metadata:
     eslint-plugin-file-progress: "npm:^4.0.0"
     eslint-plugin-mdx: "npm:^3.10.1"
     eslint-plugin-prettier: "npm:^5.5.7"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     rimraf: "npm:^6.1.4"
@@ -1669,7 +1669,7 @@ __metadata:
     jsdom: "npm:^31.0.1"
     json5: "npm:^2.2.3"
     nodemon: "npm:^3.1.14"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     radash: "npm:^12.1.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -1729,9 +1729,9 @@ __metadata:
     eslint-plugin-react-refresh: "npm:^0.5.8"
     eslint-plugin-sonarjs: "npm:^4.2.3"
     husky: "npm:^9.1.7"
-    lint-staged: "npm:^17.6.3"
+    lint-staged: "npm:^17.7.0"
     pinst: "npm:^3.0.0"
-    prettier: "npm:^3.10.1"
+    prettier: "npm:^3.10.2"
     puppeteer: "npm:^26.0.0"
     react: "npm:^19.3.1"
     react-docgen-typescript: "npm:^2.4.0"
@@ -1757,8 +1757,8 @@ __metadata:
     "@iress-oss/ids-tokens": "workspace:*"
     "@mdx-js/react": "npm:^3.1.0"
     "@mdx-js/rollup": "npm:^3.1.0"
-    "@tanstack/react-router": "npm:^1.120.3"
-    "@tanstack/router-plugin": "npm:^1.170.0"
+    "@tanstack/react-router": "npm:^1.171.0"
+    "@tanstack/router-plugin": "npm:^1.170.1"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -4037,18 +4037,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/react-router@npm:^1.120.3":
-  version: 1.170.46
-  resolution: "@tanstack/react-router@npm:1.170.46"
+"@tanstack/react-router@npm:^1.171.0":
+  version: 1.171.0
+  resolution: "@tanstack/react-router@npm:1.171.0"
   dependencies:
     "@tanstack/history": "npm:1.162.5"
     "@tanstack/react-store": "npm:^0.11.2"
-    "@tanstack/router-core": "npm:1.171.39"
+    "@tanstack/router-core": "npm:1.172.0"
     isbot: "npm:^5.1.22"
   peerDependencies:
     react: ">=18.0.0 || >=19.0.0"
     react-dom: ">=18.0.0 || >=19.0.0"
-  checksum: 10c0/3761084b58e3581f5ba22bdd46d87e2808bf0d517790b8826e31b2f036a7b4bbad5f1ee188c1a704b8c87c3c493e141138fdbee9836cb8bea921af4ce078b76f
+  checksum: 10c0/520b39bcd0cfa7b728a7d1214e9c3d59717fa581f6d2b4b9e7b5dfff37fce42e567466335e8bc5abd4063016fa049575877f989246f63ff48e5dcb3691b86db4
   languageName: node
   linkType: hard
 
@@ -4089,62 +4089,62 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/react-virtual@npm:^3.14.31":
-  version: 3.14.31
-  resolution: "@tanstack/react-virtual@npm:3.14.31"
+"@tanstack/react-virtual@npm:^3.14.32":
+  version: 3.14.32
+  resolution: "@tanstack/react-virtual@npm:3.14.32"
   dependencies:
-    "@tanstack/virtual-core": "npm:3.19.16"
+    "@tanstack/virtual-core": "npm:3.19.17"
   peerDependencies:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/e3dc776f35462e2d390d400cb41df2c65ed54e0537a285e11bc1b06f015c24348f1626b8541b5a1e3ad6bffa88e38fa2eb4f41006aff61db258b6f559618c1ce
+  checksum: 10c0/b3ca3e3b80682296fb2bfb93337d0b6e462921704473a3c0d2cced53ea9226cfd154ac871b90e454c314ac293e086164154a64d102c43c50f50a9e7235be1bdb
   languageName: node
   linkType: hard
 
-"@tanstack/router-core@npm:1.171.39":
-  version: 1.171.39
-  resolution: "@tanstack/router-core@npm:1.171.39"
+"@tanstack/router-core@npm:1.172.0":
+  version: 1.172.0
+  resolution: "@tanstack/router-core@npm:1.172.0"
   dependencies:
     "@tanstack/history": "npm:1.162.5"
     cookie-es: "npm:^3.0.0"
     seroval: "npm:^1.6.7"
     seroval-plugins: "npm:^1.6.7"
-  checksum: 10c0/2d67358028175051b3abd486581dd9bf74edced16f43ef5e14065c20b7aa5830f521a52ad43fdaf98dfda76232437260a544b3213f2c86b4f0d2bd0436109c4c
+  checksum: 10c0/e79dacbec07ce3513a3dfa44cc1d1c25dc3dec89294b79a030b61b902b4c4543cb418b66a01a325c0332c5c31f502189f7ad4aaf0c4de34e8565b891d6ad6b8d
   languageName: node
   linkType: hard
 
-"@tanstack/router-generator@npm:1.169.0":
-  version: 1.169.0
-  resolution: "@tanstack/router-generator@npm:1.169.0"
+"@tanstack/router-generator@npm:1.169.1":
+  version: 1.169.1
+  resolution: "@tanstack/router-generator@npm:1.169.1"
   dependencies:
     "@babel/types": "npm:^7.29.8"
-    "@tanstack/router-core": "npm:1.171.39"
+    "@tanstack/router-core": "npm:1.172.0"
     "@tanstack/router-utils": "npm:1.163.0"
     "@tanstack/virtual-file-routes": "npm:1.162.0"
     jiti: "npm:^2.7.0"
     magic-string: "npm:^0.30.21"
     prettier: "npm:^3.9.6"
     zod: "npm:^4.5.4"
-  checksum: 10c0/ae049b13a4b73c26af826d1223c22dbf713c293ad0e719a6e115e06825c9e21d65fb3d65fef5bda5a3af68daf51a62197051cc2be7edc653b8de23789b32c314
+  checksum: 10c0/ab86edbe90ed03dcac636ed15ad4dfec79d9443186aca342efde2a4a60c88710146d4c81f8e71eaa888d5f2327490620868fab80f7f55ec9d0db9e934b18088b
   languageName: node
   linkType: hard
 
-"@tanstack/router-plugin@npm:^1.170.0":
-  version: 1.170.0
-  resolution: "@tanstack/router-plugin@npm:1.170.0"
+"@tanstack/router-plugin@npm:^1.170.1":
+  version: 1.170.1
+  resolution: "@tanstack/router-plugin@npm:1.170.1"
   dependencies:
     "@babel/core": "npm:^7.29.7"
     "@babel/template": "npm:^7.29.7"
     "@babel/types": "npm:^7.29.8"
-    "@tanstack/router-core": "npm:1.171.39"
-    "@tanstack/router-generator": "npm:1.169.0"
+    "@tanstack/router-core": "npm:1.172.0"
+    "@tanstack/router-generator": "npm:1.169.1"
     "@tanstack/router-utils": "npm:1.163.0"
     chokidar: "npm:^5.0.0"
     unplugin: "npm:^3.5.0"
     zod: "npm:^4.5.4"
   peerDependencies:
     "@rsbuild/core": ">=1.0.2 || ^2.0.0"
-    "@tanstack/react-router": ^1.170.46
+    "@tanstack/react-router": ^1.171.0
     vite: ">=6.0.0"
     vite-plugin-solid: ^2.11.10 || ^3.0.0-0
     webpack: ">=5.92.0"
@@ -4159,7 +4159,7 @@ __metadata:
       optional: true
     webpack:
       optional: true
-  checksum: 10c0/6fa631dc8f2cbbbe37d72ef17349e802f2b3419fda5ec8e212d6787ab76167dcbab0c9098710155af630be782d98b9dbd15cd82d306d851ceb6c877a8416b06e
+  checksum: 10c0/d06a73966e34e09cde225c61e9168fc7c62c35a2da2fa7cfa8218647f07eed298545186d1c2381ed251b091409d9591f9e0915262ac9543ea930d7a2566e4418
   languageName: node
   linkType: hard
 
@@ -4209,10 +4209,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/virtual-core@npm:3.19.16":
-  version: 3.19.16
-  resolution: "@tanstack/virtual-core@npm:3.19.16"
-  checksum: 10c0/85709ff3f798d2e4f939f52cda382e6a5d9a7d29741ef2c1ffa1f3ab19511e119f48b059410130178f012ff4cc0a16e428e1bc7a56875bbc12b1c15e14b36536
+"@tanstack/virtual-core@npm:3.19.17":
+  version: 3.19.17
+  resolution: "@tanstack/virtual-core@npm:3.19.17"
+  checksum: 10c0/1f08378fe656712982d30b1c7c24f172178440fc4a48ea9fb1ddc6809ebfa14362b2e8bf07ad96c1b63f900fce4556fb149ae89d49dfd8ad78f8b9e1bad9b24c
   languageName: node
   linkType: hard
 
@@ -6819,14 +6819,14 @@ __metadata:
   linkType: hard
 
 "dompurify@npm:^3.4.17":
-  version: 3.5.0
-  resolution: "dompurify@npm:3.5.0"
+  version: 3.5.1
+  resolution: "dompurify@npm:3.5.1"
   dependencies:
     "@types/trusted-types": "npm:^2.0.7"
   dependenciesMeta:
     "@types/trusted-types":
       optional: true
-  checksum: 10c0/e01e1ee94c70f30da9ba923f34d07aa1e4135e57d0f6c5da5b7e0de6a5ff9bed15bb3af0996cf112786768b7e9aea3408fb5b5c776c42739ad4871c5216b8df5
+  checksum: 10c0/5c61504ed2f7ecb45b5f095926dcc0df1fd1115874269707b7c1adf72a12d30a94b6a8a3d5696822b7e0aa8e85e1da1322b0d86d1f7f7050ad486403cd5a1d81
   languageName: node
   linkType: hard
 
@@ -7879,13 +7879,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^15.0.0":
-  version: 15.0.0
-  resolution: "glob@npm:15.0.0"
+"glob@npm:^15.0.3":
+  version: 15.0.3
+  resolution: "glob@npm:15.0.3"
   dependencies:
-    minimatch: "npm:^11.0.5"
+    minimatch: "npm:^11.0.12"
     path-scurry: "npm:^4.1.0"
-  checksum: 10c0/b31eb85d626c005aa511974780dfd720e733339fff38387571d60bc70ae925fe9e7084516df37ef465eec6f1271d0450a3eeaf9ad2b952d612ddeb9d9dbe38ca
+  checksum: 10c0/859b5a5e2d5d45528628feac59f018e3fbc92d140e2c8efe4e7f678047f141e294a2a39d9bfb1f4ba9bc6775a11d54336782ddd2fd1ad8a6e40ed95f1410de6c
   languageName: node
   linkType: hard
 
@@ -8985,9 +8985,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lint-staged@npm:^17.6.3":
-  version: 17.6.3
-  resolution: "lint-staged@npm:17.6.3"
+"lint-staged@npm:^17.7.0":
+  version: 17.7.0
+  resolution: "lint-staged@npm:17.7.0"
   dependencies:
     picomatch: "npm:^4.0.7"
     string-argv: "npm:^0.4.0"
@@ -8998,7 +8998,7 @@ __metadata:
       optional: true
   bin:
     lint-staged: bin/lint-staged.js
-  checksum: 10c0/0e80bedea1aa080fbf57eaf82541201a1f181467fccf047f12b7245c082ac47bcc565adac9839f4fb3b0f19e0313b3b635b9cebbf83bd0ad74d7d58910ac020b
+  checksum: 10c0/dec222c7de410e3c5c365e95f2697406368a08184251cee59ba28ac9f0b7d52e35391a3083425f141da8402e85f3d12084cc4e0986a989545b84bc6c2f2c9434
   languageName: node
   linkType: hard
 
@@ -9185,10 +9185,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"material-symbols@npm:^0.49.0":
-  version: 0.49.0
-  resolution: "material-symbols@npm:0.49.0"
-  checksum: 10c0/0e3bf17de2920b0b3540a3170c82fd48ea316be8e17dead84b704c463421014a3fc160c111a807f0057be97080e81f52954cae4b7bd03349476f4bb29cce61b3
+"material-symbols@npm:^0.50.0":
+  version: 0.50.0
+  resolution: "material-symbols@npm:0.50.0"
+  checksum: 10c0/69416f741955dea7d814f394f1e5fa87ab8998b97adaa83ee5107f0dd98c178365cd3836d59f1447caf4e6b53e5892e14a3e45fbb8ae175210f71b5fa8c0eba3
   languageName: node
   linkType: hard
 
@@ -10834,12 +10834,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.10.1":
-  version: 3.10.1
-  resolution: "prettier@npm:3.10.1"
+"prettier@npm:^3.10.2":
+  version: 3.10.2
+  resolution: "prettier@npm:3.10.2"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10c0/e8c03ea575a30e15afa75a3700e94609050502980d7c906374aea4cf623eef4dce0816100126207e675cc1ed54b7dfce60f02dbee8d61ec27dc69ce5df6c3723
+  checksum: 10c0/827f6f739cf44e9fda5ac2da2cb7da16687c236d92faefa6a4b7d655a6785b5f9d73b319567c4ef8c4626778a8b6a773f2324731b8f1391db83fdb808034b1dc
   languageName: node
   linkType: hard
 
@@ -11105,16 +11105,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-hook-form@npm:^7.92.0":
-  version: 7.92.0
-  resolution: "react-hook-form@npm:7.92.0"
+"react-hook-form@npm:^7.93.0":
+  version: 7.93.0
+  resolution: "react-hook-form@npm:7.93.0"
   peerDependencies:
     "@types/react": "*"
     react: ^16.8.0 || ^17 || ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/afed3d373c8f61bf019d82e92ff13dd41d39027b5c70332268f79a8bdcbea476798ffa9b4081df832dd6993e995092b2bc0788d24e51df173720ec57478a1631
+  checksum: 10c0/488309377a88221a75395db38ee5068118323f45cd174aa2fe1d3bc298df150c5de7f5b565e3a91ac4992b17efc4d7d2ef1d38d134f0c0f55ca80a1fbde6b070
   languageName: node
   linkType: hard
 
