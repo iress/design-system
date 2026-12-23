@@ -60,8 +60,8 @@
   "devDependencies": {
     "@pandacss/dev": "^2.6.0",
     "@pandacss/types": "^2.6.0",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^10.16.0",
     "eslint-plugin-file-progress": "^4.0.0",
     "rimraf": "^6.1.4",
