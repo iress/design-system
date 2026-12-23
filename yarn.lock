@@ -2227,7 +2227,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     storybook: "npm:^10.6.10"
-    storybook-addon-tag-badges: "npm:^4.1.0"
+    storybook-addon-tag-badges: "npm:^4.1.2"
     tsx: "npm:^4.23.15"
     typescript: "npm:^5.9.3"
     vite: "npm:^8.4.1"
@@ -12574,14 +12574,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"storybook-addon-tag-badges@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "storybook-addon-tag-badges@npm:4.1.0"
+"storybook-addon-tag-badges@npm:^4.1.2":
+  version: 4.1.2
+  resolution: "storybook-addon-tag-badges@npm:4.1.2"
   dependencies:
     memoizerific: "npm:^1.11.3"
   peerDependencies:
-    storybook: ^11.0.0-beta.3
-  checksum: 10c0/acedf12554a1e37f9dcd67ddfe6625cfa5b01c0b90ad9d72f342d8e02692426415361a4df464799d3638c14eb4dd8f502ae10b82c195d64d80167680f888c957
+    storybook: ^11.0.0
+  checksum: 10c0/a90cb3cad541bb437f880ef36bdda8c0ad1ab81ab2626cc2215c4d643af16e6937b081089f2e62ffeeb9f4fd7284cca855368dcfa9694816cde8726d9406a6af
   languageName: node
   linkType: hard
 
