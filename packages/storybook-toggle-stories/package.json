@@ -39,8 +39,8 @@
     "@storybook/icons": "^2.2.0"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^11.0.0",
-    "@storybook/react-vite": "^11.0.0",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
     "@testing-library/jest-dom": "^8.0.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
@@ -59,7 +59,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.4",
-    "storybook": "^11.0.0",
+    "storybook": "^11.0.3",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.1",
