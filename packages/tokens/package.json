@@ -63,9 +63,9 @@
     "rollup-plugin-tree-shakeable": "^2.0.0",
     "storybook": "^11.0.3",
     "style-dictionary": "^5.8.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vite-bundle-visualizer": "^1.2.1",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
